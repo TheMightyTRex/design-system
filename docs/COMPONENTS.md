@@ -41,7 +41,7 @@ Starboard as it is on 26 November 2026, by main menu item and screen. "Library c
 | Activity | History, Across apps | Event list, rows, filter chips | History |
 | System | Overview, Monitor, Busy now | Stat, gauge, line chart, table, notice | Overview, Monitor, Busy now |
 | System | Apps, Other services, Install apps | Cards, app icon, rows, wizard, option cards | Apps, Other services |
-| System | Updates | Update list (`.updates-table`), selection bar, disclosure, **Check now** | Updates |
+| System | Updates | Data list (`.table--list`), selection bar, disclosure, **Check now** | Updates |
 | System | Storage, Pool, Disk health | Meter, table, rows, notice, chips | Storage, Disk health |
 | System | Network | Facts, stat, switch | Network |
 | System | Clean up, Holding folder | Rows, selection bar, dialog | none |

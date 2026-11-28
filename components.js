@@ -2716,6 +2716,28 @@
   }
   /* /part */
 
+  /* part: data-list; exports: setupDataList; setup: setupDataList */
+  /* Data lists (28 November 2026): a row's `button[data-list-expand][aria-controls]` shows and hides the detail row it
+     names (`tr.list-detail[hidden]`), keeps `aria-expanded` true, and says the change in words. Without script
+     the detail rows stay hidden and the buttons are not shown (give them `hidden` in the markup). */
+  function setupDataList(root = document) {
+    root.querySelectorAll(".table--list:not([data-ready])").forEach((table) => {
+      table.dataset.ready = "";
+      const say = window.SharedComponents.kit.ownStatus(table.closest(".table-wrap") || table);
+      table.querySelectorAll("[data-list-expand]").forEach((b) => {
+        b.hidden = false;
+        b.addEventListener("click", () => {
+          const detail = document.getElementById(b.getAttribute("aria-controls"));
+          if (!detail) return;
+          const open = b.getAttribute("aria-expanded") !== "true";
+          b.setAttribute("aria-expanded", String(open));
+          detail.hidden = !open;
+          say(`${b.dataset.name || "Details"} ${open ? "shown" : "hidden"}`);
+        });
+      });
+    });
+  }
+  /* /part */
   /* part: more-rows; exports: setupMoreRows; setup: setupMoreRows */
   /* More rows (28 November 2026): `.more` holds a switch `input[role="switch"][data-more-switch]` and any number
      of elements with `data-more`. They are hidden until the switch is on, the choice is kept for the session
@@ -2769,6 +2791,7 @@
     setupOptionMedia(root); // part
     setupSentences(root); // part
     setupMoreRows(root); // part
+    setupDataList(root); // part
     setupComboboxes(root); // part
     setupCharts(root); // part
     setupErrorSummaries(root); // part
@@ -2811,7 +2834,7 @@
   Object.assign(window.SharedComponents, { plural, clock, num }); // counts and clock times in words
   Object.assign(window.SharedComponents, { progress, setProgress }); // the progress bar builder
   Object.assign(window.SharedComponents, { logView, setupTabs, combobox, sparkline, gauge, pagination, showErrors, clearErrors, setFieldError, // part
-    setupWizards, setPreview, setupPreviewPanes, setupOptionMedia, setupSentences, setupMoreRows, // part
+    setupWizards, setPreview, setupPreviewPanes, setupOptionMedia, setupSentences, setupMoreRows, setupDataList, // part
     setupSecrets, scheduleWords, nextRun, setupSchedules, setupTagInputs, setupPopovers, setupAlerts, commandPalette }); // part
   // An app that wires its own behaviour (Starboard's page scripts) loads this file with data-manual, or
   // sets window.SharedComponentsManual = true first, and calls setup() or openLayer() itself.
