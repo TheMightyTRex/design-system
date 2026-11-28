@@ -81,7 +81,7 @@ def css_hits(text):
 def markup_hits(text):
     out = []
     for m in CLASS_USE.finditer(text):
-        names = m.group(1).split()
+        names = [c for c in m.group(1).split() if "$" not in c and "{" not in c]  # a template's own parts are not names
         bad = [c for c in names if (c.startswith("table--") or c == "updates-table" or c.startswith("updates-table")) and c not in STANDARD]
         if bad and ("table" in names or "updates-table" in names or any(c.startswith("table--") for c in names)):
             out.append((text.count("\n", 0, m.start()) + 1, f"table class outside the standard: {', '.join(bad)}"))
