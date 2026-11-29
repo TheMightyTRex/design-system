@@ -1,0 +1,2 @@
+# path pattern	reason
+# Generated component pages repeat the gallery and are rebuilt from gallery.src.html.

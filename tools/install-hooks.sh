@@ -6,6 +6,7 @@ cat > .git/hooks/pre-commit <<'HOOK'
 #!/usr/bin/env bash
 tools/check-private.sh --staged || exit 1
 python3 tools/check_on_this_page.py || exit 1
+python3 tools/check_lists.py || exit 1
 exec python3 tools/check_words.py
 HOOK
 chmod +x .git/hooks/pre-commit

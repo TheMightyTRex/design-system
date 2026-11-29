@@ -226,6 +226,35 @@ Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Me
 | `addSetup(run, first)` | A part adds its own set-up here; `setup()` runs it with the rest |
 | `kit` | What a part may use: `focusable` (the selector for focusable elements), `announcer(id, role)` (a hidden live region), `toast`, `copyText`, `sprite(name)`, `escapeHtml(text)` (words made safe to put in HTML), `num(n)` (a number in British format), `fold(text)` (lower case without accents, to match search), `andList(list)` ("a, b and c"), `say`, `ownStatus(box)` (a part's own polite region, inside it, so a modal dialog still announces it) |
 
+## Data lists (28 November 2026)
+
+Owner, 28 November 2026: that the update tables and the catalogue were messy and needed "a general layout that's even and not messy", then "The tables hover background on the plugins are not the same colour as others ... make it standard as possible". Before this, each list was its own CSS (the update list, the plug-in rows, the catalogue rows, the backups, keys and people lists), with three different hovers: tables used the grey `--color-hover`, rows that open something used the accent tint, and plain rows had none.
+
+**One layout.** A list that is a table is `.table-wrap[data-stack] > .table.table--fixed.table--list` with a caption, a `<colgroup>` from the set in Columns, and the first cell a row heading (`th scope="row"`). The part is `data-list`.
+
+| Variant | Use it for | Markup |
+|---|---|---|
+| Plain table | A few columns of facts | `.table--list`, plain cells |
+| List with actions | A row you act on (Settings, Turn off, Install) | the last cell `td.list-actions > .list-actions__row` with `.btn` |
+| Status and version | Plug-ins, apps, updates | `.list-status` (chips, one under another), `.list-version` with `.list-version__new` |
+| Description | The catalogue | `.list-name__sub--wrap`, a `col-add` column (what it adds), one table for each group with the same colgroup |
+| Summary (key and value) | The Check step, a plug-in's facts | add `.table--summary`: no header, no hover, the row heading is the key |
+| Selectable rows | Choose updates | a checkbox in `.list-name`, `tr[aria-selected="true"]`, and a selection bar |
+| Expandable rows | Details on demand | `button[data-list-expand][aria-expanded][aria-controls]` and `tr.list-detail[hidden]`; focus stays on the button and the change is said |
+| Empty and loading | No rows yet, or still reading | `tr.list-empty` with `.empty`; `tbody[aria-busy="true"]` with `.skeleton` cells (still with reduced motion) |
+
+**Columns** come from one set: `col-name` (no class on the column that takes the rest), `col-tick` 3rem, `col-state` 12rem, `col-version` 6rem, `col-date` 11rem, `col-number` 7rem, `col-image` 22%, `col-add` 28%, `col-action` 9rem (one button), `col-actions` 13rem, `col-actions--wide` 19rem, `col-label` 14rem. Several tables one after another use the same colgroup, so the columns line up down the page.
+
+**Rows.** At least `--list-row-min` (3.5rem), cells padded `--space-3`, every cell on the middle line, a rule between rows and no zebra stripes. The name cell is the picture, the name (a link when it opens a page) and one line under it: that line is one line cut with an ellipsis and its whole text in `title`; text a person needs to decide by (a warning, what a plug-in may do) wraps instead (`.list-name__sub--wrap`) or goes in the status cell. Status chips never wrap. A version is left-aligned in equal-width numbers with the newer one under it. Actions sit at the right in one row; every `.btn` is `.btn--compact` (`--control-h-compact`, 32px), and 44px (`--control-h`) when the list stacks.
+
+**Stacking.** When the list's own box is narrower than 50rem (a phone, or a wide screen at large text), each row becomes a card: the heading, then each cell with its `data-label`, then the actions at the left. It never scrolls sideways at 320px or at 175% text.
+
+**One hover, chosen, focus, rule and header colour for every table and list row.** The tokens (tokens.css): `--list-hover-bg` (`--color-hover`), `--list-selected-bg` (`--color-control-active`), `--list-edge` (`--color-hover-edge`, shown on a chosen row that is hovered), `--list-rule` (`--color-divider`), `--list-head-bg` (`--color-surface-sunken`) and `--list-row-min`. `.table`, `.row--opens`, `.row[aria-current]`, the folder list and the menu hover all use them, so a plug-in row, a download row and a log row are the same grey on hover in Light, Dark, High contrast and High contrast dark (forced colours: a 1px Highlight outline, 2px when chosen). A row that does nothing when pressed has no hover only if it is not in a table. A page never sets its own: `python3 tools/check_lists.py` fails on a row rule that writes a colour out, on a state colour that is not a `--list-*` token, and on a table class outside `table`, `table--fixed`, `table--middle`, `table--list`, `table--summary`, `table-wrap` and `table-wrap--scroll`. `tools/lists-allowed.txt` names any exception with its reason. The pre-commit hook runs it.
+
+**Filter, not a second list.** "Needs an update" is a filter (`.filter-chips`, `aria-pressed`) on the one list, with the count in each label and the new count said politely. **Last checked** is said once at the head of the page, because Starboard reads the catalogues together.
+
+**Checks.** `AXE=axe.min.js node tools/check_data_list.mjs` runs the demo through axe (WCAG 2.2 AA, so contrast) in four themes, no sideways scroll at 1440, 1024, 375 and 320 and at 175% text, the Tab order and the expand button, reading order, one button height, the row height, the hover colour, the card layout and 44px buttons on a phone, and reduced motion.
+
 ## Parts (22 November 2026)
 
 Some components are large and few pages use them. They are marked as parts in the two source files. An app that counts
@@ -255,6 +284,7 @@ still hold every component: the gallery, the boards and the help centre load the
 | `option-media` | 2.1 KB | |
 | `sentence` | 1.4 KB | |
 | `more-rows` | 1.4 KB | |
+| `data-list` (styles and the expand button) | 2.3 KB | |
 | `desktop-notice` (styles only) | 0.4 KB | |
 
 The core is everything else, 59 KB compressed where the whole is 77 KB. The page banner and the tooltip stay in
@@ -495,7 +525,7 @@ Owner decision, 26 November 2026: every Starboard pattern that other screens or 
 | Pattern | Classes | Part | Notes |
 |---|---|---|---|
 | Page topics | `.topic-tabs`, `.topic-tabs__tab`, `.topic-off`, `.settings-sections`, `.page--settings` | `page-topics` | A page with more than one topic, cut into tabs, one shown at a time: the standard in place of an "On this page" list (Page topics: tabs, not a jump list). Not `.tabs` (parts of one thing). The page's script builds the tablist; Starboard's is `topicTabs()` in `settings-core.js` |
-| Update list | `.updates-table`, `.updates-app` | `updates-table` | One table for each category, equal column widths. The button is **Check now** |
+| Data lists | `.table-wrap[data-stack]` > `.table.table--fixed.table--list` (`.table--summary`), `.list-name` (`__tick`, `__text`, `__main`, `__sub`, `__sub--wrap`), `.list-status`, `.list-version` (`__new`), `.list-actions` (`__row`), `.list-detail`, `.list-empty`, `.table-wrap--scroll`; `col-name`, `col-tick`, `col-state`, `col-version`, `col-date`, `col-number`, `col-image`, `col-add`, `col-actions`, `col-actions--wide`, `col-label`; `button[data-list-expand]` | `data-list` | The one layout for every list that is a table (28 November 2026): Replaces `.updates-table`; the variants are in the section on data lists |
 | Places and service logos | `.places`, `.place*`, `.place-state`, `.tested`, `.place-adds`, `.place-add*` | `places` | Logos from `service-logos.svg`, one colour, always beside the name |
 | Dashboard | `.dash-grid`, `.dash-card*`, `.dash-edit*`, `.dash-links`, `.dash-stat`, `.guide-card*`, `.spark-card*` | `dashboard` | Preset sizes; a small card hides the chip's words from sight only |
 | Show once | `.show-once*`, `.recovery-codes` | core | One secret, Copy, Download, a notice |

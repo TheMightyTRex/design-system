@@ -270,7 +270,7 @@
   </nav>
 </div>
 <div class="s-shell">
-<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Guides</h2><ol class="s-nav-pages"><li><a href="index.html">All guides</a></li><li class="s-group">Design</li><li><a href="design-system.html">Design system</a></li><li><a href="library.html" aria-current="page">Component library</a></li><li><a href="components.html">Components by area</a></li><li class="s-group">Patterns</li><li><a href="wizard.html">Wizard</a></li><li><a href="terminal.html">Terminal</a></li><li class="s-group">Words</li><li><a href="content-design.html">Content design</a></li><li><a href="help-writing.html">Help writing</a></li><li><a href="changelogs.html">Changelogs</a></li><li><a href="alt-text.html">Alt text</a></li><li><a href="screenshots.html">Screenshots</a></li><li class="s-group">Accessibility and security</li><li><a href="accessibility.html">Accessibility</a></li><li><a href="wcag.html">WCAG 2.2 AA</a></li><li><a href="security-checks.html">Security checks</a></li><li><a href="ai-checks.html">AI-triggered checks</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#files">Files</a></li><li><a href="#principles">Principles</a></li><li><a href="#menu-names">Menu names</a></li><li><a href="#components">Components</a></li><li><a href="#javascript-sharedcomponents-26-november-2026">JavaScript: SharedComponents (26 November 2026)</a></li><li><a href="#parts-22-november-2026">Parts (22 November 2026)</a></li><li><a href="#page-topics-tabs-not-a-jump-list-owner-decision-28-november-2026">Page topics: tabs, not a jump list (owner decision, 28 November 2026)</a></li><li><a href="#slide-out-dialog-or-page">Slide-out, dialog or page</a></li><li><a href="#adopting-the-library">Adopting the library</a></li><li><a href="#help-centre-7-november-2026-the-standard-since-14-november-2026">Help centre (7 November 2026; the standard since 14 November 2026)</a></li><li><a href="#app-patterns-moved-into-the-library-on-26-november-2026">App patterns (moved into the library on 26 November 2026)</a></li><li><a href="#menu-rows-condensing-and-accessibility">Menu rows: condensing and accessibility</a></li></ol></nav>
+<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Guides</h2><ol class="s-nav-pages"><li><a href="index.html">All guides</a></li><li class="s-group">Design</li><li><a href="design-system.html">Design system</a></li><li><a href="library.html" aria-current="page">Component library</a></li><li><a href="components.html">Components by area</a></li><li class="s-group">Patterns</li><li><a href="wizard.html">Wizard</a></li><li><a href="terminal.html">Terminal</a></li><li class="s-group">Words</li><li><a href="content-design.html">Content design</a></li><li><a href="help-writing.html">Help writing</a></li><li><a href="changelogs.html">Changelogs</a></li><li><a href="alt-text.html">Alt text</a></li><li><a href="screenshots.html">Screenshots</a></li><li class="s-group">Accessibility and security</li><li><a href="accessibility.html">Accessibility</a></li><li><a href="wcag.html">WCAG 2.2 AA</a></li><li><a href="security-checks.html">Security checks</a></li><li><a href="ai-checks.html">AI-triggered checks</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#files">Files</a></li><li><a href="#principles">Principles</a></li><li><a href="#menu-names">Menu names</a></li><li><a href="#components">Components</a></li><li><a href="#javascript-sharedcomponents-26-november-2026">JavaScript: SharedComponents (26 November 2026)</a></li><li><a href="#data-lists-28-november-2026">Data lists (28 November 2026)</a></li><li><a href="#parts-22-november-2026">Parts (22 November 2026)</a></li><li><a href="#page-topics-tabs-not-a-jump-list-owner-decision-28-november-2026">Page topics: tabs, not a jump list (owner decision, 28 November 2026)</a></li><li><a href="#slide-out-dialog-or-page">Slide-out, dialog or page</a></li><li><a href="#adopting-the-library">Adopting the library</a></li><li><a href="#help-centre-7-november-2026-the-standard-since-14-november-2026">Help centre (7 November 2026; the standard since 14 November 2026)</a></li><li><a href="#app-patterns-moved-into-the-library-on-26-november-2026">App patterns (moved into the library on 26 November 2026)</a></li><li><a href="#menu-rows-condensing-and-accessibility">Menu rows: condensing and accessibility</a></li></ol></nav>
 <main class="s-main" id="main" tabindex="-1">
 <nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">Component library</li></ol></nav><div class="s-doc"><div class="page-head"><div class="page-head__text"><h1>TRex Design System: the component library</h1><p class="page-head__summary">Design guide. <a href="https://github.com/TheMightyTRex/design-system/blob/main/docs/LIBRARY.md">Edit this guide on GitHub</a>.</p></div></div><div class="prose">
 
@@ -1110,11 +1110,71 @@ and wider spacing.</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="data-lists-28-november-2026">Data lists (28 November 2026)</h2>
+<p>Owner, 28 November 2026: that the update tables and the catalogue were messy and needed "a general layout that's even and not messy", then "The tables hover background on the plugins are not the same colour as others ... make it standard as possible". Before this, each list was its own CSS (the update list, the plug-in rows, the catalogue rows, the backups, keys and people lists), with three different hovers: tables used the grey <code>--color-hover</code>, rows that open something used the accent tint, and plain rows had none.</p>
+<p><strong>One layout.</strong> A list that is a table is <code>.table-wrap[data-stack] &gt; .table.table--fixed.table--list</code> with a caption, a <code>&lt;colgroup&gt;</code> from the set in Columns, and the first cell a row heading (<code>th scope="row"</code>). The part is <code>data-list</code>.</p>
+<div class="s-scroll" tabindex="0" role="region" aria-label="Table 9"><table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Use it for</th>
+<th>Markup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain table</td>
+<td>A few columns of facts</td>
+<td><code>.table--list</code>, plain cells</td>
+</tr>
+<tr>
+<td>List with actions</td>
+<td>A row you act on (Settings, Turn off, Install)</td>
+<td>the last cell <code>td.list-actions &gt; .list-actions__row</code> with <code>.btn</code></td>
+</tr>
+<tr>
+<td>Status and version</td>
+<td>Plug-ins, apps, updates</td>
+<td><code>.list-status</code> (chips, one under another), <code>.list-version</code> with <code>.list-version__new</code></td>
+</tr>
+<tr>
+<td>Description</td>
+<td>The catalogue</td>
+<td><code>.list-name__sub--wrap</code>, a <code>col-add</code> column (what it adds), one table for each group with the same colgroup</td>
+</tr>
+<tr>
+<td>Summary (key and value)</td>
+<td>The Check step, a plug-in's facts</td>
+<td>add <code>.table--summary</code>: no header, no hover, the row heading is the key</td>
+</tr>
+<tr>
+<td>Selectable rows</td>
+<td>Choose updates</td>
+<td>a checkbox in <code>.list-name</code>, <code>tr[aria-selected="true"]</code>, and a selection bar</td>
+</tr>
+<tr>
+<td>Expandable rows</td>
+<td>Details on demand</td>
+<td><code>button[data-list-expand][aria-expanded][aria-controls]</code> and <code>tr.list-detail[hidden]</code>; focus stays on the button and the change is said</td>
+</tr>
+<tr>
+<td>Empty and loading</td>
+<td>No rows yet, or still reading</td>
+<td><code>tr.list-empty</code> with <code>.empty</code>; <code>tbody[aria-busy="true"]</code> with <code>.skeleton</code> cells (still with reduced motion)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Columns</strong> come from one set: <code>col-name</code> (no class on the column that takes the rest), <code>col-tick</code> 3rem, <code>col-state</code> 12rem, <code>col-version</code> 6rem, <code>col-date</code> 11rem, <code>col-number</code> 7rem, <code>col-image</code> 22%, <code>col-add</code> 28%, <code>col-action</code> 9rem (one button), <code>col-actions</code> 13rem, <code>col-actions--wide</code> 19rem, <code>col-label</code> 14rem. Several tables one after another use the same colgroup, so the columns line up down the page.</p>
+<p><strong>Rows.</strong> At least <code>--list-row-min</code> (3.5rem), cells padded <code>--space-3</code>, every cell on the middle line, a rule between rows and no zebra stripes. The name cell is the picture, the name (a link when it opens a page) and one line under it: that line is one line cut with an ellipsis and its whole text in <code>title</code>; text a person needs to decide by (a warning, what a plug-in may do) wraps instead (<code>.list-name__sub--wrap</code>) or goes in the status cell. Status chips never wrap. A version is left-aligned in equal-width numbers with the newer one under it. Actions sit at the right in one row; every <code>.btn</code> is <code>.btn--compact</code> (<code>--control-h-compact</code>, 32px), and 44px (<code>--control-h</code>) when the list stacks.</p>
+<p><strong>Stacking.</strong> When the list's own box is narrower than 50rem (a phone, or a wide screen at large text), each row becomes a card: the heading, then each cell with its <code>data-label</code>, then the actions at the left. It never scrolls sideways at 320px or at 175% text.</p>
+<p><strong>One hover, chosen, focus, rule and header colour for every table and list row.</strong> The tokens (tokens.css): <code>--list-hover-bg</code> (<code>--color-hover</code>), <code>--list-selected-bg</code> (<code>--color-control-active</code>), <code>--list-edge</code> (<code>--color-hover-edge</code>, shown on a chosen row that is hovered), <code>--list-rule</code> (<code>--color-divider</code>), <code>--list-head-bg</code> (<code>--color-surface-sunken</code>) and <code>--list-row-min</code>. <code>.table</code>, <code>.row--opens</code>, <code>.row[aria-current]</code>, the folder list and the menu hover all use them, so a plug-in row, a download row and a log row are the same grey on hover in Light, Dark, High contrast and High contrast dark (forced colours: a 1px Highlight outline, 2px when chosen). A row that does nothing when pressed has no hover only if it is not in a table. A page never sets its own: <code>python3 tools/check_lists.py</code> fails on a row rule that writes a colour out, on a state colour that is not a <code>--list-*</code> token, and on a table class outside <code>table</code>, <code>table--fixed</code>, <code>table--middle</code>, <code>table--list</code>, <code>table--summary</code>, <code>table-wrap</code> and <code>table-wrap--scroll</code>. <code>tools/lists-allowed.txt</code> names any exception with its reason. The pre-commit hook runs it.</p>
+<p><strong>Filter, not a second list.</strong> "Needs an update" is a filter (<code>.filter-chips</code>, <code>aria-pressed</code>) on the one list, with the count in each label and the new count said politely. <strong>Last checked</strong> is said once at the head of the page, because Starboard reads the catalogues together.</p>
+<p><strong>Checks.</strong> <code>AXE=axe.min.js node tools/check_data_list.mjs</code> runs the demo through axe (WCAG 2.2 AA, so contrast) in four themes, no sideways scroll at 1440, 1024, 375 and 320 and at 175% text, the Tab order and the expand button, reading order, one button height, the row height, the hover colour, the card layout and 44px buttons on a phone, and reduced motion.</p>
 <h2 id="parts-22-november-2026">Parts (22 November 2026)</h2>
 <p>Some components are large and few pages use them. They are marked as parts in the two source files. An app that counts
 every byte can then load them only where they are used (Starboard, lightweight first, DASH-507). The source files
 still hold every component: the gallery, the boards and the help centre load them whole, and so can any app.</p>
-<div class="s-scroll" tabindex="0" role="region" aria-label="Table 9"><table>
+<div class="s-scroll" tabindex="0" role="region" aria-label="Table 10"><table>
 <thead>
 <tr>
 <th>Part</th>
@@ -1229,6 +1289,11 @@ still hold every component: the gallery, the boards and the help centre load the
 <td></td>
 </tr>
 <tr>
+<td><code>data-list</code> (styles and the expand button)</td>
+<td>2.3 KB</td>
+<td></td>
+</tr>
+<tr>
 <td><code>desktop-notice</code> (styles only)</td>
 <td>0.4 KB</td>
 <td></td>
@@ -1258,7 +1323,7 @@ warning. It belongs in a part when it is large and a page knows it will use it.<
 <h2 id="page-topics-tabs-not-a-jump-list-owner-decision-28-november-2026">Page topics: tabs, not a jump list (owner decision, 28 November 2026)</h2>
 <p>A page that holds more than one topic uses <strong>page topics</strong> (<code>.topic-tabs</code>, the tabs Settings uses). An "On this page" list of jump links is not used for separate topics. The owner's words, on Backup/Logs: "The on this page should be separate tabs as standard." It applies to every app that uses the library: Starboard, Stallboard, Snaglist and the plug-ins' own pages. The Reelix fork's interface is not restyled.</p>
 <p><strong>Tabs or a jump list</strong></p>
-<div class="s-scroll" tabindex="0" role="region" aria-label="Table 10"><table>
+<div class="s-scroll" tabindex="0" role="region" aria-label="Table 11"><table>
 <thead>
 <tr>
 <th>The page is</th>
@@ -1301,7 +1366,7 @@ warning. It belongs in a part when it is large and a page knows it will use it.<
 </ol>
 <p><strong>The check.</strong> <code>tools/check_on_this_page.py</code> fails a page that has an "On this page" list or navigation, except in the files <code>tools/on-this-page-allowed.txt</code> names, each with its reason (help articles, release notes, this library's guides and reference pages, the plug-in store listing). Starboard has the same check in its tests. The demo is Page topics in the gallery, with the same behaviour a page's script gives.</p>
 <h2 id="slide-out-dialog-or-page">Slide-out, dialog or page</h2>
-<div class="s-scroll" tabindex="0" role="region" aria-label="Table 11"><table>
+<div class="s-scroll" tabindex="0" role="region" aria-label="Table 12"><table>
 <thead>
 <tr>
 <th>Use</th>
@@ -1446,7 +1511,7 @@ help centre uses the standard the owner chose (Starboard DASH-436):
 <p><code>docs/HELP-WRITING.md</code> section 11 is the full standard, with the flow chart format and the shape of
 <code>help-centre.json</code>.</p>
 <p><strong>Components</strong> (in <code>components.css</code> and <code>components.js</code>, shown in the gallery under Help centre):</p>
-<div class="s-scroll" tabindex="0" role="region" aria-label="Table 12"><table>
+<div class="s-scroll" tabindex="0" role="region" aria-label="Table 13"><table>
 <thead>
 <tr>
 <th>Component</th>
@@ -1524,7 +1589,7 @@ through the header, search, side menu and disclosures.</p>
 Snaglist and the plug-in collection use it. Build one here with <code>tools/help_centre/build.sh</code> from the app's folder.</p>
 <h2 id="app-patterns-moved-into-the-library-on-26-november-2026">App patterns (moved into the library on 26 November 2026)</h2>
 <p>Owner decision, 26 November 2026: every Starboard pattern that other screens or plug-ins could reuse lives in the library. Each was built in Starboard first, so the values are Starboard's and an app that adopts one is drawn as before. The components pages show each one (App patterns). The larger ones are styles-only parts (<code>css/parts/&lt;name&gt;.css</code>; no script): an app loads one only on the pages that use it.</p>
-<div class="s-scroll" tabindex="0" role="region" aria-label="Table 13"><table>
+<div class="s-scroll" tabindex="0" role="region" aria-label="Table 14"><table>
 <thead>
 <tr>
 <th>Pattern</th>
@@ -1541,10 +1606,10 @@ Snaglist and the plug-in collection use it. Build one here with <code>tools/help
 <td>A page with more than one topic, cut into tabs, one shown at a time: the standard in place of an "On this page" list (Page topics: tabs, not a jump list). Not <code>.tabs</code> (parts of one thing). The page's script builds the tablist; Starboard's is <code>topicTabs()</code> in <code>settings-core.js</code></td>
 </tr>
 <tr>
-<td>Update list</td>
-<td><code>.updates-table</code>, <code>.updates-app</code></td>
-<td><code>updates-table</code></td>
-<td>One table for each category, equal column widths. The button is <strong>Check now</strong></td>
+<td>Data lists</td>
+<td><code>.table-wrap[data-stack]</code> &gt; <code>.table.table--fixed.table--list</code> (<code>.table--summary</code>), <code>.list-name</code> (<code>__tick</code>, <code>__text</code>, <code>__main</code>, <code>__sub</code>, <code>__sub--wrap</code>), <code>.list-status</code>, <code>.list-version</code> (<code>__new</code>), <code>.list-actions</code> (<code>__row</code>), <code>.list-detail</code>, <code>.list-empty</code>, <code>.table-wrap--scroll</code>; <code>col-name</code>, <code>col-tick</code>, <code>col-state</code>, <code>col-version</code>, <code>col-date</code>, <code>col-number</code>, <code>col-image</code>, <code>col-add</code>, <code>col-actions</code>, <code>col-actions--wide</code>, <code>col-label</code>; <code>button[data-list-expand]</code></td>
+<td><code>data-list</code></td>
+<td>The one layout for every list that is a table (28 November 2026): Replaces <code>.updates-table</code>; the variants are in the section on data lists</td>
 </tr>
 <tr>
 <td>Places and service logos</td>
