@@ -1,7 +1,7 @@
 // Checks every component, foundation and pattern page: nothing in a demo sticks to the window or covers the site's header
 // or another demo, at 375, 800 and 1280 px wide, in Light, Dark, High contrast and High contrast dark.
 // Run with Playwright (npm i playwright), from the repository folder:  node tools/check_demos.mjs
-// Env: BASE (default: serves the folder itself on port 18999), WIDTHS (default 375,800,1280). Exits 1 on any problem.
+// Env: BASE (default: serves the folder itself on port 18999), WIDTHS (default 375,800,1280), PAGES (default every page). Exits 1 on any problem.
 import { chromium } from "playwright";
 import fs from "node:fs";
 import http from "node:http";
@@ -22,8 +22,9 @@ if (!base) {
   }).listen(18999);
   base = "http://127.0.0.1:18999";
 }
-const pages = ["foundations", "components", "patterns"].flatMap((d) =>
+const every = ["foundations", "components", "patterns"].flatMap((d) =>
   fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => `${d}/${f}`));
+const pages = process.env.PAGES ? process.env.PAGES.split(",") : every;  // PAGES=components/media.html checks only those
 const widths = (process.env.WIDTHS || "375,800,1280").split(",").map(Number);
 const themes = { light: ["light", false], dark: ["dark", false], hc: ["light", true], hcd: ["dark", true] };
 const problems = [];
@@ -73,6 +74,32 @@ for (const width of widths) {
             const w = Math.min(x.right, y.right) - Math.max(x.left, y.left), hh = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top);
             if (w > 4 && hh > 4) out.push(`demo ${i}: two parts overlap (${kids[a].className} and ${kids[b].className})`);
           }
+        });
+        // 4. A shelf's fade and arrows sit on the row's visible edge (the track's), at the start, middle and end of the row.
+        document.querySelectorAll(".shelf-scroller").forEach((box, i) => {
+          const track = box.querySelector(".shelf-track");
+          if (hidden(box) || track.scrollWidth <= track.clientWidth) return;
+          const room = track.scrollWidth - track.clientWidth;
+          const t = track.getBoundingClientRect();
+          track.style.scrollBehavior = "auto";
+          for (const at of [0, room / 2, room]) {
+            track.scrollLeft = at;
+            track.dispatchEvent(new Event("scroll"));
+            for (const [name, side] of [["start", "left"], ["end", "right"]]) {
+              const e = box.querySelector(`.shelf-edge--${name}`);
+              if (e.hidden) continue;
+              const r = e.getBoundingClientRect();
+              if (Math.abs(r[side] - t[side]) > 1.5) out.push(`shelf ${i}: the ${name} fade is ${Math.round(r[side] - t[side])}px from the row's ${side} edge at ${Math.round(at)}`);
+              const a = e.querySelector(".shelf-arrow");
+              const cover = track.querySelector(".cover");
+              if (getComputedStyle(a).display !== "none" && cover) {
+                const ar = a.getBoundingClientRect(), cr = cover.getBoundingClientRect();
+                if (Math.abs((ar.top + ar.bottom) / 2 - (cr.top + cr.bottom) / 2) > 2) out.push(`shelf ${i}: the ${name} arrow is not halfway down the covers`);
+              }
+            }
+          }
+          track.scrollLeft = 0;
+          track.dispatchEvent(new Event("scroll"));
         });
         return [...new Set(out)];
       });
