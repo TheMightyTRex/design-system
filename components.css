@@ -2067,13 +2067,43 @@
   .table--middle tbody th {
     vertical-align: middle;
   }
+  /* Sort heading (owner, DASH-700, option 2): a real button with a 36px target that does not grow the heading row.
+     Its padding is cancelled by negative margins, so the words sit exactly on the cells' edge; a number column
+     (th.numeric) is reversed, so the words keep the right edge and the arrow sits on their left. The arrow slot is
+     always there (dim, full strength on the sorted column), so nothing moves when the sort changes. Markup: one
+     icon in the button, aria-sort="none" on a sortable heading that is not sorted, class "numeric" on a number column. */
   .table th[aria-sort] button {
     display: inline-flex;
-    gap: var(--space-1);
-    padding: 0;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 36px;
+    padding: var(--space-2) var(--space-3);
+    margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-3));
     border: 0;
+    border-radius: var(--radius-sm);
     background: none;
+    color: inherit;
+    font: inherit;
     font-weight: inherit;
+    cursor: pointer;
+    vertical-align: top;
+  }
+  .table th.numeric button {
+    flex-direction: row-reverse;
+  }
+  .table th[aria-sort] button svg {
+    flex: none;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+    color: var(--color-text-muted);
+  }
+  .table th[aria-sort="ascending"] button svg,
+  .table th[aria-sort="descending"] button svg {
+    color: var(--color-text);
+  }
+  .table th[aria-sort] button:hover {
+    background: var(--color-hover);
+    color: var(--color-text);
   }
   .table tbody tr:hover {
     background: var(--list-hover-bg);
