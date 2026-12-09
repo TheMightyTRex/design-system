@@ -9,6 +9,8 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 
 ## 9 December 2026
 
+- **Broadcast and studio: eight parts for a desktop studio (DASH-699, the TV channel replacement).** New page Broadcast and studio. Part `broadcast-studio`: preview stage, inheritance row (a `.chip` and a `.btn`), colour field contrast, workspace side tree and media intake. The kit's parts `schedule-grid`, `break-board`, `audio-trimmer` and `colour-picker` are added with fixes: empty cells are named "Place X on Monday at 19:30" while a programme is held, a tray to place from, Escape returns focus, break buttons name their item and keep focus after a removal, a proportional timeline with a legend in words, and typed trim times that drive the sliders. Two guide rules: desktop inspector trays (section 8.1) and previews about motion (section 18.1).
+
 - **Picture viewer: a set of pictures that open larger in one dialog (owner, DASH-696, from the portfolio site's media viewer).** Marked-up help screenshots were too small to read on a phone or at large text, and the library had no way to enlarge a picture. The new `picture-viewer` part (`[data-picture-set]`, `a[data-picture]`) opens a picture in a dialog with Previous and Next under it, the count in words, a strip of small pictures, Left, Right, Home and End keys, a swipe on touch screens, "Open full size", and focus back on the picture that opened it. Without script each picture is a plain link. It is in the gallery under Slide-outs and dialogs.
 
 ## 29 November 2026

@@ -287,6 +287,11 @@ still hold every component: the gallery, the boards and the help centre load the
 | `data-list` (styles and the expand button) | 2.3 KB | |
 | `desktop-notice` (styles only) | 0.4 KB | |
 | `picture-viewer` (a set of pictures that open larger in one dialog) | 1.6 KB | |
+| `audio-trimmer` | 2.3 KB | |
+| `schedule-grid` | 2.7 KB | |
+| `break-board` | 2.4 KB | |
+| `colour-picker` (styles only) | 0.5 KB | |
+| `broadcast-studio` (preview stage, inheritance reset, colour contrast, workspace side tree, media intake) | 5.3 KB | `colour-picker` for the colour field |
 
 The core is everything else, 59 KB compressed where the whole is 77 KB. The page banner and the tooltip stay in
 the core, as any page can need them.
@@ -313,6 +318,21 @@ helpers in `SharedComponents.kit` and what it needs.
 A line outside a part that ends `// part` is left out of the core. `python3 tools/parts.py` checks all of this and
 lists the sizes. Run it after any change to a part. A component belongs in the core when any page may need it without
 warning. It belongs in a part when it is large and a page knows it will use it.
+
+## Broadcast and studio (9 December 2026, DASH-699)
+
+Eight parts for a desktop studio such as the TV channel plug-in, from the TV channel replacement. The schedule grid, break board, audio trimmer and colour picker are the kit's parts, with the keyboard and voice rules in the table added. The rest are new. All keep the 44px control height, the 3px focus ring, the four themes and 175% text. Put `.desktop-notice` on a page made for a computer screen.
+
+| Component | Classes | Rules |
+|---|---|---|
+| Preview stage | `.preview-stage`, `__frame`, `__corners`, `__corner`, `__moments` (`.filter-chip`), `__bar`, `__status` | A 16:9 frame with four 44px logo corner buttons (`aria-pressed`, named "Place logo top left"), a moment group, Pause motion and Replay preview, and a polite status line. The frame is dark in every theme and its focus ring is double. With less motion asked for, or paused, the caption rests; Replay preview runs one pass. |
+| Inheritance row | `.inherit-row`, `.inherit-controls`, with `.chip` and `.btn` | The state is words on a chip ("Pack default", "Network default", "Channel override"); the reset shows only on an override and names the field ("Reset programme title"). |
+| Colour field | `.colour-fields`, `.colour-field`, `__controls`, `__hex`, `__fix` | A native colour input, a hex box, the contrast in words on a status chip, and an adjust button that shows only when it fails. 4.5:1 for text, 3:1 for large text and icons. |
+| Schedule grid | `.schedule-grid-wrap`, `.schedule-grid`, `.schedule-cell`, `.schedule-slot`, `.schedule-tray` | Arrow keys move between cells; a programme is picked up (`aria-pressed`) from the tray or the grid; while one is held, each empty cell is named "Place X on Monday at 19:30"; Escape cancels and returns focus; every step is in a live status line. |
+| Break board | `[data-break-board]`, `.break-item`, `.break-timeline`, `.break-timeline__legend` | Move earlier, Move later and Remove, each named for its item; live status; focus to the next item after a removal; a picture-only proportional bar with a numbered legend in words. |
+| Workspace side tree | `.side-tree--workspace`, `__branch-btn`, `__children`, `__leaf` | Branch buttons with `aria-expanded` and `aria-controls`; the current leaf has `aria-current="page"`; never `role="menu"`. |
+| Media intake | `.media-intake`, `__scope`, `__dropzone`, `__mount`, `__status` | Dropping is never the only way: a 44px Choose files button, a folder mount form, labels on every field, and a live status line. |
+| Audio trimmer | `[data-audio-trimmer]`, `.waveform`, `.trim-times`, `.range-input` | The "Trim from" and "Trim to" text boxes work alone (enter 0:05); the sliders and the picture follow; a time outside the track is refused in words. |
 
 ## Page topics: tabs, not a jump list (owner decision, 28 November 2026)
 
