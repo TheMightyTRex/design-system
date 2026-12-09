@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Settings, Backup: made-up screen">
+<rect width="900" height="600" fill="#f4f5f7"/><rect width="900" height="56" fill="#ffffff" stroke="#c9ccd3"/>
+<text x="24" y="36" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1d2330">Settings, Backup</text>
+<rect x="24" y="84" width="852" height="140" rx="6" fill="#fff" stroke="#c9ccd3"/>
+<rect x="48" y="110" width="360" height="14" rx="4" fill="#c9ccd3"/><rect x="48" y="138" width="520" height="12" rx="4" fill="#dfe1e6"/>
+<rect x="48" y="170" width="180" height="40" rx="6" fill="#1a56b8"/><text x="64" y="196" font-family="Arial,sans-serif" font-size="18" fill="#fff">Back up now</text>
+<rect x="24" y="244" width="852" height="140" rx="6" fill="#fff" stroke="#c9ccd3"/>
+<rect x="48" y="270" width="300" height="14" rx="4" fill="#c9ccd3"/><rect x="48" y="298" width="620" height="12" rx="4" fill="#dfe1e6"/><rect x="48" y="326" width="440" height="12" rx="4" fill="#dfe1e6"/>
+<rect x="24" y="404" width="852" height="140" rx="6" fill="#fff" stroke="#c9ccd3"/>
+<rect x="48" y="430" width="260" height="14" rx="4" fill="#c9ccd3"/><rect x="48" y="458" width="580" height="12" rx="4" fill="#dfe1e6"/>
+<rect x="40" y="162" width="198" height="56" rx="8" fill="none" stroke="#c2410c" stroke-width="4"/>
+<circle cx="262" cy="190" r="18" fill="#c2410c"/><text x="262" y="197" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">3</text>
+</svg>
