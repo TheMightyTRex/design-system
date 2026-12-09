@@ -438,7 +438,7 @@ def landings(by_start):
         rel = f"{area}/index.html"
         body = (crumbs([("Home", "../index.html"), (name, None)]) +
                 f'<div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>{name}</h1><p class="page-head__summary">{esc(about)}</p></div></div>'
-                f'<ul class="s-cards">{cards}</ul></div>' + pager(None, (group[0][3], f"{group[0][2]}.html")))
+                f'<ul class="s-cards cards">{cards}</ul></div>' + pager(None, (group[0][3], f"{group[0][2]}.html")))
         write(rel, sitepage.page(root="../", main=area, current=rel, title=name, body=body, css=SITE_CSS, note="Made by tools/site.py"))
         pages.append({"title": name, "area": name, "url": rel, "summary": about, "text": " ".join(p[3] + " " + p[5] for p in group)})
     # Home.
@@ -451,7 +451,7 @@ def landings(by_start):
     cards = "".join(f'<li class="card"><h2 class="card__title"><a href="{h}">{t}</a></h2><p>{s}</p></li>' for t, h, s in tiles)
     body = (f'<div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>TRex design system</h1>'
             f'<p class="page-head__summary">One design for Starboard and its plug-ins: tokens, components, behaviour and icons, with the rules for words, help and accessibility. Each part has its own page.</p></div></div>'
-            f'<ul class="s-cards">{cards}</ul>'
+            f'<ul class="s-cards cards">{cards}</ul>'
             f'<p><a class="btn btn--primary" href="components/index.html">Open the components</a> <a class="btn" href="search.html">Search the site</a></p></div>')
     write("index.html", sitepage.page(root="", main="", current="index.html", title="Home", body=body, css=SITE_CSS,
                                       note="Made by tools/site.py").replace("\n</head>", "\n</head>", 1))

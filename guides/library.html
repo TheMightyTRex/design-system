@@ -959,7 +959,7 @@ and wider spacing.</p>
 <tr>
 <td>Card</td>
 <td><code>.cards</code>, <code>.card[data-tone]</code>, <code>.card__top</code>, <code>.card__title</code>, <code>.card__meta</code>, <code>.card__actions</code></td>
-<td>One thing; whole card is the target; opens its slide-out or page</td>
+<td>One thing; whole card is the target; opens its slide-out or page; <strong>cards in a row line up</strong> (9 December 2026): <code>.cards</code> and <code>.stats</code> give each card its rows from the grid (subgrid, <code>--card-rows</code>, default 4, stats 5), so bands, titles, descriptions and meta start at the same height and the action (<code>.card__actions</code>, a closing <code>.card__meta</code>, <code>.card-foot</code>) sits on the same line at the foot of every card. Never line cards up with heights or margins; <code>node tools/check_card_align.mjs</code> measures it</td>
 </tr>
 <tr>
 <td>Card band (DASH-428)</td>
