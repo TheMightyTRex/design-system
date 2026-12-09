@@ -493,7 +493,20 @@
     <span class="address" style="display:inline-flex;gap:8px;align-items:center"><code>http://example.test:8080</code><button class="copy-btn" type="button" data-copy="http://example.test:8080" data-copied="Address copied" aria-label="Copy address">{{i:copy}}</button></span>
     <div class="split-btn"><button type="button">{{i:refresh-cw}}Refresh all</button><button type="button" aria-label="Choose what to refresh">{{i:chevron-down}}</button></div>
   </div>
+  <div class="g-demo g-demo--row">
+    <button class="btn copy-btn--label" type="button" data-copy="docker compose up -d" data-copied="Command copied">{{i:copy}}Copy<span class="visually-hidden"> the command</span></button>
+  </div>
+  <div class="g-demo">
+    <div class="device-code__card">
+      <p class="small muted" id="g-code-label">Enter this code on your phone</p>
+      <div class="device-code">
+        <span class="device-code__chars" aria-label="Code: W, D, J, B, M, J, H, T">WDJB-MJHT</span>
+        <span class="device-code__actions"><button class="btn copy-btn--label" type="button" data-copy="WDJB-MJHT" data-copied="Code copied">{{i:copy}}Copy<span class="visually-hidden"> the code</span></button><button class="btn no-print" type="button" onclick="window.print()">{{i:printer}}Print</button></span>
+      </div>
+    </div>
+  </div>
   <div class="g-notes">
+    <div><h4>Sign-in code and print (DASH-700)</h4><ul><li><code>.device-code__card</code> holds a sign-in code and Copy; <code>.no-print</code> hides a control from the printed page.</li></ul></div>
     <div><h4>Variants</h4><ul><li><code>.btn--primary</code>: the one main action.</li><li><code>.btn--quiet</code>: Cancel and secondary links.</li><li><code>.btn--danger</code>: removing; asks first in a dialog.</li><li><code>.btn--compact</code>: 32px, inside dense tables only.</li></ul></div>
     <div><h3>Accessibility</h3><ul><li>Icon-only buttons have a name that includes the thing: "More actions for The Salt Road".</li><li>A button that cannot act yet says why beside it, or stays available and explains when pressed.</li></ul></div>
   </div>
@@ -807,7 +820,7 @@
     </ul>
     <div class="table-wrap" data-stack>
       <table class="table">
-        <thead><tr><th scope="col" aria-sort="descending"><button type="button">Time{{i:arrow-up-down}}</button></th><th scope="col">Level</th><th scope="col">Message</th></tr></thead>
+        <thead><tr><th scope="col" class="numeric" aria-sort="descending"><button type="button">Time{{i:arrow-down}}</button></th><th scope="col">Level</th><th scope="col">Message</th></tr></thead>
         <tbody>
           <tr><td data-label="Time" class="numeric">22:41</td><td data-label="Level"><span class="chip" data-tone="danger">{{i:circle-x}}Error</span></td><td data-label="Message">SABnzbd did not answer within 10 seconds.</td></tr>
           <tr><td data-label="Time" class="numeric">22:40</td><td data-label="Level"><span class="chip">{{i:clock}}Info</span></td><td data-label="Message">Checked 4 reading lists.</td></tr>
@@ -1338,7 +1351,7 @@
     <h3>Selectable rows</h3>
     <p class="small muted">A tick in the name cell; a chosen row takes <code>aria-selected="true"</code> and the chosen colour. Pair it with a selection bar.</p>
     <div class="table-wrap" data-stack><table class="table table--fixed table--list"><caption class="visually-hidden">Updates you can choose</caption><colgroup><col class="col-name"><col class="col-state"><col class="col-version"><col class="col-actions--wide"></colgroup>
-      <thead><tr><th scope="col">Plug-in</th><th scope="col">Status</th><th scope="col">Version</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody><tr aria-selected="true"><th scope="row"><div class="list-name"><input type="checkbox" aria-label="Choose Picture shrinker"><span class="app-icon app-icon--compact" aria-hidden="true">PS</span><div class="list-name__text"><a class="list-name__main" href="#data-list">Picture shrinker</a><span class="list-name__sub" title="1.0.0 to 1.1.0">1.0.0 to 1.1.0</span></div></div></th><td data-label="Status"><div class="list-status"><span class="chip" data-tone="info">{{i:circle-arrow-up}}Update available</span></div></td><td data-label="Version"><div class="list-version"><span>1.0.0</span><span class="list-version__new">Latest 1.1.0</span></div></td><td class="list-actions"><div class="list-actions__row"><button class="btn btn--compact" type="button">What is new</button></div></td></tr><tr><th scope="row"><div class="list-name"><span class="list-name__tick" aria-hidden="true"></span><span class="app-icon app-icon--compact" aria-hidden="true">WS</span><div class="list-name__text"><a class="list-name__main" href="#data-list">Watch statistics</a><span class="list-name__sub" title="Needs new permissions">Needs new permissions</span></div></div></th><td data-label="Status"><div class="list-status"><span class="chip" data-tone="info">{{i:circle-arrow-up}}Update available</span><span class="chip" data-tone="warning">{{i:triangle-alert}}New permissions</span></div></td><td data-label="Version"><div class="list-version"><span>1.0.0</span><span class="list-version__new">Latest 1.1.0</span></div></td><td class="list-actions"><div class="list-actions__row"><button class="btn btn--compact" type="button">Update on its page</button></div></td></tr></tbody></table></div>
+      <thead><tr><th scope="col">Plug-in</th><th scope="col">Status</th><th scope="col">Version</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody><tr aria-selected="true"><th scope="row"><div class="list-name"><label class="list-name__pick"><input type="checkbox" aria-label="Choose Picture shrinker"></label><span class="app-icon app-icon--compact" aria-hidden="true">PS</span><div class="list-name__text"><a class="list-name__main" href="#data-list">Picture shrinker</a><span class="list-name__sub" title="1.0.0 to 1.1.0">1.0.0 to 1.1.0</span></div></div></th><td data-label="Status"><div class="list-status"><span class="chip" data-tone="info">{{i:circle-arrow-up}}Update available</span></div></td><td data-label="Version"><div class="list-version"><span>1.0.0</span><span class="list-version__new">Latest 1.1.0</span></div></td><td class="list-actions"><div class="list-actions__row"><button class="btn btn--compact" type="button">What is new</button></div></td></tr><tr><th scope="row"><div class="list-name"><span class="list-name__tick" aria-hidden="true"></span><span class="app-icon app-icon--compact" aria-hidden="true">WS</span><div class="list-name__text"><a class="list-name__main" href="#data-list">Watch statistics</a><span class="list-name__sub" title="Needs new permissions">Needs new permissions</span></div></div></th><td data-label="Status"><div class="list-status"><span class="chip" data-tone="info">{{i:circle-arrow-up}}Update available</span><span class="chip" data-tone="warning">{{i:triangle-alert}}New permissions</span></div></td><td data-label="Version"><div class="list-version"><span>1.0.0</span><span class="list-version__new">Latest 1.1.0</span></div></td><td class="list-actions"><div class="list-actions__row"><button class="btn btn--compact" type="button">Update on its page</button></div></td></tr></tbody></table></div>
 
     <h3>List with a description (catalogue)</h3>
     <p class="small muted">The name with its description (it wraps, never cut), what it adds, its version and one action. One table for each group, with the same columns.</p>

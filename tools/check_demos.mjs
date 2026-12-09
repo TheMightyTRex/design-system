@@ -111,5 +111,5 @@ for (const width of widths) {
 }
 await browser.close();
 if (server) server.close();
-console.log(problems.length ? problems.join("\n") : `Demos: no sticky, fixed or overlapping parts on ${pages.length} pages at ${widths.join(", ")} px in four themes.`);
+console.log(problems.length ? problems.join("\n") : `Demos: no sticky, fixed or overlapping parts on ${pages.length} pages at ${widths.join(", ")} px in five themes (Light, Dark, Soft dark, High contrast, High contrast dark).`);
 process.exit(problems.length ? 1 : 0);
