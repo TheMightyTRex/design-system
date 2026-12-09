@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data table page template · TRex Design System</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to tables</a>
+<div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+<main id="main" tabindex="-1">
+  <div class="page stack-6">
+    <div class="page-head">
+      <div class="page-head__text">
+        <h1>Data tables and file lists</h1>
+        <p class="page-head__summary">Tables for desktop and phone: a standard data list with ticked rows, and a plain reference table.</p>
+      </div>
+    </div>
+
+    <form class="filter-card" role="search" aria-label="Filter items">
+      <div class="field">
+        <label for="f-q">Search by name</label>
+        <input class="input" id="f-q" type="search" placeholder="Filter records">
+      </div>
+      <div class="field">
+        <label for="f-kind">Kind</label>
+        <select class="select" id="f-kind">
+          <option>All kinds</option>
+          <option>Short title clip</option>
+          <option>Trailer</option>
+          <option>Public message</option>
+        </select>
+      </div>
+    </form>
+
+    <div class="bulk-bar" role="group" aria-label="Change ticked rows">
+      <span class="bulk-bar__count" id="ticked-count" role="status" aria-live="polite">0 rows selected</span>
+      <button type="button" class="btn btn--primary">Add to channel</button>
+      <button type="button" class="btn btn--danger">Remove from channel</button>
+    </div>
+
+    <section class="stack-3" aria-labelledby="h-interactive">
+      <h2 id="h-interactive">Interactive list with hover, checkboxes and expandable details</h2>
+      <div class="table-wrap" data-stack>
+        <table class="table table--fixed table--list">
+          <caption class="visually-hidden">Media clips with kind, length, status and details</caption>
+          <colgroup><col class="col-name"><col class="col-date"><col class="col-number"><col class="col-state"><col class="col-actions"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Clip</th>
+              <th scope="col">Kind</th>
+              <th scope="col">Length</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><div class="list-name">
+                <input type="checkbox" aria-label="Select Harbour sunrise">
+                <span class="list-name__main">Harbour sunrise</span></div>
+              </th>
+              <td>Short title clip</td>
+              <td class="numeric">8 seconds</td>
+              <td><span class="chip" data-tone="success">Ready</span></td>
+              <td class="list-actions">
+                <button type="button" class="btn btn--quiet btn--compact" data-list-expand aria-expanded="false" aria-controls="det-1" hidden>Details</button>
+              </td>
+            </tr>
+            <tr class="list-detail" id="det-1" hidden>
+              <td colspan="5">Loudness normalised to -23 LUFS. Used on Channel 1 and Channel 4.</td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="list-name">
+                <input type="checkbox" aria-label="Select Evening coming up">
+                <span class="list-name__main">Evening coming up</span></div>
+              </th>
+              <td>Trailer</td>
+              <td class="numeric">32 seconds</td>
+              <td><span class="chip" data-tone="info">Checking</span></td>
+              <td class="list-actions">
+                <button type="button" class="btn btn--quiet btn--compact" data-list-expand aria-expanded="false" aria-controls="det-2" hidden>Details</button>
+              </td>
+            </tr>
+            <tr class="list-detail" id="det-2" hidden>
+              <td colspan="5">Waiting for audio trim before publishing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="stack-3" aria-labelledby="h-static">
+      <h2 id="h-static">Calm static table</h2>
+      <div class="table-wrap" data-stack>
+        <table class="table">
+          <caption class="visually-hidden">Break style presets</caption>
+          <thead>
+            <tr>
+              <th scope="col">Style</th>
+              <th scope="col">Break length</th>
+              <th scope="col">Maximum items</th>
+              <th scope="col">Trailers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Quiet</th><td>1 minute</td><td>2 items</td><td>None</td></tr>
+            <tr><th scope="row">Classic TV</th><td>2 minutes</td><td>3 items</td><td>One short clip</td></tr>
+            <tr><th scope="row">Busy</th><td>5 minutes</td><td>6 items</td><td>Channel films</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="../components.js" data-sprite="../icons.svg"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const count = document.getElementById("ticked-count");
+  const update = () => {
+    const n = document.querySelectorAll(".table--list tbody input[type='checkbox']:checked").length;
+    count.textContent = n === 1 ? "1 row selected" : `${n} rows selected`;
+  };
+  document.querySelectorAll(".table--list tbody input[type='checkbox']").forEach((cb) => cb.addEventListener("change", update));
+});
+</script>
+</body>
+</html>

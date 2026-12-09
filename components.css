@@ -7408,6 +7408,343 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   }
   /* /part */
 
+
+  /* part: starboard-patterns; css-only: yes */
+  /* Storage share bar and legend: proportional series segments with a legend that names every value (kit of 9 December 2026). */
+  .stacked-bar {
+    display: flex;
+    width: 100%;
+    height: 18px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--color-divider);
+    background: repeating-linear-gradient(-45deg, var(--series-empty) 0 6px, var(--series-empty-line) 6px 7px);
+  }
+  .stacked-bar__seg {
+    height: 100%;
+    min-width: 2px;
+    border-inline-end: 1px solid var(--color-surface);
+  }
+  .stacked-bar__seg:last-child { border-inline-end: 0; }
+  .stacked-bar__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    font-size: var(--text-sm);
+  }
+  .stacked-bar__legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .stacked-bar__swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-divider);
+    flex: none;
+  }
+
+  /* 24-hour uptime strip: compact status cells with non-colour markers (height/border/pattern) and text summary. */
+  .uptime-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8px, 1fr));
+    gap: 3px;
+    align-items: end;
+    height: 28px;
+    padding: var(--space-1);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-sunken);
+  }
+  .uptime-strip__cell {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--status-success-fg);
+  }
+  .uptime-strip__cell[data-state="warn"] {
+    height: 70%;
+    background: var(--status-warning-fg);
+  }
+  .uptime-strip__cell[data-state="down"] {
+    height: 45%;
+    background: var(--status-danger-fg);
+  }
+  .uptime-strip__cell[data-state="empty"] {
+    height: 30%;
+    background: var(--color-divider);
+  }
+
+  /* Ranked horizontal bar list (disk share, largest folders, library breakdown). */
+  .bar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .bar-list__row {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .bar-list__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .bar-list__name {
+    font-weight: var(--weight-strong);
+  }
+  .bar-list__value {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-list__track {
+    height: 10px;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-sunken);
+    border: 1px solid var(--color-divider);
+    overflow: hidden;
+  }
+  .bar-list__fill {
+    height: 100%;
+    background: var(--color-accent);
+  }
+
+  /* Live multi-step task list (install, update, backup, verification steps). */
+  .task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .task-list__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  .task-list__item[data-state="running"] {
+    border-left: 4px solid var(--color-accent);
+    background: var(--color-surface-raised);
+  }
+  .task-list__item[data-state="done"] {
+    border-left: 4px solid var(--status-success-fg);
+  }
+  .task-list__item[data-state="failed"] {
+    border-left: 4px solid var(--status-danger-fg);
+    background: var(--status-danger-bg);
+  }
+  .task-list__title {
+    font-weight: var(--weight-strong);
+  }
+  .task-list__detail {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  /* /part */
+
+  /* part: file-browser; css-only: yes */
+  /* Multi-filter search card and inline bulk-action bar (tv-station files). */
+  .filter-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+    align-items: flex-end;
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+  }
+  .bulk-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+    align-items: flex-end;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  .bulk-bar__count {
+    font-weight: var(--weight-strong);
+    color: var(--color-text);
+    align-self: center;
+    margin-inline-end: auto;
+  }
+  .pager-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  .row-pick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--control-h);
+    min-height: var(--control-h);
+  }
+  /* /part */
+
+  /* part: status-page; css-only: yes */
+  /* Read-only LAN uptime and status page layout with grouped service cards (outside-services). */
+  .status-page {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+    display: grid;
+    gap: var(--space-4);
+  }
+  .status-head {
+    padding-block: var(--space-6) var(--space-2);
+  }
+  .status-head h1 {
+    margin: 0 0 var(--space-1);
+  }
+  .status-summary {
+    font-size: var(--text-lg);
+    margin: 0;
+  }
+  .status-when {
+    color: var(--color-text-muted);
+    margin: var(--space-1) 0 0;
+  }
+  .status-group {
+    padding: var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .status-group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+  .status-group__head h2 {
+    margin: 0;
+  }
+  .status-count {
+    margin: 0;
+    margin-inline-start: auto;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .status-note {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .status-kind {
+    display: block;
+    font-weight: var(--weight-regular);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  /* A service in a group: its name and kind, a status chip and its 24-hour uptime strip with the figures in words.
+     The strip always has its 24 cells in one row and the strip never shrinks below 12rem, so large text and a phone
+     stack it under the name instead of squeezing or wrapping it. Read only: nothing here takes focus. */
+  .status-group { container-type: inline-size; }
+  .status-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .status-row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 14rem) auto minmax(12rem, 1fr);
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--color-divider);
+  }
+  .status-row:first-child { border-top: 0; padding-top: 0; }
+  .status-row__title { display: block; font-weight: var(--weight-strong); color: var(--color-text); }
+  .status-row__strip { display: grid; gap: var(--space-1); min-width: 0; }
+  .status-row__strip p { margin: 0; }
+  .status-row .uptime-strip { grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; }
+  @container (max-width: 46rem) {
+    .status-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .status-row__strip { grid-column: 1 / -1; }
+  }
+  @media print {
+    .status-group { box-shadow: none !important; border-color: #000000 !important; break-inside: avoid; }
+  }
+  /* /part */
+
+  /* part: printable-card; css-only: yes */
+  /* A card to print: the credit box, the answer list (a term and its value, with Copy beside it) and the print rules. */
+  .credit-box {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+  }
+  .credit-box__lines {
+    white-space: pre-line;
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  .answer-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+  .answer-list__row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-divider);
+    align-items: center;
+  }
+  .answer-list__row dt {
+    font-weight: var(--weight-strong);
+  }
+  .answer-list__row dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: space-between;
+    align-items: center;
+  }
+  @media (max-width: 560px) {
+    .answer-list__row {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+  @media (forced-colors: active) {
+    .credit-box { border-color: CanvasText; }
+  }
+  @media print {
+    .credit-box, .answer-list {
+      box-shadow: none !important;
+      border-color: #000000 !important;
+      break-inside: avoid;
+    }
+  }
+  /* /part */
+
   /* 10. Starboard patterns, promoted into the library (26 November 2026, owner decision 2 of the design system audit).
      Each was built inside Starboard first. The values are Starboard's own, so an app that adopts a pattern looks as it did.
      The larger ones are styles-only parts (tools/parts.py): an app loads the file only on the pages that use it.
