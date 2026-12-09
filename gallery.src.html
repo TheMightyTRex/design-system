@@ -240,19 +240,26 @@
     <p class="small muted">Small and muted (0.875rem): meta lines, hints and counts.</p>
     <p style="font-size:var(--text-xs)">Extra small (0.75rem): chips and tags only.</p>
     <div class="g-demo--row" aria-label="Spacing scale" role="img">
-      <span style="display:inline-block;width:4px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:8px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:12px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:16px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:24px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:32px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:48px;height:24px;background:var(--color-accent)"></span>
-      <span class="small muted">4, 8, 12, 16, 24, 32, 48</span>
+      <span style="display:inline-block;width:var(--space-1);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-2);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-3);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-4);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-6);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-8);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-12);height:24px;background:var(--color-accent)"></span>
+      <span class="small muted">4, 8, 12, 16, 24, 32, 48 at 100% text; larger at 125%, 150% and 175%</span>
     </div>
+    <div class="g-demo--row" aria-label="Controls in proportion with their words">
+      <button class="btn btn--primary" type="button">Save changes</button>
+      <button class="btn" type="button">Cancel</button>
+      <input class="input" type="text" aria-label="Example field" placeholder="Search" style="flex:1 1 10rem;max-width:20rem">
+      <button class="btn btn--compact" type="button">Compact</button>
+    </div>
+    <p class="small muted">Controls and gaps grow with the words: choose a larger Text size in Display and the buttons and field in this demo grow with their text, from 44px high at 100% to 64px high at 175%.</p>
     <div class="g-demo--row">{{i:book-open}}{{i:compass}}{{i:activity}}{{i:settings}}{{i:server}}{{i:hard-drive}}{{i:download}}{{i:search}}{{i:sun}}{{i:menu}}{{i:x}}{{i:check}}{{i:circle-help}}{{i:help}}{{i:help-new-tab}}{{i:printer}}{{i:triangle-alert}}</div>
   </div>
   <div class="g-notes">
-    <div><h4>Rules</h4><ul><li>Sentence case everywhere. No capitals for emphasis, no all-caps labels.</li><li>Numbers that change use <code>.numeric</code> (tabular figures).</li><li>An icon beside a word is decoration (<code>aria-hidden</code>); an icon alone needs a name.</li></ul></div>
+    <div><h4>Rules</h4><ul><li>Heights and gaps are tokens, not pixels: <code>--control-h</code>, <code>--control-h-compact</code>, <code>--header-h</code>, <code>--tabs-h</code> and <code>--space-1</code> to <code>--space-12</code> grow by 60 percent of the text step (<code>--size-scale</code>), so buttons, fields and the header stay in proportion with their words at 125%, 150% and 175% text. 44px is the least control height at 100%.</li><li>Sentence case everywhere. No capitals for emphasis, no all-caps labels.</li><li>Numbers that change use <code>.numeric</code> (tabular figures).</li><li>An icon beside a word is decoration (<code>aria-hidden</code>); an icon alone needs a name.</li></ul></div>
   </div>
 </section>
 
@@ -454,7 +461,7 @@
     <div><h3>How many tabs</h3><ul><li>6 or 7 tabs is the guide: they fit on a 375px phone at normal text, with the current name. 9 tabs always scroll on a phone (they need 396px before the name).</li><li>Use fewer tabs by joining pages that belong together, with in-page links, before you add a control.</li><li>More than about 14 tabs: use a select (<code>.select</code> with a label) at phone width instead, because scrolling that far is slow.</li></ul></div>
     <div><h3>Do</h3><ul><li>Give each tab a short name: a noun, sentence case, no full stop (content design guide: "Backup/Logs", "Hours", "Alerts").</li><li>Always give each tab a text name, even when only the icon shows. The name is in the page for screen readers and voice control.</li><li>Keep the order the same on every page and in every language.</li><li>Choose icons that stand for the thing (the icon table).</li></ul></div>
     <div><h3>Do not</h3><ul><li>Never put two tabs with the same icon, or the same name, in one row.</li><li>Never hide the name of the current tab.</li><li>Do not use the colour or the icon alone to say which tab is current: the bar, the name and (in forced colours) the outline say it too.</li><li>Do not use these rows for panels inside one page: that is the tabs component (<code>role="tablist"</code>).</li><li>Do not change the 1st level menu this way (the side menu example).</li></ul></div>
-    <div style="grid-column:1/-1"><h3>Icon changes in Starboard</h3><table class="g-table"><thead><tr><th>Tab</th><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>Pictures (Settings, General)</td><td>{{i:eye}} <code>eye</code></td><td>{{i:image}} <code>image</code></td><td>An eye means Show or Watch.</td></tr><tr><td>Tdarr (Settings, Apps)</td><td>{{i:film}} <code>film</code></td><td>{{i:cpu}} <code>cpu</code></td><td>Reelix has the film icon in the same row.</td></tr><tr><td>Updates (Settings, Updates)</td><td>{{i:sliders-horizontal}} <code>sliders-horizontal</code></td><td>{{i:circle-arrow-up}} <code>circle-arrow-up</code></td><td>It had the General icon.</td></tr></tbody></table></div>
+    <div style="grid-column:1/-1"><h3>Icon changes in Starboard</h3><div class="table-wrap"><table class="g-table"><thead><tr><th>Tab</th><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>Pictures (Settings, General)</td><td>{{i:eye}} <code>eye</code></td><td>{{i:image}} <code>image</code></td><td>An eye means Show or Watch.</td></tr><tr><td>Tdarr (Settings, Apps)</td><td>{{i:film}} <code>film</code></td><td>{{i:cpu}} <code>cpu</code></td><td>Reelix has the film icon in the same row.</td></tr><tr><td>Updates (Settings, Updates)</td><td>{{i:sliders-horizontal}} <code>sliders-horizontal</code></td><td>{{i:circle-arrow-up}} <code>circle-arrow-up</code></td><td>It had the General icon.</td></tr></tbody></table></div></div>
     <div><h3>The side menu is not condensed this way</h3><p class="muted">The side menu (the rail, and the phone slide-out) is vertical. It always shows the icon and the name, and it scrolls up and down, so it has no sideways overflow to solve. The level 1 row in the header keeps its older behaviour: icons only, no current name.</p><div class="g-frame" style="height:230px;width:120px"><nav class="rail" aria-label="Main menu (not condensed this way)" style="height:100%"><div class="rail__logo"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="3" width="12" height="12" fill="var(--color-logo-tile)"/><rect x="3" y="17" width="12" height="12" fill="var(--color-logo-tile)"/><rect x="17" y="17" width="12" height="12" fill="var(--color-logo-tile)"/></svg></div><a href="#menu-rows" aria-current="page">{{i-lg:book-open}}Library</a><a href="#menu-rows">{{i-lg:compass}}Discover</a><a href="#menu-rows">{{i-lg:activity}}Activity</a></nav></div></div>
   </div>
   <div class="g-notes" id="menu-rows-a11y">

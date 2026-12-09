@@ -450,6 +450,7 @@ WCAG 1.3.4, 1.4.4, 1.4.10, 1.4.12.
 
 - **Check:** works at 400% zoom and 320px width with no horizontal scrolling of the page (wide tables may scroll inside their own region).
 - **Check:** text uses relative units (rem), so the Text size setting (up to 175%) and browser zoom both work. Never fix a height that text has to fit in.
+- **Check:** controls stay in proportion with their words at 125%, 150% and 175% text (DASH-716). Height and space tokens (`--control-h`, `--control-h-compact`, `--header-h`, `--tabs-h`, `--space-1` to `--space-12`) grow by 60 percent of the text step, so at 175% a button is 64px, not 44px, and a 16px gap is 23px. Use the tokens, never a fixed px height or gap. 44px stays the least control height at 100%. Measure a button's height against its text at each size, and check the search placeholder is not cut off.
 - **Check:** pages work in portrait and landscape (1.3.4). Never lock the orientation.
 - **Check:** the side menu and header at every text size, with and without wider spacing, and in a window 600 pixels tall. No word breaks in the middle, and nothing runs past an edge, overlaps or is cut off. Use the app's layout check (`LAYOUT=1`), as axe's reflow check does not find a menu that cuts off its own items.
 - Wider text spacing clips nothing: leave room for text to grow (1.4.12).

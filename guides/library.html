@@ -402,8 +402,8 @@ and wider spacing.</p>
 </tr>
 <tr>
 <td>Space and size</td>
-<td><code>--space-1</code> to <code>--space-12</code>, <code>--control-h</code> (44px), <code>--control-h-compact</code> (32px, dense tables only), <code>--radius</code> (6px), <code>--radius-sm</code> (4px), <code>--radius-md</code> (8px)</td>
-<td><code>--radius-sm</code> and <code>--radius-md</code> are for Starboard's own small and large boxes; they do not follow <code>--radius</code></td>
+<td><code>--space-1</code> to <code>--space-12</code>, <code>--control-h</code> (44px), <code>--control-h-compact</code> (32px, dense tables only), <code>--header-h</code> (64px), <code>--tabs-h</code> (48px), <code>--size-scale</code>, <code>--radius</code> (6px), <code>--radius-sm</code> (4px), <code>--radius-md</code> (8px)</td>
+<td>The pixel values are those at 100% text. At 125%, 150% and 175% text every height and space token is multiplied by <code>--size-scale</code>, which is 1 plus 60 percent of the text step (1.15, 1.30, 1.45; DASH-716), so a button, a field, the header and the gaps stay in proportion with their words and 44px stays the least control height. Use the tokens, never a fixed height in px, for anything a person presses or reads. Icons and corner radii do not scale. <code>--radius-sm</code> and <code>--radius-md</code> are for Starboard's own small and large boxes; they do not follow <code>--radius</code></td>
 </tr>
 <tr>
 <td>Status words in text</td>

@@ -1,7 +1,7 @@
 // Checks every component, foundation and pattern page: nothing in a demo sticks to the window or covers the site's header
 // or another demo, at 375, 800 and 1280 px wide, in Light, Dark, High contrast and High contrast dark.
 // Run with Playwright (npm i playwright), from the repository folder:  node tools/check_demos.mjs
-// Env: BASE (default: serves the folder itself on port 18999), WIDTHS (default 375,800,1280), PAGES (default every page). Exits 1 on any problem.
+// Env: TEXT (100, 125, 150 or 175; default 100), BASE (default: serves the folder itself on port 18999), WIDTHS (default 375,800,1280), PAGES (default every page). Exits 1 on any problem.
 import { chromium } from "playwright";
 import fs from "node:fs";
 import http from "node:http";

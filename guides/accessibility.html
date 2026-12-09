@@ -1025,6 +1025,7 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 <ul>
 <li><strong>Check:</strong> works at 400% zoom and 320px width with no horizontal scrolling of the page (wide tables may scroll inside their own region).</li>
 <li><strong>Check:</strong> text uses relative units (rem), so the Text size setting (up to 175%) and browser zoom both work. Never fix a height that text has to fit in.</li>
+<li><strong>Check:</strong> controls stay in proportion with their words at 125%, 150% and 175% text (DASH-716). Height and space tokens (<code>--control-h</code>, <code>--control-h-compact</code>, <code>--header-h</code>, <code>--tabs-h</code>, <code>--space-1</code> to <code>--space-12</code>) grow by 60 percent of the text step, so at 175% a button is 64px, not 44px, and a 16px gap is 23px. Use the tokens, never a fixed px height or gap. 44px stays the least control height at 100%. Measure a button's height against its text at each size, and check the search placeholder is not cut off.</li>
 <li><strong>Check:</strong> pages work in portrait and landscape (1.3.4). Never lock the orientation.</li>
 <li><strong>Check:</strong> the side menu and header at every text size, with and without wider spacing, and in a window 600 pixels tall. No word breaks in the middle, and nothing runs past an edge, overlaps or is cut off. Use the app's layout check (<code>LAYOUT=1</code>), as axe's reflow check does not find a menu that cuts off its own items.</li>
 <li>Wider text spacing clips nothing: leave room for text to grow (1.4.12).</li>

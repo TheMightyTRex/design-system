@@ -285,19 +285,26 @@
     <p class="small muted">Small and muted (0.875rem): meta lines, hints and counts.</p>
     <p style="font-size:var(--text-xs)">Extra small (0.75rem): chips and tags only.</p>
     <div class="g-demo--row" aria-label="Spacing scale" role="img">
-      <span style="display:inline-block;width:4px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:8px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:12px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:16px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:24px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:32px;height:24px;background:var(--color-accent)"></span>
-      <span style="display:inline-block;width:48px;height:24px;background:var(--color-accent)"></span>
-      <span class="small muted">4, 8, 12, 16, 24, 32, 48</span>
+      <span style="display:inline-block;width:var(--space-1);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-2);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-3);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-4);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-6);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-8);height:24px;background:var(--color-accent)"></span>
+      <span style="display:inline-block;width:var(--space-12);height:24px;background:var(--color-accent)"></span>
+      <span class="small muted">4, 8, 12, 16, 24, 32, 48 at 100% text; larger at 125%, 150% and 175%</span>
     </div>
+    <div class="g-demo--row" aria-label="Controls in proportion with their words">
+      <button class="btn btn--primary" type="button">Save changes</button>
+      <button class="btn" type="button">Cancel</button>
+      <input class="input" type="text" aria-label="Example field" placeholder="Search" style="flex:1 1 10rem;max-width:20rem">
+      <button class="btn btn--compact" type="button">Compact</button>
+    </div>
+    <p class="small muted">Controls and gaps grow with the words: choose a larger Text size in Display and the buttons and field in this demo grow with their text, from 44px high at 100% to 64px high at 175%.</p>
     <div class="g-demo--row"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-server"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hard-drive"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-circle-help"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-help"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-help-new-tab"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-printer"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg></div>
   </div>
   <div class="g-notes">
-    <div><p class="g-note-h">Rules</p><ul><li>Sentence case everywhere. No capitals for emphasis, no all-caps labels.</li><li>Numbers that change use <code>.numeric</code> (tabular figures).</li><li>An icon beside a word is decoration (<code>aria-hidden</code>); an icon alone needs a name.</li></ul></div>
+    <div><p class="g-note-h">Rules</p><ul><li>Heights and gaps are tokens, not pixels: <code>--control-h</code>, <code>--control-h-compact</code>, <code>--header-h</code>, <code>--tabs-h</code> and <code>--space-1</code> to <code>--space-12</code> grow by 60 percent of the text step (<code>--size-scale</code>), so buttons, fields and the header stay in proportion with their words at 125%, 150% and 175% text. 44px is the least control height at 100%.</li><li>Sentence case everywhere. No capitals for emphasis, no all-caps labels.</li><li>Numbers that change use <code>.numeric</code> (tabular figures).</li><li>An icon beside a word is decoration (<code>aria-hidden</code>); an icon alone needs a name.</li></ul></div>
   </div>
 </section>
 </div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="accent-colours.html" rel="prev"><small>Previous</small><span>Accent colours</span></a><a class="s-next" href="../components/shell.html" rel="next"><small>Next</small><span>Shell</span></a></nav>
