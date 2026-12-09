@@ -18,14 +18,15 @@ def block(selector_regex):
 
 light = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", TOKENS.split("color-scheme: light;")[0]))
 dark = {**light, **block(r':root\[data-theme="dark"\]')}
+soft = {**dark, **block(r':root\[data-theme="dark"\]\[data-dark="soft"\]:not\(\.pref-contrast\)')}
 hc = {**light, **block(r":root\.pref-contrast")}
 hcd = {**dark, **hc, **block(r':root\.pref-contrast\[data-theme="dark"\],\s*:root\.pref-contrast\.is-dark')}
-THEMES = [("Light", light), ("Dark", dark), ("High contrast", hc), ("High contrast dark", hcd)]
+THEMES = [("Light", light), ("Dark", dark), ("Soft dark", soft), ("High contrast", hc), ("High contrast dark", hcd)]
 PALETTES = pathlib.Path(__file__).resolve().parent.parent / "palettes" / "palettes.json"
 if PALETTES.exists():
     import json
     for name, p in json.loads(PALETTES.read_text()).items():
-        THEMES += [(f"{p['label']} light", {**light, **p["light"]}), (f"{p['label']} dark", {**dark, **p["dark"]})]
+        THEMES += [(f"{p['label']} light", {**light, **p["light"]}), (f"{p['label']} dark", {**dark, **p["dark"]}), (f"{p['label']} soft dark", {**dark, **p["soft"]})]
 
 
 def lum(h):

@@ -49,7 +49,7 @@ exist, and say in the pull request which ones you could not run.
 Every page of every app that uses this design system:
 
 - **Meets WCAG 2.2 level AA.** `WCAG.md` lists each criterion and how it is met.
-- **Works in four themes:** Light, Dark, High contrast and High contrast dark. Colour pairs are measured by `tools/contrast.py`.
+- **Works in five themes:** Light, Dark, Soft dark, High contrast and High contrast dark. Colour pairs are measured by `tools/contrast.py` and `tools/check_accents.py`, with every accent. Soft dark (DASH-716) is a second dark choice for people who find Dark too harsh: text 11.5:1 on the page (Dark 16.3:1), every pair still passing AA. It is Dark with `data-dark="soft"`, so an app that styles `[data-theme="dark"]` keeps working.
 - **Works by keyboard alone.** Every control is reached in a logical order, focus is always visible and nothing traps it.
 - **Works with screen readers.** Pages have real headings, landmarks, labels, roles and states, and say short things politely.
 - **Works with voice control.** Every control answers to the words shown on it (Label in Name, 2.5.3).
@@ -121,7 +121,7 @@ Display and accessibility slide-out ([the Shell page](../components/shell.html))
 
 | Setting | Values | Default |
 |---|---|---|
-| Theme | Match device, Light, Dark | Light (owner, 18 November 2026) |
+| Theme | Match device, Light, Dark, Soft dark | Light (owner, 18 November 2026) |
 | Text size | 100%, 125%, 150%, 175% | 100% |
 | Reduce motion | Match device, Active, Inactive | Match device |
 | High contrast | Switch | Inactive |

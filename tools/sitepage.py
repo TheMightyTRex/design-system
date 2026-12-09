@@ -310,8 +310,10 @@ BOARD_SCRIPT = """<script>
     doc.documentElement.className = document.documentElement.className;
     if (document.documentElement.dataset.theme) doc.documentElement.dataset.theme = document.documentElement.dataset.theme;
     else doc.documentElement.removeAttribute("data-theme");
+    if (document.documentElement.dataset.dark) doc.documentElement.dataset.dark = document.documentElement.dataset.dark;
+    else doc.documentElement.removeAttribute("data-dark");
   };
-  new MutationObserver(syncDisplay).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
+  new MutationObserver(syncDisplay).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "data-dark"] });
   frame.addEventListener("load", () => {
     const doc = frame.contentDocument;
     if (!doc) return;

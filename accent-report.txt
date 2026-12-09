@@ -1,32 +1,39 @@
 Contrast of every token pair, for every accent and theme (WCAG 2.2 AA: 4.5:1 text, 3:1 UI parts)
-154 pairs each in Light and Dark (glass and the page wash included), 134 in High contrast
+154 pairs each in Light, Dark and Soft dark (glass and the page wash included), 134 in High contrast
 
 Blue (default)   Light               lowest text  4.60:1  lowest UI part  3.00:1  pass
 Blue (default)   Dark                lowest text  5.25:1  lowest UI part  3.03:1  pass
+Blue (default)   Soft dark           lowest text  5.26:1  lowest UI part  3.22:1  pass
 Blue (default)   High contrast       lowest text  8.14:1  lowest UI part  4.89:1  pass
 Blue (default)   High contrast dark  lowest text  6.14:1  lowest UI part  5.32:1  pass
 Teal             Light               lowest text  4.80:1  lowest UI part  3.00:1  pass
 Teal             Dark                lowest text  5.22:1  lowest UI part  3.03:1  pass
+Teal             Soft dark           lowest text  5.07:1  lowest UI part  3.22:1  pass
 Teal             High contrast       lowest text  5.26:1  lowest UI part  4.89:1  pass
 Teal             High contrast dark  lowest text  6.14:1  lowest UI part  5.32:1  pass
 Dusk             Light               lowest text  4.67:1  lowest UI part  3.20:1  pass
 Dusk             Dark                lowest text  5.65:1  lowest UI part  3.66:1  pass
+Dusk             Soft dark           lowest text  4.98:1  lowest UI part  3.22:1  pass
 Dusk             High contrast       lowest text  4.92:1  lowest UI part  4.89:1  pass
 Dusk             High contrast dark  lowest text  6.14:1  lowest UI part  5.32:1  pass
 Lime             Light               lowest text  4.71:1  lowest UI part  3.27:1  pass
 Lime             Dark                lowest text  5.65:1  lowest UI part  3.80:1  pass
+Lime             Soft dark           lowest text  5.30:1  lowest UI part  3.22:1  pass
 Lime             High contrast       lowest text  5.79:1  lowest UI part  4.89:1  pass
 Lime             High contrast dark  lowest text  6.14:1  lowest UI part  5.32:1  pass
 Rose             Light               lowest text  4.78:1  lowest UI part  3.07:1  pass
 Rose             Dark                lowest text  5.17:1  lowest UI part  3.38:1  pass
+Rose             Soft dark           lowest text  4.62:1  lowest UI part  3.22:1  pass
 Rose             High contrast       lowest text  5.04:1  lowest UI part  4.89:1  pass
 Rose             High contrast dark  lowest text  6.14:1  lowest UI part  5.32:1  pass
 Amber            Light               lowest text  4.63:1  lowest UI part  3.38:1  pass
 Amber            Dark                lowest text  5.17:1  lowest UI part  3.66:1  pass
+Amber            Soft dark           lowest text  5.17:1  lowest UI part  3.22:1  pass
 Amber            High contrast       lowest text  4.99:1  lowest UI part  4.89:1  pass
 Amber            High contrast dark  lowest text  6.14:1  lowest UI part  5.32:1  pass
 Graphite         Light               lowest text  4.80:1  lowest UI part  3.00:1  pass
 Graphite         Dark                lowest text  5.46:1  lowest UI part  3.03:1  pass
+Graphite         Soft dark           lowest text  5.30:1  lowest UI part  3.22:1  pass
 Graphite         High contrast       lowest text  5.83:1  lowest UI part  4.89:1  pass
 Graphite         High contrast dark  lowest text  6.14:1  lowest UI part  5.32:1  pass
 

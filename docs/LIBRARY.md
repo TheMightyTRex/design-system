@@ -15,7 +15,7 @@ Slide-outs, menus, the phone menu and the dialog all work in the gallery.
 
 | File | What it is |
 |---|---|
-| `tokens.css` | Every colour, size, space and motion value, as role names, for Light, Dark, High contrast and High contrast dark, plus the display preference classes |
+| `tokens.css` | Every colour, size, space and motion value, as role names, for Light, Dark, Soft dark (Dark with `data-dark="soft"`, DASH-716), High contrast and High contrast dark, plus the display preference classes |
 | `components.css` | Every component, in `@layer shared`, using only the tokens |
 | `components.js` | The behaviour every component must have (menus, slide-outs, dialogs, phone menu, filter chips, copy, help, display settings), in plain JavaScript |
 | `icons.svg` | Lucide icons as an SVG sprite (`<use href="#i-book-open">`); `tools/icons.txt` lists them |
@@ -212,7 +212,7 @@ Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Me
 | Function | What it does |
 |---|---|
 | `setup(root)` | Wires every component under `root` (the page by default). Runs by itself unless the file has `data-manual` |
-| `applyTheme(value)` | Sets the theme on `<html>`: `light`, `dark`, or `system` to follow the device |
+| `applyTheme(value)` | Sets the theme on `<html>`: `light`, `dark`, `soft-dark` (sets `data-theme="dark"` and `data-dark="soft"`) or `system` to follow the device |
 | `motionStill()` | True when the person asked for less movement (Reduce motion On, or Match device and the device asks). Every movement asks this, never the media query alone |
 | `setupHeaderFit(root)`, `fitHeader(header)` | Fold the header's search, compact its actions and then crowd its menu, one step at a time, as the window, text size or a name changes. One resize observer, no timers |
 | `setupSearchIcons(root)` | Adds the Search button inside every `input[type="search"]`, now and for any added later |
