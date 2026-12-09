@@ -241,7 +241,7 @@ Owner, 28 November 2026: that the update tables and the catalogue were messy and
 | Status and version | Plug-ins, apps, updates | `.list-status` (chips, one under another), `.list-version` with `.list-version__new` |
 | Description | The catalogue | `.list-name__sub--wrap`, a `col-add` column (what it adds), one table for each group with the same colgroup |
 | Summary (key and value) | The Check step, a plug-in's facts | add `.table--summary`: no header, no hover, the row heading is the key |
-| Selectable rows | Choose updates | a checkbox in `.list-name`, `tr[aria-selected="true"]`, and a selection bar |
+| Selectable rows | Choose updates | a checkbox in `.list-name`, wrapped in `<label class="list-name__pick">` (the tick stays 24px, its target is 44px; DASH-700), `tr[aria-selected="true"]`, and a selection bar |
 | Expandable rows | Details on demand | `button[data-list-expand][aria-expanded][aria-controls]` and `tr.list-detail[hidden]`; focus stays on the button and the change is said |
 | Empty and loading | No rows yet, or still reading | `tr.list-empty` with `.empty`; `tbody[aria-busy="true"]` with `.skeleton` cells (still with reduced motion) |
 
@@ -548,7 +548,7 @@ Owner decision, 26 November 2026: every Starboard pattern that other screens or 
 | Pattern | Classes | Part | Notes |
 |---|---|---|---|
 | Page topics | `.topic-tabs`, `.topic-tabs__tab`, `.topic-off`, `.settings-sections`, `.page--settings` | `page-topics` | A page with more than one topic, cut into tabs, one shown at a time: the standard in place of an "On this page" list (Page topics: tabs, not a jump list). Not `.tabs` (parts of one thing). The page's script builds the tablist; Starboard's is `topicTabs()` in `settings-core.js` |
-| Data lists | `.table-wrap[data-stack]` > `.table.table--fixed.table--list` (`.table--summary`), `.list-name` (`__tick`, `__text`, `__main`, `__sub`, `__sub--wrap`), `.list-status`, `.list-version` (`__new`), `.list-actions` (`__row`), `.list-detail`, `.list-empty`, `.table-wrap--scroll`; `col-name`, `col-tick`, `col-state`, `col-version`, `col-date`, `col-number`, `col-image`, `col-add`, `col-actions`, `col-actions--wide`, `col-label`; `button[data-list-expand]` | `data-list` | The one layout for every list that is a table (28 November 2026): Replaces `.updates-table`; the variants are in the section on data lists |
+| Data lists | `.table-wrap[data-stack]` > `.table.table--fixed.table--list` (`.table--summary`), `.list-name` (`__tick`, `__pick`, `__text`, `__main`, `__sub`, `__sub--wrap`), `.list-status`, `.list-version` (`__new`), `.list-actions` (`__row`), `.list-detail`, `.list-empty`, `.table-wrap--scroll`; `col-name`, `col-tick`, `col-state`, `col-version`, `col-date`, `col-number`, `col-image`, `col-add`, `col-actions`, `col-actions--wide`, `col-label`; `button[data-list-expand]` | `data-list` | The one layout for every list that is a table (28 November 2026): Replaces `.updates-table`; the variants are in the section on data lists |
 | Places and service logos | `.places`, `.place*`, `.place-state`, `.tested`, `.place-adds`, `.place-add*` | `places` | Logos from `service-logos.svg`, one colour, always beside the name |
 | Dashboard | `.dash-grid`, `.dash-card*`, `.dash-edit*`, `.dash-links`, `.dash-stat`, `.guide-card*`, `.spark-card*` | `dashboard` | Preset sizes; a small card hides the chip's words from sight only |
 | Show once | `.show-once*`, `.recovery-codes` | core | One secret, Copy, Download, a notice |

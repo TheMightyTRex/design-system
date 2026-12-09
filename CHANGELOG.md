@@ -15,6 +15,7 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 
 Adopted from the updated kit (owner, DASH-700, pull request 1 of 2). Toasts, page topics and data lists are in pull request 2. Owner decision, 9 December: the hover token and flat unavailable buttons are not adopted (hover and unavailable stay as before); the sort heading button and 24px ticks are held while alternatives are chosen.
 
+- **A tick in a data list has a 44px target (owner, DASH-700).** The tick keeps its 24px look; a label round it, `.list-name__pick`, is 44px square with a negative margin, so the row does not grow. The empty `.list-name__tick` spacer is now 1.5rem, the width the tick really has (the old 1.375rem rule was overridden by the general 24px checkbox rule). A bare checkbox in `.list-name` still works.
 - **A table that scrolls sideways shows the focus ring** when it takes focus (`.table-wrap:focus-visible`).
 - **`.plain-list` is a list reset**: one bordered row per item (no bullets or padding), words at the start and a chip or button at the end.
 - **Copy button and sign-in code.** `.copy-btn` is 44px with a rounded edge and a hover fill; `.copy-btn--label` is a raised, bordered button; `.device-code` is a bordered sunken panel with `__chars` and `__actions`, and `.device-code__card` is the roomy card round it. Older `.device-code__value` markup still works.

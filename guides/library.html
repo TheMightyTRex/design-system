@@ -1201,7 +1201,7 @@ and wider spacing.</p>
 <tr>
 <td>Selectable rows</td>
 <td>Choose updates</td>
-<td>a checkbox in <code>.list-name</code>, <code>tr[aria-selected="true"]</code>, and a selection bar</td>
+<td>a checkbox in <code>.list-name</code>, wrapped in <code>&lt;label class="list-name__pick"&gt;</code> (the tick stays 24px, its target is 44px; DASH-700), <code>tr[aria-selected="true"]</code>, and a selection bar</td>
 </tr>
 <tr>
 <td>Expandable rows</td>
@@ -1741,7 +1741,7 @@ Snaglist and the plug-in collection use it. Build one here with <code>tools/help
 </tr>
 <tr>
 <td>Data lists</td>
-<td><code>.table-wrap[data-stack]</code> &gt; <code>.table.table--fixed.table--list</code> (<code>.table--summary</code>), <code>.list-name</code> (<code>__tick</code>, <code>__text</code>, <code>__main</code>, <code>__sub</code>, <code>__sub--wrap</code>), <code>.list-status</code>, <code>.list-version</code> (<code>__new</code>), <code>.list-actions</code> (<code>__row</code>), <code>.list-detail</code>, <code>.list-empty</code>, <code>.table-wrap--scroll</code>; <code>col-name</code>, <code>col-tick</code>, <code>col-state</code>, <code>col-version</code>, <code>col-date</code>, <code>col-number</code>, <code>col-image</code>, <code>col-add</code>, <code>col-actions</code>, <code>col-actions--wide</code>, <code>col-label</code>; <code>button[data-list-expand]</code></td>
+<td><code>.table-wrap[data-stack]</code> &gt; <code>.table.table--fixed.table--list</code> (<code>.table--summary</code>), <code>.list-name</code> (<code>__tick</code>, <code>__pick</code>, <code>__text</code>, <code>__main</code>, <code>__sub</code>, <code>__sub--wrap</code>), <code>.list-status</code>, <code>.list-version</code> (<code>__new</code>), <code>.list-actions</code> (<code>__row</code>), <code>.list-detail</code>, <code>.list-empty</code>, <code>.table-wrap--scroll</code>; <code>col-name</code>, <code>col-tick</code>, <code>col-state</code>, <code>col-version</code>, <code>col-date</code>, <code>col-number</code>, <code>col-image</code>, <code>col-add</code>, <code>col-actions</code>, <code>col-actions--wide</code>, <code>col-label</code>; <code>button[data-list-expand]</code></td>
 <td><code>data-list</code></td>
 <td>The one layout for every list that is a table (28 November 2026): Replaces <code>.updates-table</code>; the variants are in the section on data lists</td>
 </tr>
