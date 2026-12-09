@@ -9,6 +9,8 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 
 ## 9 December 2026
 
+- **Broadcast and studio: eight parts for a desktop studio (DASH-699, the TV channel replacement).** New page Broadcast and studio. Part `broadcast-studio`: preview stage, inheritance row (a `.chip` and a `.btn`), colour field contrast, workspace side tree and media intake. The kit's parts `schedule-grid`, `break-board`, `audio-trimmer` and `colour-picker` are added with fixes: empty cells are named "Place X on Monday at 19:30" while a programme is held, a tray to place from, Escape returns focus, break buttons name their item and keep focus after a removal, a proportional timeline with a legend in words, and typed trim times that drive the sliders. Two guide rules: desktop inspector trays (section 8.1) and previews about motion (section 18.1).
+
 - **Error page pattern and a Go back button (owner, DASH-697, from the portfolio site's error pages).** Starboard answers a missing page with the bare words "Not found". The new pattern (`.error-page`, App patterns in the gallery) gives the page for 401, 403, 404, 500 and 503: a small code line, a plain heading, what to try, the way out first, and a Go back button (`[data-history-back]`, hidden when there is no earlier page).
 
 ## 29 November 2026

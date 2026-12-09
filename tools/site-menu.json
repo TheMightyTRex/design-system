@@ -66,6 +66,11 @@
    "components/app-patterns.html",
    "gauge",
    "App patterns"
+  ],
+  [
+   "components/broadcast-and-studio.html",
+   "film",
+   "Broadcast and studio"
   ]
  ],
  "patterns": [

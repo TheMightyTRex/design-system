@@ -1747,6 +1747,192 @@ Your choice [1]:</pre></div>
   </div>
 </section>
 
+<section class="g-section" id="preview-stage" aria-labelledby="preview-stage-h">
+  <header><h2 id="preview-stage-h">Preview stage</h2><p class="muted">A 16:9 monitor for a broadcast graphic: where the logo sits, which moment shows, and a pause and replay for the motion. For a desktop studio; add <code>.desktop-notice</code> (part <code>desktop-notice</code>) to say so on a phone.</p></header>
+  <div class="g-demo">
+    <article class="preview-stage" aria-label="Live broadcast preview">
+      <div class="preview-stage__head"><h3 class="preview-stage__title">Channel One preview</h3><span class="chip">16:9 safe area shown</span></div>
+      <div class="preview-stage__frame">
+        <div class="preview-stage__safe-area" aria-hidden="true"></div>
+        <div class="preview-stage__logo" aria-hidden="true">LOGO</div>
+        <div class="preview-stage__caption" aria-hidden="true">Evening news at 20:00</div>
+        <div class="preview-stage__corners" role="group" aria-label="Logo corner">
+          <button type="button" class="preview-stage__corner" data-corner="top-left" aria-pressed="false" aria-label="Place logo top left">TL</button>
+          <button type="button" class="preview-stage__corner" data-corner="top-right" aria-pressed="true" aria-label="Place logo top right">TR</button>
+          <button type="button" class="preview-stage__corner" data-corner="bottom-left" aria-pressed="false" aria-label="Place logo bottom left">BL</button>
+          <button type="button" class="preview-stage__corner" data-corner="bottom-right" aria-pressed="false" aria-label="Place logo bottom right">BR</button>
+        </div>
+      </div>
+      <div class="preview-stage__moments" role="group" aria-label="Preview moment">
+        <button type="button" class="filter-chip" data-moment="start" aria-pressed="true">Start of show</button>
+        <button type="button" class="filter-chip" data-moment="during" aria-pressed="false">During show</button>
+        <button type="button" class="filter-chip" data-moment="up-next" aria-pressed="false">Up next</button>
+        <button type="button" class="filter-chip" data-moment="bumper" aria-pressed="false">Break bumper</button>
+      </div>
+      <div class="preview-stage__bar">
+        <div class="preview-stage__controls"><button type="button" class="btn" data-preview-pause aria-pressed="false">Pause motion</button><button type="button" class="btn" data-preview-replay>Replay preview</button></div>
+        <p class="preview-stage__status" role="status">Logo placed at top right.</p>
+      </div>
+    </article>
+  </div>
+  <div class="g-notes">
+    <div><h4>Rules</h4><ul><li>Each corner button is 44px and named for what it does, such as "Place logo top left".</li><li>With less motion asked for, or after Pause motion, the caption rests on its settled frame. Replay preview runs one pass and says so.</li><li>The focus ring is a light ring inside a dark one, so it shows over any picture.</li></ul></div>
+    <div><h4>Classes</h4><ul><li><code>.preview-stage</code>, <code>__head</code>, <code>__frame</code>, <code>__corners</code>, <code>__corner</code>, <code>__moments</code> (with <code>.filter-chip</code>), <code>__bar</code>, <code>__status</code>. Part <code>broadcast-studio</code>.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="inherit-row" aria-labelledby="inherit-row-h">
+  <header><h2 id="inherit-row-h">Inheritance row</h2><p class="muted">Says where a setting comes from, in words, and lets a person reset one field.</p></header>
+  <div class="g-demo">
+    <div class="field">
+      <div class="inherit-row" data-inherited-label="Pack default" data-default-value="Evening news">
+        <label for="g-inh-title">Programme title</label>
+        <div class="inherit-controls"><span class="chip" data-tone="info">Channel override</span><button type="button" class="btn btn--compact inherit-reset">Reset<span class="visually-hidden"> programme title</span></button></div>
+      </div>
+      <input class="input" id="g-inh-title" value="Late news">
+      <p class="visually-hidden inherit-status" role="status"></p>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h4>Rules</h4><ul><li>The state is words on a <code>.chip</code>: "Pack default", "Network default" (neutral) or "Channel override" (info), never colour alone.</li><li>The reset appears only on an override, and its name holds the field name, so voice control never meets two "Reset" buttons. It is 44px, or <code>.btn--compact</code> inside a table row.</li><li>After a reset the value returns and focus goes to the field.</li></ul></div>
+    <div><h4>Classes</h4><ul><li><code>.inherit-row</code>, <code>.inherit-controls</code>, <code>.chip</code>, <code>.btn</code>. Part <code>broadcast-studio</code>.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="colour-field" aria-labelledby="colour-field-h">
+  <header><h2 id="colour-field-h">Colour field</h2><p class="muted">A colour, its hex value, and the contrast against what it sits on, in words, with a one-press fix.</p></header>
+  <div class="g-demo">
+    <div class="colour-fields">
+      <div class="colour-field" data-contrast-against="#ffffff" data-contrast-min="4.5">
+        <label for="g-col-hex">Accent colour</label>
+        <div class="colour-field__controls">
+          <input type="color" value="#7fb2e5" aria-label="Accent colour picker">
+          <input class="input colour-field__hex" id="g-col-hex" value="#7fb2e5" inputmode="text" spellcheck="false">
+          <span class="chip" data-tone="danger" role="status" data-contrast-result>Checking</span>
+          <button type="button" class="btn colour-field__fix" hidden>Adjust accent colour for contrast</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h4>Rules</h4><ul><li>The result is the ratio and words ("7.4:1 Passes AA", "2.1:1 Too low"), read out politely when it changes.</li><li>The adjust button appears only when the colour fails, and its name says what it adjusts. It darkens or lightens the colour and puts focus back on the picker.</li><li>Text needs 4.5:1; set <code>data-contrast-min="3"</code> for large text or an icon.</li></ul></div>
+    <div><h4>Classes</h4><ul><li><code>.colour-fields</code>, <code>.colour-field</code> (the colour-picker names), <code>.colour-field__controls</code>, <code>__hex</code>, <code>__fix</code>. Parts <code>colour-picker</code> and <code>broadcast-studio</code>.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="schedule-grid" aria-labelledby="schedule-grid-h">
+  <header><h2 id="schedule-grid-h">Schedule grid</h2><p class="muted">A week of times and days. Pick up a programme from the tray or the grid, then place it in an empty time, with the keyboard or the mouse.</p></header>
+  <div class="g-demo">
+    <div class="schedule-grid-wrap" tabindex="0" role="region" aria-label="Evening schedule">
+      <div class="schedule-tray" role="group" aria-label="Programmes to place">
+        <button type="button" class="schedule-slot" aria-pressed="false"><span class="schedule-slot__title">Planet Earth</span><span class="schedule-slot__meta">60 min</span></button>
+      </div>
+      <table class="schedule-grid">
+        <caption class="visually-hidden">Evening schedule from 19:00 to 20:00</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Monday</th><th scope="col">Tuesday</th></tr></thead>
+        <tbody>
+          <tr class="is-hour"><th scope="row">19:00</th>
+            <td data-slot-label="Monday at 19:00"><button type="button" class="schedule-slot" aria-pressed="false"><span class="schedule-slot__title">Harbour lights</span><span class="schedule-slot__meta">30 min</span></button></td>
+            <td data-slot-label="Tuesday at 19:00"><button type="button" class="schedule-cell" aria-label="Tuesday at 19:00, empty">Empty</button></td></tr>
+          <tr><th scope="row">19:30</th>
+            <td data-slot-label="Monday at 19:30"><button type="button" class="schedule-cell" aria-label="Monday at 19:30, empty">Empty</button></td>
+            <td data-slot-label="Tuesday at 19:30"><button type="button" class="schedule-cell" aria-label="Tuesday at 19:30, empty">Empty</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h4>Rules</h4><ul><li>Arrow keys move between cells. Enter or Space picks up a programme; while one is held, each empty cell is named "Place Planet Earth on Monday at 19:30". Escape puts it back and returns focus to it.</li><li>Every change is said in a live status line: picked up, placed, or cancelled.</li><li>A programme taken from the tray stays in the tray (it is copied). One taken from the grid moves.</li></ul></div>
+    <div><h4>Classes</h4><ul><li><code>.schedule-grid-wrap</code>, <code>.schedule-grid</code>, <code>.schedule-cell</code>, <code>.schedule-slot</code>, <code>.schedule-tray</code>. Part <code>schedule-grid</code>.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="break-board" aria-labelledby="break-board-h">
+  <header><h2 id="break-board-h">Break board</h2><p class="muted">The items in an ad or promo break, in order, with controls to move or remove each, and a bar that shows how long each one runs.</p></header>
+  <div class="g-demo">
+    <div class="stack-4" data-break-board>
+      <div class="break-timeline" aria-hidden="true"></div>
+      <ol class="break-timeline__legend" aria-label="Break sequence breakdown"></ol>
+      <div class="break-columns"><div class="break-col"><h3>Between programmes</h3>
+        <ol>
+          <li class="break-item" data-kind="bumper" data-seconds="10"><div class="break-item__head"><strong class="break-item__grab">Short title clip</strong><span class="small muted">10 s</span></div>
+            <div class="break-more__acts"><button type="button" class="btn btn--compact" data-break-act="up">Move earlier</button><button type="button" class="btn btn--compact" data-break-act="down">Move later</button><button type="button" class="btn btn--danger btn--compact" data-break-act="remove">Remove</button></div></li>
+          <li class="break-item" data-kind="promo" data-seconds="30"><div class="break-item__head"><strong class="break-item__grab">Coming-up trailer</strong><span class="small muted">30 s</span></div>
+            <div class="break-more__acts"><button type="button" class="btn btn--compact" data-break-act="up">Move earlier</button><button type="button" class="btn btn--compact" data-break-act="down">Move later</button><button type="button" class="btn btn--danger btn--compact" data-break-act="remove">Remove</button></div></li>
+          <li class="break-item" data-kind="filler" data-seconds="20"><div class="break-item__head"><strong class="break-item__grab">Music filler</strong><span class="small muted">20 s</span></div>
+            <div class="break-more__acts"><button type="button" class="btn btn--compact" data-break-act="up">Move earlier</button><button type="button" class="btn btn--compact" data-break-act="down">Move later</button><button type="button" class="btn btn--danger btn--compact" data-break-act="remove">Remove</button></div></li>
+        </ol></div></div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h4>Rules</h4><ul><li>Each button is named for its item ("Move earlier: Coming-up trailer"), so voice control never meets two the same.</li><li>Every move and removal is said in a live status line. After a removal, focus goes to the next item.</li><li>The bar is a picture only (<code>aria-hidden</code>); the numbered legend gives the same order and seconds in words. Each kind has its own series colour and a divider line.</li></ul></div>
+    <div><h4>Classes</h4><ul><li><code>[data-break-board]</code>, <code>.break-columns</code>, <code>.break-col</code>, <code>.break-item</code>, <code>.break-timeline</code>, <code>.break-timeline__legend</code>. Part <code>break-board</code>.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="side-tree-workspace" aria-labelledby="side-tree-workspace-h">
+  <header><h2 id="side-tree-workspace-h">Workspace side tree</h2><p class="muted">Network, channels and each channel's sections in a side menu that stays on the page. Built on the Help centre side tree.</p></header>
+  <div class="g-demo">
+    <nav class="side-tree side-tree--workspace" aria-label="TV station workspace">
+      <p class="side-tree__group-heading">Channels</p>
+      <button type="button" class="side-tree__branch-btn" aria-expanded="true" aria-controls="g-wk-ch1">Channel One{{i:chevron-right}}</button>
+      <ul id="g-wk-ch1" class="side-tree__children">
+        <li><button type="button" class="side-tree__leaf" aria-current="page">Line-up and timing</button></li>
+        <li><button type="button" class="side-tree__leaf">Branding and overlays</button></li>
+        <li><button type="button" class="side-tree__leaf">Breaks</button></li>
+      </ul>
+      <button type="button" class="side-tree__branch-btn" aria-expanded="false" aria-controls="g-wk-ch2">Channel Two{{i:chevron-right}}</button>
+      <ul id="g-wk-ch2" class="side-tree__children" hidden>
+        <li><button type="button" class="side-tree__leaf">Line-up and timing</button></li>
+        <li><button type="button" class="side-tree__leaf">Breaks</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="g-notes">
+    <div><h4>Rules</h4><ul><li>A branch is a button with <code>aria-expanded</code> and <code>aria-controls</code>; the current leaf has <code>aria-current="page"</code> (use links when the sections are pages).</li><li>Never <code>role="menu"</code> or <code>role="menuitem"</code>: those are for pop-up menus, not page navigation.</li></ul></div>
+    <div><h4>Classes</h4><ul><li><code>.side-tree--workspace</code>, <code>.side-tree__group-heading</code>, <code>.side-tree__branch-btn</code>, <code>.side-tree__children</code>, <code>.side-tree__leaf</code>. Part <code>broadcast-studio</code>.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="media-intake" aria-labelledby="media-intake-h">
+  <header><h2 id="media-intake-h">Media intake</h2><p class="muted">Add files by dropping or choosing them, or mount a folder on the server, and choose who they belong to.</p></header>
+  <div class="g-demo">
+    <div class="media-intake">
+      <div class="media-intake__scope"><label for="g-mi-scope">Assign new files to</label><select class="select select--compact" id="g-mi-scope"><option>Network-wide</option><option>Channel One</option></select></div>
+      <div class="media-intake__dropzone"><p>Drop video, image or audio files here</p><button type="button" class="btn" data-media-choose>{{i:upload}}Choose files</button><input type="file" hidden multiple aria-label="Upload media files"><p class="small muted media-intake__status" role="status"></p></div>
+      <div class="media-intake__mount">
+        <div class="field"><label for="g-mi-label">Folder label</label><input class="input" id="g-mi-label" value="Evening idents"></div>
+        <div class="field"><label for="g-mi-path">Server folder path</label><input class="input" id="g-mi-path" value="/media/tv/idents"></div>
+        <button type="button" class="btn">{{i:folder-input}}Mount folder</button>
+      </div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h4>Rules</h4><ul><li>Dropping is never the only way: Choose files is a normal 44px button, so keyboard and voice users add files the same way.</li><li>What was added is said in a live status line.</li></ul></div>
+    <div><h4>Classes</h4><ul><li><code>.media-intake</code>, <code>__scope</code>, <code>__dropzone</code>, <code>__mount</code>, <code>__status</code>. Part <code>broadcast-studio</code>.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="audio-trimmer" aria-labelledby="audio-trimmer-h">
+  <header><h2 id="audio-trimmer-h">Audio trimmer</h2><p class="muted">Choose where a track starts and ends, by entering a time or by moving a slider.</p></header>
+  <div class="g-demo">
+    <div class="card stack-4" data-audio-trimmer data-duration="45">
+      <div class="waveform">
+        <div class="waveform__stage" aria-hidden="true"><div class="waveform__window" style="inset-inline-start:11%;inline-size:27%;"></div></div>
+        <p class="small muted" data-trim-summary role="status"></p>
+        <div class="trim-times">
+          <div class="field"><label for="g-trim-from">Trim from (minutes and seconds)</label><input class="input" id="g-trim-from" value="0:05" data-trim-from><input class="range-input" type="range" min="0" max="43" value="5" aria-label="Trim from, seconds" data-trim-from-range></div>
+          <div class="field"><label for="g-trim-to">Trim to (minutes and seconds)</label><input class="input" id="g-trim-to" value="0:17" data-trim-to><input class="range-input" type="range" min="2" max="45" value="17" aria-label="Trim to, seconds" data-trim-to-range></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h4>Rules</h4><ul><li>The two text boxes are the plain way to set the clip and work alone: enter 0:05 and the sliders and the picture follow. A time outside the track is refused with a message that says what to enter.</li><li>The waveform is a picture only; the summary line says the clip in words.</li></ul></div>
+    <div><h4>Classes</h4><ul><li><code>[data-audio-trimmer]</code>, <code>.waveform</code>, <code>.trim-times</code>, <code>.range-input</code>. Part <code>audio-trimmer</code>.</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="which" aria-labelledby="which-h">
   <header><h2 id="which-h">Slide-out, dialog or page</h2><p class="muted">The rule both apps follow when something opens.</p></header>
   <table class="g-table">
