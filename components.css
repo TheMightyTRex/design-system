@@ -9198,4 +9198,37 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     .settings-workspace__menu > summary { display: none; }
   }
   /* /part */
+  /* 12. Print (owner, 9 December 2026, DASH-716, UX proposal U6) -------------------------------------------
+     Help, release notes, a slide-out and any content page print as a plain document: the side menu, header, footer,
+     page topics, banner, toasts, the slide-out's backdrop, Close and its footer buttons are left out, a slide-out
+     opens out of its fixed box so its text flows across as many pages as it needs, and the colours are the Light
+     neutrals whatever theme is on screen (no dark page, no ink wasted). Web addresses of links in a slide-out or a
+     .prose document are written after the link text, so a paper copy keeps them. Mark anything else that should not
+     print with .no-print. A slide-out must be a child of body (the library's own openers make it one). */
+  @media print {
+    :root:root:root:root {
+      color-scheme: light;
+      --color-bg: #fff !important; --color-header: #fff !important; --color-surface: #fff !important;
+      --color-surface-raised: #fff !important; --color-surface-sunken: #fff !important; --color-panel-header: #fff !important;
+      --color-slide-header: #fff !important; --color-accent-soft: #fff !important; --color-control-active: #fff !important;
+      --color-text: #000 !important; --color-text-muted: #333 !important; --color-accent: #003d7a !important;
+      --color-border: #555 !important; --color-divider: #777 !important; --color-hover: transparent !important;
+      --shadow-raised: none !important; --shadow-card: none !important; --glass-filter: none !important;
+    }
+    .skip-link, .rail, .site-header, .site-footer, .menu-tabs, .topic-tabs, .page-banner, .toast-region, .no-print,
+    .side-panel-backdrop, .side-panel .panel-header .icon-btn, .side-panel__foot { display: none !important; }
+    body:has(.side-panel-layer:not([hidden])) > :not(.side-panel-layer, script, style) { display: none !important; }
+    html, body { background: #fff !important; color: #000 !important; height: auto !important; overflow: visible !important; padding: 0 !important; }
+    .with-rail { padding-left: 0 !important; }
+    .side-panel-layer:not([hidden]) { position: static !important; display: block !important; height: auto !important; overflow: visible !important; }
+    .side-panel { position: static !important; width: auto !important; height: auto !important; border: 0 !important; background: #fff !important; animation: none !important; display: block !important; }
+    .side-panel__body, .panel-header { position: static !important; overflow: visible !important; background: #fff !important; }
+    main, .prose { max-width: none !important; overflow: visible !important; }
+    .table-wrap { overflow: visible !important; }
+    h1, h2, h3, h4 { break-after: avoid; }
+    figure, pre, tr, .panel, .card, .notice { break-inside: avoid; }
+    thead { display: table-header-group; }
+    :is(.side-panel, .prose) a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; overflow-wrap: anywhere; }
+    * { animation: none !important; transition: none !important; }
+  }
 }
