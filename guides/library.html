@@ -915,6 +915,26 @@ and wider spacing.</p>
 <td>Tables people sort, compare or come back to by place (20 November 2026): "Showing 21 to 40 of 312", Previous and Next (with hidden "page"), the first, last and either side of this page, and rows per page. Links are 44px. In place, it says the new place politely and moves focus to the table's heading; from the server, real links. Walls and lists people browse use load more instead</td>
 </tr>
 <tr>
+<td>Uptime strip, storage bar, bar list, task list</td>
+<td><code>.uptime-strip</code> (<code>__cell[data-state=warn\|down\|empty]</code>), <code>.stacked-bar</code> (<code>__seg</code>, <code>__legend</code>, <code>__swatch</code>), <code>.bar-list</code> (<code>__row</code>, <code>__head</code>, <code>__name</code>, <code>__value</code>, <code>__track</code>, <code>__fill</code>), <code>.task-list</code> (<code>__item[data-state=running\|done\|failed]</code>, <code>__title</code>, <code>__detail</code>)</td>
+<td>Small drawings for a card on an overview page (taken from the 9 December 2026 kit, decision 12). The strip, the bar and each list bar are <code>role="img"</code> with the figures in the label; a cell that is not fine is shorter as well as another colour. Styles only, parts <code>starboard-patterns</code>. Template: <code>templates/app-shell.html</code></td>
+</tr>
+<tr>
+<td>Data page extras</td>
+<td><code>.filter-card</code>, <code>.bulk-bar</code> (<code>__count</code>, a polite status), <code>.pager-bar</code>, <code>.row-pick</code></td>
+<td>The pieces around a table people filter, tick and act on (9 December 2026, decision 8). The list is the standard data list (the kit's <code>.table--even</code> was not taken: the list check rejects it); the calm static table stays a plain <code>.table</code> with the normal row hover (<code>.table--no-hover</code> was not taken). Styles only, part <code>file-browser</code>. Template: <code>templates/data-table-page.html</code></td>
+</tr>
+<tr>
+<td>Status page</td>
+<td><code>.status-page</code>, <code>.status-head</code>, <code>.status-summary</code>, <code>.status-when</code>, <code>.status-group</code> (<code>__head</code>), <code>.status-count</code>, <code>.status-note</code>, <code>.status-kind</code>, <code>.status-rows</code>, <code>.status-row</code> (<code>__title</code>, <code>__strip</code>), with <code>.uptime-strip</code></td>
+<td>A read-only page of checks grouped by area, each service with a word chip and a 24-hour uptime strip (the owner's choice of five options, 9 December 2026). The group chip shows its worst state. The strip is <code>role="img"</code> with the hours in its label and keeps 24 cells in one row; at large text or on a phone it goes under the name at full width. No focus stops but the skip link, no motion. <code>tools/check_status_page.py</code> checks the strips. Styles only, part <code>status-page</code>. Template: <code>templates/status-page.html</code></td>
+</tr>
+<tr>
+<td>Printable card</td>
+<td><code>.answer-list</code> (<code>__row</code>, <code>dt</code>, <code>dd</code>), <code>.credit-box</code> (<code>__lines</code>), <code>.no-print</code>, with the sign-in code card (<code>.device-code__card</code>)</td>
+<td>A card that reads well on paper (9 December 2026, decision 10): black on white, no shadows, never split over two pages; controls that mean nothing on paper carry <code>.no-print</code>. Needs the sign-in code card and the 44px copy button from adoption part 1 (#67). Styles only, part <code>printable-card</code>. Template: <code>templates/printable-card.html</code></td>
+</tr>
+<tr>
 <td>Tooltip</td>
 <td><code>data-tooltip="…"</code> on the thing; one <code>.tooltip</code> (<code>aria-hidden</code>) for the page</td>
 <td>The name of something that shows only an icon (20 November 2026): an icon button, or a <code>.status-icon</code> with <code>tabindex="0"</code>. On hover after 0.3 seconds and at once on keyboard focus; the pointer can move onto it; Escape closes it without closing a dialog behind it (WCAG 1.4.13). Its words are already the thing's name, so it is hidden from screen readers and never holds anything needed to act. Replaces <code>title</code>. Help that explains stays in help links</td>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printable card template · TRex Design System</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to pairing card</a>
+<div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+<main id="main" tabindex="-1">
+  <div class="page stack-6">
+    <div class="page-head no-print">
+      <div class="page-head__text">
+        <h1>Sign-in pairing card</h1>
+        <p class="page-head__summary">A pairing code with labelled copy buttons that never overlap, and a clean printed page.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn--primary" onclick="window.print()">
+          <svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-printer"/></svg>
+          Print card
+        </button>
+      </div>
+    </div>
+
+    <section class="device-code__card" aria-labelledby="card-h">
+      <h2 id="card-h">Connect your living-room TV</h2>
+      <p>Open the sign-in screen on the TV and enter this code within 10 minutes.</p>
+      <div class="device-code">
+        <span class="device-code__chars" id="pair-code" aria-label="Code: K, 4, M, 9, W, 7, R, T">K4M9-W7RT</span>
+        <div class="device-code__actions no-print">
+          <button type="button" class="btn copy-btn--label" data-copy="K4M9-W7RT" data-copied="Code copied">
+            <svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-copy"/></svg>
+            Copy<span class="visually-hidden"> the code</span>
+          </button>
+        </div>
+      </div>
+      <dl class="answer-list">
+        <div class="answer-list__row">
+          <dt>Server address</dt>
+          <dd><span id="srv-addr">http://harbour.local:8096</span><button type="button" class="btn copy-btn--label no-print" data-copy="http://harbour.local:8096" data-copied="Address copied"><svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-copy"/></svg>Copy<span class="visually-hidden"> the address</span></button></dd>
+        </div>
+        <div class="answer-list__row">
+          <dt>Account</dt>
+          <dd><span>Living room</span></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<script src="../components.js" data-sprite="../icons.svg"></script>
+</body>
+</html>

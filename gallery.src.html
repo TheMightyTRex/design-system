@@ -803,6 +803,87 @@
   </div>
 </section>
 
+<section class="g-section" id="status-bars" aria-labelledby="status-bars-h">
+  <header><h2 id="status-bars-h">Uptime strip, storage bar, bar list and task list</h2><p class="muted">Four small drawings for a card on an overview page. Each says its numbers in words, so the drawing is never the only way to read them. They sit in the cards of the app shell template.</p></header>
+  <div class="g-demo">
+    <div class="cards">
+      <article class="card stack-3">
+        <h3>System health</h3>
+        <p class="muted">All background services are responding normally.</p>
+        <div><span class="chip" data-tone="success">{{i:circle-check}}Healthy</span></div>
+      </article>
+      <article class="card stack-3">
+        <h3>24-hour uptime</h3>
+        <div class="uptime-strip" role="img" aria-label="23 hours up, 1 hour slow response">
+          <span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell" data-state="warn"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span>
+        </div>
+        <p class="small muted">99.94% reachable across the last 24 hours.</p>
+      </article>
+      <article class="card stack-3">
+        <h3>Storage share</h3>
+        <div class="stacked-bar" role="img" aria-label="Media 52%, Backups 20%, System 8%, Free 20%">
+          <span class="stacked-bar__seg" style="width:52%;background:var(--series-1)"></span><span class="stacked-bar__seg" style="width:20%;background:var(--series-3)"></span><span class="stacked-bar__seg" style="width:8%;background:var(--series-4)"></span>
+        </div>
+        <ul class="stacked-bar__legend">
+          <li><span class="stacked-bar__swatch" style="background:var(--series-1)"></span>Media (52%)</li><li><span class="stacked-bar__swatch" style="background:var(--series-3)"></span>Backups (20%)</li><li><span class="stacked-bar__swatch" style="background:var(--series-4)"></span>System (8%)</li><li><span class="stacked-bar__swatch" style="background:var(--series-empty)"></span>Free (20%)</li>
+        </ul>
+      </article>
+      <article class="card stack-3">
+        <h3>Largest folders</h3>
+        <ul class="bar-list">
+          <li class="bar-list__row"><div class="bar-list__head"><span class="bar-list__name">Films</span><span class="bar-list__value">1.8 TB</span></div><div class="bar-list__track" role="img" aria-label="Films, 1.8 TB, 72% of the biggest"><div class="bar-list__fill" style="width:72%"></div></div></li>
+          <li class="bar-list__row"><div class="bar-list__head"><span class="bar-list__name">Series</span><span class="bar-list__value">2.5 TB</span></div><div class="bar-list__track" role="img" aria-label="Series, 2.5 TB, 100% of the biggest"><div class="bar-list__fill" style="width:100%"></div></div></li>
+          <li class="bar-list__row"><div class="bar-list__head"><span class="bar-list__name">Music</span><span class="bar-list__value">0.4 TB</span></div><div class="bar-list__track" role="img" aria-label="Music, 0.4 TB, 16% of the biggest"><div class="bar-list__fill" style="width:16%"></div></div></li>
+        </ul>
+      </article>
+    </div>
+    <ol class="task-list">
+      <li class="task-list__item" data-state="done"><span aria-hidden="true">{{i:circle-check}}</span><div><div class="task-list__title">Verify nightly archive</div><div class="task-list__detail">Completed in 18 seconds</div></div><span class="chip" data-tone="success">Done</span></li>
+      <li class="task-list__item" data-state="running"><span aria-hidden="true">{{i:refresh-cw}}</span><div><div class="task-list__title">Refresh catalogue index</div><div class="task-list__detail">420 of 600 items checked</div></div><span class="chip" data-tone="info">Running</span></li>
+      <li class="task-list__item" data-state="failed"><span aria-hidden="true">{{i:circle-x}}</span><div><div class="task-list__title">Copy backup to the second disk</div><div class="task-list__detail">The disk is not connected</div></div><span class="chip" data-tone="danger">Failed</span></li>
+    </ol>
+  </div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>An uptime strip: whether something was reachable over the last day, one cell an hour. A storage bar: how one disk is shared out. A bar list: a short ranked list of sizes. A task list: the steps of a job that is running.</li></ul></div>
+    <div><h3>When not to</h3><ul><li>Reading exact values or comparing over time: use the line chart with its table.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>The strip, the bar and each bar in the list are <code>role="img"</code> with the figures in the label; a cell that is not fine is shorter as well as another colour, so colour is never the only sign.</li><li>The task list is an ordered list; each step has a word chip as well as its coloured edge.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.uptime-strip</code>, <code>__cell[data-state=warn|down|empty]</code>; <code>.stacked-bar</code>, <code>__seg</code>, <code>__legend</code>, <code>__swatch</code>; <code>.bar-list</code>, <code>__row</code>, <code>__head</code>, <code>__name</code>, <code>__value</code>, <code>__track</code>, <code>__fill</code>; <code>.task-list</code>, <code>__item[data-state]</code>, <code>__title</code>, <code>__detail</code>. Styles only (parts <code>starboard-patterns</code>).</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="status-page" aria-labelledby="status-page-h">
+  <header><h2 id="status-page-h">Status page</h2><p class="muted">A read-only page of checks, grouped by area, with a status chip and a 24-hour uptime strip for each service. The group's chip shows its worst state. The template is <code>templates/status-page.html</code>.</p></header>
+  <div class="g-demo">
+    <div class="status-page" style="padding-inline:0">
+      <header class="status-head" style="padding-block:0 var(--space-2)"><p class="status-summary">7 of 9 checks are up, 1 is slow and 1 is down.</p><p class="status-when">Written 9 December 2026 at 09:00. Reload the page for the latest.</p></header>
+      <div class="stack-4">
+    <section class="status-group" aria-labelledby="g-media-services">
+      <div class="status-group__head"><h2 id="g-media-services">Media services</h2><span class="chip" data-tone="warning"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-triangle-alert"/></svg><span class="visually-hidden">Status: </span>Slow</span><p class="status-count">2 of 3 up</p></div>
+      <ul class="status-rows">
+        <li class="status-row"><div><span class="status-row__title">Jellyfin</span><span class="status-kind">Web page · 14 ms</span></div><span class="chip" data-tone="success"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-circle-check"/></svg><span class="visually-hidden">Status: </span>Up</span><div class="status-row__strip"><div class="uptime-strip" role="img" aria-label="Jellyfin, last 24 hours: 24 hours up"><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span></div><p class="small muted">Last 24 hours 100%. Last 30 days 99.98%.</p></div></li>
+        <li class="status-row"><div><span class="status-row__title">Navidrome</span><span class="status-kind">Web page · 9 ms</span></div><span class="chip" data-tone="success"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-circle-check"/></svg><span class="visually-hidden">Status: </span>Up</span><div class="status-row__strip"><div class="uptime-strip" role="img" aria-label="Navidrome, last 24 hours: 24 hours up"><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span></div><p class="small muted">Last 24 hours 100%. Last 30 days 100%.</p></div></li>
+        <li class="status-row"><div><span class="status-row__title">Calibre library</span><span class="status-kind">Port check · 840 ms</span></div><span class="chip" data-tone="warning"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-triangle-alert"/></svg><span class="visually-hidden">Status: </span>Slow</span><div class="status-row__strip"><div class="uptime-strip" role="img" aria-label="Calibre library, last 24 hours: 20 hours up, 4 hours slow"><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell" data-state="warn"></span><span class="uptime-strip__cell" data-state="warn"></span><span class="uptime-strip__cell" data-state="warn"></span><span class="uptime-strip__cell" data-state="warn"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span></div><p class="small muted">Last 24 hours 99.2%. Last 30 days 99.95%.</p></div></li>
+      </ul>
+    </section>
+    <section class="status-group" aria-labelledby="g-network">
+      <div class="status-group__head"><h2 id="g-network">Network</h2><span class="chip" data-tone="danger"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-circle-x"/></svg><span class="visually-hidden">Status: </span>Down</span><p class="status-count">2 of 3 up</p></div>
+      <ul class="status-rows">
+        <li class="status-row"><div><span class="status-row__title">Router</span><span class="status-kind">Ping · 2 ms</span></div><span class="chip" data-tone="success"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-circle-check"/></svg><span class="visually-hidden">Status: </span>Up</span><div class="status-row__strip"><div class="uptime-strip" role="img" aria-label="Router, last 24 hours: 24 hours up"><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span></div><p class="small muted">Last 24 hours 100%. Last 30 days 99.99%.</p></div></li>
+        <li class="status-row"><div><span class="status-row__title">Pi-hole DNS</span><span class="status-kind">Port check · 5 ms</span></div><span class="chip" data-tone="success"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-circle-check"/></svg><span class="visually-hidden">Status: </span>Up</span><div class="status-row__strip"><div class="uptime-strip" role="img" aria-label="Pi-hole DNS, last 24 hours: 24 hours up"><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span></div><p class="small muted">Last 24 hours 100%. Last 30 days 99.97%.</p></div></li>
+        <li class="status-row"><div><span class="status-row__title">Wi-Fi access point</span><span class="status-kind">Ping · No answer</span></div><span class="chip" data-tone="danger"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-circle-x"/></svg><span class="visually-hidden">Status: </span>Down</span><div class="status-row__strip"><div class="uptime-strip" role="img" aria-label="Wi-Fi access point, last 24 hours: 20 hours up, 4 hours down"><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell" data-state="down"></span><span class="uptime-strip__cell" data-state="down"></span><span class="uptime-strip__cell" data-state="down"></span><span class="uptime-strip__cell" data-state="down"></span></div><p class="small muted">Last 24 hours 91.7%. Last 30 days 99.1%.</p></div></li>
+      </ul>
+    </section>
+      </div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>A page people open to check on a server, a home network or a set of services, that only shows state.</li></ul></div>
+    <div><h3>When not to</h3><ul><li>A page that can restart or change something: use the dashboard. A single number: use a stat tile.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>Each service has a word chip (Up, Slow, Down) with a shape and a hidden "Status: ", so colour is never the only sign. The strip is <code>role="img"</code> with the hours in its label, and a cell that is not fine is shorter as well as another colour.</li><li>The page is read only, so nothing takes focus but the skip link. At large text or on a phone each strip goes under its service's name at full width and keeps its 24 cells in one row. It has no motion.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.status-page</code>, <code>.status-head</code>, <code>.status-summary</code>, <code>.status-when</code>, <code>.status-group</code> (<code>__head</code>), <code>.status-count</code>, <code>.status-note</code>, <code>.status-kind</code>, <code>.status-rows</code>, <code>.status-row</code> (<code>__title</code>, <code>__strip</code>), with <code>.uptime-strip</code>. Styles only (part <code>status-page</code>).</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="rows" aria-labelledby="rows-h">
   <header><h2 id="rows-h">Rows and tables</h2><p class="muted">Rows for lists of things with actions (queue, connections, services). A row that opens a slide-out has its title as the button and the whole row as the target. Tables only for real tabular data (logs, history); on phones they stack.</p></header>
   <div class="g-demo">
@@ -843,6 +924,62 @@
     <div><h3>When not to</h3><ul><li>Walls and lists people browse: use load more as you scroll.</li><li>Fewer rows than one page: leave it out.</li></ul></div>
     <div><h3>Accessibility</h3><ul><li>A <code>nav</code> named for what it pages; the current page has <code>aria-current="page"</code>; Previous and Next say "page" in hidden text; the gaps are hidden from screen readers.</li><li>Links are 44px targets. Changing page in place says the new place politely and moves focus to the table's heading.</li><li>Rows per page is a labelled select that keeps the first row in view.</li></ul></div>
     <div><h3>Classes and behaviour</h3><ul><li><code>.pagination</code>, <code>__summary</code>, <code>__pages</code>, <code>__link</code>, <code>__gap</code>, <code>__size</code>.</li><li><code>SharedComponents.pagination(nav, {{ page, pageSize, total, noun, sizes, href, onPage, onSize, focus }})</code>, or the same markup from the server with real links.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="data-page" aria-labelledby="data-page-h">
+  <header><h2 id="data-page-h">Data page: filter card and bulk bar</h2><p class="muted">The pieces around a table of things people filter, tick and act on. The list under them is the standard data list. The calm static table stays a plain table, as it was.</p></header>
+  <div class="g-demo stack-4">
+    <form class="filter-card" role="search" aria-label="Filter clips" onsubmit="return false">
+      <div class="field"><label for="g-dp-q">Search by name</label><input class="input" id="g-dp-q" type="search" placeholder="Filter clips"></div>
+      <div class="field"><label for="g-dp-kind">Kind</label><select class="select" id="g-dp-kind"><option>All kinds</option><option>Short title clip</option><option>Trailer</option></select></div>
+    </form>
+    <div class="bulk-bar" role="group" aria-label="Change ticked rows">
+      <span class="bulk-bar__count" id="g-dp-count" role="status">0 rows selected</span>
+      <button type="button" class="btn btn--primary">Add to channel</button>
+      <button type="button" class="btn btn--danger">Remove from channel</button>
+    </div>
+    <div class="table-wrap" data-stack>
+      <table class="table table--fixed table--list">
+        <caption class="visually-hidden">Media clips with kind, length and status</caption><colgroup><col class="col-name"><col class="col-date"><col class="col-number"><col class="col-state"></colgroup>
+        <thead><tr><th scope="col">Clip</th><th scope="col">Kind</th><th scope="col">Length</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><div class="list-name"><input type="checkbox" aria-label="Select Harbour sunrise"><span class="list-name__main">Harbour sunrise</span></div></th><td>Short title clip</td><td class="numeric">8 seconds</td><td><span class="chip" data-tone="success">Ready</span></td></tr>
+          <tr><th scope="row"><div class="list-name"><input type="checkbox" aria-label="Select Evening coming up"><span class="list-name__main">Evening coming up</span></div></th><td>Trailer</td><td class="numeric">32 seconds</td><td><span class="chip" data-tone="info">Checking</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pager-bar"><span class="small muted">Showing 1 to 2 of 2 clips</span><button type="button" class="btn" disabled>Previous</button><button type="button" class="btn" disabled>Next</button></div>
+  </div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>A page that is mostly one table: a file list, a queue, a catalogue. The template is <code>templates/data-table-page.html</code>.</li></ul></div>
+    <div><h3>When not to</h3><ul><li>A short table with no filters: a plain table is enough. A reference table people only read stays a plain <code>.table</code>, with the same row hover as every table.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>The filter card is a <code>search</code> form with visible labels. The count in the bulk bar is a polite status, so a screen reader hears how many rows are ticked.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.filter-card</code>, <code>.bulk-bar</code>, <code>__count</code>, <code>.pager-bar</code>, <code>.row-pick</code>. Styles only (part <code>file-browser</code>). Not taken from the kit: <code>.table--even</code> (the standard data list already has even columns, and the list check rejects it) and <code>.table--no-hover</code>.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="printable-card" aria-labelledby="printable-card-h">
+  <header><h2 id="printable-card-h">Printable card</h2><p class="muted">A sign-in or pairing card that reads well on paper: the code, a labelled Copy beside it, a list of terms with their values, and a box for credits. Controls that mean nothing on paper carry <code>.no-print</code>. The template is <code>templates/printable-card.html</code>.</p></header>
+  <div class="g-demo">
+    <section class="device-code__card" aria-labelledby="g-pc-h">
+      <h3 id="g-pc-h">Connect your living-room TV</h3>
+      <p>Open the sign-in screen on the TV and enter this code within 10 minutes.</p>
+      <div class="device-code">
+        <span class="device-code__chars" aria-label="Code: K, 4, M, 9, W, 7, R, T">K4M9-W7RT</span>
+        <span class="device-code__actions no-print"><button class="btn copy-btn--label" type="button" data-copy="K4M9-W7RT" data-copied="Code copied">{{i:copy}}Copy<span class="visually-hidden"> the code</span></button></span>
+      </div>
+      <dl class="answer-list">
+        <div class="answer-list__row"><dt>Server address</dt><dd><span>http://harbour.local:8096</span><button type="button" class="btn copy-btn--label no-print" data-copy="http://harbour.local:8096" data-copied="Address copied">{{i:copy}}Copy<span class="visually-hidden"> the address</span></button></dd></div>
+        <div class="answer-list__row"><dt>Account</dt><dd><span>Living room</span></dd></div>
+      </dl>
+      <div class="credit-box"><p class="credit-box__lines">Harbour sunrise, filmed by the studio.
+Used with permission.</p></div>
+    </section>
+  </div>
+  <div class="g-notes">
+    <div><h3>Accessibility</h3><ul><li>The code has a label that spells it out a character at a time. Copy says what it copies in hidden text and tells the person when it has copied.</li><li>On paper: black on white, no shadows, a card never splits over two pages.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.device-code__card</code>, <code>.device-code</code>, <code>__chars</code>, <code>__actions</code> (sign-in code), <code>.answer-list</code>, <code>__row</code>, <code>.credit-box</code>, <code>__lines</code>, <code>.no-print</code>. Styles only (part <code>printable-card</code>); the first four are in the sign-in code card.</li></ul></div>
   </div>
 </section>
 
@@ -2636,6 +2773,18 @@ Pending sectors: 0</code></div></details>
     add();
     SharedComponents.loadMore(box, { pageSize: 5, noun: "books", items: () => list.children,
       load: () => new Promise((done) => setTimeout(() => done(add()), 400)) });
+  })();
+
+  // @chunk data-page
+  // Data page: the bulk bar says how many rows are ticked.
+  (() => {
+    const count = document.getElementById("g-dp-count");
+    const boxes = [...document.querySelectorAll("#data-page .table--list tbody input[type=checkbox]")];
+    if (!count) return;
+    boxes.forEach((b) => b.addEventListener("change", () => {
+      const n = boxes.filter((x) => x.checked).length;
+      count.textContent = n === 1 ? "1 row selected" : n + " rows selected";
+    }));
   })();
 
   // @chunk page-topics
