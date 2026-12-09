@@ -181,6 +181,7 @@ def up(out_rel):
     return "../" * len(pathlib.PurePosixPath(out_rel).parent.parts)
 
 
+PICTURE_SET = ' data-picture-set="Pictures in this topic"'  # makes the topic's pictures one set in the picture viewer
 OUTSIDE = {}  # Markdown files outside the help folder that are pages too (plug-in overviews): path -> page
 
 
@@ -215,6 +216,33 @@ def fix_links(body, md, out_rel):
 
     # Only real tags: code samples are escaped (&lt;script src="..."&gt;), so their addresses stay as written.
     return re.sub(r"<[a-zA-Z][^<>]*>", lambda t: re.sub(r'\b(href|src)="([^"]*)"', fix, t.group(0)), body)
+
+
+def link_pictures(body, md):
+    """Each of the help centre's own pictures (a file in the help folder's images folder) that is not already a link
+    becomes a link to the full-size picture, marked data-picture for the shared picture viewer (components.js, part
+    picture-viewer). Without script the link opens the picture on its own. The alt text stays on the image."""
+    images = (HELP / "images").resolve()
+
+    def own(src):
+        if re.match(r"^[a-z][a-z0-9+.-]*:|^#|^//", src, re.I):
+            return False
+        try:
+            return (md.parent / html.unescape(src).partition("#")[0]).resolve().is_relative_to(images)
+        except (OSError, ValueError):
+            return False
+
+    out, last, depth = [], 0, 0
+    for t in re.finditer(r"<(/?)(a|img)\b[^<>]*>", body):
+        if t.group(2) == "a":
+            depth = max(0, depth - 1) if t.group(1) else depth + 1
+        elif not depth:
+            src = re.search(r'\bsrc="([^"]*)"', t.group(0))
+            if src and own(src.group(1)):
+                out.append(body[last:t.start()] + f'<a class="help-picture" href="{src.group(1)}" data-picture>{t.group(0)}</a>')
+                last = t.end()
+    out.append(body[last:])
+    return "".join(out)
 
 
 def crumbs_and_body(text):
@@ -258,6 +286,7 @@ def convert(text, md, out_rel, root):
                              extension_configs={"toc": {"slugify": slug}}, output_format="html")
     body = fix_links(conv.convert(text), md, out_rel)
     body = re.sub(r"<pre(?![^>]*tabindex)", '<pre tabindex="0"', body)
+    body = link_pictures(body, md)
     tones = {"NOTE": ("info", "info"), "TIP": ("info", "info"), "IMPORTANT": ("success", "circle-check"),
              "WARNING": ("warning", "triangle-alert"), "CAUTION": ("danger", "circle-alert")}
 
@@ -883,7 +912,7 @@ def build(out):
         kind_html = f'<p class="prose__kind">{html.escape(kind.capitalize())}</p>\n' if kind else ""
         edit = (f'<p class="help-source small muted"><a href="{BLOB}{md.relative_to(ROOT).as_posix()}">'
                 f"This page on GitHub</a>, where the help is written.</p>")
-        write(rel_out, S.page(rel_out, title, f'<article class="prose">\n{kind_html}{body}\n</article>', description=description,
+        write(rel_out, S.page(rel_out, title, f'<article class="prose"{PICTURE_SET if "data-picture>" in body else ""}>\n{kind_html}{body}\n</article>', description=description,
                               crumbs=crumbs, edit=edit, area=area, group=group,
                               toc=toc_html(body) if rel_out != "index.html" else ("", "")))
         headings = [plain(h) for h in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", body, re.S)]
@@ -924,7 +953,7 @@ def build(out):
                             f'<a class="btn btn--primary" href="{root}plugins/{p["id"]}/install.html">How to add it</a></div></div>')
                     crumbs = crumbs_html([("Help centre", f"{root}index.html"), (labels["plugins"], f"{root}areas/plugins.html"),
                                           (g["label"], ""), (p["name"], f"{root}plugins/{p['id']}/index.html" if key != "overview" else ""), (label, "")])
-                    write(rel_out, S.page(rel_out, f"{label} · {p['name']}", f'<article class="prose">\n{body}\n</article>',
+                    write(rel_out, S.page(rel_out, f"{label} · {p['name']}", f'<article class="prose"{PICTURE_SET if "data-picture>" in body else ""}>\n{body}\n</article>',
                                           description=p["summary"], crumbs=crumbs, edit=edit, area="plugins:" + g["key"], group=p["id"],
                                           toc=toc_html(body), band=band, main_class=" help-main--band"))
                     index.append({"url": rel_out, "title": f"{p['name']}: {label}", "section": f"{labels['plugins']} · {g['label']}",
