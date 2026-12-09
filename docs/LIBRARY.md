@@ -286,6 +286,7 @@ still hold every component: the gallery, the boards and the help centre load the
 | `more-rows` | 1.4 KB | |
 | `data-list` (styles and the expand button) | 2.3 KB | |
 | `desktop-notice` (styles only) | 0.4 KB | |
+| `picture-viewer` (a set of pictures that open larger in one dialog) | 1.6 KB | |
 | `audio-trimmer` | 2.3 KB | |
 | `schedule-grid` | 2.7 KB | |
 | `break-board` | 2.4 KB | |

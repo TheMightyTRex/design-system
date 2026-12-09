@@ -1262,6 +1262,21 @@
 </section>
 
 
+<section class="g-section" id="picture-viewer" aria-labelledby="picture-viewer-h">
+  <header><h2 id="picture-viewer-h">Picture viewer</h2><p class="muted">A set of pictures that open larger, one at a time, in one dialog: marked-up screenshots in help, and a plug-in's pictures in the store. Taken from the portfolio site's media viewer (DASH-696). Without script each picture is a plain link to the large picture.</p></header>
+  <div class="g-demo">
+    <ul class="plain-list" data-picture-set="Pictures from the Display help topic" style="display:flex;flex-wrap:wrap;gap:var(--space-4)">
+      <li><figure style="margin:0;max-width:16rem"><a href="../resources/demo-pictures/settings-display.svg" data-picture><img src="../resources/demo-pictures/settings-display.svg" alt="The Display and accessibility screen with the Text size button outlined and marked 1" width="256" height="171"></a><figcaption class="small muted">Choose a text size</figcaption></figure></li>
+      <li><figure style="margin:0;max-width:16rem"><a href="../resources/demo-pictures/queue-list.svg" data-picture><img src="../resources/demo-pictures/queue-list.svg" alt="The Activity Queue screen with the Pause all button outlined and marked 2" width="256" height="171"></a><figcaption class="small muted">Pause every download</figcaption></figure></li>
+      <li><figure style="margin:0;max-width:16rem"><a href="../resources/demo-pictures/backup-run.svg" data-picture><img src="../resources/demo-pictures/backup-run.svg" alt="The Settings Backup screen with the Back up now button outlined and marked 3" width="256" height="171"></a><figcaption class="small muted">Start a backup</figcaption></figure></li>
+    </ul>
+  </div>
+  <div class="g-notes">
+    <div><h4>Rules</h4><ul><li>Use it where a picture is too small to read in the page (help screenshots, a plug-in's pictures), not for decoration or for one icon.</li><li>Every small picture keeps its alt text, and a caption says what the picture shows. A marked-up screenshot's alt text names the thing outlined and its number (<code>docs/ALT-TEXT.md</code>).</li><li>The viewer is a dialog: Escape and Close return focus to the picture that opened it. Previous and Next wrap round, Left and Right and Home and End work, and a swipe moves on touch screens. A single picture has no Previous, Next or strip.</li><li>The count is said as "Picture 2 of 3: caption". "Open full size" opens the picture on its own for pinch zoom.</li><li>It adds no files to a page that does not use it: load the <code>picture-viewer</code> part only where a set is.</li></ul></div>
+    <div><h4>Classes</h4><ul><li><code>[data-picture-set]</code> (the set; the value names it), <code>a[data-picture]</code> (a picture's link; optional <code>data-caption</code>, <code>data-alt</code>), <code>.picture-viewer</code> and its <code>__body</code>, <code>__figure</code>, <code>__caption</code>, <code>__full</code>, <code>__foot</code>, <code>__nav</code>, <code>__count</code> and <code>__strip</code>, built by <code>SharedComponents.setupPictureViewers</code>.</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="page-topics" aria-labelledby="page-topics-h">
   <header><h2 id="page-topics-h">Page topics</h2><p class="muted">A long page of settings cut into topics, one shown at a time. The tabs come from the page's own sections, so a page with four or more sections gets them and a short one does not. It is not <a href="#tabs">Tabs</a>, which show the parts of one thing in one panel.</p></header>
   <div class="g-demo">
