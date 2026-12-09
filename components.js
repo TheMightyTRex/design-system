@@ -2765,6 +2765,347 @@
   }
   /* /part */
 
+  /* part: audio-trimmer; exports: setupAudioTrimmer; setup: setupAudioTrimmer */
+  /* Audio waveform trimmer (from tv-station music): keeps From/To text inputs, two range sliders, and a visual
+     waveform window in step, with polite screen-reader summary updates. */
+  function setupAudioTrimmer(root = document) {
+    root.querySelectorAll("[data-audio-trimmer]:not([data-ready])").forEach((box) => {
+      box.dataset.ready = "";
+      const total = Math.max(4, Number(box.dataset.duration || 45));
+      const fromRange = box.querySelector("[data-trim-from-range]");
+      const toRange = box.querySelector("[data-trim-to-range]");
+      const fromText = box.querySelector("[data-trim-from]");
+      const toText = box.querySelector("[data-trim-to]");
+      const win = box.querySelector(".waveform__window");
+      const out = box.querySelector("[data-trim-summary]");
+      const say = (text) => { if (out) out.textContent = text; };
+      const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+      const sync = (source) => {
+        let a = Number(fromRange?.value ?? 0);
+        let b = Number(toRange?.value ?? Math.min(10, total));
+        if (source === "from" && a > b - 2) b = Math.min(total, a + 2);
+        if (source === "to" && b < a + 2) a = Math.max(0, b - 2);
+        if (fromRange) fromRange.value = String(a);
+        if (toRange) toRange.value = String(b);
+        if (fromText) fromText.value = fmt(a);
+        if (toText) toText.value = fmt(b);
+        if (win) {
+          win.style.insetInlineStart = `${(a / total) * 100}%`;
+          win.style.inlineSize = `${Math.max(2, ((b - a) / total) * 100)}%`;
+        }
+        if (out) out.textContent = `Selected clip: ${fmt(a)} to ${fmt(b)} (${b - a} seconds of ${fmt(total)}).`;
+      };
+      fromRange?.addEventListener("input", () => sync("from"));
+      toRange?.addEventListener("input", () => sync("to"));
+      // The plain-text fallback: type 0:05 or 5 (seconds) in the box and the sliders and the window follow.
+      const parse = (text) => {
+        const m = /^\s*(?:(\d+):)?(\d{1,2})\s*$/.exec(text);
+        return m ? Number(m[1] || 0) * 60 + Number(m[2]) : NaN;
+      };
+      [[fromText, fromRange, "from"], [toText, toRange, "to"]].forEach(([text, range, side]) => text?.addEventListener("change", () => {
+        const sec = parse(text.value);
+        if (!range) return;
+        if (Number.isNaN(sec) || sec < 0 || sec > total) { sync(side === "from" ? "to" : "from"); say(`Enter a time from 0:00 to ${fmt(total)}, such as 0:05.`); return; }
+        range.value = String(sec);
+        sync(side);
+      }));
+      sync();
+    });
+  }
+  /* /part */
+
+  /* part: schedule-grid; exports: setupScheduleGrid; setup: setupScheduleGrid */
+  /* Week/day schedule grid: arrow-key navigation across cells and keyboard pick-up / place-down without mouse drag. */
+  const toTdOf = (el) => el.closest("td");
+  function setupScheduleGrid(root = document) {
+    root.querySelectorAll(".schedule-grid-wrap:not([data-ready])").forEach((wrap) => {
+      wrap.dataset.ready = "";
+      const table = wrap.querySelector(".schedule-grid");
+      if (!table) return;
+      const status = window.SharedComponents.kit.ownStatus(wrap);
+      let picked = null;
+      const labelCells = () => {
+        const title = picked?.querySelector(".schedule-slot__title")?.textContent?.trim();
+        wrap.querySelectorAll(".schedule-cell").forEach((cell) => {
+          const where = cell.closest("td")?.dataset.slotLabel || "";
+          cell.dataset.emptyLabel ??= cell.getAttribute("aria-label") || `${where}, empty`;
+          cell.setAttribute("aria-label", title ? `Place ${title} on ${where}` : cell.dataset.emptyLabel);
+        });
+      };
+      const clearPick = (announce = false) => {
+        if (!picked) return;
+        const back = picked;
+        picked.classList.remove("is-picked");
+        picked.setAttribute("aria-pressed", "false");
+        picked = null;
+        wrap.classList.remove("is-picking");
+        labelCells();
+        if (announce) { status("Placement cancelled."); back.focus(); }
+      };
+      wrap.addEventListener("click", (e) => {
+        const slot = e.target.closest(".schedule-slot");
+        const fromTray = (el) => el && el.closest(".schedule-tray");
+        if (slot) {
+          if (picked === slot) { clearPick(true); return; }
+          clearPick(false);
+          picked = slot;
+          slot.classList.add("is-picked");
+          slot.setAttribute("aria-pressed", "true");
+          wrap.classList.add("is-picking");
+          labelCells();
+          const title = slot.querySelector(".schedule-slot__title")?.textContent?.trim() || "Slot";
+          status(`Picked up ${title}. Choose an empty time to place it, or press Escape to cancel.`);
+          return;
+        }
+        const cell = e.target.closest(".schedule-cell");
+        if (cell && picked) {
+          const fromTd = picked.closest("td") || toTdOf(cell);
+          const toTd = cell.closest("td");
+          if (toTd) {
+            const title = picked.querySelector(".schedule-slot__title")?.textContent?.trim() || "Slot";
+            
+            const placed = picked;
+            toTd.replaceChildren(fromTray(placed) ? placed.cloneNode(true) : placed);
+            const landed = toTd.firstElementChild;
+            landed.classList.remove("is-picked");
+            landed.setAttribute("aria-pressed", "false");
+            if (!fromTray(placed)) {
+              const empty = document.createElement("button");
+              empty.type = "button";
+              empty.className = "schedule-cell";
+              empty.textContent = "Empty";
+              empty.setAttribute("aria-label", `${fromTd.dataset.slotLabel || "Empty time"}, empty`);
+              fromTd.replaceChildren(empty);
+            }
+            clearPick(false);
+            labelCells();
+            landed.focus();
+            status(`Placed ${title} on ${toTd.dataset.slotLabel || "the new time"}.`);
+          }
+        }
+      });
+      wrap.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && picked) { e.preventDefault(); clearPick(true); return; }
+        if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+        const td = document.activeElement?.closest("td");
+        const tr = td?.parentElement;
+        if (!td || !tr) return;
+        const rows = [...table.querySelectorAll("tbody tr")];
+        const r = rows.indexOf(tr);
+        const cells = [...tr.querySelectorAll("td")];
+        const c = cells.indexOf(td);
+        const nr = e.key === "ArrowUp" ? r - 1 : e.key === "ArrowDown" ? r + 1 : r;
+        const nc = e.key === "ArrowLeft" ? c - 1 : e.key === "ArrowRight" ? c + 1 : c;
+        const nextTd = rows[nr]?.querySelectorAll("td")[nc];
+        const target = nextTd?.querySelector("button, a, [tabindex]");
+        if (target) {
+          e.preventDefault();
+          target.focus();
+        }
+      });
+    });
+  }
+  /* /part */
+
+  /* part: break-board; exports: setupBreakBoard; setup: setupBreakBoard */
+  /* Break-plan column board: accessible move up, move down, move to column and remove controls (from tv-station breaks). */
+  function setupBreakBoard(root = document) {
+    root.querySelectorAll("[data-break-board]:not([data-ready])").forEach((board) => {
+      board.dataset.ready = "";
+      const status = window.SharedComponents.kit.ownStatus(board);
+      const bar = board.querySelector(".break-timeline"), legend = board.querySelector(".break-timeline__legend");
+      // Each button is named for its item (Move earlier, Short title clip), so voice control never meets two the same.
+      const sync = () => {
+        const items = [...board.querySelectorAll(".break-item")];
+        const secs = (li) => Math.max(1, Number(li.dataset.seconds || 10));
+        const total = items.reduce((sum, li) => sum + secs(li), 0) || 1;
+        items.forEach((li) => {
+          const name = li.querySelector(".break-item__grab")?.textContent?.trim() || "item";
+          li.querySelectorAll("[data-break-act]").forEach((b) => {
+            b.dataset.words ??= b.textContent.trim();
+            b.setAttribute("aria-label", `${b.dataset.words}: ${name}`);
+          });
+          const list = li.parentElement;
+          li.querySelector('[data-break-act="up"]')?.toggleAttribute("aria-disabled", li === list.firstElementChild);
+          li.querySelector('[data-break-act="down"]')?.toggleAttribute("aria-disabled", li === list.lastElementChild);
+        });
+        bar?.replaceChildren(...items.map((li) => {
+          const seg = document.createElement("div");
+          seg.className = "break-timeline__segment";
+          seg.dataset.kind = li.dataset.kind || "bumper";
+          seg.style.width = `${(secs(li) / total) * 100}%`;
+          return seg;
+        }));
+        legend?.replaceChildren(...items.map((li) => {
+          const entry = document.createElement("li");
+          entry.textContent = `${li.querySelector(".break-item__grab")?.textContent?.trim()} (${secs(li)} seconds)`;
+          return entry;
+        }));
+      };
+      sync();
+      board.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-break-act]");
+        if (!btn) return;
+        const item = btn.closest(".break-item");
+        const list = item?.parentElement;
+        if (!item || !list) return;
+        const name = item.querySelector(".break-item__grab")?.textContent?.trim() || "Item";
+        const keep = item.nextElementSibling || item.previousElementSibling;
+        const act = btn.dataset.breakAct;
+        if (act === "up" && item.previousElementSibling) {
+          list.insertBefore(item, item.previousElementSibling);
+          btn.focus();
+          sync();
+          status(`Moved ${name} earlier`);
+        } else if (act === "down" && item.nextElementSibling) {
+          list.insertBefore(item.nextElementSibling, item);
+          btn.focus();
+          sync();
+          status(`Moved ${name} later`);
+        } else if (act === "remove") {
+          item.remove();
+          sync();
+          (keep?.querySelector("button") || board.querySelector("button"))?.focus();
+          status(`Removed ${name}`);
+        }
+      });
+    });
+  }
+  /* /part */
+
+  /* part: broadcast-studio; exports: setupBroadcast; setup: setupBroadcast */
+  /* Broadcast and studio parts (DASH-699): preview stage, inheritance reset, colour field contrast, workspace side tree
+     and media intake. (The schedule grid, break board and audio trimmer are their own parts.) Each box is set up once (data-ready) and speaks through its own
+     role="status" region, so a screen reader hears every change. LIBRARY.md, Broadcast and studio, has the rules. */
+  function setupBroadcast(root = document) {
+    const hexToRgb = (hex) => {
+      const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
+      return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : null;
+    };
+    const toHex = (rgb) => "#" + rgb.map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0")).join("");
+    const luminance = (rgb) => {
+      const [r, g, b] = rgb.map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratioOf = (a, b) => {
+      const x = hexToRgb(a), y = hexToRgb(b);
+      if (!x || !y) return 1;
+      const l1 = luminance(x), l2 = luminance(y);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+    const nudge = (fg, bg, target) => {
+      const f = hexToRgb(fg), toWhite = luminance(hexToRgb(bg)) < 0.35;
+      for (let step = 1; step <= 40; step++) {
+        const hex = toHex(f.map((c) => (toWhite ? c + (255 - c) * (step / 40) : c * (1 - step / 40))));
+        if (ratioOf(hex, bg) >= target) return hex;
+      }
+      return toWhite ? "#ffffff" : "#000000";
+    };
+    const talk = (box, selector) => (text) => { const r = box.querySelector(selector); if (r) r.textContent = text; };
+
+    root.querySelectorAll(".preview-stage").forEach((stage) => {
+      if (stage.dataset.ready) return;
+      stage.dataset.ready = "1";
+      const say = talk(stage, ".preview-stage__status");
+      const corners = [...stage.querySelectorAll(".preview-stage__corner")];
+      corners.forEach((btn) => btn.addEventListener("click", () => {
+        corners.forEach((c) => c.setAttribute("aria-pressed", String(c === btn)));
+        stage.dataset.logoCorner = btn.dataset.corner;
+        say(`Logo placed at ${btn.dataset.corner.replace("-", " ")}.`);
+      }));
+      const moments = [...stage.querySelectorAll(".preview-stage__moments [aria-pressed]")];
+      moments.forEach((btn) => btn.addEventListener("click", () => {
+        moments.forEach((m) => m.setAttribute("aria-pressed", String(m === btn)));
+        stage.dataset.moment = btn.dataset.moment || "";
+        say(`Preview showing ${btn.textContent.trim().toLowerCase()}.`);
+      }));
+      const pause = stage.querySelector("[data-preview-pause]");
+      pause?.addEventListener("click", () => {
+        const paused = stage.classList.toggle("is-paused");
+        pause.setAttribute("aria-pressed", String(paused));
+        pause.textContent = paused ? "Play motion" : "Pause motion";
+        say(paused ? "Preview motion paused." : "Preview motion playing.");
+      });
+      stage.querySelector("[data-preview-replay]")?.addEventListener("click", () => {
+        stage.classList.remove("is-replaying");
+        void stage.offsetWidth;
+        stage.classList.add("is-replaying");
+        say(window.SharedComponents.motionStill() ? "Reduced motion is on. Replaying once." : "Replaying the preview once.");
+        setTimeout(() => stage.classList.remove("is-replaying"), 1700);
+      });
+    });
+
+    root.querySelectorAll(".inherit-row[data-inherited-label]").forEach((row) => {
+      if (row.dataset.ready) return;
+      row.dataset.ready = "1";
+      const reset = row.querySelector(".inherit-reset");
+      const chip = row.querySelector(".chip");
+      const field = row.querySelector("label[for]") && document.getElementById(row.querySelector("label[for]").htmlFor);
+      const say = talk(row.parentElement, ".inherit-status");
+      reset?.addEventListener("click", () => {
+        if (chip) { chip.textContent = row.dataset.inheritedLabel; chip.dataset.tone = "neutral"; }
+        if (field && row.dataset.defaultValue) {
+          field.value = row.dataset.defaultValue;
+          field.dispatchEvent(new Event("change", { bubbles: true }));
+          field.focus();
+        }
+        reset.hidden = true;
+        say(`Reset to ${row.dataset.inheritedLabel.toLowerCase()}.`);
+      });
+    });
+
+    root.querySelectorAll(".colour-field").forEach((box) => {
+      if (box.dataset.ready) return;
+      const swatch = box.querySelector('input[type="color"]'), hex = box.querySelector(".colour-field__hex");
+      if (!swatch || !hex) return;
+      box.dataset.ready = "1";
+      const readout = box.querySelector("[data-contrast-result]"), fix = box.querySelector(".colour-field__fix");
+      const against = box.dataset.contrastAgainst || "#ffffff", min = parseFloat(box.dataset.contrastMin || "4.5");
+      const show = (value) => {
+        const rgb = hexToRgb(value);
+        if (!rgb) { hex.value = swatch.value; return; }
+        const colour = toHex(rgb), ratio = ratioOf(colour, against), ok = ratio >= min;
+        swatch.value = hex.value = colour;
+        if (readout) { readout.dataset.tone = ok ? "success" : "danger"; readout.textContent = `${ratio.toFixed(1)}:1 ${ok ? "Passes AA" : "Too low"}`; }
+        if (fix) fix.hidden = ok;
+      };
+      swatch.addEventListener("input", () => show(swatch.value));
+      hex.addEventListener("change", () => show(hex.value));
+      fix?.addEventListener("click", () => { show(nudge(swatch.value, against, min)); swatch.focus(); });
+      show(swatch.value);
+    });
+
+    root.querySelectorAll(".side-tree--workspace").forEach((nav) => {
+      if (nav.dataset.workspaceReady) return; // data-ready is taken by setupSideTrees
+      nav.dataset.workspaceReady = "1";
+      nav.querySelectorAll(".side-tree__branch-btn[aria-controls]").forEach((btn) => {
+        const panel = document.getElementById(btn.getAttribute("aria-controls"));
+        if (!panel) return;
+        panel.hidden = btn.getAttribute("aria-expanded") !== "true";
+        btn.addEventListener("click", () => {
+          const open = btn.getAttribute("aria-expanded") !== "true";
+          btn.setAttribute("aria-expanded", String(open));
+          panel.hidden = !open;
+        });
+      });
+    });
+
+    root.querySelectorAll(".media-intake").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const zone = box.querySelector(".media-intake__dropzone"), input = box.querySelector('input[type="file"]');
+      const say = talk(box, ".media-intake__status");
+      const report = (files) => { if (files?.length) say(files.length === 1 ? `Added 1 file: ${files[0].name}.` : `Added ${files.length} files.`); };
+      box.querySelector("[data-media-choose]")?.addEventListener("click", () => input?.click());
+      input?.addEventListener("change", () => report(input.files));
+      if (!zone) return;
+      ["dragenter", "dragover"].forEach((name) => zone.addEventListener(name, (e) => { e.preventDefault(); zone.classList.add("is-dragover"); }));
+      ["dragleave", "drop"].forEach((name) => zone.addEventListener(name, (e) => { e.preventDefault(); zone.classList.remove("is-dragover"); }));
+      zone.addEventListener("drop", (e) => report(e.dataTransfer?.files));
+    });
+  }
+  /* /part */
+
   // Parts loaded as their own files (see the note above) add their set-up here; setup() runs them with the rest.
   const partSetups = { first: [], last: [] };
   function addSetup(run, first = false) {
@@ -2804,6 +3145,10 @@
     setupAlerts(root); // part
     setupTooltips(root);
     setupCommandPalette(root); // part
+    setupAudioTrimmer(root); // part
+    setupScheduleGrid(root); // part
+    setupBreakBoard(root); // part
+    setupBroadcast(root); // part
 
     partSetups.last.forEach((run) => run(root));
   }
@@ -2837,7 +3182,8 @@
   Object.assign(window.SharedComponents, { progress, setProgress }); // the progress bar builder
   Object.assign(window.SharedComponents, { logView, setupTabs, combobox, sparkline, gauge, pagination, showErrors, clearErrors, setFieldError, // part
     setupWizards, setPreview, setupPreviewPanes, setupOptionMedia, setupSentences, setupMoreRows, setupDataList, // part
-    setupSecrets, scheduleWords, nextRun, setupSchedules, setupTagInputs, setupPopovers, setupAlerts, commandPalette }); // part
+    setupSecrets, scheduleWords, nextRun, setupSchedules, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
+    setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast }); // part
   // An app that wires its own behaviour (Starboard's page scripts) loads this file with data-manual, or
   // sets window.SharedComponentsManual = true first, and calls setup() or openLayer() itself.
   const manual = window.SharedComponentsManual || document.currentScript?.hasAttribute("data-manual");
