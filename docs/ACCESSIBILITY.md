@@ -49,7 +49,7 @@ exist, and say in the pull request which ones you could not run.
 Every page of every app that uses this design system:
 
 - **Meets WCAG 2.2 level AA.** `WCAG.md` lists each criterion and how it is met.
-- **Works in four themes:** Light, Dark, High contrast and High contrast dark. Colour pairs are measured by `tools/contrast.py`.
+- **Works in five themes:** Light, Dark, Soft dark, High contrast and High contrast dark. Colour pairs are measured by `tools/contrast.py` and `tools/check_accents.py`, with every accent. Soft dark (DASH-716) is a second dark choice for people who find Dark too harsh: text 11.5:1 on the page (Dark 16.3:1), every pair still passing AA. It is Dark with `data-dark="soft"`, so an app that styles `[data-theme="dark"]` keeps working.
 - **Works by keyboard alone.** Every control is reached in a logical order, focus is always visible and nothing traps it.
 - **Works with screen readers.** Pages have real headings, landmarks, labels, roles and states, and say short things politely.
 - **Works with voice control.** Every control answers to the words shown on it (Label in Name, 2.5.3).
@@ -121,7 +121,7 @@ Display and accessibility slide-out ([the Shell page](../components/shell.html))
 
 | Setting | Values | Default |
 |---|---|---|
-| Theme | Match device, Light, Dark | Light (owner, 18 November 2026) |
+| Theme | Match device, Light, Dark, Soft dark | Light (owner, 18 November 2026) |
 | Text size | 100%, 125%, 150%, 175% | 100% |
 | Reduce motion | Match device, Active, Inactive | Match device |
 | High contrast | Switch | Inactive |
@@ -450,6 +450,7 @@ WCAG 1.3.4, 1.4.4, 1.4.10, 1.4.12.
 
 - **Check:** works at 400% zoom and 320px width with no horizontal scrolling of the page (wide tables may scroll inside their own region).
 - **Check:** text uses relative units (rem), so the Text size setting (up to 175%) and browser zoom both work. Never fix a height that text has to fit in.
+- **Check:** controls stay in proportion with their words at 125%, 150% and 175% text (DASH-716). Height and space tokens (`--control-h`, `--control-h-compact`, `--header-h`, `--tabs-h`, `--space-1` to `--space-12`) grow by 60 percent of the text step, so at 175% a button is 64px, not 44px, and a 16px gap is 23px. Use the tokens, never a fixed px height or gap. 44px stays the least control height at 100%. Measure a button's height against its text at each size, and check the search placeholder is not cut off.
 - **Check:** pages work in portrait and landscape (1.3.4). Never lock the orientation.
 - **Check:** the side menu and header at every text size, with and without wider spacing, and in a window 600 pixels tall. No word breaks in the middle, and nothing runs past an edge, overlaps or is cut off. Use the app's layout check (`LAYOUT=1`), as axe's reflow check does not find a menu that cuts off its own items.
 - Wider text spacing clips nothing: leave room for text to grow (1.4.12).

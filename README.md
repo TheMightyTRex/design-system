@@ -21,7 +21,7 @@ change the copies inside the apps.
 | Path | What it is |
 |---|---|
 | `palettes/` | Six more accent colours (Teal, Dusk, Lime, Rose, Amber, Graphite) over Mica's greys: load one after `tokens.css` |
-| `tokens.css` | Every colour, size, space and motion value as role names, for Light, Dark, High contrast and High contrast dark |
+| `tokens.css` | Every colour, size, space and motion value as role names, for Light, Dark, Soft dark, High contrast and High contrast dark |
 | `components.css` | Every component, in `@layer shared`, using only the tokens |
 | `components.js` | The behaviour every component must have (menus, slide-outs, dialogs, phone menu, filter chips, copy, help, display settings, tabs, combobox, log viewer, popovers, tooltips and the rest), in plain JavaScript |
 | `tools/parts.py` | Makes the light form for an app: a core, and a file for each large component (a part), loaded only on the pages that use it (`docs/LIBRARY.md`, Parts) |

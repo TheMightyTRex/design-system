@@ -34,9 +34,10 @@ def block(start):
 
 root = dict((n, v.split("/*")[0].strip()) for n, v in re.findall(r"--([\w-]+):\s*([^;]+);", CSS.split("color-scheme: light;")[0]))
 dark = {**root, **block(':root[data-theme="dark"] {')}
+soft = {**dark, **block(':root[data-theme="dark"][data-dark="soft"]:not(.pref-contrast) {')}  # Soft dark (DASH-716)
 hc = {**root, **block(":root.pref-contrast {")}
 hcd = {**dark, **hc, **block(':root.pref-contrast[data-theme="dark"],')}
-THEMES = {"light": ("Light", root), "dark": ("Dark", dark), "contrast": ("High contrast", hc), "contrast-dark": ("High contrast dark", hcd)}
+THEMES = {"light": ("Light", root), "dark": ("Dark", dark), "soft": ("Soft dark", soft), "contrast": ("High contrast", hc), "contrast-dark": ("High contrast dark", hcd)}
 
 ACCENTS = {"blue": ("Blue (default)", {})}
 for name, p in json.loads((ROOT / "palettes" / "palettes.json").read_text()).items():
@@ -135,7 +136,7 @@ def main():
         for mode, (theme, base) in THEMES.items():
             t = {**base, **acc.get(mode, {})}
             worst_text, worst_ui, bad = 99, 99, []
-            dark_theme = mode in ("dark", "contrast-dark")
+            dark_theme = mode in ("dark", "soft", "contrast-dark")
             behind = "#ffffff" if dark_theme else "#000000"
             alpha = int(t.get("glass-alpha", "100%").rstrip("%")) / 100
 
@@ -172,7 +173,7 @@ def main():
                            f"{'pass' if not bad else str(len(bad)) + ' failing'}")
             report += [summary[-1], *bad]
     text = "\n".join(["Contrast of every token pair, for every accent and theme (WCAG 2.2 AA: 4.5:1 text, 3:1 UI parts)",
-                      f"{len(pairs())} pairs each in Light and Dark (glass and the page wash included), {len(pairs(False))} in High contrast", "", *report, "", f"{fails} failures"])
+                      f"{len(pairs())} pairs each in Light, Dark and Soft dark (glass and the page wash included), {len(pairs(False))} in High contrast", "", *report, "", f"{fails} failures"])
     if "--report" in sys.argv:
         (ROOT / sys.argv[sys.argv.index("--report") + 1]).write_text(text + "\n")
     print(text)

@@ -51,3 +51,13 @@
   --color-logo-tile: #acbcff;
   --color-logo-star: #ffffff;
 }
+:root[data-theme="dark"][data-dark="soft"]:not(.pref-contrast) {
+  --color-accent: #acbcff;
+  --color-accent-soft: #3c4150;
+  --color-control-active: #3c4150;
+  --color-accent-text: #000000;
+  --color-count: #b8336a;
+  --color-count-text: #ffffff;
+  --color-logo-tile: #c7d2fe;
+  --color-logo-star: #fdba74;
+}

@@ -334,7 +334,7 @@ and wider spacing.</p>
 <tbody>
 <tr>
 <td><code>tokens.css</code></td>
-<td>Every colour, size, space and motion value, as role names, for Light, Dark, High contrast and High contrast dark, plus the display preference classes</td>
+<td>Every colour, size, space and motion value, as role names, for Light, Dark, Soft dark (Dark with <code>data-dark="soft"</code>, DASH-716), High contrast and High contrast dark, plus the display preference classes</td>
 </tr>
 <tr>
 <td><code>components.css</code></td>
@@ -443,8 +443,8 @@ and wider spacing.</p>
 </tr>
 <tr>
 <td>Space and size</td>
-<td><code>--space-1</code> to <code>--space-12</code>, <code>--control-h</code> (44px), <code>--control-h-compact</code> (32px, dense tables only), <code>--radius</code> (6px), <code>--radius-sm</code> (4px), <code>--radius-md</code> (8px)</td>
-<td><code>--radius-sm</code> and <code>--radius-md</code> are for Starboard's own small and large boxes; they do not follow <code>--radius</code></td>
+<td><code>--space-1</code> to <code>--space-12</code>, <code>--control-h</code> (44px), <code>--control-h-compact</code> (32px, dense tables only), <code>--header-h</code> (64px), <code>--tabs-h</code> (48px), <code>--size-scale</code>, <code>--radius</code> (6px), <code>--radius-sm</code> (4px), <code>--radius-md</code> (8px)</td>
+<td>The pixel values are those at 100% text. At 125%, 150% and 175% text every height and space token is multiplied by <code>--size-scale</code>, which is 1 plus 60 percent of the text step (1.15, 1.30, 1.45; DASH-716), so a button, a field, the header and the gaps stay in proportion with their words and 44px stays the least control height. Use the tokens, never a fixed height in px, for anything a person presses or reads. Icons and corner radii do not scale. <code>--radius-sm</code> and <code>--radius-md</code> are for Starboard's own small and large boxes; they do not follow <code>--radius</code></td>
 </tr>
 <tr>
 <td>Status words in text</td>
@@ -583,7 +583,7 @@ and wider spacing.</p>
 <tr>
 <td>Print (DASH-700)</td>
 <td><code>@media print</code> in <code>components.css</code>, <code>.no-print</code></td>
-<td>Prints black on white: the header, rail, toasts, save bar, selection bar, slide-outs, phone menu and skip link are hidden, cards, <code>.device-code__card</code> and tables lose their shadows and are not split across pages. Add <code>.no-print</code> to anything else that should not print</td>
+<td>Prints black on white: the header, rail, toasts, save bar, selection bar, slide-outs that are closed, phone menu and skip link are hidden, cards, <code>.device-code__card</code> and tables lose their shadows and are not split across pages. Add <code>.no-print</code> to anything else that should not print An open slide-out prints on its own, its text flowing across pages, with each link's address after its text (DASH-716). One print section; add to it, do not add another.</td>
 </tr>
 <tr>
 <td>Reduced transparency (DASH-700)</td>
@@ -1129,7 +1129,7 @@ and wider spacing.</p>
 </tr>
 <tr>
 <td><code>applyTheme(value)</code></td>
-<td>Sets the theme on <code>&lt;html&gt;</code>: <code>light</code>, <code>dark</code>, or <code>system</code> to follow the device</td>
+<td>Sets the theme on <code>&lt;html&gt;</code>: <code>light</code>, <code>dark</code>, <code>soft-dark</code> (sets <code>data-theme="dark"</code> and <code>data-dark="soft"</code>) or <code>system</code> to follow the device</td>
 </tr>
 <tr>
 <td><code>motionStill()</code></td>
@@ -1889,7 +1889,7 @@ Snaglist and the plug-in collection use it. Build one here with <code>tools/help
   <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="g-pd-h">
     <div class="panel-header"><h2 class="panel-header__title" id="g-pd-h">Display and accessibility</h2><button class="icon-btn" type="button" data-closes aria-label="Close display and accessibility"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
     <form class="side-panel__body" data-display-save="ds-display">
-      <fieldset><legend>Theme</legend><div class="segmented"><label><input type="radio" name="g-pd-theme" value="system" data-display="theme"><span>Match device</span></label><label><input type="radio" name="g-pd-theme" value="light" data-display="theme" checked><span>Light</span></label><label><input type="radio" name="g-pd-theme" value="dark" data-display="theme"><span>Dark</span></label></div></fieldset>
+      <fieldset><legend>Theme</legend><div class="segmented"><label><input type="radio" name="g-pd-theme" value="system" data-display="theme"><span>Match device</span></label><label><input type="radio" name="g-pd-theme" value="light" data-display="theme" checked><span>Light</span></label><label><input type="radio" name="g-pd-theme" value="dark" data-display="theme"><span>Dark</span></label><label><input type="radio" name="g-pd-theme" value="soft-dark" data-display="theme"><span>Soft dark</span></label></div></fieldset>
       <fieldset><legend>Text size</legend><div class="segmented"><label><input type="radio" name="g-pd-text" value="100" data-display="text" checked><span>100%</span></label><label><input type="radio" name="g-pd-text" value="125" data-display="text"><span>125%</span></label><label><input type="radio" name="g-pd-text" value="150" data-display="text"><span>150%</span></label><label><input type="radio" name="g-pd-text" value="175" data-display="text"><span>175%</span></label></div></fieldset>
       <fieldset><legend>Reduce motion</legend><div class="segmented"><label><input type="radio" name="g-pd-motion" value="device" data-display="motion" checked><span>Match device</span></label><label><input type="radio" name="g-pd-motion" value="on" data-display="motion"><span>Active</span></label><label><input type="radio" name="g-pd-motion" value="off" data-display="motion"><span>Inactive</span></label></div></fieldset>
       <label class="switch"><span>High contrast</span><input type="checkbox" role="switch" data-display="contrast"></label>

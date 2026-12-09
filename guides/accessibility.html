@@ -360,7 +360,7 @@ exist, and say in the pull request which ones you could not run.</p>
 <p>Every page of every app that uses this design system:</p>
 <ul>
 <li><strong>Meets WCAG 2.2 level AA.</strong> <code>WCAG.md</code> lists each criterion and how it is met.</li>
-<li><strong>Works in four themes:</strong> Light, Dark, High contrast and High contrast dark. Colour pairs are measured by <code>tools/contrast.py</code>.</li>
+<li><strong>Works in five themes:</strong> Light, Dark, Soft dark, High contrast and High contrast dark. Colour pairs are measured by <code>tools/contrast.py</code> and <code>tools/check_accents.py</code>, with every accent. Soft dark (DASH-716) is a second dark choice for people who find Dark too harsh: text 11.5:1 on the page (Dark 16.3:1), every pair still passing AA. It is Dark with <code>data-dark="soft"</code>, so an app that styles <code>[data-theme="dark"]</code> keeps working.</li>
 <li><strong>Works by keyboard alone.</strong> Every control is reached in a logical order, focus is always visible and nothing traps it.</li>
 <li><strong>Works with screen readers.</strong> Pages have real headings, landmarks, labels, roles and states, and say short things politely.</li>
 <li><strong>Works with voice control.</strong> Every control answers to the words shown on it (Label in Name, 2.5.3).</li>
@@ -536,7 +536,7 @@ Display and accessibility slide-out (<a href="../components/shell.html">the Shel
 <tbody>
 <tr>
 <td>Theme</td>
-<td>Match device, Light, Dark</td>
+<td>Match device, Light, Dark, Soft dark</td>
 <td>Light (owner, 18 November 2026)</td>
 </tr>
 <tr>
@@ -1066,6 +1066,7 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 <ul>
 <li><strong>Check:</strong> works at 400% zoom and 320px width with no horizontal scrolling of the page (wide tables may scroll inside their own region).</li>
 <li><strong>Check:</strong> text uses relative units (rem), so the Text size setting (up to 175%) and browser zoom both work. Never fix a height that text has to fit in.</li>
+<li><strong>Check:</strong> controls stay in proportion with their words at 125%, 150% and 175% text (DASH-716). Height and space tokens (<code>--control-h</code>, <code>--control-h-compact</code>, <code>--header-h</code>, <code>--tabs-h</code>, <code>--space-1</code> to <code>--space-12</code>) grow by 60 percent of the text step, so at 175% a button is 64px, not 44px, and a 16px gap is 23px. Use the tokens, never a fixed px height or gap. 44px stays the least control height at 100%. Measure a button's height against its text at each size, and check the search placeholder is not cut off.</li>
 <li><strong>Check:</strong> pages work in portrait and landscape (1.3.4). Never lock the orientation.</li>
 <li><strong>Check:</strong> the side menu and header at every text size, with and without wider spacing, and in a window 600 pixels tall. No word breaks in the middle, and nothing runs past an edge, overlaps or is cut off. Use the app's layout check (<code>LAYOUT=1</code>), as axe's reflow check does not find a menu that cuts off its own items.</li>
 <li>Wider text spacing clips nothing: leave room for text to grow (1.4.12).</li>
@@ -1562,7 +1563,7 @@ raises borders, focus rings and muted text, and removes shadows as separators.</
   <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="g-pd-h">
     <div class="panel-header"><h2 class="panel-header__title" id="g-pd-h">Display and accessibility</h2><button class="icon-btn" type="button" data-closes aria-label="Close display and accessibility"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
     <form class="side-panel__body" data-display-save="ds-display">
-      <fieldset><legend>Theme</legend><div class="segmented"><label><input type="radio" name="g-pd-theme" value="system" data-display="theme"><span>Match device</span></label><label><input type="radio" name="g-pd-theme" value="light" data-display="theme" checked><span>Light</span></label><label><input type="radio" name="g-pd-theme" value="dark" data-display="theme"><span>Dark</span></label></div></fieldset>
+      <fieldset><legend>Theme</legend><div class="segmented"><label><input type="radio" name="g-pd-theme" value="system" data-display="theme"><span>Match device</span></label><label><input type="radio" name="g-pd-theme" value="light" data-display="theme" checked><span>Light</span></label><label><input type="radio" name="g-pd-theme" value="dark" data-display="theme"><span>Dark</span></label><label><input type="radio" name="g-pd-theme" value="soft-dark" data-display="theme"><span>Soft dark</span></label></div></fieldset>
       <fieldset><legend>Text size</legend><div class="segmented"><label><input type="radio" name="g-pd-text" value="100" data-display="text" checked><span>100%</span></label><label><input type="radio" name="g-pd-text" value="125" data-display="text"><span>125%</span></label><label><input type="radio" name="g-pd-text" value="150" data-display="text"><span>150%</span></label><label><input type="radio" name="g-pd-text" value="175" data-display="text"><span>175%</span></label></div></fieldset>
       <fieldset><legend>Reduce motion</legend><div class="segmented"><label><input type="radio" name="g-pd-motion" value="device" data-display="motion" checked><span>Match device</span></label><label><input type="radio" name="g-pd-motion" value="on" data-display="motion"><span>Active</span></label><label><input type="radio" name="g-pd-motion" value="off" data-display="motion"><span>Inactive</span></label></div></fieldset>
       <label class="switch"><span>High contrast</span><input type="checkbox" role="switch" data-display="contrast"></label>

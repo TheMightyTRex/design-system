@@ -32,6 +32,10 @@ NEUTRAL_KEYS = ("color-bg", "color-header", "color-surface", "color-surface-rais
 NEUTRALS = {"light": {k: _LIGHT[k] for k in NEUTRAL_KEYS},
             "dark": {k: {**_LIGHT, **_block(':root[data-theme="dark"] {')}[k] for k in NEUTRAL_KEYS}}
 HC_BG = {"light": "#ffffff", "dark": "#000000"}
+# Soft dark (DASH-716): the neutrals come from tokens.css, so there is one source. A palette's Soft dark rule sets only its
+# accent colours; the surfaces are Soft dark's own with every accent.
+SOFT = _block(':root[data-theme="dark"][data-dark="soft"]:not(.pref-contrast) {')
+SOFT_NEUTRALS = {k: SOFT.get(k, NEUTRALS["dark"][k]) for k in NEUTRAL_KEYS}
 
 # name: (label, what it suits, light colours, dark colours[, surfaces]). Teal is the colour before Mica.
 # Surfaces (owner, 20 November 2026: "allow background changes"): a palette may also tint the page, the cards and
@@ -123,8 +127,8 @@ def stronger(h, bg, need=7.0):
 def accent_set(mode, c, surfaces=None):
     """The accent colours for one theme (light, dark, contrast, contrast-dark), with the palette's own surfaces in
     Light and Dark."""
-    base = "dark" if mode in ("dark", "contrast-dark") else "light"
-    own = dict((surfaces or {}).get(base, {})) if not mode.startswith("contrast") else {}
+    base = "dark" if mode in ("dark", "contrast-dark", "soft") else "light"
+    own = dict((surfaces or {}).get(base, {})) if not mode.startswith("contrast") and mode != "soft" else {}
     # A colour the palette sets in Light only goes back to the dark neutral in Dark: the light rule also matches in
     # Dark, so without this Rose's dark navy text stayed on its dark page (found in Starboard, 20 November 2026).
     if mode == "dark":
@@ -136,8 +140,13 @@ def accent_set(mode, c, surfaces=None):
         return {"color-accent": a, "color-accent-soft": soft, "color-control-active": soft,
                 "color-accent-text": "#ffffff" if base == "light" else "#000000",
                 "color-logo-tile": a, "color-logo-star": "#000000" if base == "light" else "#ffffff"}
-    bg = own.get("color-bg", NEUTRALS[base]["color-bg"])
-    soft = mix(c["accent"], "#ffffff", 0.88) if base == "light" else mix(c["accent"], bg, 0.78)
+    bg = SOFT["color-bg"] if mode == "soft" else own.get("color-bg", NEUTRALS[base]["color-bg"])
+    soft = mix(c["accent"], "#ffffff", 0.88) if base == "light" else mix(c["accent"], bg, 0.86 if mode == "soft" else 0.78)
+    if mode == "soft":  # the accent colours only; the surfaces are Soft dark's
+        return {"color-accent": c["accent"], "color-accent-soft": soft, "color-control-active": soft,
+                "color-accent-text": "#ffffff" if lum(c["accent"]) < 0.3 else "#000000",
+                "color-count": c["count"], "color-count-text": "#ffffff",
+                "color-logo-tile": c["tile"], "color-logo-star": c["star"]}
     return {**own, "color-accent": c["accent"], "color-accent-soft": soft, "color-control-active": soft,
             "color-accent-text": "#ffffff" if lum(c["accent"]) < 0.3 else "#000000",
             "color-count": c["count"], "color-count-text": "#ffffff",
@@ -159,6 +168,7 @@ SELECTORS = {  # (theme, selector suffix); :where() keeps the light and dark rul
     "dark": '[data-theme="dark"]:where(:not(.pref-contrast))',
     "contrast": '.pref-contrast:not([data-theme="dark"]):not(.is-dark)',
     "contrast-dark": '.pref-contrast:is([data-theme="dark"], .is-dark)',
+    "soft": '[data-theme="dark"][data-dark="soft"]:not(.pref-contrast)',  # Soft dark: one step above the palette's own dark surfaces
 }
 
 
@@ -167,19 +177,20 @@ def rules(root, d):
     return [rule(root + SELECTORS["light"], d["accent"]["light"]),
             rule(root + SELECTORS["dark"], d["accent"]["dark"]),
             rule(root + SELECTORS["contrast"], d["accent"]["contrast"]),
-            rule(root + SELECTORS["contrast-dark"], d["accent"]["contrast-dark"])]
+            rule(root + SELECTORS["contrast-dark"], d["accent"]["contrast-dark"]),
+            rule(root + SELECTORS["soft"], d["accent"]["soft"])]
 
 
 for name, (label, suits, light, dark, *more) in PALETTES.items():
     surfaces = more[0] if more else None
-    acc = {m: accent_set(m, light if m in ("light", "contrast") else dark, surfaces) for m in ("light", "dark", "contrast", "contrast-dark")}
+    acc = {m: accent_set(m, light if m in ("light", "contrast") else dark, surfaces) for m in ("light", "dark", "soft", "contrast", "contrast-dark")}
     data[name] = {"label": label, "suits": suits, "light": {**NEUTRALS["light"], **acc["light"], "color-focus": _LIGHT["color-focus"]},
-                  "dark": {**NEUTRALS["dark"], **acc["dark"]}, "accent": acc}
+                  "dark": {**NEUTRALS["dark"], **acc["dark"]}, "soft": {**SOFT_NEUTRALS, **acc["soft"]}, "accent": acc}
     (OUT / f"{name}.css").write_text("\n".join([
         f"/* {label} accent for the TRex Design System. {suits}.",
         "   Load after tokens.css and before components.css. Written by tools/palettes.py: edit that, not this. */",
         *rules(":root", data[name]), ""]))
-(OUT / "palettes.json").write_text(json.dumps({k: {x: v[x] for x in ("label", "suits", "light", "dark", "accent")} for k, v in data.items()}, indent=2) + "\n")
+(OUT / "palettes.json").write_text(json.dumps({k: {x: v[x] for x in ("label", "suits", "light", "dark", "soft", "accent")} for k, v in data.items()}, indent=2) + "\n")
 (OUT / "renamed.json").write_text(json.dumps(RENAMED, indent=2) + "\n")
 
 # Every accent in one file for an app that lets people choose (Starboard's own style): the app sets
@@ -190,7 +201,7 @@ for name, d in data.items():
     app += rules(f':root[data-palette="{name}"]', d)
 (OUT / "app-palettes.css").write_text("\n".join(app) + "\n")
 
-# The gallery section: each palette as swatches and a small sample, in Light and Dark side by side. The sample
+# The gallery section: each palette as swatches and a small sample, in Light, Dark and Soft dark side by side. The sample
 # sets the palette's colours on its own box, so the rest of the gallery keeps its own.
 TOKENS = (ROOT / "tokens.css").read_text()
 DARK_STATUS = dict(re.findall(r"--(status-[\w-]+):\s*(#[0-9a-fA-F]{6})",
@@ -200,22 +211,22 @@ LIGHT_STATUS = dict(re.findall(r"--(status-[\w-]+):\s*(#[0-9a-fA-F]{6})", TOKENS
 
 def sample(v, mode):
     # Each sample sets its own status colours, so the sample stays right whichever theme the page is in.
-    v = {**v, **DARK_STATUS} if mode == "dark" else {**LIGHT_STATUS, **v}
-    style = ";".join(f"--{k}:{h}" for k, h in v.items()) + f";color-scheme:{mode}"
+    v = {**v, **DARK_STATUS} if mode in ("dark", "soft") else {**LIGHT_STATUS, **v}
+    style = ";".join(f"--{k}:{h}" for k, h in v.items()) + f";color-scheme:{'light' if mode == 'light' else 'dark'}"
     sw = "".join(f'<span class="g-pal__sw" style="background:var(--{k})" title="--{k}"></span>'
                  for k in ("color-bg", "color-surface-raised", "color-text", "color-accent", "color-accent-soft",
                            "color-count", "color-logo-tile", "color-logo-star"))
     return (f'<div class="g-pal__mode" style="{style}"><div class="g-pal__bar"><span class="g-pal__logo">'
             f'<svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/>'
             f'<circle cx="22" cy="10" r="4" fill="var(--color-logo-star)"/></svg>Your app</span>'
-            f'<span class="count">3</span></div><div class="g-pal__body"><p>{"Light" if mode == "light" else "Dark"}: '
+            f'<span class="count">3</span></div><div class="g-pal__body"><p>{ {"light": "Light", "dark": "Dark", "soft": "Soft dark"}[mode] }: '
             f'body text and <a href="#palettes">a link</a>.</p><div class="actions"><button class="btn btn--primary btn--compact" type="button" tabindex="-1">Save</button>'
             f'<button class="btn btn--compact" type="button" tabindex="-1">Cancel</button><span class="chip" data-tone="success">Ready</span></div>'
             f'<div class="g-pal__sws">{sw}</div></div></div>')
 
 cards = "\n".join(
     f'    <div class="g-pal"><h3>{d["label"]} <code>palettes/{n}.css</code></h3><p class="small muted">{d["suits"]}.</p>'
-    f'<div class="g-pal__modes">{sample(d["light"], "light")}{sample(d["dark"], "dark")}</div></div>'
+    f'<div class="g-pal__modes">{sample(d["light"], "light")}{sample(d["dark"], "dark")}{sample(d["soft"], "soft")}</div></div>'
     for n, d in data.items())
 section = f'''<!--PALETTES-->
 <section class="g-section" id="palettes" aria-labelledby="palettes-h">

@@ -499,13 +499,16 @@
     if (html.classList.contains("pref-motion-off")) return false;
     return Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   };
-  /* The theme on <html>: light, dark, or the device's choice for "system". Exported as SharedComponents.applyTheme. */
+  /* The theme on <html>: light, dark, soft-dark, or the device's choice for "system". Exported as SharedComponents.applyTheme. */
   const darkQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
   let followDevice = false;
   function applyTheme(value) {
     const html = document.documentElement;
     followDevice = value === "system";
-    html.dataset.theme = followDevice ? (darkQuery?.matches ? "dark" : "light") : value === "dark" ? "dark" : "light";
+    // "soft-dark" is Dark with a softer set of colours (DASH-716): data-theme stays "dark" and data-dark="soft" is added.
+    html.dataset.theme = followDevice ? (darkQuery?.matches ? "dark" : "light") : value === "dark" || value === "soft-dark" ? "dark" : "light";
+    if (value === "soft-dark") html.dataset.dark = "soft";
+    else delete html.dataset.dark;
   }
   darkQuery?.addEventListener?.("change", () => followDevice && applyTheme("system"));
   function applyDisplay(input) {

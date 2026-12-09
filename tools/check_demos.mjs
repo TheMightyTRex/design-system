@@ -1,7 +1,7 @@
 // Checks every component, foundation and pattern page: nothing in a demo sticks to the window or covers the site's header
-// or another demo, at 375, 800 and 1280 px wide, in Light, Dark, High contrast and High contrast dark.
+// or another demo, at 375, 800 and 1280 px wide, in Light, Dark, Soft dark, High contrast and High contrast dark.
 // Run with Playwright (npm i playwright), from the repository folder:  node tools/check_demos.mjs
-// Env: BASE (default: serves the folder itself on port 18999), WIDTHS (default 375,800,1280), PAGES (default every page). Exits 1 on any problem.
+// Env: TEXT (100, 125, 150 or 175; default 100), BASE (default: serves the folder itself on port 18999), WIDTHS (default 375,800,1280), PAGES (default every page). Exits 1 on any problem.
 import { chromium } from "playwright";
 import fs from "node:fs";
 import http from "node:http";
@@ -26,18 +26,20 @@ const every = ["foundations", "components", "patterns"].flatMap((d) =>
   fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => `${d}/${f}`));
 const pages = process.env.PAGES ? process.env.PAGES.split(",") : every;  // PAGES=components/media.html checks only those
 const widths = (process.env.WIDTHS || "375,800,1280").split(",").map(Number);
-const themes = { light: ["light", false], dark: ["dark", false], hc: ["light", true], hcd: ["dark", true] };
+const themes = { light: ["light", false], dark: ["dark", false], soft: ["dark", false, true], hc: ["light", true], hcd: ["dark", true] };  // soft: Soft dark (DASH-716)
 const problems = [];
 const browser = await chromium.launch();
 for (const width of widths) {
   const page = await (await browser.newContext({ viewport: { width, height: 900 } })).newPage();
   for (const p of pages) {
     await page.goto(`${base}/${p}`, { waitUntil: "load" });
-    for (const [name, [mode, contrast]] of Object.entries(themes)) {
-      await page.evaluate(([m, c]) => {
+    for (const [name, [mode, contrast, soft]] of Object.entries(themes)) {
+      await page.evaluate(([m, c, sd, tx]) => {
+        for (const z of ["125", "150", "175"]) document.documentElement.classList.toggle("pref-text-" + z, tx === z);  // TEXT=175 checks at 175% text
         document.documentElement.setAttribute("data-theme", m);
+        if (sd) document.documentElement.setAttribute("data-dark", "soft"); else document.documentElement.removeAttribute("data-dark");
         document.documentElement.classList.toggle("pref-contrast", c);
-      }, [mode, contrast]);
+      }, [mode, contrast, soft, process.env.TEXT || "100"]);
       const found = await page.evaluate(() => {
         const out = [];
         const header = document.querySelector("header.site-header");
@@ -109,5 +111,5 @@ for (const width of widths) {
 }
 await browser.close();
 if (server) server.close();
-console.log(problems.length ? problems.join("\n") : `Demos: no sticky, fixed or overlapping parts on ${pages.length} pages at ${widths.join(", ")} px in four themes.`);
+console.log(problems.length ? problems.join("\n") : `Demos: no sticky, fixed or overlapping parts on ${pages.length} pages at ${widths.join(", ")} px in five themes (Light, Dark, Soft dark, High contrast, High contrast dark).`);
 process.exit(problems.length ? 1 : 0);
