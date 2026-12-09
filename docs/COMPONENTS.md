@@ -11,6 +11,8 @@ you add a component, add it here and in `LIBRARY.md`.
 | Actions | Button, icon button, split button, menu button and menu, copy button, action row, action list |
 | Inputs | Field, text box, select and text area, search field, input with unit, checkbox and radio, switch, segmented control, option cards, filter chips and applied filters, sortable list, form layout, file picker, folder picker, combobox, tag input, secret field, schedule picker, error summary and field errors, range |
 | Content | Status chip, title with status, status icon, tooltip, count and update dot, tag, avatar and app icon, cover, facts, stat, sparkline and gauge, progress and meter, waiting mark and busy button, rows, table, tables that line up, pagination, uptime strip and storage bar, bar list and task list, data page extras, printable card, notice and callout, empty state, skeleton and loading line, toast, saved note, help, disclosure, releases, steps, command, line chart, log viewer, load more as you scroll, prose, time ago |
+| Settings patterns | Origin badge, inheritance row with Reset and undo, level that hides until needed, settings with a live preview, settings workspace (DASH-701) |
+| Broadcast and studio | Preview stage, colour field, schedule grid, break board, workspace side tree, media intake, audio trimmer (for a desktop studio; DASH-699) |
 | Containers | Panel, card and card band, media card and grid, A to Z jump list, section toolbar, save bar, settings rows and section group, timeline, list and detail, item header, series header, shelf, calendar month, selection bar, tabs, slide-out, dialog, panel header, back link and breadcrumbs |
 | Patterns | Slide-out, dialog or page; which item to use (`DESIGN-SYSTEM.md` section 10); wizard and its pieces (`WIZARD.md`); signing in to a service; restart where it is needed; terminal (`TERMINAL.md`) |
 | App patterns | Page topics, the update list, places and service logos, the dashboard grid and cards, show once, a wizard in a slide-out, folding sections (`LIBRARY.md`, App patterns) |
@@ -61,3 +63,4 @@ Starboard as it is on 26 November 2026, by main menu item and screen. "Library c
 - The tokens: `foundations/tokens.html` on the site, made from `tokens.css`.
 - The classes of each component, and its rules: `LIBRARY.md`.
 - The `SharedComponents` functions an app can call: `LIBRARY.md`, JavaScript.
+- Print and reduced transparency (DASH-700): `LIBRARY.md`, Print and Reduced transparency.

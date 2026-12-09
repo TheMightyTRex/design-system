@@ -330,3 +330,11 @@
   --shadow-raised: none;
   --shadow-card: none;
 }
+
+/* Reduce transparency: solid surfaces and no backdrop blur when the device asks for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-alpha: 100%;
+    --glass-filter: none;
+  }
+}

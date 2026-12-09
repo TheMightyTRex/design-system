@@ -66,6 +66,16 @@
    "components/app-patterns.html",
    "gauge",
    "App patterns"
+  ],
+  [
+   "components/broadcast-and-studio.html",
+   "film",
+   "Broadcast and studio"
+  ],
+  [
+   "components/settings-patterns.html",
+   "sliders-horizontal",
+   "Settings patterns"
   ]
  ],
  "patterns": [

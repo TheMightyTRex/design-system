@@ -47,7 +47,7 @@ for (const width of widths) {
         document.querySelectorAll("main *").forEach((e) => {
           if (hidden(e)) return;
           const pos = getComputedStyle(e).position;
-          if (pos === "fixed" || (pos === "sticky" && !e.closest(".s-scroll, .table-wrap"))) out.push(`${pos} ${e.tagName}.${String(e.className.baseVal ?? e.className).slice(0, 30)}`);
+          if (pos === "fixed" || (pos === "sticky" && !e.closest(".s-scroll, .table-wrap, .schedule-grid-wrap"))) out.push(`${pos} ${e.tagName}.${String(e.className.baseVal ?? e.className).slice(0, 30)}`);
         });
         // 2. With each demo scrolled just under the header, no visible part of it reaches up into the header.
         document.querySelectorAll(".g-demo").forEach((demo, i) => {

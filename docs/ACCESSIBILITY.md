@@ -233,6 +233,10 @@ WCAG 2.5.8 (the AA floor is 24 by 24 CSS pixels). Starboard's sizes are higher, 
 **Shows it:** [Actions](../components/actions.html), [Type, space and icons](../foundations/type-space-icons.html). **Proved by:** the scan's target size
 rule today; a per-control target size confirmation is **in progress**.
 
+### 8.1 Desktop inspector trays (9 December 2026)
+
+Every control stays at `--control-h` (44px). In a dense desktop-only inspector tray (a show tray beside a schedule grid, a table of animations), a secondary action may use `.btn--compact` when it has at least 4px of space around it and the same task can be done with a 44px control or the keyboard. Primary actions, navigation, tabs, fields, corner buttons on a picture, transport bars and delete confirmations stay 44px.
+
 ## 9. Colour and contrast
 
 WCAG 1.4.1, 1.4.3, 1.4.11.
@@ -393,6 +397,15 @@ WCAG 1.3.1, 4.1.3, 2.2.1.
 
 **Shows it:** [Content](../components/content.html) (toast, notice). **Proved by:** the keyboard walk (what is said). A real screen reader is **Expected** until a person confirms it.
 
+### 16.1 Settings with levels (9 December 2026)
+
+- **Reset is named for its field.** "Reset programme title", never a bare "Reset", so voice control and a screen reader's button list never meet two the same. It shows only on an override. After it, focus goes to the field and a polite status line says "Reset programme title to pack default." The inheritance row sets this up and adds the field name when the markup leaves it out.
+- **Undo is a notice, not a trap.** After a Reset the existing toast (or, with `data-undo="status"`, a status line with an "Undo reset of programme title" button) offers Undo for at least 10 seconds, and it waits while it has focus or the pointer. Undo returns focus to the field.
+- **The origin is words.** "Pack default", "Group default" and "Override" are text on the badge; the dot, ring and square only repeat them.
+- **A level that appears or goes is announced.** A status line says "2 in use. The extra level is shown."
+- **A live preview is a result, not a live region.** The preview is after the form in the reading order and is not itself announced; a separate polite status line, after a short pause, says what changed ("Preview updated: Text size is now Large"). It sticks only in two columns and never covers the form at 175% text or on a narrow page.
+- **A workspace tree has no menu roles.** Leaves are links or buttons with `aria-current="page"`; choosing one moves focus to the section; on a narrow page the tree sits behind a Sections button.
+
 ## 17. Images, icons and alt text
 
 WCAG 1.1.1, 1.4.5, 1.2. The full guide is [ALT-TEXT.md](ALT-TEXT.md).
@@ -426,6 +439,10 @@ WCAG 2.2.2, 2.3.1.
 | Use the motion tokens | Write a duration in a component |
 
 **Shows it:** [Shell](../components/shell.html) (Display). **Proved by:** the scan's reduced motion step.
+
+### 18.1 Previews that are about motion (9 December 2026)
+
+Where a page exists to design or choose an animation (the preview stage), less motion asked for freezes all automatic and looping motion at once, so the preview rests on a readable still frame. Say so in words beside the stage. Keep a 44px Replay preview that runs one pass on request, and Pause motion (`aria-pressed`) for a person who has not asked for less motion but wants the stage still while they work.
 
 ## 19. Zoom and reflow
 
