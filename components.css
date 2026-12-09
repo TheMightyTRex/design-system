@@ -964,15 +964,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: var(--control-h);
+    min-height: var(--control-h);
     width: var(--control-h);
     height: var(--control-h);
     border: 1px solid transparent;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--color-text-muted);
+    font: inherit;
+    font-weight: var(--weight-strong);
+    cursor: pointer;
   }
   .copy-btn:hover {
     border-color: var(--color-border);
+    background: var(--color-hover);
     color: var(--color-text);
+  }
+  /* The page behind an open slide-out or dialog does not scroll (components.js adds the class and makes the rest inert). */
+  body.is-layer-open {
+    overflow: hidden;
   }
 
   /* 4. Inputs --------------------------------------------------------------------------------- */
@@ -2035,6 +2046,11 @@
     background: var(--color-surface);
     box-shadow: var(--shadow-card);
   }
+  /* A table that scrolls sideways can take focus (so a keyboard can scroll it): it shows the ring. */
+  .table-wrap:focus-visible {
+    outline: var(--focus-w) solid var(--color-focus);
+    outline-offset: 2px;
+  }
   .table {
     width: 100%;
     border-collapse: collapse;
@@ -2068,13 +2084,43 @@
   .table--middle tbody th {
     vertical-align: middle;
   }
+  /* Sort heading (owner, DASH-700, option 2): a real button with a 36px target that does not grow the heading row.
+     Its padding is cancelled by negative margins, so the words sit exactly on the cells' edge; a number column
+     (th.numeric) is reversed, so the words keep the right edge and the arrow sits on their left. The arrow slot is
+     always there (dim, full strength on the sorted column), so nothing moves when the sort changes. Markup: one
+     icon in the button, aria-sort="none" on a sortable heading that is not sorted, class "numeric" on a number column. */
   .table th[aria-sort] button {
     display: inline-flex;
-    gap: var(--space-1);
-    padding: 0;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 36px;
+    padding: var(--space-2) var(--space-3);
+    margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-3));
     border: 0;
+    border-radius: var(--radius-sm);
     background: none;
+    color: inherit;
+    font: inherit;
     font-weight: inherit;
+    cursor: pointer;
+    vertical-align: top;
+  }
+  .table th.numeric button {
+    flex-direction: row-reverse;
+  }
+  .table th[aria-sort] button svg {
+    flex: none;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+    color: var(--color-text-muted);
+  }
+  .table th[aria-sort="ascending"] button svg,
+  .table th[aria-sort="descending"] button svg {
+    color: var(--color-text);
+  }
+  .table th[aria-sort] button:hover {
+    background: var(--color-hover);
+    color: var(--color-text);
   }
   .table tbody tr:hover {
     background: var(--list-hover-bg);
@@ -3629,8 +3675,11 @@
   .copy-btn--label {
     flex: none;
     width: auto;
+    height: auto;
     gap: var(--space-2);
-    padding: 0 var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border-color: var(--color-border);
+    background: var(--color-surface-raised);
     color: var(--color-text);
     white-space: nowrap;
   }
@@ -6294,10 +6343,45 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   }
   /* A short code to enter on another device: large, spaced, read out a character at a time by its label. */
   .device-code {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2) var(--space-3);
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-sunken);
+  }
+  /* Older markup (.device-code__value) inside the panel: the panel carries the edge, so the value drops its own. */
+  .device-code > .device-code__value {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .device-code__chars {
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+  .device-code__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  /* The card round a sign-in code: roomy, so the code and Copy never collide. Also what a printed card uses. */
+  .device-code__card {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card);
   }
   .device-code__value {
     padding: var(--space-1) var(--space-3);
@@ -7331,8 +7415,22 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
 
   /* Plain list: a short list of plain lines inside a slide-out or a card (what moves, what cannot). */
   .plain-list {
+    list-style: none;
     margin: 0;
-    padding-inline-start: 1.2em;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .plain-list > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
   }
 
   /* Show once: a secret that is shown one time (a first sign-in, an API key, recovery codes, a backup key). The value
@@ -7693,17 +7791,32 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     gap: var(--space-3);
     min-width: 0;
   }
-  .list-name > :is(.app-icon, .app-icon--compact, input, svg) {
+  .list-name > :is(.app-icon, .app-icon--compact, input, label, svg) {
     flex: none;
   }
   /* The width of a tick, kept empty on a row that has none, so every row's picture lines up. */
   .list-name__tick {
     flex: none;
-    inline-size: 1.375rem;
+    inline-size: 1.5rem;
   }
   .list-name > input[type="checkbox"] {
-    inline-size: 1.375rem;
-    block-size: 1.375rem;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+  /* A tick keeps its 24px look but its target is 44px: a label round the tick (DASH-700). The negative margin
+     keeps the row's layout at 24px; the extra target reaches into the row's padding. Clicking anywhere in it ticks the box. */
+  .list-name__pick {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    margin: -10px;
+    cursor: pointer;
+  }
+  .list-name__pick > input[type="checkbox"] {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin: 0;
   }
   .list-name__text {
     display: grid;
@@ -9112,6 +9225,34 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     font-variant-numeric: tabular-nums;
   }
   /* /part */
+
+  /* Print: strips the chrome and prints cards (a sign-in card, tables) in black on white. Add .no-print to anything else. */
+  @media print {
+    .site-header,
+    .rail,
+    .toasts,
+    .save-bar,
+    .selection-bar,
+    .side-panel-layer,
+    .phone-menu,
+    .skip-link,
+    .no-print {
+      display: none !important;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .card,
+    .device-code__card,
+    .table-wrap {
+      box-shadow: none !important;
+      border-color: #000000 !important;
+      break-inside: avoid;
+    }
+  }
 
   /* part: settings-patterns */
   /* Settings patterns (DASH-701): the parts every settings page that has levels shares. An origin badge says where a
