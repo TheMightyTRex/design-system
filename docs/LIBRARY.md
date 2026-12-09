@@ -293,7 +293,8 @@ still hold every component: the gallery, the boards and the help centre load the
 | `schedule-grid` | 2.7 KB | |
 | `break-board` | 2.4 KB | |
 | `colour-picker` (styles only) | 0.5 KB | |
-| `broadcast-studio` (preview stage, inheritance reset, colour contrast, workspace side tree, media intake) | 5.3 KB | `colour-picker` for the colour field |
+| `broadcast-studio` (preview stage, colour contrast, workspace side tree, media intake) | 5.0 KB | `colour-picker` for the colour field, `settings-patterns` |
+| `settings-patterns` (origin badge, inheritance row with Reset and undo, level that hides, sticky preview, workspace) | 4.3 KB | |
 
 The core is everything else, 59 KB compressed where the whole is 77 KB. The page banner and the tooltip stay in
 the core, as any page can need them.
@@ -328,13 +329,28 @@ Eight parts for a desktop studio such as the TV channel plug-in, from the TV cha
 | Component | Classes | Rules |
 |---|---|---|
 | Preview stage | `.preview-stage`, `__frame`, `__corners`, `__corner`, `__moments` (`.filter-chip`), `__bar`, `__status` | A 16:9 frame with four 44px logo corner buttons (`aria-pressed`, named "Place logo top left"), a moment group, Pause motion and Replay preview, and a polite status line. The frame is dark in every theme and its focus ring is double. With less motion asked for, or paused, the caption rests; Replay preview runs one pass. |
-| Inheritance row | `.inherit-row`, `.inherit-controls`, with `.chip` and `.btn` | The state is words on a chip ("Pack default", "Network default", "Channel override"); the reset shows only on an override and names the field ("Reset programme title"). |
+| Inheritance row | Moved to the Settings patterns section (part `settings-patterns`) | One part for every page with levels, not only the TV studio. |
 | Colour field | `.colour-fields`, `.colour-field`, `__controls`, `__hex`, `__fix` | A native colour input, a hex box, the contrast in words on a status chip, and an adjust button that shows only when it fails. 4.5:1 for text, 3:1 for large text and icons. |
 | Schedule grid | `.schedule-grid-wrap`, `.schedule-grid`, `.schedule-cell`, `.schedule-slot`, `.schedule-tray` | Arrow keys move between cells; a programme is picked up (`aria-pressed`) from the tray or the grid; while one is held, each empty cell is named "Place X on Monday at 19:30"; Escape cancels and returns focus; every step is in a live status line. |
 | Break board | `[data-break-board]`, `.break-item`, `.break-timeline`, `.break-timeline__legend` | Move earlier, Move later and Remove, each named for its item; live status; focus to the next item after a removal; a picture-only proportional bar with a numbered legend in words. |
 | Workspace side tree | `.side-tree--workspace`, `__branch-btn`, `__children`, `__leaf` | Branch buttons with `aria-expanded` and `aria-controls`; the current leaf has `aria-current="page"`; never `role="menu"`. |
 | Media intake | `.media-intake`, `__scope`, `__dropzone`, `__mount`, `__status` | Dropping is never the only way: a 44px Choose files button, a folder mount form, labels on every field, and a live status line. |
 | Audio trimmer | `[data-audio-trimmer]`, `.waveform`, `.trim-times`, `.range-input` | The "Trim from" and "Trim to" text boxes work alone (enter 0:05); the sliders and the picture follow; a time outside the track is refused in words. |
+
+## Settings patterns (9 December 2026, DASH-701)
+
+One pattern, one part. A settings page with levels (a default, a group default, a per-item override) uses these, built on the existing parts and the toast; no page makes its own version. Part `settings-patterns` (4.3 KB compressed); the TV studio's inheritance row moved into it, so the TV page loads it too. Gallery: [Settings patterns](../components/settings-patterns.html).
+
+| Component | Classes | Rules |
+|---|---|---|
+| Origin badge | `.chip[data-origin="default\|group\|override"]` | Says where a value comes from, in words. The page names the levels ("Pack default", "Network default", "Channel override"; or "Default", "Group default", "Override"; or "Server default", "App default", "Set for this person"). Shape repeats the level: dot, ring, square. Never colour alone. |
+| Inheritance row, Reset and undo | `.inherit-row`, `.inherit-controls`, `.inherit-reset`, `.inherit-undo`, `.inherit-status` | One Reset for every field that inherits. It shows only on an override, its accessible name holds the field name ("Reset programme title"; the script adds the name if the markup leaves it out), and after it focus returns to the field and a status line says what happened. Works for text boxes, selects and checkboxes. Editing a field turns it into an override when the row has `data-override-label`. |
+| Undo notice | The existing `toast` with an Undo action; or `data-undo="status"` for a status line with an Undo button | Offered after every Reset. Toasts are not changed. Undo restores the value and the badge and returns focus to the field. `data-undo="off"` turns it off. |
+| Level that hides until needed | `[data-level-count]`, `.settings-level` with `data-level-min`, `data-label-one` and `data-label-many`, `data-level-source` | Show a level only when more than one member exists. With one, hide its heading and let the badge say "Default"; with two, show it and the badge says "Network default". The server renders the right state; the script follows a person's change and a status line says what appeared or went. |
+| Settings with a live preview | `.settings-layout`, `__form`, `__aside`, `.settings-preview`, `__title`, `__body`, `__status`, `.settings-scroll` | The form first, the preview after it in the page (reading order). Two columns and sticky from 52rem stacked and not sticky under 52rem. `data-preview-text` and `data-preview-set` bind controls; a polite status line says "Preview updated: Message title is now ...". The preview shows sample content only. |
+| Settings workspace | `.settings-workspace`, `__menu`, `__main`, `__panel`, with `.side-tree--workspace` | Task-named sections ("Where alerts go") in the workspace side tree; use it from more than five sections or two levels, otherwise page topics. Leaves are links (real pages) or, with `data-section`, switch a section on the page and move focus to it. A narrow page folds the tree into a Sections button. |
+
+Where it applies: Alerts, Downloads, Apps and the Settings home in Starboard (the Settings pattern ideas note of 9 December 2026). It does not apply to a single value, one connection, one-off switches or danger actions.
 
 ## Page topics: tabs, not a jump list (owner decision, 28 November 2026)
 

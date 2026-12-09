@@ -397,6 +397,15 @@ WCAG 1.3.1, 4.1.3, 2.2.1.
 
 **Shows it:** [Content](../components/content.html) (toast, notice). **Proved by:** the keyboard walk (what is said). A real screen reader is **Expected** until a person confirms it.
 
+### 16.1 Settings with levels (9 December 2026)
+
+- **Reset is named for its field.** "Reset programme title", never a bare "Reset", so voice control and a screen reader's button list never meet two the same. It shows only on an override. After it, focus goes to the field and a polite status line says "Reset programme title to pack default." The inheritance row sets this up and adds the field name when the markup leaves it out.
+- **Undo is a notice, not a trap.** After a Reset the existing toast (or, with `data-undo="status"`, a status line with an "Undo reset of programme title" button) offers Undo for at least 10 seconds, and it waits while it has focus or the pointer. Undo returns focus to the field.
+- **The origin is words.** "Pack default", "Group default" and "Override" are text on the badge; the dot, ring and square only repeat them.
+- **A level that appears or goes is announced.** A status line says "2 in use. The extra level is shown."
+- **A live preview is a result, not a live region.** The preview is after the form in the reading order and is not itself announced; a separate polite status line, after a short pause, says what changed ("Preview updated: Text size is now Large"). It sticks only in two columns and never covers the form at 175% text or on a narrow page.
+- **A workspace tree has no menu roles.** Leaves are links or buttons with `aria-current="page"`; choosing one moves focus to the section; on a narrow page the tree sits behind a Sections button.
+
 ## 17. Images, icons and alt text
 
 WCAG 1.1.1, 1.4.5, 1.2. The full guide is [ALT-TEXT.md](ALT-TEXT.md).
