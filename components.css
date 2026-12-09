@@ -7598,6 +7598,96 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   }
   /* /part */
 
+  /* part: status-page; css-only: yes */
+  /* Read-only LAN uptime and status page layout with grouped service cards (outside-services). */
+  .status-page {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+    display: grid;
+    gap: var(--space-4);
+  }
+  .status-head {
+    padding-block: var(--space-6) var(--space-2);
+  }
+  .status-head h1 {
+    margin: 0 0 var(--space-1);
+  }
+  .status-summary {
+    font-size: var(--text-lg);
+    margin: 0;
+  }
+  .status-when {
+    color: var(--color-text-muted);
+    margin: var(--space-1) 0 0;
+  }
+  .status-group {
+    padding: var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .status-group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+  .status-group__head h2 {
+    margin: 0;
+  }
+  .status-count {
+    margin: 0;
+    margin-inline-start: auto;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .status-note {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .status-kind {
+    display: block;
+    font-weight: var(--weight-regular);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  /* A service in a group: its name and kind, a status chip and its 24-hour uptime strip with the figures in words.
+     The strip always has its 24 cells in one row and the strip never shrinks below 12rem, so large text and a phone
+     stack it under the name instead of squeezing or wrapping it. Read only: nothing here takes focus. */
+  .status-group { container-type: inline-size; }
+  .status-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .status-row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 14rem) auto minmax(12rem, 1fr);
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--color-divider);
+  }
+  .status-row:first-child { border-top: 0; padding-top: 0; }
+  .status-row__title { display: block; font-weight: var(--weight-strong); color: var(--color-text); }
+  .status-row__strip { display: grid; gap: var(--space-1); min-width: 0; }
+  .status-row__strip p { margin: 0; }
+  .status-row .uptime-strip { grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; }
+  @container (max-width: 46rem) {
+    .status-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .status-row__strip { grid-column: 1 / -1; }
+  }
+  @media print {
+    .status-group { box-shadow: none !important; border-color: #000000 !important; break-inside: avoid; }
+  }
+  /* /part */
+
   /* part: printable-card; css-only: yes */
   /* A card to print: the credit box, the answer list (a term and its value, with Copy beside it) and the print rules. */
   .credit-box {
@@ -7647,7 +7737,6 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     .credit-box { border-color: CanvasText; }
   }
   @media print {
-    .no-print { display: none !important; }
     .credit-box, .answer-list {
       box-shadow: none !important;
       border-color: #000000 !important;

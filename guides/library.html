@@ -925,6 +925,11 @@ and wider spacing.</p>
 <td>The pieces around a table people filter, tick and act on (9 December 2026, decision 8). The list is the standard data list (the kit's <code>.table--even</code> was not taken: the list check rejects it); the calm static table stays a plain <code>.table</code> with the normal row hover (<code>.table--no-hover</code> was not taken). Styles only, part <code>file-browser</code>. Template: <code>templates/data-table-page.html</code></td>
 </tr>
 <tr>
+<td>Status page</td>
+<td><code>.status-page</code>, <code>.status-head</code>, <code>.status-summary</code>, <code>.status-when</code>, <code>.status-group</code> (<code>__head</code>), <code>.status-count</code>, <code>.status-note</code>, <code>.status-kind</code>, <code>.status-rows</code>, <code>.status-row</code> (<code>__title</code>, <code>__strip</code>), with <code>.uptime-strip</code></td>
+<td>A read-only page of checks grouped by area, each service with a word chip and a 24-hour uptime strip (the owner's choice of five options, 9 December 2026). The group chip shows its worst state. The strip is <code>role="img"</code> with the hours in its label and keeps 24 cells in one row; at large text or on a phone it goes under the name at full width. No focus stops but the skip link, no motion. <code>tools/check_status_page.py</code> checks the strips. Styles only, part <code>status-page</code>. Template: <code>templates/status-page.html</code></td>
+</tr>
+<tr>
 <td>Printable card</td>
 <td><code>.answer-list</code> (<code>__row</code>, <code>dt</code>, <code>dd</code>), <code>.credit-box</code> (<code>__lines</code>), <code>.no-print</code>, with the sign-in code card (<code>.device-code__card</code>)</td>
 <td>A card that reads well on paper (9 December 2026, decision 10): black on white, no shadows, never split over two pages; controls that mean nothing on paper carry <code>.no-print</code>. Needs the sign-in code card and the 44px copy button from adoption part 1 (#67). Styles only, part <code>printable-card</code>. Template: <code>templates/printable-card.html</code></td>
