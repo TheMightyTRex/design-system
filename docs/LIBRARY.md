@@ -286,6 +286,7 @@ still hold every component: the gallery, the boards and the help centre load the
 | `more-rows` | 1.4 KB | |
 | `data-list` (styles and the expand button) | 2.3 KB | |
 | `desktop-notice` (styles only) | 0.4 KB | |
+| `picture-viewer` (a set of pictures that open larger in one dialog) | 1.6 KB | |
 
 The core is everything else, 59 KB compressed where the whole is 77 KB. The page banner and the tooltip stay in
 the core, as any page can need them.
