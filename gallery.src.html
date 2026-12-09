@@ -486,7 +486,20 @@
     <span class="address" style="display:inline-flex;gap:8px;align-items:center"><code>http://example.test:8080</code><button class="copy-btn" type="button" data-copy="http://example.test:8080" data-copied="Address copied" aria-label="Copy address">{{i:copy}}</button></span>
     <div class="split-btn"><button type="button">{{i:refresh-cw}}Refresh all</button><button type="button" aria-label="Choose what to refresh">{{i:chevron-down}}</button></div>
   </div>
+  <div class="g-demo g-demo--row">
+    <button class="btn copy-btn--label" type="button" data-copy="docker compose up -d" data-copied="Command copied">{{i:copy}}Copy<span class="visually-hidden"> the command</span></button>
+  </div>
+  <div class="g-demo">
+    <div class="device-code__card">
+      <p class="small muted" id="g-code-label">Enter this code on your phone</p>
+      <div class="device-code">
+        <span class="device-code__chars" aria-label="Code: W, D, J, B, M, J, H, T">WDJB-MJHT</span>
+        <span class="device-code__actions"><button class="btn copy-btn--label" type="button" data-copy="WDJB-MJHT" data-copied="Code copied">{{i:copy}}Copy<span class="visually-hidden"> the code</span></button><button class="btn no-print" type="button" onclick="window.print()">{{i:printer}}Print</button></span>
+      </div>
+    </div>
+  </div>
   <div class="g-notes">
+    <div><h4>Sign-in code and print (DASH-700)</h4><ul><li><code>.device-code__card</code> holds a sign-in code and Copy; <code>.no-print</code> hides a control from the printed page.</li></ul></div>
     <div><h4>Variants</h4><ul><li><code>.btn--primary</code>: the one main action.</li><li><code>.btn--quiet</code>: Cancel and secondary links.</li><li><code>.btn--danger</code>: removing; asks first in a dialog.</li><li><code>.btn--compact</code>: 32px, inside dense tables only.</li></ul></div>
     <div><h3>Accessibility</h3><ul><li>Icon-only buttons have a name that includes the thing: "More actions for The Salt Road".</li><li>A button that cannot act yet says why beside it, or stays available and explains when pressed.</li></ul></div>
   </div>

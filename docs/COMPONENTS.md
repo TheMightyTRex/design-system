@@ -62,3 +62,4 @@ Starboard as it is on 26 November 2026, by main menu item and screen. "Library c
 - The tokens: `foundations/tokens.html` on the site, made from `tokens.css`.
 - The classes of each component, and its rules: `LIBRARY.md`.
 - The `SharedComponents` functions an app can call: `LIBRARY.md`, JavaScript.
+- Print and reduced transparency (DASH-700): `LIBRARY.md`, Print and Reduced transparency.

@@ -947,15 +947,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: var(--control-h);
+    min-height: var(--control-h);
     width: var(--control-h);
     height: var(--control-h);
     border: 1px solid transparent;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--color-text-muted);
+    font: inherit;
+    font-weight: var(--weight-strong);
+    cursor: pointer;
   }
   .copy-btn:hover {
     border-color: var(--color-border);
+    background: var(--color-hover);
     color: var(--color-text);
+  }
+  /* The page behind an open slide-out or dialog does not scroll (components.js adds the class and makes the rest inert). */
+  body.is-layer-open {
+    overflow: hidden;
   }
 
   /* 4. Inputs --------------------------------------------------------------------------------- */
@@ -2017,6 +2028,11 @@
     border: 1px solid var(--color-divider);
     background: var(--color-surface);
     box-shadow: var(--shadow-card);
+  }
+  /* A table that scrolls sideways can take focus (so a keyboard can scroll it): it shows the ring. */
+  .table-wrap:focus-visible {
+    outline: var(--focus-w) solid var(--color-focus);
+    outline-offset: 2px;
   }
   .table {
     width: 100%;
@@ -3612,8 +3628,11 @@
   .copy-btn--label {
     flex: none;
     width: auto;
+    height: auto;
     gap: var(--space-2);
-    padding: 0 var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border-color: var(--color-border);
+    background: var(--color-surface-raised);
     color: var(--color-text);
     white-space: nowrap;
   }
@@ -6277,10 +6296,45 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   }
   /* A short code to enter on another device: large, spaced, read out a character at a time by its label. */
   .device-code {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2) var(--space-3);
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-sunken);
+  }
+  /* Older markup (.device-code__value) inside the panel: the panel carries the edge, so the value drops its own. */
+  .device-code > .device-code__value {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .device-code__chars {
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+  .device-code__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  /* The card round a sign-in code: roomy, so the code and Copy never collide. Also what a printed card uses. */
+  .device-code__card {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card);
   }
   .device-code__value {
     padding: var(--space-1) var(--space-3);
@@ -7314,8 +7368,22 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
 
   /* Plain list: a short list of plain lines inside a slide-out or a card (what moves, what cannot). */
   .plain-list {
+    list-style: none;
     margin: 0;
-    padding-inline-start: 1.2em;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .plain-list > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
   }
 
   /* Show once: a secret that is shown one time (a first sign-in, an API key, recovery codes, a backup key). The value
@@ -9110,4 +9178,32 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     font-variant-numeric: tabular-nums;
   }
   /* /part */
+
+  /* Print: strips the chrome and prints cards (a sign-in card, tables) in black on white. Add .no-print to anything else. */
+  @media print {
+    .site-header,
+    .rail,
+    .toasts,
+    .save-bar,
+    .selection-bar,
+    .side-panel-layer,
+    .phone-menu,
+    .skip-link,
+    .no-print {
+      display: none !important;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .card,
+    .device-code__card,
+    .table-wrap {
+      box-shadow: none !important;
+      border-color: #000000 !important;
+      break-inside: avoid;
+    }
+  }
 }
