@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App shell template · TRex Design System</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+</head>
+<body class="with-rail">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<nav class="rail" aria-label="Side menu">
+  <a class="rail__brand" href="#main">
+    <svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-sparkles"/></svg>
+    <span class="rail__name">App name</span>
+  </a>
+  <a href="#main" aria-current="page">
+    <svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-house"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="data-table-page.html">
+    <svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-list"/></svg>
+    <span>Items</span>
+  </a>
+</nav>
+
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="site-header__brand" href="#main"><span>App name</span></a>
+    <nav class="menu-tabs" aria-label="Section">
+      <a href="#main" aria-current="page">
+        <svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-gauge"/></svg>
+        <span class="menu-tabs__label">Overview</span>
+      </a>
+      <a href="data-table-page.html">
+        <svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-list"/></svg>
+        <span class="menu-tabs__label">Records</span>
+      </a>
+    </nav>
+    <form class="site-header__search search-field" role="search" aria-label="Search this app">
+      <label class="visually-hidden" for="app-q">Search</label>
+      <input class="input" id="app-q" type="search" placeholder="Search">
+    </form>
+    <div class="site-header__actions">
+      <button type="button" class="icon-btn" id="theme-btn">
+        <svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-palette"/></svg>
+        <span class="label">Theme</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+<main id="main" tabindex="-1">
+  <div class="page">
+    <div class="page-head">
+      <div class="page-head__text">
+        <h1>Overview</h1>
+        <p class="page-head__summary">A calm starting layout with the side menu, top bar, page topics and cards for health, uptime, storage and tasks.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn--primary" id="save-toast">Show a saved message</button>
+      </div>
+    </div>
+
+    <nav class="topic-tabs" aria-label="Overview topics">
+      <div role="tablist">
+        <button type="button" class="topic-tabs__tab" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">Summary</button>
+        <button type="button" class="topic-tabs__tab" role="tab" aria-selected="false" aria-controls="panel-storage" id="tab-storage">Storage</button>
+        <button type="button" class="topic-tabs__tab" role="tab" aria-selected="false" aria-controls="panel-tasks" id="tab-tasks">Recent tasks</button>
+      </div>
+    </nav>
+
+    <section class="settings-section" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
+      <div class="cards">
+        <article class="card stack-3">
+          <h2>System health</h2>
+          <p class="muted">All background services are responding normally.</p>
+          <div><span class="chip" data-tone="success"><svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-circle-check"/></svg><span>Healthy</span></span></div>
+        </article>
+        <article class="card stack-3">
+          <h2>24-hour uptime</h2>
+          <div class="uptime-strip" role="img" aria-label="23 hours up, 1 hour slow response">
+            <span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span>
+            <span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell" data-state="warn"></span><span class="uptime-strip__cell"></span>
+            <span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span>
+          </div>
+          <p class="small muted">99.94% reachable across the last 24 hours.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="settings-section topic-off" id="panel-storage" role="tabpanel" aria-labelledby="tab-storage">
+      <article class="card stack-3">
+        <h2>Storage share</h2>
+        <div class="stacked-bar" role="img" aria-label="Media 52%, Backups 20%, System 8%, Free 20%">
+          <span class="stacked-bar__seg" style="width:52%;background:var(--series-1)"></span>
+          <span class="stacked-bar__seg" style="width:20%;background:var(--series-3)"></span>
+          <span class="stacked-bar__seg" style="width:8%;background:var(--series-4)"></span>
+        </div>
+        <ul class="stacked-bar__legend">
+          <li><span class="stacked-bar__swatch" style="background:var(--series-1)"></span>Media (52%)</li>
+          <li><span class="stacked-bar__swatch" style="background:var(--series-3)"></span>Backups (20%)</li>
+          <li><span class="stacked-bar__swatch" style="background:var(--series-4)"></span>System (8%)</li>
+          <li><span class="stacked-bar__swatch" style="background:var(--series-empty)"></span>Free (20%)</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="settings-section topic-off" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks">
+      <ol class="task-list">
+        <li class="task-list__item" data-state="done">
+          <svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-circle-check"/></svg>
+          <div><div class="task-list__title">Verify nightly archive</div><div class="task-list__detail">Completed in 18 seconds</div></div>
+          <span class="chip" data-tone="success">Done</span>
+        </li>
+        <li class="task-list__item" data-state="running">
+          <svg class="i" aria-hidden="true" focusable="false"><use href="../icons.svg#i-refresh-cw"/></svg>
+          <div><div class="task-list__title">Refresh catalogue index</div><div class="task-list__detail">420 of 600 items checked</div></div>
+          <span class="chip" data-tone="info">Running</span>
+        </li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<script src="../components.js" data-sprite="../icons.svg"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const html = document.documentElement;
+  document.getElementById("theme-btn").addEventListener("click", () => {
+    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    SharedComponents.say("Theme changed to " + next);
+  });
+  document.getElementById("save-toast").addEventListener("click", () => {
+    SharedComponents.toast("Changes saved to your configuration.", { tone: "success" });
+  });
+  // Page topics: choose a tab and only its section shows. Left, Right, Home and End move between tabs.
+  const list = document.querySelector(".topic-tabs [role=tablist]");
+  const tabs = [...list.querySelectorAll("[role=tab]")];
+  const show = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).classList.toggle("topic-off", !on);
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t) => t.addEventListener("click", () => show(t)));
+  list.addEventListener("keydown", (e) => {
+    const at = tabs.indexOf(document.activeElement);
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (at < 0 || to === undefined) return;
+    e.preventDefault();
+    show(tabs[(to + tabs.length) % tabs.length], true);
+  });
+  tabs.forEach((t, i) => { t.tabIndex = i ? -1 : 0; });
+});
+</script>
+</body>
+</html>
