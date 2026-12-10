@@ -31,7 +31,8 @@ need is missing, add it here first (and say so to TheMightyTRexUK) instead of in
 ## 2. Tokens
 
 One token file (`apps/web/src/tokens.css`, task UX-02) with **role names**, defined once per theme
-(Light, Dark, High contrast). Components use only these.
+(Light, Dark, Soft dark, High contrast and High contrast dark). Components use only these.
+Soft dark is Dark with `data-dark="soft"` on `<html>`. `--size-scale` (1, 1.15, 1.30 and 1.45 at 100%, 125%, 150% and 175% text) grows `--space-*` and the control heights with the text, so controls stay in proportion at large text (`LIBRARY.md`, Foundations).
 
 ### Colour roles
 

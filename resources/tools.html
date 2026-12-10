@@ -281,11 +281,11 @@
 <div class="command"><code class="code-block">python3 resources/make.py</code><button class="copy-btn" type="button" data-copy="python3 resources/make.py" aria-label="Copy command"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg></button></div>
 
 <h2 id="contrast">Check contrast: contrast.py</h2>
-<p>Measures every text and control colour pair against WCAG 2.2 AA (Web Content Accessibility Guidelines). It does this in all four themes, and in Light and Dark for every palette. Text needs 4.5:1, and control borders and the focus ring need 3:1. The report must end with "0 failures".</p>
+<p>Measures every text and control colour pair against WCAG 2.2 AA (Web Content Accessibility Guidelines). It does this in all five themes, and in Light and Dark for every palette. Text needs 4.5:1, and control borders and the focus ring need 3:1. The report must end with "0 failures".</p>
 <div class="command"><code class="code-block">python3 tools/contrast.py &gt; contrast-report.txt</code><button class="copy-btn" type="button" data-copy="python3 tools/contrast.py &gt; contrast-report.txt" aria-label="Copy command"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg></button></div>
 
 <h2 id="accents">Check every accent: check_accents.py</h2>
-<p>Measures every token pair the components draw, for every accent colour, in Light, Dark, High contrast and High contrast dark. That includes the menu hover fill and its edge, worked out over each surface. Text needs 4.5:1; control edges, card edges and rules, the hover edge, the current-item bar and the focus ring need 3:1. It fails on any pair that falls short of the rule.</p>
+<p>Measures every token pair the components draw, for every accent colour, in Light, Dark, Soft dark, High contrast and High contrast dark. That includes the menu hover fill and its edge, worked out over each surface. Text needs 4.5:1; control edges, card edges and rules, the hover edge, the current-item bar and the focus ring need 3:1. It fails on any pair that falls short of the rule.</p>
 <div class="command"><code class="code-block">python3 tools/check_accents.py --report accent-report.txt</code><button class="copy-btn" type="button" data-copy="python3 tools/check_accents.py --report accent-report.txt" aria-label="Copy command"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg></button></div>
 
 <h2 id="annotate">Mark up a help screenshot: annotate.js</h2>
@@ -332,7 +332,7 @@
 <div class="command"><code class="code-block">python3 tools/check_tokens.py ../starboard/web/css/*.css</code><button class="copy-btn" type="button" data-copy="python3 tools/check_tokens.py ../starboard/web/css/*.css" aria-label="Copy command"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg></button></div>
 
 <h2 id="demos">Check the demos do not overlap: check_demos.mjs</h2>
-<p>Opens every foundations, components and patterns page at 375, 800 and 1280 px wide in the four themes. It fails when anything in a demo is fixed or sticks to the window, reaches up into the site's header, or overlaps another part of its demo. It needs Playwright. In the apps the topic tabs and the A to Z list stick under the header, so the site's styles keep them still inside a demo.</p>
+<p>Opens every foundations, components and patterns page at 375, 800 and 1280 px wide in the five themes. It fails when anything in a demo is fixed or sticks to the window, reaches up into the site's header, or overlaps another part of its demo. It needs Playwright. In the apps the topic tabs and the A to Z list stick under the header, so the site's styles keep them still inside a demo.</p>
 <div class="command"><code class="code-block">node tools/check_demos.mjs</code><button class="copy-btn" type="button" data-copy="node tools/check_demos.mjs" aria-label="Copy command"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg></button></div>
 
 <h2 id="private">Keep private details out: check-private.sh and install-hooks.sh</h2>

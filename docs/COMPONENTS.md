@@ -1,6 +1,6 @@
 # Components by area
 
-Updated 26 November 2026 (rewritten for Starboard as it is; the Storyarr inventory this file once held is in git history). Every component in the shared library, by the area it belongs to, as the component pages
+Updated 10 December 2026 (rewritten for Starboard as it is; the Storyarr inventory this file once held is in git history). Every component in the shared library, by the area it belongs to, as the component pages
 (`components/index.html`) group them. `LIBRARY.md` is the reference, with each component's classes, behaviour and rules. When
 you add a component, add it here and in `LIBRARY.md`.
 
@@ -13,9 +13,9 @@ you add a component, add it here and in `LIBRARY.md`.
 | Content | Status chip, title with status, status icon, tooltip, count and update dot, tag, avatar and app icon, cover, facts, stat, sparkline and gauge, progress and meter, waiting mark and busy button, rows, table, tables that line up, pagination, uptime strip and storage bar, bar list and task list, data page extras, printable card, status page, notice and callout, empty state, skeleton and loading line, toast, saved note, help, disclosure, releases, steps, command, line chart, log viewer, load more as you scroll, prose, time ago |
 | Settings patterns | Origin badge, inheritance row with Reset and undo, level that hides until needed, settings with a live preview, settings workspace (DASH-701) |
 | Broadcast and studio | Preview stage, colour field, schedule grid, break board, workspace side tree, media intake, audio trimmer (for a desktop studio; DASH-699) |
-| Containers | Panel, card and card band, media card and grid, A to Z jump list, section toolbar, save bar, settings rows and section group, timeline, list and detail, item header, series header, shelf, calendar month, selection bar, tabs, slide-out, dialog, panel header, back link and breadcrumbs |
+| Containers | Panel, card and card band, media card and grid, A to Z jump list, section toolbar, save bar, settings rows and section group, timeline, list and detail, item header, series header, shelf, calendar month, selection bar, tabs, slide-out, dialog, picture viewer, panel header, back link and breadcrumbs; rows of cards line up (`.cards`, subgrid) |
 | Patterns | Slide-out, dialog or page; which item to use (`DESIGN-SYSTEM.md` section 10); wizard and its pieces (`WIZARD.md`); signing in to a service; restart where it is needed; terminal (`TERMINAL.md`) |
-| App patterns | Page topics, the update list, places and service logos, the dashboard grid and cards, show once, a wizard in a slide-out, folding sections (`LIBRARY.md`, App patterns) |
+| App patterns | Page topics, the update list, places and service logos, the dashboard grid and cards, show once, a wizard in a slide-out, folding sections, error page and Go back, status page (`LIBRARY.md`, App patterns) |
 | Help centre | Top links, side tree, journey, flow chart, answer card, feature card, solver card and solver, version badge, plug-in card and band (`HELP-WRITING.md` section 11) |
 
 Some class names differ from the component's name: - `.disclosure` is the accordion, `.side-panel` the slide-out and

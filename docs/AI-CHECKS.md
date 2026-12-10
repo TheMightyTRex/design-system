@@ -128,8 +128,8 @@ An accessibility check is never only a scan. The assistant does every step in th
 | Focus after actions | The walk | Focus stays where the person was after a save, delete or redraw |
 | What is said | The walk | Short spoken summaries only; a whole list is never a live region |
 
-For the design system itself, which has no `a11y.sh`, run axe-core on each changed page in the four themes (Light,
-Dark, High contrast, High contrast dark) and run `node tools/check_demos.mjs`. Also try large text (175%), wider
+For the design system itself, which has no `a11y.sh`, run axe-core on each changed page in the five themes (Light,
+Dark, Soft dark, High contrast, High contrast dark) and run `node tools/check_demos.mjs`. Also try large text (175%), wider
 text spacing, a short window, 320 px wide and zoom to 400%. Record the numbers.
 
 **Step 2: every type of assistive technology.** Section 5.4 lists the exact steps for each. Run each one you can.

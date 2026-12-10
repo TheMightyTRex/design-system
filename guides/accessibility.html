@@ -415,7 +415,7 @@ It is named here so that nobody claims it exists.</p>
 <td>The same</td>
 </tr>
 <tr>
-<td>Colour contrast in four themes and every accent</td>
+<td>Colour contrast in five themes and every accent</td>
 <td><code>tools/contrast.py</code>, <code>tools/check_accents.py</code></td>
 <td>The agent</td>
 <td>Every design system change</td>
@@ -747,7 +747,7 @@ rule today; a per-control target size confirmation is <strong>in progress</stron
 <h2 id="9-colour-and-contrast">9. Colour and contrast</h2>
 <p>WCAG 1.4.1, 1.4.3, 1.4.11.</p>
 <ul>
-<li><strong>Check:</strong> body text 4.5:1, large text and parts of controls 3:1, in Light, Dark, High contrast and High contrast dark. <code>tools/contrast.py</code> and
+<li><strong>Check:</strong> body text 4.5:1, large text and parts of controls 3:1, in Light, Dark, Soft dark, High contrast and High contrast dark. <code>tools/contrast.py</code> and
   <code>tools/check_accents.py</code> measure every pair, for every accent, and fail any pair under its ratio.</li>
 <li><strong>Check:</strong> status is never shown by colour alone: every chip has text and its icon or shape.</li>
 <li><strong>Check:</strong> links in body text are distinguishable without colour (underline, or Underline links on).</li>
@@ -869,7 +869,7 @@ rule today; a per-control target size confirmation is <strong>in progress</stron
 </tbody>
 </table></div>
 <p><strong>Shows it:</strong> <a href="../components/menus-and-tabs.html">Menus and tabs</a>, <a href="../components/containers.html">Panels, cards and tabs</a>.
-<strong>Proved by:</strong> axe in four themes at 100% and 175% text (clean on the gallery page, 26 November 2026), the Tab and arrow walk, and the menu minimum size at 320, 375, 430 and 768px.
+<strong>Proved by:</strong> axe in five themes at 100% and 175% text (clean on the gallery page, 26 November 2026), the Tab and arrow walk, and the menu minimum size at 320, 375, 430 and 768px.
 Not covered: a full pass with each screen reader.</p>
 <h2 id="13-wizards-and-long-jobs">13. Wizards and long jobs</h2>
 <p>WCAG 2.4.3, 3.3.7, 4.1.3. The wizard rules are in <a href="wizard.html">WIZARD.md</a>; the terminal rules are in <a href="terminal.html">TERMINAL.md</a>.</p>
@@ -941,7 +941,7 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 <ul>
 <li>A chart always has a table view in a disclosure, so the description can be short. The main point is in the text description, and the full data is on the page.</li>
 <li>A meter or progress bar carries its value in words ("76% used"). A sparkline is hidden from screen readers; <code>.stat__trend</code> says the same in words.</li>
-<li>A second series is dashed or shaped, never colour alone. Series colours are <code>--series-1</code> to <code>--series-7</code>, measured in all four themes. High contrast has its own chart colours.</li>
+<li>A second series is dashed or shaped, never colour alone. Series colours are <code>--series-1</code> to <code>--series-7</code>, measured in all five themes. High contrast has its own chart colours.</li>
 <li>A gauge's drawing is <code>aria-hidden</code>; its value and label are text.</li>
 </ul>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 14"><table>
@@ -1107,7 +1107,7 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 </thead>
 <tbody>
 <tr>
-<td>Test the four themes and forced colours</td>
+<td>Test the five themes and forced colours</td>
 <td>Test only Light</td>
 </tr>
 <tr>
@@ -1365,7 +1365,7 @@ The vendors' guides (Microsoft's voice access, Apple's Voice Control and Nuance'
 </tr>
 </tbody>
 </table></div>
-<p>The four themes: <code>tools/a11y.sh</code> scans Light, Dark and High contrast. High contrast dark is checked on the design system's gallery pages and by <code>tools/contrast.py</code>, and a
+<p>The five themes: <code>tools/a11y.sh</code> scans Light, Dark and High contrast. Soft dark and High contrast dark are checked on the design system's gallery pages and by <code>tools/contrast.py</code>, and a
 full scan of Starboard's pages in High contrast dark is <strong>Not tested</strong> until the scan does it.</p>
 <h3 id="262-the-design-systems-own-checks">26.2 The design system's own checks</h3>
 <p>The design system has no <code>a11y.sh</code>. For a change to it, run these on the final tip, through the heavy-run script:</p>
@@ -1391,12 +1391,12 @@ full scan of Starboard's pages in High contrast dark is <strong>Not tested</stro
 <tr>
 <td>Contrast</td>
 <td><code>python3 tools/contrast.py &gt; contrast-report.txt</code></td>
-<td>Every text and control pair passes in four themes</td>
+<td>Every text and control pair passes in five themes</td>
 </tr>
 <tr>
 <td>Accents</td>
 <td><code>python3 tools/check_accents.py</code></td>
-<td>Every accent passes in four themes</td>
+<td>Every accent passes in five themes</td>
 </tr>
 <tr>
 <td>Parts</td>
@@ -1411,11 +1411,11 @@ full scan of Starboard's pages in High contrast dark is <strong>Not tested</stro
 <tr>
 <td>Demos</td>
 <td><code>node tools/check_demos.mjs</code></td>
-<td>Nothing in a demo covers the header, in four themes at 375, 800 and 1280px</td>
+<td>Nothing in a demo covers the header, in five themes at 375, 800 and 1280px</td>
 </tr>
 <tr>
 <td>axe</td>
-<td>axe-core 4.14 on each changed page, in four themes, at 100% and 175% text</td>
+<td>axe-core 4.14 on each changed page, in five themes, at 100% and 175% text</td>
 <td>WCAG 2.2 AA machine rules</td>
 </tr>
 <tr>
@@ -1480,7 +1480,7 @@ person needs the plan's accessibility category; nothing in this guide replaces i
 <ol>
 <li>Keyboard: put the mouse away; Tab through the page; open and close every slide-out and dialog.</li>
 <li>Zoom: browser at 400%, and the Text size setting at 175%.</li>
-<li>Themes: Light, Dark, High contrast and High contrast dark; check chips, focus rings and controls that are not available.</li>
+<li>Themes: Light, Dark, Soft dark, High contrast and High contrast dark; check chips, focus rings and controls that are not available.</li>
 <li>Screen reader: Orca on this computer, or NVDA on Windows; read the headings list and one task.</li>
 <li>Voice control: the steps of section 22.</li>
 <li>Automatic: the scans of section 26.1 before each release, and the gate before each pull request is marked ready.</li>
