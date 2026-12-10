@@ -76,6 +76,8 @@ Base 16px (1rem), scaled by the Text size setting. Six steps only:
 | `--text-xl` | 1.5rem | Page heading (h1) |
 | `--text-2xl` | 2rem | Home and hero headings only |
 
+Two h2 sizes are intended (owner, 10 December 2026). A page section heading is `--text-lg` (browse, wizard and list pages). A heading inside a settings section, a dashboard card or an install page is `--text-md` (the settings section head part). Do not set an h2 size in an app; pick the part.
+
 Line height 1.5 for body, 1.25 for headings. Weights 400 and 600 only. Low-vision font swaps the family.
 
 ### Space, size, motion

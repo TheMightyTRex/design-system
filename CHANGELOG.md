@@ -7,6 +7,12 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 10 December 2026
+
+### Changed
+
+- Docs: the two h2 sizes (page section against settings section, card and install page) are stated as intended.
+
 ## 9 December 2026
 
 - **Rows of cards line up (owner, standing rule 9 December 2026).** `.cards > .card` and `.stats > .stat` take their rows from the grid (subgrid, `--card-rows`), so bands, pictures, titles, descriptions and meta start at the same height across a row and the action (`.card__actions`, a closing `.card__meta`, `.card-foot`) sits on the same line at the foot of every card; without subgrid the action is pushed to the foot. Stat tiles keep their value, label, status, chart and trend in fixed rows. The gallery's landing cards use it. New `tools/check_card_align.mjs` measures every card row at 100% and 150% text and at 375, 800 and 1280 px; new gallery example Cards in a row line up (uneven content on purpose). Left alone: `.dash-grid` (dashboard cards of different sizes have different heights by design).
