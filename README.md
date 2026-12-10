@@ -70,7 +70,7 @@ The help centre standard (owner, 14 November 2026) added these components to `co
 
 Open `index.html` in a browser; it needs no server and no build. Each part of the design system has its own page:
 Foundations, Components, Patterns, Guides, Boards and Resources, with Previous and Next, a search and a skip link.
-Display, in the header, changes the theme (Light, Dark, High contrast and High contrast dark), the text size, wider
+Display, in the header, changes the theme (Light, Dark, Soft dark, High contrast and High contrast dark), the text size, wider
 spacing and reduced motion. Menus, slide-outs, the phone menu and the dialog all work. The site is also published at
 <https://themightytrex.github.io/design-system/>. The old address `gallery.html` still works: it sends each old link,
 such as `gallery.html#buttons`, to the page that now has that section.
@@ -100,7 +100,7 @@ its header also has search: change both when the main menu changes.
 
 ## Change a component and sync it
 
-In short: pull first. Change the library here, never the copies in the apps. Build the gallery and check four themes
+In short: pull first. Change the library here, never the copies in the apps. Build the gallery and check five themes
 and 175% text. Run `tools/contrast.py` and `tools/check_accents.py` (0 failures each), then `tools/check_words.py`,
 `tools/check_tokens.py` and `tools/check-private.sh`.
 

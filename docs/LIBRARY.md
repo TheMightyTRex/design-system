@@ -21,8 +21,8 @@ Slide-outs, menus, the phone menu and the dialog all work in the gallery.
 | `icons.svg` | Lucide icons as an SVG sprite (`<use href="#i-book-open">`); `tools/icons.txt` lists them |
 | `fonts/` | Atkinson Hyperlegible Next (OFL licence) |
 | `gallery.src.html` | The source of the component pages in `components/`, `foundations/` and `patterns/` (edit it, then run `python3 tools/site.py`) |
-| `contrast-report.txt` | Made by `tools/contrast.py` (not committed): measured contrast for every text and control pair in all four themes; all pass WCAG 2.2 AA |
-| `accent-report.txt` | Made by `tools/check_accents.py --report accent-report.txt`: every token pair the components draw, for every accent colour, in all four themes, including the menu hover fill and its edge; all pass WCAG 2.2 AA |
+| `contrast-report.txt` | Made by `tools/contrast.py` (not committed): measured contrast for every text and control pair in all five themes; all pass WCAG 2.2 AA |
+| `accent-report.txt` | Made by `tools/check_accents.py --report accent-report.txt`: every token pair the components draw, for every accent colour, in all five themes, including the menu hover fill and its edge; all pass WCAG 2.2 AA |
 | `areas/` | Design boards for Starboard's screens, using the library, with slide-outs where they fit |
 | `tools/build.py` | Turns an icon name written in double braces, as in i, a colon and the name, into the icon, and `<!--ICONS-->` into the sprite for any `*.src.html` |
 | `tools/icons.py` | Rebuilds `icons.svg` from Lucide (the `lucide-react` package; set its folder in `tools/paths.local.json`) |
@@ -65,7 +65,7 @@ Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Me
 ### Foundations
 | Component | Classes | Notes |
 |---|---|---|
-| Colour roles | `--color-*`, `--status-<tone>-bg/-fg`, `--chart-*`, `--series-1` to `--series-7`, `--series-empty` | Four themes; accent is one token (UX-02 board offers Indigo, Teal, Amber) |
+| Colour roles | `--color-*`, `--status-<tone>-bg/-fg`, `--chart-*`, `--series-1` to `--series-7`, `--series-empty` | Five themes; accent is one token (UX-02 board offers Indigo, Teal, Amber) |
 | Accent colours | `palettes/teal.css`, `dusk.css`, `lime.css`, `rose.css`, `amber.css`, `graphite.css` (Blue, the default, is `tokens.css`; Teal is the colour before Mica) | An accent over Mica's neutral greys: load `tokens.css`, one palette, then `components.css`. Each sets the accent, its soft tint, the chosen item, the count and the logo in Light, Dark, High contrast and High contrast dark (a stronger shade, 7:1). Surfaces, text, focus, status colours and chart series stay the same. Written by `tools/palettes.py` and checked by `tools/check_accents.py`. For an app where people choose (Starboard's own style), `palettes/app-palettes.css` holds all six under `:root[data-palette="…"]`; `tools/sync.py` copies it to Starboard's `css/palettes.css` with `palettes.json`. An app's own styles still win |
 | Type | `--text-xs` to `--text-2xl`, `--font`, `--font-mono` | One typeface; scales with Text size. `--font-mono` is the system's monospace face, for code, addresses and keys |
 | Space and size | `--space-1` to `--space-12`, `--control-h` (44px), `--control-h-compact` (32px, dense tables only), `--header-h` (64px), `--tabs-h` (48px), `--size-scale`, `--radius` (6px), `--radius-sm` (4px), `--radius-md` (8px) | The pixel values are those at 100% text. At 125%, 150% and 175% text every height and space token is multiplied by `--size-scale`, which is 1 plus 60 percent of the text step (1.15, 1.30, 1.45; DASH-716), so a button, a field, the header and the gaps stay in proportion with their words and 44px stays the least control height. Use the tokens, never a fixed height in px, for anything a person presses or reads. Icons and corner radii do not scale. `--radius-sm` and `--radius-md` are for Starboard's own small and large boxes; they do not follow `--radius` |
@@ -259,7 +259,7 @@ Owner, 28 November 2026: that the update tables and the catalogue were messy and
 
 **Filter, not a second list.** "Needs an update" is a filter (`.filter-chips`, `aria-pressed`) on the one list, with the count in each label and the new count said politely. **Last checked** is said once at the head of the page, because Starboard reads the catalogues together.
 
-**Checks.** `AXE=axe.min.js node tools/check_data_list.mjs` runs the demo through axe (WCAG 2.2 AA, so contrast) in four themes, no sideways scroll at 1440, 1024, 375 and 320 and at 175% text, the Tab order and the expand button, reading order, one button height, the row height, the hover colour, the card layout and 44px buttons on a phone, and reduced motion.
+**Checks.** `AXE=axe.min.js node tools/check_data_list.mjs` runs the demo through axe (WCAG 2.2 AA, so contrast) in five themes, no sideways scroll at 1440, 1024, 375 and 320 and at 175% text, the Tab order and the expand button, reading order, one button height, the row height, the hover colour, the card layout and 44px buttons on a phone, and reduced motion.
 
 ## Parts (22 November 2026)
 
@@ -285,22 +285,32 @@ still hold every component: the gallery, the boards and the help centre load the
 | `media-extras` (styles only: show art, item header) | 0.6 KB | |
 | `logo-picker` (styles only: choose, crop and save a logo) | 1.3 KB | |
 | `wizard-review` (styles only: what happens next, the decision tree, the summary) | 1.3 KB | |
-| `wizard-steps` (the shared wizard in script) | 4.7 KB | `error-summary` |
+| `wizard-steps` (the shared wizard in script) | 4.9 KB | `error-summary` |
 | `wizard-preview` | 2.6 KB | |
 | `option-media` | 2.1 KB | |
 | `sentence` | 1.4 KB | |
 | `more-rows` | 1.4 KB | |
-| `data-list` (styles and the expand button) | 2.3 KB | |
+| `data-list` (styles and the expand button) | 2.9 KB | |
 | `desktop-notice` (styles only) | 0.4 KB | |
-| `picture-viewer` (a set of pictures that open larger in one dialog) | 1.6 KB | |
+| `picture-viewer` (a set of pictures that open larger in one dialog) | 3.6 KB | |
 | `audio-trimmer` | 2.3 KB | |
 | `schedule-grid` | 2.7 KB | |
 | `break-board` | 2.4 KB | |
 | `colour-picker` (styles only) | 0.5 KB | |
 | `broadcast-studio` (preview stage, colour contrast, workspace side tree, media intake) | 5.0 KB | `colour-picker` for the colour field, `settings-patterns` |
 | `settings-patterns` (origin badge, inheritance row with Reset and undo, level that hides, sticky preview, workspace) | 4.3 KB | |
+| `page-topics` (styles only: tabs cut from a page's sections) | 1.0 KB | |
+| `places` (styles only: places and service logos) | 0.8 KB | |
+| `dashboard` (styles only: the dashboard grid and cards) | 1.1 KB | |
+| `folds` (styles only: folding sections) | 0.6 KB | |
+| `file-browser` (styles only) | 0.5 KB | |
+| `slide-out-wizard` (styles only: a wizard in a slide-out) | 0.5 KB | |
+| `status-page` (styles only: services grouped by area with a 24-hour strip) | 1.1 KB | |
+| `printable-card` (styles only) | 0.7 KB | |
+| `starboard-patterns` (styles only) | 1.2 KB | |
+| `media-library` (styles only: the poster cards and Discover rows) | 5.2 KB | |
 
-The core is everything else, 59 KB compressed where the whole is 77 KB. The page banner and the tooltip stay in
+The core is everything else, 64.9 KB compressed where the whole is 114.2 KB (9 December 2026). The page banner and the tooltip stay in
 the core, as any page can need them.
 
 **For an app.** Make a `js/parts` folder in the app's web folder, then run `tools/sync.py`. It writes the core as
@@ -328,7 +338,7 @@ warning. It belongs in a part when it is large and a page knows it will use it.
 
 ## Broadcast and studio (9 December 2026, DASH-699)
 
-Eight parts for a desktop studio such as the TV channel plug-in, from the TV channel replacement. The schedule grid, break board, audio trimmer and colour picker are the kit's parts, with the keyboard and voice rules in the table added. The rest are new. All keep the 44px control height, the 3px focus ring, the four themes and 175% text. Put `.desktop-notice` on a page made for a computer screen.
+Eight parts for a desktop studio such as the TV channel plug-in, from the TV channel replacement. The schedule grid, break board, audio trimmer and colour picker are the kit's parts, with the keyboard and voice rules in the table added. The rest are new. All keep the 44px control height, the 3px focus ring, the five themes and 175% text. Put `.desktop-notice` on a page made for a computer screen.
 
 | Component | Classes | Rules |
 |---|---|---|
@@ -574,6 +584,7 @@ Owner decision, 26 November 2026: every Starboard pattern that other screens or 
 | Show once | `.show-once*`, `.recovery-codes` | core | One secret, Copy, Download, a notice |
 | Wizard in a slide-out | `.panel-wizard*`, `.wizard-job*`, `.plain-list` | `slide-out-wizard` (`.plain-list` in core) | Three steps or fewer; same rules as `docs/WIZARD.md`; `.plain-list` is a list reset: one bordered row per item, wrapping, with its words at the start and a chip or button at the end (DASH-700) |
 | The media library | `.lib-wall`, `.lib-group*`, `.lib-card*`, `.network-card`, `.collection-card`, `.collection-ring`, `.lib-order`, `.discover-rows`, `.discover-row*`, `.discover-shelf`, `.discover-card*` | `media-library` | Starboard's library.css word for word: walls, groups, networks, collections, episode rows and Discover's shelves. The Library and Discover boards use it. Merging its poster cards with `.media-card` is a later change |
+| Error page and Go back | `.error-page`, `.error-page__code`, `[data-history-back]` | core | The page for a missing, refused or broken address (401, 403, 404, 500, 503; DASH-697): a small code line, a plain heading, what to try, the way out first, then Go back. Go back goes to the page before this one and is hidden when there is none |
 | Folding sections | `.fold-tools`, `.folds`, `.fold*` | `folds` | A plug-in's tables that fold |
 
 Still in Starboard only, and why:

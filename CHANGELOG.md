@@ -12,6 +12,7 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 ### Changed
 
 - Docs: the two h2 sizes (page section against settings section, card and install page) are stated as intended.
+- **Documentation brought up to date (owner, 10 December audit).** Five themes (Light, Dark, Soft dark, High contrast, High contrast dark) are named wherever the text said three or four, including the README, the colour page, the contrast tool's page and Make a change. The parts table in `docs/LIBRARY.md` has every part with its size from `tools/parts.py` (ten parts were missing, three sizes were old, core 64.9 KB of 114.2 KB). The error page and Go back are in the library's App patterns and in `docs/COMPONENTS.md`, which also lists the picture viewer and rows of cards that line up (`.cards`, subgrid, `--card-rows`; the part names `page-topics`, `places`, `dashboard`, `folds`, `status-page`, `media-library` and the rest are in the parts table). `docs/DESIGN-SYSTEM.md` says what Soft dark and `--size-scale` are. Text only: no component changed.
 
 ## 9 December 2026
 

@@ -342,7 +342,8 @@ need is missing, add it here first (and say so to TheMightyTRexUK) instead of in
 7. <strong>Inspired, not copied.</strong> Audiobookshelf and Radarr are references for ideas only; no copied code or assets.</p>
 <h2 id="2-tokens">2. Tokens</h2>
 <p>One token file (<code>apps/web/src/tokens.css</code>, task UX-02) with <strong>role names</strong>, defined once per theme
-(Light, Dark, High contrast). Components use only these.</p>
+(Light, Dark, Soft dark, High contrast and High contrast dark). Components use only these.
+Soft dark is Dark with <code>data-dark="soft"</code> on <code>&lt;html&gt;</code>. <code>--size-scale</code> (1, 1.15, 1.30 and 1.45 at 100%, 125%, 150% and 175% text) grows <code>--space-*</code> and the control heights with the text, so controls stay in proportion at large text (<code>LIBRARY.md</code>, Foundations).</p>
 <h3 id="colour-roles">Colour roles</h3>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 1"><table>
 <thead>
@@ -781,6 +782,7 @@ render-time copy, because they redraw with every change. <code>tests/ui/quick-fi
 once and checks both stick.</p>
 <h2 id="7-layout-rules">7. Layout rules</h2>
 <p><strong>Rows of cards line up (owner, 9 December 2026).</strong> In every row or grid of cards, tiles or option lists, the action button is in the same place on every card (the foot, the same height), and pictures, titles, descriptions and meta line up across the row: "everything needs to align as much as possible". Use <code>.cards</code> (or <code>.stats</code>), which takes the rows from the grid with subgrid, never a fixed card height or margins. Measure with <code>node tools/check_card_align.mjs</code> before showing a screen; it fails when a button top, a band, a title or a description sits at a different height on cards in one row, at 100% and 150% text and at 375, 800 and 1280 px.</p>
+<p><strong>Exception: the dashboard grid.</strong> The cards in <code>.dash-grid</code> keep their different heights on purpose (owner, 9 December 2026): they are sized by what they show (a stat, a chart, a list) and the person arranges them. Their bands, titles and foot strips still follow the card parts, and <code>tools/check_card_align.mjs</code> leaves the grid out.</p>
 <ul>
 <li>Content max width 1440px; side panel pushes content on wide screens, overlays it under 1100px.</li>
 <li>Breakpoints: phone under 640px, tablet 640 to 1099px, desktop 1100px and up.</li>

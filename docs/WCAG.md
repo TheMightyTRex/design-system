@@ -52,7 +52,7 @@ In each table, "The library" is what `tokens.css`, `components.css` and `compone
 | Works in portrait and landscape | 1.3.4 | Every layout reflows; nothing is locked to one orientation | Never lock the orientation |
 | Fields that say what they are for | 1.3.5 | Fields take `autocomplete` | Set `autocomplete` on name, email, username and password fields |
 | Colour is never the only signal | 1.4.1 | Status chips, notices and callouts always have a word and an icon or shape; links can be underlined | Never ask people to find something by its colour |
-| Text contrast of 4.5:1 | 1.4.3 | `tools/contrast.py` checks every text pair in all four themes | Use the colour tokens, never a raw colour |
+| Text contrast of 4.5:1 | 1.4.3 | `tools/contrast.py` checks every text pair in all five themes | Use the colour tokens, never a raw colour |
 | Text resized to 200% | 1.4.4 | Text sizes are in rem; Text size goes to 175%, and browser zoom past that | Never fix a height that text has to fit in |
 | No images of text | 1.4.5 | Logos are SVG; wordmarks are text | Never put words in a picture |
 | Reflow to one column at 400% zoom, 320px wide | 1.4.10 | Every component reflows; tables stack into cards on phones | Check each page at 320px with no sideways scrolling |

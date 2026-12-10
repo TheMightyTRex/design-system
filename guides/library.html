@@ -358,11 +358,11 @@ and wider spacing.</p>
 </tr>
 <tr>
 <td><code>contrast-report.txt</code></td>
-<td>Made by <code>tools/contrast.py</code> (not committed): measured contrast for every text and control pair in all four themes; all pass WCAG 2.2 AA</td>
+<td>Made by <code>tools/contrast.py</code> (not committed): measured contrast for every text and control pair in all five themes; all pass WCAG 2.2 AA</td>
 </tr>
 <tr>
 <td><code>accent-report.txt</code></td>
-<td>Made by <code>tools/check_accents.py --report accent-report.txt</code>: every token pair the components draw, for every accent colour, in all four themes, including the menu hover fill and its edge; all pass WCAG 2.2 AA</td>
+<td>Made by <code>tools/check_accents.py --report accent-report.txt</code>: every token pair the components draw, for every accent colour, in all five themes, including the menu hover fill and its edge; all pass WCAG 2.2 AA</td>
 </tr>
 <tr>
 <td><code>areas/</code></td>
@@ -429,7 +429,7 @@ and wider spacing.</p>
 <tr>
 <td>Colour roles</td>
 <td><code>--color-*</code>, <code>--status-&lt;tone&gt;-bg/-fg</code>, <code>--chart-*</code>, <code>--series-1</code> to <code>--series-7</code>, <code>--series-empty</code></td>
-<td>Four themes; accent is one token (UX-02 board offers Indigo, Teal, Amber)</td>
+<td>Five themes; accent is one token (UX-02 board offers Indigo, Teal, Amber)</td>
 </tr>
 <tr>
 <td>Accent colours</td>
@@ -959,7 +959,7 @@ and wider spacing.</p>
 <tr>
 <td>Card</td>
 <td><code>.cards</code>, <code>.card[data-tone]</code>, <code>.card__top</code>, <code>.card__title</code>, <code>.card__meta</code>, <code>.card__actions</code></td>
-<td>One thing; whole card is the target; opens its slide-out or page; <strong>cards in a row line up</strong> (9 December 2026): <code>.cards</code> and <code>.stats</code> give each card its rows from the grid (subgrid, <code>--card-rows</code>, default 4, stats 5), so bands, titles, descriptions and meta start at the same height and the action (<code>.card__actions</code>, a closing <code>.card__meta</code>, <code>.card-foot</code>) sits on the same line at the foot of every card. Never line cards up with heights or margins; <code>node tools/check_card_align.mjs</code> measures it</td>
+<td>One thing; whole card is the target; opens its slide-out or page; <strong>cards in a row line up</strong> (9 December 2026): <code>.cards</code> and <code>.stats</code> give each card its rows from the grid (subgrid, <code>--card-rows</code>, default 4, stats 5), so bands, titles, descriptions and meta start at the same height and the action (<code>.card__actions</code>, a closing <code>.card__meta</code>, <code>.card-foot</code>) sits on the same line at the foot of every card. Never line cards up with heights or margins; <code>node tools/check_card_align.mjs</code> measures it; <code>.dash-grid</code> cards keep their varied heights by design</td>
 </tr>
 <tr>
 <td>Card band (DASH-428)</td>
@@ -1240,7 +1240,7 @@ and wider spacing.</p>
 <p><strong>Stacking.</strong> When the list's own box is narrower than 50rem (a phone, or a wide screen at large text), each row becomes a card: the heading, then each cell with its <code>data-label</code>, then the actions at the left. It never scrolls sideways at 320px or at 175% text.</p>
 <p><strong>One hover, chosen, focus, rule and header colour for every table and list row.</strong> The tokens (tokens.css): <code>--list-hover-bg</code> (<code>--color-hover</code>), <code>--list-selected-bg</code> (<code>--color-control-active</code>), <code>--list-edge</code> (<code>--color-hover-edge</code>, shown on a chosen row that is hovered), <code>--list-rule</code> (<code>--color-divider</code>), <code>--list-head-bg</code> (<code>--color-surface-sunken</code>) and <code>--list-row-min</code>. <code>.table</code>, <code>.row--opens</code>, <code>.row[aria-current]</code>, the folder list and the menu hover all use them, so a plug-in row, a download row and a log row are the same grey on hover in Light, Dark, High contrast and High contrast dark (forced colours: a 1px Highlight outline, 2px when chosen). A row that does nothing when pressed has no hover only if it is not in a table. A page never sets its own: <code>python3 tools/check_lists.py</code> fails on a row rule that writes a colour out, on a state colour that is not a <code>--list-*</code> token, and on a table class outside <code>table</code>, <code>table--fixed</code>, <code>table--middle</code>, <code>table--list</code>, <code>table--summary</code>, <code>table-wrap</code> and <code>table-wrap--scroll</code>. <code>tools/lists-allowed.txt</code> names any exception with its reason. The pre-commit hook runs it.</p>
 <p><strong>Filter, not a second list.</strong> "Needs an update" is a filter (<code>.filter-chips</code>, <code>aria-pressed</code>) on the one list, with the count in each label and the new count said politely. <strong>Last checked</strong> is said once at the head of the page, because Starboard reads the catalogues together.</p>
-<p><strong>Checks.</strong> <code>AXE=axe.min.js node tools/check_data_list.mjs</code> runs the demo through axe (WCAG 2.2 AA, so contrast) in four themes, no sideways scroll at 1440, 1024, 375 and 320 and at 175% text, the Tab order and the expand button, reading order, one button height, the row height, the hover colour, the card layout and 44px buttons on a phone, and reduced motion.</p>
+<p><strong>Checks.</strong> <code>AXE=axe.min.js node tools/check_data_list.mjs</code> runs the demo through axe (WCAG 2.2 AA, so contrast) in five themes, no sideways scroll at 1440, 1024, 375 and 320 and at 175% text, the Tab order and the expand button, reading order, one button height, the row height, the hover colour, the card layout and 44px buttons on a phone, and reduced motion.</p>
 <h2 id="parts-22-november-2026">Parts (22 November 2026)</h2>
 <p>Some components are large and few pages use them. They are marked as parts in the two source files. An app that counts
 every byte can then load them only where they are used (Starboard, lightweight first, DASH-507). The source files
@@ -1336,7 +1336,7 @@ still hold every component: the gallery, the boards and the help centre load the
 </tr>
 <tr>
 <td><code>wizard-steps</code> (the shared wizard in script)</td>
-<td>4.7 KB</td>
+<td>4.9 KB</td>
 <td><code>error-summary</code></td>
 </tr>
 <tr>
@@ -1361,7 +1361,7 @@ still hold every component: the gallery, the boards and the help centre load the
 </tr>
 <tr>
 <td><code>data-list</code> (styles and the expand button)</td>
-<td>2.3 KB</td>
+<td>2.9 KB</td>
 <td></td>
 </tr>
 <tr>
@@ -1371,7 +1371,7 @@ still hold every component: the gallery, the boards and the help centre load the
 </tr>
 <tr>
 <td><code>picture-viewer</code> (a set of pictures that open larger in one dialog)</td>
-<td>1.6 KB</td>
+<td>3.6 KB</td>
 <td></td>
 </tr>
 <tr>
@@ -1404,9 +1404,59 @@ still hold every component: the gallery, the boards and the help centre load the
 <td>4.3 KB</td>
 <td></td>
 </tr>
+<tr>
+<td><code>page-topics</code> (styles only: tabs cut from a page's sections)</td>
+<td>1.0 KB</td>
+<td></td>
+</tr>
+<tr>
+<td><code>places</code> (styles only: places and service logos)</td>
+<td>0.8 KB</td>
+<td></td>
+</tr>
+<tr>
+<td><code>dashboard</code> (styles only: the dashboard grid and cards)</td>
+<td>1.1 KB</td>
+<td></td>
+</tr>
+<tr>
+<td><code>folds</code> (styles only: folding sections)</td>
+<td>0.6 KB</td>
+<td></td>
+</tr>
+<tr>
+<td><code>file-browser</code> (styles only)</td>
+<td>0.5 KB</td>
+<td></td>
+</tr>
+<tr>
+<td><code>slide-out-wizard</code> (styles only: a wizard in a slide-out)</td>
+<td>0.5 KB</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status-page</code> (styles only: services grouped by area with a 24-hour strip)</td>
+<td>1.1 KB</td>
+<td></td>
+</tr>
+<tr>
+<td><code>printable-card</code> (styles only)</td>
+<td>0.7 KB</td>
+<td></td>
+</tr>
+<tr>
+<td><code>starboard-patterns</code> (styles only)</td>
+<td>1.2 KB</td>
+<td></td>
+</tr>
+<tr>
+<td><code>media-library</code> (styles only: the poster cards and Discover rows)</td>
+<td>5.2 KB</td>
+<td></td>
+</tr>
 </tbody>
 </table></div>
-<p>The core is everything else, 59 KB compressed where the whole is 77 KB. The page banner and the tooltip stay in
+<p>The core is everything else, 64.9 KB compressed where the whole is 114.2 KB (9 December 2026). The page banner and the tooltip stay in
 the core, as any page can need them.</p>
 <p><strong>For an app.</strong> Make a <code>js/parts</code> folder in the app's web folder, then run <code>tools/sync.py</code>. It writes the core as
 <code>css/components.css</code> and <code>js/components.js</code>, and each part as <code>css/parts/&lt;name&gt;.css</code> and <code>js/parts/&lt;name&gt;.js</code>. Without
@@ -1427,7 +1477,7 @@ helpers in <code>SharedComponents.kit</code> and what it needs.</p>
 lists the sizes. Run it after any change to a part. A component belongs in the core when any page may need it without
 warning. It belongs in a part when it is large and a page knows it will use it.</p>
 <h2 id="broadcast-and-studio-9-december-2026-dash-699">Broadcast and studio (9 December 2026, DASH-699)</h2>
-<p>Eight parts for a desktop studio such as the TV channel plug-in, from the TV channel replacement. The schedule grid, break board, audio trimmer and colour picker are the kit's parts, with the keyboard and voice rules in the table added. The rest are new. All keep the 44px control height, the 3px focus ring, the four themes and 175% text. Put <code>.desktop-notice</code> on a page made for a computer screen.</p>
+<p>Eight parts for a desktop studio such as the TV channel plug-in, from the TV channel replacement. The schedule grid, break board, audio trimmer and colour picker are the kit's parts, with the keyboard and voice rules in the table added. The rest are new. All keep the 44px control height, the 3px focus ring, the five themes and 175% text. Put <code>.desktop-notice</code> on a page made for a computer screen.</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 11"><table>
 <thead>
 <tr>
@@ -1843,6 +1893,12 @@ Snaglist and the plug-in collection use it. Build one here with <code>tools/help
 <td><code>.lib-wall</code>, <code>.lib-group*</code>, <code>.lib-card*</code>, <code>.network-card</code>, <code>.collection-card</code>, <code>.collection-ring</code>, <code>.lib-order</code>, <code>.discover-rows</code>, <code>.discover-row*</code>, <code>.discover-shelf</code>, <code>.discover-card*</code></td>
 <td><code>media-library</code></td>
 <td>Starboard's library.css word for word: walls, groups, networks, collections, episode rows and Discover's shelves. The Library and Discover boards use it. Merging its poster cards with <code>.media-card</code> is a later change</td>
+</tr>
+<tr>
+<td>Error page and Go back</td>
+<td><code>.error-page</code>, <code>.error-page__code</code>, <code>[data-history-back]</code></td>
+<td>core</td>
+<td>The page for a missing, refused or broken address (401, 403, 404, 500, 503; DASH-697): a small code line, a plain heading, what to try, the way out first, then Go back. Go back goes to the page before this one and is hidden when there is none</td>
 </tr>
 <tr>
 <td>Folding sections</td>

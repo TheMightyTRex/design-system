@@ -73,7 +73,7 @@ It is named here so that nobody claims it exists.
 | Reading and focus order | `ORDER=1 tools/a11y.sh` | The agent | The same | The same |
 | Keyboard tasks, focus after actions | `TASKS=1 tools/a11y.sh` | The agent | The same | The same |
 | Side menu and header at large text, wider spacing, short window | `LAYOUT=1 tools/a11y.sh` | The agent | The same | The same |
-| Colour contrast in four themes and every accent | `tools/contrast.py`, `tools/check_accents.py` | The agent | Every design system change | The reports in the repository folder (not committed) |
+| Colour contrast in five themes and every accent | `tools/contrast.py`, `tools/check_accents.py` | The agent | Every design system change | The reports in the repository folder (not committed) |
 | Tokens only, no raw colours or sizes | `tools/check_tokens.py` | The agent | Every design system or app style change | The command output |
 | Banned words, `See` and `Look`, plain English | `tools/check_words.py`, `tools/verbose-check.py` | The agent | Every change to text | The command output |
 | Demos never cover the header | `node tools/check_demos.mjs` | The agent | Every design system change | The command output |
@@ -241,7 +241,7 @@ Every control stays at `--control-h` (44px). In a dense desktop-only inspector t
 
 WCAG 1.4.1, 1.4.3, 1.4.11.
 
-- **Check:** body text 4.5:1, large text and parts of controls 3:1, in Light, Dark, High contrast and High contrast dark. `tools/contrast.py` and
+- **Check:** body text 4.5:1, large text and parts of controls 3:1, in Light, Dark, Soft dark, High contrast and High contrast dark. `tools/contrast.py` and
   `tools/check_accents.py` measure every pair, for every accent, and fail any pair under its ratio.
 - **Check:** status is never shown by colour alone: every chip has text and its icon or shape.
 - **Check:** links in body text are distinguishable without colour (underline, or Underline links on).
@@ -314,7 +314,7 @@ WCAG 1.3.1, 2.1.1, 2.4.3, 2.4.7, 2.4.11, 2.5.8, 4.1.2. The full rules are in [Me
 | Use `.tabs` for panels inside a page | Use the menu row for panels inside a page |
 
 **Shows it:** [Menus and tabs](../components/menus-and-tabs.html), [Panels, cards and tabs](../components/containers.html).
-**Proved by:** axe in four themes at 100% and 175% text (clean on the gallery page, 26 November 2026), the Tab and arrow walk, and the menu minimum size at 320, 375, 430 and 768px.
+**Proved by:** axe in five themes at 100% and 175% text (clean on the gallery page, 26 November 2026), the Tab and arrow walk, and the menu minimum size at 320, 375, 430 and 768px.
 Not covered: a full pass with each screen reader.
 
 ## 13. Wizards and long jobs
@@ -367,7 +367,7 @@ WCAG 1.1.1, 1.4.1, 1.4.11.
 
 - A chart always has a table view in a disclosure, so the description can be short. The main point is in the text description, and the full data is on the page.
 - A meter or progress bar carries its value in words ("76% used"). A sparkline is hidden from screen readers; `.stat__trend` says the same in words.
-- A second series is dashed or shaped, never colour alone. Series colours are `--series-1` to `--series-7`, measured in all four themes. High contrast has its own chart colours.
+- A second series is dashed or shaped, never colour alone. Series colours are `--series-1` to `--series-7`, measured in all five themes. High contrast has its own chart colours.
 - A gauge's drawing is `aria-hidden`; its value and label are text.
 
 | Do | Do not |
@@ -473,7 +473,7 @@ WCAG 1.4.11, 1.4.3.
 
 | Do | Do not |
 |---|---|
-| Test the four themes and forced colours | Test only Light |
+| Test the five themes and forced colours | Test only Light |
 | Keep a border on every control | Show a control's edge by a shadow |
 
 **Shows it:** [Colour](../foundations/colour.html). **Proved by:** the scan's forced colours step by emulation; a real Windows contrast theme is **Expected** until a person confirms it.
@@ -597,7 +597,7 @@ The standard accessibility test (TheMightyTRexUK, 12 November 2026: "needs addin
 | What is said | The walk | Short spoken summaries only (counts, saved, errors); a whole list is never a live region | How a real reader says them |
 | A person | Orca or NVDA | The headings list and one task, listened to | Tools cannot cover it |
 
-The four themes: `tools/a11y.sh` scans Light, Dark and High contrast. High contrast dark is checked on the design system's gallery pages and by `tools/contrast.py`, and a
+The five themes: `tools/a11y.sh` scans Light, Dark and High contrast. Soft dark and High contrast dark are checked on the design system's gallery pages and by `tools/contrast.py`, and a
 full scan of Starboard's pages in High contrast dark is **Not tested** until the scan does it.
 
 ### 26.2 The design system's own checks
@@ -608,12 +608,12 @@ The design system has no `a11y.sh`. For a change to it, run these on the final t
 |---|---|---|
 | Tokens | `python3 tools/check_tokens.py` | Every custom property used is a token |
 | Words | `python3 tools/check_words.py` and `python3 tools/verbose-check.py files <file>` | No banned words (`See`, `Look`, `click` and the rest), plain English |
-| Contrast | `python3 tools/contrast.py > contrast-report.txt` | Every text and control pair passes in four themes |
-| Accents | `python3 tools/check_accents.py` | Every accent passes in four themes |
+| Contrast | `python3 tools/contrast.py > contrast-report.txt` | Every text and control pair passes in five themes |
+| Accents | `python3 tools/check_accents.py` | Every accent passes in five themes |
 | Parts | `python3 tools/parts.py --check` | The light parts match the source |
 | Private details | `tools/check-private.sh` | No private details in a public repository |
-| Demos | `node tools/check_demos.mjs` | Nothing in a demo covers the header, in four themes at 375, 800 and 1280px |
-| axe | axe-core 4.14 on each changed page, in four themes, at 100% and 175% text | WCAG 2.2 AA machine rules |
+| Demos | `node tools/check_demos.mjs` | Nothing in a demo covers the header, in five themes at 375, 800 and 1280px |
+| axe | axe-core 4.14 on each changed page, in five themes, at 100% and 175% text | WCAG 2.2 AA machine rules |
 | Sync | `python3 tools/sync.py --check` | Starboard's and the others' copies match |
 
 ### 26.3 The new checks in Starboard (in progress)
@@ -657,7 +657,7 @@ person needs the plan's accessibility category; nothing in this guide replaces i
 
 1. Keyboard: put the mouse away; Tab through the page; open and close every slide-out and dialog.
 2. Zoom: browser at 400%, and the Text size setting at 175%.
-3. Themes: Light, Dark, High contrast and High contrast dark; check chips, focus rings and controls that are not available.
+3. Themes: Light, Dark, Soft dark, High contrast and High contrast dark; check chips, focus rings and controls that are not available.
 4. Screen reader: Orca on this computer, or NVDA on Windows; read the headings list and one task.
 5. Voice control: the steps of section 22.
 6. Automatic: the scans of section 26.1 before each release, and the gate before each pull request is marked ready.
