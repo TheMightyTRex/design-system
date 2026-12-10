@@ -23,6 +23,10 @@ Every word, in the components, the gallery, the guides and commit messages, foll
 
 `python3 tools/check_on_this_page.py` fails a page that has an "On this page" list of jump links. A page with more than one topic uses page topics (tabs) instead; only a long single-topic document may keep the list, and `tools/on-this-page-allowed.txt` names it with the reason.
 
+## Rows of cards line up
+
+In every row or grid of cards, the action button sits in the same place on every card (the foot), and pictures, titles, descriptions and meta line up across the row. Build it with `.cards` (subgrid, `--card-rows`), never with fixed heights. Run `node tools/check_card_align.mjs` (Playwright) before you push; it exits 1 on a card row that is out of line. Add a card example with uneven content to the gallery for any new card part.
+
 ## Making a change
 
 Follow [Make a change](https://themightytrex.github.io/design-system/resources/make-a-change.html). Pull, change the

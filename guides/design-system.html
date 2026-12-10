@@ -780,6 +780,7 @@ render, so a quick second change drops the first (found 1 November 2026). Links 
 render-time copy, because they redraw with every change. <code>tests/ui/quick-filter-changes.spec.ts</code> makes two changes at
 once and checks both stick.</p>
 <h2 id="7-layout-rules">7. Layout rules</h2>
+<p><strong>Rows of cards line up (owner, 9 December 2026).</strong> In every row or grid of cards, tiles or option lists, the action button is in the same place on every card (the foot, the same height), and pictures, titles, descriptions and meta line up across the row: "everything needs to align as much as possible". Use <code>.cards</code> (or <code>.stats</code>), which takes the rows from the grid with subgrid, never a fixed card height or margins. Measure with <code>node tools/check_card_align.mjs</code> before showing a screen; it fails when a button top, a band, a title or a description sits at a different height on cards in one row, at 100% and 150% text and at 375, 800 and 1280 px.</p>
 <ul>
 <li>Content max width 1440px; side panel pushes content on wide screens, overlays it under 1100px.</li>
 <li>Breakpoints: phone under 640px, tablet 640 to 1099px, desktop 1100px and up.</li>

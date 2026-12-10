@@ -251,6 +251,10 @@ once and checks both stick.
 
 ## 7. Layout rules
 
+**Rows of cards line up (owner, 9 December 2026).** In every row or grid of cards, tiles or option lists, the action button is in the same place on every card (the foot, the same height), and pictures, titles, descriptions and meta line up across the row: "everything needs to align as much as possible". Use `.cards` (or `.stats`), which takes the rows from the grid with subgrid, never a fixed card height or margins. Measure with `node tools/check_card_align.mjs` before showing a screen; it fails when a button top, a band, a title or a description sits at a different height on cards in one row, at 100% and 150% text and at 375, 800 and 1280 px.
+
+**Exception: the dashboard grid.** The cards in `.dash-grid` keep their different heights on purpose (owner, 9 December 2026): they are sized by what they show (a stat, a chart, a list) and the person arranges them. Their bands, titles and foot strips still follow the card parts, and `tools/check_card_align.mjs` leaves the grid out.
+
 - Content max width 1440px; side panel pushes content on wide screens, overlays it under 1100px.
 - Breakpoints: phone under 640px, tablet 640 to 1099px, desktop 1100px and up.
 - Covers wall: auto-fill grid with `--cover-m` minimum; titles under covers, two lines maximum.
