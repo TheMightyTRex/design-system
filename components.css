@@ -7512,6 +7512,8 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     background: var(--color-divider);
   }
 
+  /* /part */
+  /* part: bar-list; css-only: yes */
   /* Ranked horizontal bar list (disk share, largest folders, library breakdown). */
   .bar-list {
     list-style: none;
@@ -7631,6 +7633,8 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     }
   }
 
+  /* /part */
+  /* part: starboard-patterns; css-only: yes */
   /* Live multi-step task list (install, update, backup, verification steps). */
   .task-list {
     list-style: none;
