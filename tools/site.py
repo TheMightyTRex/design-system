@@ -2,7 +2,7 @@
 """Builds the design system site, one page for each part, from the sources. Run: python3 tools/site.py
 
   Sources                          Pages
-  gallery.src.html (80 sections)   foundations/*.html, components/*.html, patterns/*.html (PARTS below)
+  gallery.src.html (94 sections)   foundations/*.html, components/*.html, patterns/*.html (PARTS below)
   docs/*.md                        guides/*.html (GUIDES below), with a left menu, contents and Previous and Next
   icons.svg                        foundations/icons.html
   tokens.css                       foundations/tokens.html (every token, by theme)
