@@ -43,8 +43,9 @@ function measure(tol) {
   const round = (n) => Math.round(n * 10) / 10;
   for (const grid of document.querySelectorAll("body *")) {
     if (!/grid|flex/.test(getComputedStyle(grid).display) || !vis(grid)) continue;
-    // Page furniture and gallery demo frames are not rows of cards.
-    if (/(^|\s)(g-demo|g-demo--row|wizard-layout|s-shell|site-header__bar|site-header__actions|tag-input|toolbar__row|option-cards|qr-card)(\s|$)/.test(grid.className)) continue;
+    // Page furniture and gallery demo frames are not rows of cards. .dash-grid is left out on purpose: dashboard cards of
+    // different sizes have different heights by design until the owner decides otherwise (9 December 2026).
+    if (/(^|\s)(g-demo|g-demo--row|wizard-layout|s-shell|site-header__bar|site-header__actions|tag-input|toolbar__row|option-cards|qr-card|dash-grid)(\s|$)/.test(grid.className)) continue;
     const kids = [...grid.children].filter(vis);
     if (kids.length < 2) continue;
     const rows = new Map();
