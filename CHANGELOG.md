@@ -16,6 +16,7 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 - **App icon and switch follow the large text size (owner, DASH-734).** Tokens `--app-icon-size` (40 px), `--app-icon-size-compact` (32 px), `--switch-w` and `--switch-h`, each times `--size-scale`; the switch thumb and travel are worked out from them. New modifier `switch--compact` (40 by 24 px) for a heading's line, which replaces Starboard's local `.advanced-toggle` size.
 - **One way to make and show the saved note (owner, DASH-734).** `savedSlot(id)` makes the empty note, `savedHere(note or id, text)` shows it; the old `savedNote` is the same function and now also takes an id.
 - **Bar list: one-line rows, tones, a mark and a button name (owner, DASH-734).** `bar-list--inline` puts name, bar and value on one line (`--bar-list-name`, `--bar-list-value`), `data-tone` colours a fill, `bar-list__limit` marks a limit, `bar-list__track--free` stripes the unused part, and a `button.bar-list__name` opens details. Replaces Starboard's `.bar`, `.drive-bars` and `.biggest`.
+- **Places part: add buttons line up, logos follow the large text size (owner, DASH-734).** `.place-adds` rows are as tall as the tallest, `.place-add` fills its cell, `.place-logo` is scaled by `--size-scale`. These were Starboard's local rules; Starboard now loads the part.
 
 ## 9 December 2026
 
