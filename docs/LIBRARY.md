@@ -139,6 +139,7 @@ Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Me
 | Title with status | `.title-chip` (the title and one chip: Starboard uses this), `.title-status`, `.title-status__chips` (several chips after the name; no app uses it yet) | A heading's status chips straight after the name, centred on its line; never on a line under it (read "Where status goes") |
 | Status icon | `.status-icon[data-tone]` with `tabindex="0"` and `data-tooltip` | In a list of things with a state: an icon after the name, the word in hidden text and the library's tooltip (since 20 November 2026, not `title`, so keyboards reach it) |
 | Tag | `.tag` | Format or kind, not status |
+| Media type tag, type group, type cards (12 December 2026, DASH-755; part `media-types`) | `.tag.tag--type` (icon first), `.type-group`, `__head`, `__note`, `__more`; `.cards.type-cards` with `.type-card__title`, `__count`, `__facts`, `__note` | Where one list mixes media types (Search, All wanted): every item has its type tag (Film, Series, Music artist, Album, Book, Audiobook, Radio show), each type has a group with its count and where it goes, and a card for each type whose count, facts, note and action line up (five rows, subgrid). Buttons name the type and the place (Add the artist to Music) |
 | Avatar, app icon | `.avatar`, `.app-icon`, `.app-icon--compact` (32px) | Initials on a tile when there is no logo; `.has-image` for a logo |
 | Cover | `.cover`, `.cover--row` (48px in rows), `.cover__badge` | 2:3; square audio covers letterboxed; the card's border, 6px corner and shadow on every cover (23 November 2026) |
 | Facts | `.facts` (`dl`) | Author first, then Series; names are links |
@@ -292,6 +293,7 @@ still hold every component: the gallery, the boards and the help centre load the
 | `more-rows` | 1.4 KB | |
 | `data-list` (styles and the expand button) | 2.9 KB | |
 | `desktop-notice` (styles only) | 0.4 KB | |
+| `media-types` (styles only: media type tag, type group, type cards) | 1.0 KB | |
 | `picture-viewer` (a set of pictures that open larger in one dialog) | 3.6 KB | |
 | `audio-trimmer` | 2.3 KB | |
 | `schedule-grid` | 2.7 KB | |
