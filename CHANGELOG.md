@@ -7,6 +7,12 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 12 December 2026
+
+### Added
+
+- **Media types (owner, DASH-755).** New part `media-types`, styles only: the media type tag (`.tag--type`, the tag with the type's icon and its word in the body colour), the type group (`.type-group` with a heading, a count and where that type goes) and type cards (`.cards.type-cards`, five rows from the grid, so counts, facts, notes and buttons line up). For lists that mix types, such as Search and All wanted. Gallery section Media types on the Covers, media and shelves page.
+
 ## 10 December 2026
 
 ### Changed

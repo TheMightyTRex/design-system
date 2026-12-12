@@ -1177,6 +1177,30 @@ Used with permission.</p></div>
   <div class="g-notes"><div><h4>Behaviour</h4><ul><li>Pressing a book opens its summary slide-out; the full page is a link inside it.</li><li>The focus ring sits on the cover, so it is visible on any artwork.</li></ul></div></div>
 </section>
 
+<section class="g-section" id="media-types" aria-labelledby="media-types-h">
+  <header><h2 id="media-types-h">Media types</h2><p class="muted">Where several types share one list (Search, All wanted), every item names its type, each type has its own heading with a count and where it goes, and a card for each type sums it up. Part <code>media-types</code>, styles only (DASH-755).</p></header>
+  <div class="g-demo stack-4">
+    <p><span class="tag tag--type">{{i:film}}Film</span> <span class="tag tag--type">{{i:tv}}Series</span> <span class="tag tag--type">{{i:mic}}Music artist</span> <span class="tag tag--type">{{i:disc-3}}Album</span> <span class="tag tag--type">{{i:book-open}}Book</span> <span class="tag tag--type">{{i:headphones}}Audiobook</span> <span class="tag tag--type">{{i:radio}}Radio show</span></p>
+    <section class="type-group" aria-labelledby="g-tg-music">
+      <div class="type-group__head"><h3 id="g-tg-music">{{i:mic}}Music artists <span class="muted">(3)</span></h3><p class="type-group__note">Best match. Adds to Music.</p></div>
+      <ul class="rows">
+        <li class="row row--no-lead"><div><h4 class="row__title">Robert Miles</h4><div class="row__meta"><span class="tag tag--type">{{i:mic}}Music artist</span>Person · Italy</div></div><div class="row__side"><button type="button" class="btn">{{i:plus}}Add<span class="visually-hidden"> the artist Robert Miles to Music</span></button></div></li>
+      </ul>
+      <p class="type-group__more"><button type="button" class="btn btn--quiet">Show all 3 music artists</button></p>
+    </section>
+    <ul class="cards type-cards">
+      <li class="card"><h3 class="type-card__title">{{i:film}}Films</h3><div class="type-card__count">14 films</div><dl class="type-card__facts"><dt>Last searched</dt><dd>Today at 08:30</dd><dt>Last time</dt><dd>Searched 14. Reelix sent 2 to the download app.</dd></dl><p class="card__meta small muted">All 14 were searched today.</p></li>
+      <li class="card"><h3 class="type-card__title">{{i:disc-3}}Music</h3><div class="type-card__count">4,271 albums</div><dl class="type-card__facts"><dt>Last searched</dt><dd>Never</dd><dt>Last time</dt><dd>No search yet.</dd></dl><p class="type-card__note"><span class="chip" data-tone="warning">{{i:triangle-alert}}<span>4,105 by Various Artists</span></span></p><div class="card__actions"><button type="button" class="btn">{{i:search}}Search again (100 of 4,271)<span class="visually-hidden"> for albums</span></button></div></li>
+      <li class="card"><h3 class="type-card__title">{{i:radio}}Radio</h3><div class="type-card__count">18 episodes</div><dl class="type-card__facts"><dt>Last searched</dt><dd>11 December at 07:00</dd><dt>Last time</dt><dd>The search stopped: Reelix did not answer.</dd></dl><div class="card__actions"><button type="button" class="btn">{{i:search}}Search again (3 shows)<span class="visually-hidden"> for radio</span></button></div></li>
+    </ul>
+  </div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>A list or page that mixes media types: name the type on every item, so a film and an artist with the same name cannot be mixed up.</li><li>One type alone (a Films page) needs no tag.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>The tag is a word with an icon, never colour alone; the icon is hidden from screen readers.</li><li>A type group is a section named by its heading. A button names the type and the place in hidden words (Add the artist Robert Miles to Music).</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.tag.tag--type</code> with an icon first. <code>.type-group</code>, <code>__head</code>, <code>__note</code>, <code>__more</code>.</li><li><code>.cards.type-cards</code> with <code>.card</code>, <code>.type-card__title</code>, <code>__count</code>, <code>__facts</code>, <code>__note</code> and a closing <code>.card__actions</code> or <code>.card__meta</code>: five rows from the grid, so every part lines up.</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="az-jump" aria-labelledby="az-jump-h">
   <header><h2 id="az-jump-h">A to Z jump list</h2><p class="muted">Over a long wall of covers: # for titles that start with a number, then A to Z, from the sort title ("The Expanse" is under E, "Émile" under E). Letters with nothing are shown but cannot be chosen, and say so to screen readers. It sticks under the header; the letter in view is marked with a bar. One Tab stop: Arrow keys, Home and End move, Enter jumps and focus moves to the letter's heading. On phones the row scrolls sideways. Classes: <code>.az-jump</code>, <code>.az-jump__letter</code>, <code>[aria-disabled="true"]</code>, <code>.wall-letter</code>. Behaviour: <code>SharedComponents.azLetter(title)</code>, <code>azJump(nav, letters)</code>, <code>azGo(nav, letter)</code> and the <code>az-jump</code> event for a wall that shows 40 at a time.</p></header>
   <div class="g-demo">

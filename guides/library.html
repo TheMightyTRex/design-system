@@ -765,6 +765,11 @@ and wider spacing.</p>
 <td>Format or kind, not status</td>
 </tr>
 <tr>
+<td>Media type tag, type group, type cards (12 December 2026, DASH-755; part <code>media-types</code>)</td>
+<td><code>.tag.tag--type</code> (icon first), <code>.type-group</code>, <code>__head</code>, <code>__note</code>, <code>__more</code>; <code>.cards.type-cards</code> with <code>.type-card__title</code>, <code>__count</code>, <code>__facts</code>, <code>__note</code></td>
+<td>Where one list mixes media types (Search, All wanted): every item has its type tag (Film, Series, Music artist, Album, Book, Audiobook, Radio show), each type has a group with its count and where it goes, and a card for each type whose count, facts, note and action line up (five rows, subgrid). Buttons name the type and the place (Add the artist to Music)</td>
+</tr>
+<tr>
 <td>Avatar, app icon</td>
 <td><code>.avatar</code>, <code>.app-icon</code>, <code>.app-icon--compact</code> (32px)</td>
 <td>Initials on a tile when there is no logo; <code>.has-image</code> for a logo</td>
@@ -851,7 +856,7 @@ and wider spacing.</p>
 </tr>
 <tr>
 <td>Saved note (option D)</td>
-<td><code>.saved-note</code>; <code>SharedComponents.savedNote(element)</code></td>
+<td><code>.saved-note</code>; <code>SharedComponents.savedSlot(id)</code> makes it, <code>SharedComponents.savedHere(element or id, text)</code> shows it (<code>savedNote</code> is the same function)</td>
 <td>Settings pages: "Saved at 16:31" beside the button that saved, instead of a toast; goes at the next change</td>
 </tr>
 <tr>
@@ -1367,6 +1372,11 @@ still hold every component: the gallery, the boards and the help centre load the
 <tr>
 <td><code>desktop-notice</code> (styles only)</td>
 <td>0.4 KB</td>
+<td></td>
+</tr>
+<tr>
+<td><code>media-types</code> (styles only: media type tag, type group, type cards)</td>
+<td>1.0 KB</td>
 <td></td>
 </tr>
 <tr>
