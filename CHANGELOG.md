@@ -7,6 +7,11 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 13 December 2026
+
+### Fixed
+- **Data list cards.** When a list stacks into cards, the column widths in its colgroup no longer squeeze every row into the first column. A card now takes the full width of the list.
+
 ## 12 December 2026
 
 ### Added
