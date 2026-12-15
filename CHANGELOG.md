@@ -11,6 +11,7 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 
 ### Added
 - **Rows with columns.** A list of things that each have a name and a progress bar (the download queue) now has one part: `.rows--grid` with `.row--grid` rows, a heading row and the cells name, bar, done, size, speed, time left and state, all lined up with a subgrid. It replaces the rule that put a row's bar under the row. Stacks on a phone.
+- **Group variant of the Collection card (DASH-825).** `.collection-card--group` is the same card for a folder that holds many series (Starboard's Big Finish group on the Series page): a Group chip and counts in place of the completion ring, and two stacked edges. Gallery section Group card; `docs/LIBRARY.md` lists it. Styles only; no script.
 
 ## 13 December 2026
 

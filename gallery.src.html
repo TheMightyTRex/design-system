@@ -1243,6 +1243,17 @@ Used with permission.</p></div>
   <div class="g-notes"><div><h4>Behaviour</h4><ul><li>Pressing a book opens its summary slide-out; the full page is a link inside it.</li><li>The focus ring sits on the cover, so it is visible on any artwork.</li></ul></div></div>
 </section>
 
+<section class="g-section" id="group-card" aria-labelledby="group-card-h">
+  <header><h2 id="group-card-h">Group card</h2><p class="muted">A series or collection card, and the same card for a folder that holds many of them (Big Finish: 60 series). Use the group variant when a card opens a list of cards; it shows a Group chip and counts, never a completion ring.</p></header>
+  <div class="g-demo">
+    <ul class="collection-grid">
+      <li class="collection-card collection-card--group"><div class="collection-card__art" aria-hidden="true"><div class="collection-card__posters"><span class="collection-card__poster is-missing"></span><span class="collection-card__poster is-missing"></span><span class="collection-card__poster is-missing"></span></div></div><div class="collection-card__body"><div class="collection-card__words"><h3 class="collection-card__name"><a class="collection-card__link" href="#group-card">Big Finish</a></h3><p class="collection-card__meta">60 series · 1,382 audiobooks</p></div><span class="chip" data-tone="info">Group</span></div></li>
+      <li class="collection-card"><div class="collection-card__art" aria-hidden="true"><div class="collection-card__posters"><span class="collection-card__poster is-missing"></span><span class="collection-card__poster is-missing"></span></div></div><div class="collection-card__body"><div class="collection-card__words"><h3 class="collection-card__name"><a class="collection-card__link" href="#group-card">Discworld</a></h3><p class="collection-card__meta">41 audiobooks</p></div><span class="collection-ring is-complete" role="img" aria-label="41 of 41 in your library" style="--done:100"><span class="collection-ring__text" aria-hidden="true">41/41</span></span></div></li>
+    </ul>
+  </div>
+  <div class="g-notes"><div><h4>Behaviour</h4><ul><li>The whole card is one link: one Tab stop. Its name and counts are read as one name, for example "Big Finish, 60 series, 1,382 audiobooks".</li><li>Opening a group moves focus to the group's heading; going back returns focus to the group's card.</li></ul></div><div><h4>Rules</h4><ul><li>Same height, art and body as a series card, so a row of both lines up.</li><li>The chip is words, not colour alone.</li></ul></div></div>
+</section>
+
 <section class="g-section" id="media-types" aria-labelledby="media-types-h">
   <header><h2 id="media-types-h">Media types</h2><p class="muted">Where several types share one list (Search, All wanted), every item names its type, each type has its own heading with a count and where it goes, and a card for each type sums it up. Part <code>media-types</code>, styles only (DASH-755).</p></header>
   <div class="g-demo stack-4">
