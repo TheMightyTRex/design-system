@@ -7,6 +7,11 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 15 December 2026
+
+### Added
+- **Rows with columns.** A list of things that each have a name and a progress bar (the download queue) now has one part: `.rows--grid` with `.row--grid` rows, a heading row and the cells name, bar, done, size, speed, time left and state, all lined up with a subgrid. It replaces the rule that put a row's bar under the row. Stacks on a phone.
+
 ## 13 December 2026
 
 ### Fixed

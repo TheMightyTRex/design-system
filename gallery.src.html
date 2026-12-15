@@ -913,6 +913,72 @@
         </tbody>
       </table>
     </div>
+    <h3>Rows with columns and a progress bar</h3>
+    <p class="small muted">A list of things that each have a name and a progress bar, such as the download queue: <code>.rows.rows--grid</code> with a <code>.rows__head</code> and <code>.row.row--grid</code> rows. The bars start and end in the same place in every row. Nothing here is new: the row, the title, the meta line, the chip and the bar are the existing parts. Light, dark and high contrast follow the theme. On a phone the headings go and each row stacks.</p>
+    <div class="rows rows--grid" role="table" aria-label="Queue">
+        <div class="rows__head" role="row"><span role="columnheader"><span class="visually-hidden">Select</span></span><span role="columnheader">Name</span><span role="columnheader">Progress</span><span role="columnheader">Done</span><span role="columnheader">Size</span><span role="columnheader">Speed</span><span role="columnheader">Time left</span><span role="columnheader">State</span></div>
+        <div class="row row--grid row--opens" role="row">
+          <div class="row__lead" role="cell"><label class="row-pick"><input type="checkbox" aria-label="Select The Example Hour · Lighthouses"></label></div>
+          <div class="row__name" role="cell"><div class="row__title"><button type="button" data-opens="g-panel-edit">The Example Hour · Lighthouses</button></div><div class="row__meta">Reelix · NZBGet</div></div>
+          <div class="row__bar" role="cell"><div class="progress" role="progressbar" aria-label="The Example Hour · Lighthouses, 35% downloaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><span style="width:35%"></span></div></div>
+          <div class="row__done numeric" role="cell">35%</div>
+          <div class="row__facts"><div class="row__size" role="cell">57 MB</div><div class="row__speed" role="cell">4.2 MB/s</div><div class="row__time" role="cell">4 min</div></div>
+          <div class="row__state" role="cell"><span class="chip" data-tone="info">Downloading</span></div>
+        </div>
+        <div class="row row--grid row--opens" role="row">
+          <div class="row__lead" role="cell"><label class="row-pick"><input type="checkbox" aria-label="Select Documentary.Series.S02E05.A.Very.Long.Release.Name.That.Goes.On.And.On.1080p.WEB-DL.DDP5.1.H.264-GROUP"></label></div>
+          <div class="row__name" role="cell"><div class="row__title"><button type="button" data-opens="g-panel-edit">Documentary.Series.S02E05.A.Very.Long.Release.Name.That.Goes.On.And.On.1080p.WEB-DL.DDP5.1.H.264-GROUP</button></div><div class="row__meta">Reelix · qBittorrent</div></div>
+          <div class="row__bar" role="cell"><div class="progress" role="progressbar" aria-label="Documentary.Series.S02E05.A.Very.Long.Release.Name.That.Goes.On.And.On.1080p.WEB-DL.DDP5.1.H.264-GROUP, 62% downloaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"><span style="width:62%"></span></div></div>
+          <div class="row__done numeric" role="cell">62%</div>
+          <div class="row__facts"><div class="row__size" role="cell">1.9 GB</div><div class="row__speed" role="cell">8.1 MB/s</div><div class="row__time" role="cell">3 min</div></div>
+          <div class="row__state" role="cell"><span class="chip" data-tone="info">Downloading</span></div>
+        </div>
+        <div class="row row--grid row--opens" role="row">
+          <div class="row__lead" role="cell"><label class="row-pick"><input type="checkbox" aria-label="Select Short title"></label></div>
+          <div class="row__name" role="cell"><div class="row__title"><button type="button" data-opens="g-panel-edit">Short title</button></div><div class="row__meta">Reelix · NZBGet</div></div>
+          <div class="row__bar" role="cell"><div class="progress" role="progressbar" aria-label="Short title, 82% downloaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82" aria-valuetext="Paused at 82%"><span style="width:82%"></span></div></div>
+          <div class="row__done numeric" role="cell">82%</div>
+          <div class="row__facts"><div class="row__size" role="cell">312 MB</div><div class="row__speed" role="cell"></div><div class="row__time" role="cell">Paused</div></div>
+          <div class="row__state" role="cell"><span class="chip">Paused</span></div>
+        </div>
+        <div class="row row--grid row--opens" role="row">
+          <div class="row__lead" role="cell"><label class="row-pick"><input type="checkbox" aria-label="Select The Farewell (2019)"></label></div>
+          <div class="row__name" role="cell"><div class="row__title"><button type="button" data-opens="g-panel-edit">The Farewell (2019)</button></div><div class="row__meta">Reelix · qBittorrent</div></div>
+          <div class="row__bar" role="cell"><div class="progress" role="progressbar" aria-label="The Farewell (2019), 0% downloaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Waiting in the queue, not started"><span style="width:0%"></span></div></div>
+          <div class="row__done numeric" role="cell">0%</div>
+          <div class="row__facts"><div class="row__size" role="cell">4.7 GB</div><div class="row__speed" role="cell"></div><div class="row__time" role="cell">Waiting</div></div>
+          <div class="row__state" role="cell"><span class="chip">Waiting</span></div>
+        </div>
+        <div class="row row--grid row--opens" role="row">
+          <div class="row__lead" role="cell"><label class="row-pick"><input type="checkbox" aria-label="Select Sample Science Weekly · Ask a scientist 3"></label></div>
+          <div class="row__name" role="cell"><div class="row__title"><button type="button" data-opens="g-panel-edit">Sample Science Weekly · Ask a scientist 3</button></div><div class="row__meta">Reelix · NZBGet</div><div class="row__meta" data-tone="warning">No audio files were found in the download folder</div></div>
+          <div class="row__bar" role="cell"><div class="progress" role="progressbar" data-tone="warning" aria-label="Sample Science Weekly · Ask a scientist 3, 100% downloaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Needs attention, 100% downloaded"><span style="width:100%"></span></div></div>
+          <div class="row__done numeric" role="cell">100%</div>
+          <div class="row__facts"><div class="row__size" role="cell">46 MB</div><div class="row__speed" role="cell"></div><div class="row__time" role="cell"></div></div>
+          <div class="row__state" role="cell"><span class="chip" data-tone="warning">Needs attention</span></div>
+        </div>
+        <div class="row row--grid row--opens" role="row">
+          <div class="row__lead" role="cell"><label class="row-pick"><input type="checkbox" aria-label="Select 43 Planets (2019), S02E04"></label></div>
+          <div class="row__name" role="cell"><div class="row__title"><button type="button" data-opens="g-panel-edit">43 Planets (2019), S02E04</button></div><div class="row__meta">Reelix · NZBGet</div><div class="row__meta" data-tone="danger">There was not enough space on the disk</div></div>
+          <div class="row__bar" role="cell"><div class="progress" role="progressbar" data-tone="danger" aria-label="43 Planets (2019), S02E04, 64% downloaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-valuetext="Failed at 64%"><span style="width:64%"></span></div></div>
+          <div class="row__done numeric" role="cell">64%</div>
+          <div class="row__facts"><div class="row__size" role="cell">880 MB</div><div class="row__speed" role="cell"></div><div class="row__time" role="cell"></div></div>
+          <div class="row__state" role="cell"><span class="chip" data-tone="danger">Failed</span></div>
+        </div>
+        <div class="row row--grid row--opens" role="row">
+          <div class="row__lead" role="cell"><label class="row-pick"><input type="checkbox" aria-label="Select Iron Valley (1982)"></label></div>
+          <div class="row__name" role="cell"><div class="row__title"><button type="button" data-opens="g-panel-edit">Iron Valley (1982)</button></div><div class="row__meta">Reelix · qBittorrent</div></div>
+          <div class="row__bar" role="cell"><div class="progress" role="progressbar" aria-label="Iron Valley (1982), 100% downloaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Finished, 100%"><span style="width:100%"></span></div></div>
+          <div class="row__done numeric" role="cell">100%</div>
+          <div class="row__facts"><div class="row__size" role="cell">2.1 GB</div><div class="row__speed" role="cell"></div><div class="row__time" role="cell">Imported</div></div>
+          <div class="row__state" role="cell"><span class="chip" data-tone="success">Finished</span></div>
+        </div>
+    </div>
+    <div class="g-notes">
+      <div><h3>When to use it</h3><ul><li>For a list of things that each have a name and a bar, and where people compare the bars: a download queue, an update run, a batch of jobs.</li><li>Build it from <code>.rows</code>, <code>.row</code>, <code>.progress</code> and <code>.chip</code>. Add <code>rows--grid</code> to the list and <code>row--grid</code> to each row; give the list <code>role="table"</code>, the head and each row <code>role="row"</code>, the heads <code>role="columnheader"</code> and each cell <code>role="cell"</code>.</li><li>The cells are <code>.row__lead</code> (a tick box), <code>.row__name</code>, <code>.row__bar</code>, <code>.row__done</code>, <code>.row__size</code>, <code>.row__speed</code>, <code>.row__time</code> and <code>.row__state</code>. Size, speed and time go in <code>.row__facts</code>, which stacks them on a phone.</li><li>The name, the bar and the state are always there. The lead, done, size, speed and time columns are optional: a column no row fills takes no width, so leave its cell and its heading out.</li><li>The bar says what it is in <code>aria-label</code> (the name and the percentage) and, when the state needs more, in <code>aria-valuetext</code> (Paused at 82%). A warning or failed bar uses <code>data-tone</code>. A row that needs attention says why on a second line under its name.</li><li>A bar that moves is set from script (<code>aria-valuenow</code> and the width), not by building the row again, so focus and the open row stay put.</li></ul></div>
+      <div><h3>Phone</h3><ul><li>On a screen under 720px wide the headings are hidden and each row stacks: the name and state, then the bar with its percentage, then size, speed and time in one line. The tick box keeps its 44px target.</li></ul></div>
+      <div><h3>When not to</h3><ul><li>A bar on its own, or one value against a limit (disk space, a step count): use <code>.meter</code> with <code>.progress</code>.</li><li>Rows with no bar: use <code>.rows</code> or a data list.</li></ul></div>
+    </div>
     <h3>Tables that line up</h3>
     <p class="small muted">Two tables one after another, with the same columns whatever their content: <code>.table--fixed</code> and the same <code>&lt;colgroup&gt;</code> in each.</p>
     <div class="table-wrap"><table class="table table--fixed"><caption class="visually-hidden">Library tasks</caption><colgroup><col class="col-id"><col><col class="col-state"></colgroup>
