@@ -805,6 +805,11 @@ and wider spacing.</p>
 <td><code>.row--opens</code>: the whole row opens a slide-out</td>
 </tr>
 <tr>
+<td>Rows with columns (DASH-793, TheMightyTRexUK, 15 December 2026)</td>
+<td><code>.rows--grid</code>, <code>.rows__head</code>, <code>.row--grid</code>, cells <code>.row__lead</code>, <code>.row__name</code>, <code>.row__bar</code>, <code>.row__done</code>, <code>.row__size</code>, <code>.row__speed</code>, <code>.row__time</code>, <code>.row__state</code>, <code>.row__facts</code></td>
+<td>A list of things that each have a name and a progress bar (the download queue). One grid with every row a subgrid, so bars start and end in the same place; role table, row, columnheader and cell so a screen reader reads the column names. Lead, done, size, speed and time are optional: a column no row fills takes no width (<code>:has</code>). Under 720px wide the heads go and each row stacks (name and state, bar and percentage, facts in one line). Built on <code>.rows</code>, <code>.row</code>, <code>.progress</code> and <code>.chip</code>; replaces the <code>.row .progress { grid-column: 1 / -1 }</code> rule that put the bar under the row. A bar on its own, or a value against a limit, stays <code>.meter</code> with <code>.progress</code></td>
+</tr>
+<tr>
 <td>Group heading</td>
 <td><code>.group-heading</code></td>
 <td>Sentence case, no capitals</td>
