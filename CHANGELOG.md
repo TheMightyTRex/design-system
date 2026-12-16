@@ -7,6 +7,11 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 16 December 2026
+
+### Fixed
+- **Accessibility check, 16 December 2026 (DASH-833).** The two "Tables that line up" demos scroll sideways on a phone, so each now takes a keyboard stop and a name (`tabindex="0"`, `role="region"`, `aria-label`), as `ACCESSIBILITY.md` asks for a table that scrolls. Axe: 145 runs on 29 pages in four themes, no other violation.
+
 ## 15 December 2026
 
 ### Added
