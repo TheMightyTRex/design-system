@@ -3,7 +3,7 @@ python3 tools/icons.py "book-open bookmark ..." (the current list is in icons.tx
 import re, sys, pathlib
 from paths import path
 src = path("LUCIDE_ICONS")
-names = sys.argv[1].split()
+names = list(dict.fromkeys(sys.argv[1].split()))
 out = ['<svg xmlns="http://www.w3.org/2000/svg" style="display:none">']
 for n in names:
     p = src/f"{n}.mjs"
