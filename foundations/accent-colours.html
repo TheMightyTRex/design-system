@@ -58,8 +58,8 @@
   .g-item { display: grid; gap: var(--space-3); scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
   .g-item > h3 { font-size: var(--text-lg); }
   .g-term-wrap { overflow-x: auto; max-width: 100%; }
-  .g-term { display: inline-block; margin: 0; padding: 12px 16px; background: #14182e; color: #e8eaf6; font: 13px/1.22 "DejaVu Sans Mono", ui-monospace, monospace; white-space: pre; }
-  .g-term--qr { background: #fff; color: #000; line-height: 1; }  /* dark on light, as a terminal draws it, so it scans */
+  .g-term { display: inline-block; margin: 0; padding: 12px 16px; background: var(--color-terminal-bg); color: var(--color-terminal-text); font: 13px/1.22 "DejaVu Sans Mono", ui-monospace, monospace; white-space: pre; }
+  .g-term--qr { background: var(--color-surface-raised); color: var(--color-qr-ink); line-height: 1; }  /* dark on light, as a terminal draws it, so it scans */
   .g-demo { padding: var(--space-6); border: 1px solid var(--color-divider); background: var(--color-bg); display: grid; gap: var(--space-4); overflow: hidden; }
   .g-fp { display: grid; gap: var(--space-3); padding: var(--space-4); flex: 1 1 300px; max-inline-size: 440px; }
 
