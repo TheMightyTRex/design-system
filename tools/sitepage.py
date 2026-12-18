@@ -262,7 +262,7 @@ BOARD_CSS = """
   .b-view { display: grid; grid-template-rows: auto minmax(0, 1fr); height: calc(100vh - var(--header-h) - var(--tabs-h)); }
   .b-view[hidden] { display: none; }
   .b-bar { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--color-divider); }
-  .b-bar h1 { font-size: var(--text-lg); }
+  .b-bar h2 { font-size: var(--text-lg); }
   .b-bar .actions { gap: var(--space-2); }
   .b-frame { width: 100%; height: 100%; border: 0; background: var(--color-bg); }
   .b-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-4); }
@@ -354,7 +354,7 @@ def boards_page(app, body, *, date, note, root="../", current=None):
 {body}
 </div>
 <section class="b-view" id="b-view" aria-labelledby="b-title" hidden>
-  <div class="b-bar"><h1 id="b-title" tabindex="-1">Board</h1><div class="actions"><a class="btn btn--compact" href="#">{{{{i:arrow-left}}}}All {a["name"]} boards</a><a class="btn btn--compact" id="b-own" href="#">{{{{i:external-link}}}}Open on its own</a></div></div>
+  <div class="b-bar"><h2 id="b-title" tabindex="-1">Board</h2><div class="actions"><a class="btn btn--compact" href="#">{{{{i:arrow-left}}}}All {a["name"]} boards</a><a class="btn btn--compact" id="b-own" href="#">{{{{i:external-link}}}}Open on its own</a></div></div>
   <iframe class="b-frame" title="Board"></iframe>
 </section>"""
     out = page(root=root, main="boards", current=current or f"areas/index-{app}.html", title=f"{a['name']} boards", body=main,

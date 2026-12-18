@@ -12,7 +12,15 @@ Directives inside any part:
 Run: python3 gen.py, then python3 ../../tools/build.py ../starboard-*.src.html ../index-starboard.src.html
 Board scaffolding only; nothing here is part of the library.
 """
-import json, pathlib, re, html
+import json, pathlib, re, html, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
+import sitepage  # noqa: E402
+
+
+def site_footer():
+    """The design system footer, as tools/sitepage.py makes it for this folder (the sign-in pages have one too)."""
+    return sitepage.FOOTER.replace("https://github.com/TheMightyTRex/design-system/tree/main/docs", "../guides/index.html")
 
 here = pathlib.Path(__file__).resolve().parent
 areas = here.parent
@@ -201,8 +209,10 @@ def chart(spec):
         for i in range(0, n, step))
     tone = spec.get("tone")
     tone_html = f' <span class="chip" data-tone="{tone[0]}">{tone[1]}</span>' if tone else ""
+    lvl = spec.get("level", 3)  # 2 where a chart comes first on a page, so the headings never skip from the page heading
+    hstyle = "" if lvl == 3 else ' style="font-size:var(--text-md)"'
     return f"""<section class="panel" aria-labelledby="{cid}-h">
-  <div class="panel__head"><h3 id="{cid}-h">{title}</h3><span class="numeric">{now}{tone_html}</span></div>
+  <div class="panel__head"><h{lvl} id="{cid}-h"{hstyle}>{title}</h{lvl}><span class="numeric">{now}{tone_html}</span></div>
   <svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="{cid}-h {cid}-d" style="display:block;width:100%;height:auto">{"".join(grid)}{"".join(lines)}</svg>
   <p class="visually-hidden" id="{cid}-d">{spec["desc"]}</p>
   {legend}
@@ -231,7 +241,7 @@ def board(slug, src):
     auth = meta.get("auth", False)
     head = auth_header() if auth else header(main, sub)
     phone_head = "" if auth else phone_header(main, sub)
-    footer = "" if auth else '<footer class="site-footer"><span>Starboard v0.2.0</span><a href="starboard-settings-about.html">About and updates</a></footer>'
+    footer = site_footer() if auth else '<footer class="site-footer"><span>Starboard v0.2.0</span><a href="starboard-settings-about.html">About and updates</a></footer>'
     phone = ""
     if p["phone"]:
         phone = f"""<section aria-labelledby="board-phone-h" style="display:grid;gap:var(--space-4);padding:var(--space-8);border-top:2px solid var(--color-text);background:var(--color-surface-sunken)">

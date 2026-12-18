@@ -528,6 +528,7 @@ def write_search_and_stub(page_of):
 <h1>The component gallery has moved</h1>
 <p>Each part now has its own page. <a href="index.html">Go to the home page</a>, or choose one:</p>
 <ul>{links}</ul>
+{sitepage.FOOTER.replace("https://github.com/TheMightyTRex/design-system/tree/main/docs", "guides/index.html")}
 </body>
 </html>
 """
