@@ -1028,6 +1028,9 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 <li><strong>Check:</strong> with Reduce motion inactive, everything moves, even when the device asks for reduced motion. Every <code>prefers-reduced-motion</code> query leaves out <code>:root.pref-motion-off</code>, and scripts ask <code>motionStill()</code>, never the media query alone.</li>
 <li><strong>Check:</strong> nothing flashes more than three times a second; anything moving for over five seconds can be paused.</li>
 <li>A progress bar eases only when motion is allowed (<code>creepProgress</code>). Scrolling a tab into view is a jump, not an animation.</li>
+<li>Motion is controlled part by part, never by one rule for every element (19 December 2026, issue 87). Each part that
+  moves has its own reduced motion rule next to it: it stops, or it changes to a calmer movement that still shows
+  progress (the loading bar and busy marks fade). Print stills only the parts that move.</li>
 </ul>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 17"><table>
 <thead>
@@ -1044,6 +1047,10 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 <tr>
 <td>Use the motion tokens</td>
 <td>Write a duration in a component</td>
+</tr>
+<tr>
+<td>Give each moving part its own reduced motion rule</td>
+<td>Turn off every animation with one <code>*</code> rule</td>
 </tr>
 </tbody>
 </table></div>
@@ -1086,6 +1093,7 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 <li>The library's own High contrast switch raises borders, focus rings and muted text, and removes shadows as separators. Borders carry the structure where a shadow cannot.</li>
 <li>A part of the library (<code>LIBRARY.md</code>, Parts) has its own Windows Contrast rules inside it.</li>
 <li>Use system colours (<code>Highlight</code>, <code>ButtonText</code>) where forced colours are on. Never rely on a background image or a shadow for meaning.</li>
+<li>The focus ring is <code>Highlight</code> in forced colours, on controls and on the rings drawn round a card, row or field (issue 87).</li>
 </ul>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 19"><table>
 <thead>
