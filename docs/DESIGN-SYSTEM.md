@@ -295,26 +295,29 @@ wizard, two ways to show it). The full rules are in `TERMINAL.md`, and the code 
 
 ## 9. Settings patterns
 
-Approved by TheMightyTRexUK on 12 November 2026 (Starboard DASH-308 and DASH-310). Every Settings page, every
-plug-in's settings page and every settings slide-out is built from these nine patterns and nothing else. The
-gallery's Settings patterns section shows each one.
+Approved by TheMightyTRexUK on 12 November 2026 (Starboard DASH-308 and DASH-310), revised on 19 December 2026 for
+the shared renderer `settings-form`. Every Settings page, every plug-in's settings page and every settings slide-out
+is built from these nine patterns and nothing else. Every group of plain fields is drawn by `settings-form` from a
+settings schema (Library, Settings form), so the rules in 9.1 are applied by the renderer, never by a page. The
+patterns page [Settings](../patterns/settings.html) shows each rule with a do and a do not; the gallery's Settings
+patterns section shows each part.
 
 | # | Pattern | Use it for | Code |
 |---|---|---|---|
-| 1 | **Section** | Each topic on a page: heading, one line about it, its state chip on the heading's line. Topic tabs first when a page has more than one topic (four sections or more by default; a page with fewer separate topics asks for them with `data-topic-min`). An "On this page" jump list is not used for separate topics (Library, Page topics: tabs, not a jump list) | `.settings-section`, `.settings-section__head`, `.title-chip`, `.topic-tabs` |
-| 2 | **Setting rows** | One setting each: label and hint on the left, control on the right. Switches, selects and numbers apply at once and show the saved note beside the control | `.settings-rows > .setting`, `.setting__text`, `.setting__control`, `.saved-note`; a number with a unit uses `.input-unit` |
+| 1 | **Section** | Each topic on a page: heading, one line about it, its state chip on the heading's line. A schema `group` is a section. Topic tabs first when a page has more than one topic (four sections or more by default; a page with fewer separate topics asks for them with `data-topic-min`). An "On this page" jump list is not used for separate topics (Library, Page topics: tabs, not a jump list) | `.settings-section`, `.settings-section__head`, `.title-chip`, `.topic-tabs` |
+| 2 | **Setting rows** | One setting each: label and hint on the left, control on the right. In a group of choices only (switches, selects, folders, schedules), each change saves at once and shows the saved note beside the control (9.1, rule 3) | `.settings-rows > .setting`, `.setting__text`, `.setting__control`, `.saved-note`; a number with a unit uses `.input-unit` |
 | 3 | **Choice cards** | Two to four choices that each need a sentence | `.option-cards > .option-card` (radios) |
 | 4 | **Location** | Every folder: the folder in words with free space, the path small under it, Browse (opens in the right place), Set automatically (the right folder for this setting), and Enter a path under More options | `.location` |
-| 5 | **Form with Save** | Entered text only (an address, a name, a key). One Save per section, at its foot, with the saved note beside it; Test beside Save when the text can be tested | `.form-stack`, `.actions`, `.saved-note` |
+| 5 | **Form with Save** | A group with any entered text (an address, a name, a number, a key). The whole group saves with one Save changes in the save bar at its foot, with Test beside it when the values can be tested, and the saved note | `.form-stack`, `.save-bar`, `.saved-note`, `.tested` |
 | 6 | **Status line and messages** | What is wrong or worth knowing: one sentence, then what to do, with at most one button | `.notice[data-tone]`, chip on the section's heading |
 | 7 | **Empty and error states** | A list with nothing in it, or a part that could not load: what is missing and the one thing to do | `.empty` with one primary button |
 | 8 | **Lists that open** | Things with several settings each (apps, sites, people): each row has its state chip and Edit, which opens a slide-out editor; Add at the foot of the list. A long list of apps (Manage apps) shows the state as `.status-icon` after the name instead (section 5, Where status goes) | `.rows > .row`, `.row__side`, slide-out |
-| 9 | **Danger zone** | Remove, delete, reset, clear: last on the page, its own section with a red edge; each button opens a dialog that says what happens | `.settings-section--danger`, `.btn--danger`, danger dialog |
+| 9 | **Danger zone** | Remove, delete, put back every default, clear: last on the page, its own section with a red edge; each button opens a dialog that says what happens | `.settings-section--danger`, `.btn--danger`, danger dialog |
 
 Rules:
 
 - **No toast for a saved setting.** The saved note beside the control or the Save button says it ("Saved 16:31").
-  A toast is for things that happen elsewhere or later.
+  A toast is for things that happen elsewhere or later, and for Undo after a Reset.
 - **A unit is part of the control** (`20 | MB/s`), never only in the label or the hint.
 - **A folder is never a bare text box.** Starboard knows the path each app uses for its folders; Browse shows the
   computer's folders and gives the app the path it uses.
@@ -322,6 +325,141 @@ Rules:
   line. A location's path is always entered under its own More options, in Enter a path.
 - **Slide-outs use the same patterns** inside; their one Save is the primary button in the foot.
 
+### 9.1 The rules for every settings page (19 December 2026)
+
+Research: GOV.UK and NHS design systems, Apple HIG, the Android settings guide (Material), Microsoft's app settings
+guidelines, Nielsen Norman Group, WCAG 2.2 and the WAI-ARIA Authoring Practices, merged with what worked in the TV
+channel studio. Where they disagree, the rule takes the way that suits a keyboard-first, screen-reader-friendly,
+lightweight app. Sources and the disagreements are listed on the [Settings](../patterns/settings.html) page.
+
+1. **One schema is one page; each group is a section.** A page has a heading and one line about it; each group is a
+   `section` with an h2 and one line. Up to five pages in an area use topic tabs; more than five, or two levels,
+   use the settings workspace side tree. Every page and section has a stable address.
+   *Why:* Apple asks for a stable settings frame that always shows where you are; Android groups 15 or more settings
+   on their own screen. *Do:* "Networking" with the sections "Address" and "Remote access". *Do not:* thirty fields
+   on one page with no headings, or tabs inside a tab.
+2. **Find a setting from the Settings home.** One "Find a setting" box searches the labels, hints and section titles
+   of every schema. Each result is a link that opens the page, the right tab and moves focus to the field. The count
+   is said politely. The index is made from the schema files when someone searches, and nothing is kept in memory.
+   *Why:* Android advises search for deep settings, and 1.0 brings dozens of app pages. *Do:* "port" finds
+   "Jellyfin, Networking, Port". *Do not:* a filter that hides rows on the page while someone enters letters.
+3. **A group saves one way, never two.** A group of choices only (`switch`, `choice`, `choices`, `folder`,
+   `schedule`, `time`, `window`, `order`) saves each change at once, keeps focus on the control and shows the saved
+   note beside it. A group with any entered text (`text`, `number`, `address`, `list`, `pairs`, `people`) saves as a
+   whole with Save changes; a yes or no in that group is a check box, not a switch.
+   *Why:* Microsoft and Nielsen Norman Group say a switch takes effect at once; Nielsen Norman Group says never mix
+   at-once controls with a Save button; GOV.UK checks entered answers when they are sent. *Do:* "Converting video"
+   (two selects) saves at once; "Address" (server, port, Use HTTPS check box) saves with Save changes. *Do not:* a
+   switch beside a text box that waits for Save, or a number that saves when focus leaves it.
+4. **The save bar is the group's foot.** Save changes, then Test (when the group has one), then Discard changes, the
+   count ("2 unsaved changes") and the saved note. It sticks to the foot of the window only while the group has
+   unsaved changes and its own foot is out of view. Save is never inactive: with nothing changed it says "Nothing to
+   save". *Why:* GOV.UK avoids inactive buttons because some people cannot tell why they do nothing. *Do:* "Save
+   changes" with the count beside it. *Do not:* a grey Save that ignores Enter.
+5. **Leaving with unsaved changes asks once.** A link, a tab, a tree leaf or Back opens a dialog: "Save your changes
+   to Address?" with Save changes, Discard changes and Cancel (stays). Closing the browser tab uses the browser's own
+   warning. Nothing asks when nothing changed. *Why:* Nielsen Norman Group's user control and freedom, and WCAG 3.3.4.
+   *Do:* the dialog names the group. *Do not:* lose entered values without a word.
+6. **Say where a value comes from, and Reset to the inherited value.** A page with levels names them in the schema
+   (`levels`, `scope`). Each field that inherits shows an origin badge in words; Reset shows only on a value this page
+   owns, is named for its field and says what it gives back ("Reset size. Gives Medium, the network default"). After
+   it, focus goes to the field, a status line says what happened and the toast offers Undo. A level with one member
+   hides ("Station default"). A change at this level becomes an override when it is saved. A page without levels
+   shows no badges; the hint may say the default ("Default: 8"), and putting back every default is a danger zone
+   action. *Why:* WCAG 1.4.1 (never colour alone); Nielsen Norman Group: a Reset can be taken for Undo, so name it
+   and offer Undo. *Do:* "Channel override" and "Reset size". *Do not:* a coloured dot alone, a bare "Reset", or a
+   Reset on a value another level owns.
+7. **More settings: one switch, one level.** Fields or groups marked `advanced` sit behind the page's More settings
+   switch (part `more-rows`), never nested. A hidden field with an error or an override shows anyway, and the status
+   line says why ("1 more setting shown: it has a problem"). Nothing most people need on first set-up goes there, and
+   no required field without a default. *Why:* Nielsen Norman Group gives two levels as the practical limit; GOV.UK
+   says never hide what most people need. *Do:* "Hardware decoding codecs" under More settings. *Do not:* "Server
+   address" under More settings.
+8. **Dependent fields follow their control.** A field with `show_if` comes straight after the field it depends on;
+   hidden, it leaves the Tab order and keeps its value; the change is said ("2 more settings shown"). A setting that
+   cannot be used for a reason elsewhere stays in view, inactive through `aria-disabled`, with the reason and a link
+   to fix it (`unavailable` in the values). *Why:* Android places a dependent setting after its parent and says why
+   it is unavailable. *Do:* "Most videos converted at once" appears after a graphics card is chosen. *Do not:* a
+   setting that vanishes with no word about why.
+9. **Risky settings ask; destructive actions live in the danger zone.** A setting that can cut people off (address,
+   port, network, sign-in) carries `confirm` words and at least `gate: password`. Save opens a dialog that says what
+   happens, with the outcome on the button ("Change the port") and focus starting on Cancel, then asks for the
+   password. Ordinary settings never ask. Remove, delete, clear and put back every default are buttons in the danger
+   zone, never fields. *Why:* Nielsen Norman Group: too many confirmations teach people to say yes without reading;
+   WCAG 3.3.4. *Do:* "Change the port to 8097? Devices that use 8096 stop connecting until you change them too."
+   *Do not:* "Are you sure?" with Yes and No.
+10. **Secrets are never sent back.** The server sends `{"set": true}`, never the value. The secret field shows
+    "Saved" and "Replace API key"; Replace opens the box with "Save API key" and "Keep the saved key". An empty Save
+    is an error. "Remove API key" is offered only when the key is not required, and asks first. Paste is allowed,
+    Show is named ("Show API key"), spellcheck is off and `autocomplete="new-password"`. A secret saves on its own,
+    behind the password gate. *Why:* GOV.UK password input, and the three different masks Starboard uses today. *Do:*
+    Saved, Replace, Keep. *Do not:* a box filled with dots, or "Leave empty to keep it".
+11. **Say "needs restart" before and after.** A field with `needs_restart` says it in its hint ("Takes effect when
+    Jellyfin restarts"). After a save, the group shows the Restart notice (Library, Restart where it is needed) with
+    "Restart Jellyfin", which asks first. Nothing restarts by itself, and there is no standing Restart button. *Why:*
+    a restart stops what people are watching, so they choose when. *Do:* the notice in the group that needs it.
+    *Do not:* a restart the moment a box changes.
+12. **Test checks what is on screen, without saving it.** A field or group with `test` has Test in its save bar (or
+    beside a single field). Test checks the fields first (errors go to the error summary), shows the busy state,
+    keeps focus on Test and says the result in `.tested` under it, politely. A failure says which field to fix and
+    links to it. The result clears when a tested field changes. Save never needs a passing test. *Why:* WCAG 4.1.3
+    status messages; people want to try a key before they keep it. *Do:* "Connected to Jellyfin 10.11.2". *Do not:*
+    a Test that saves, or a result in a toast.
+13. **Errors: inline at once, the summary for a Save.** A field that saves at once and fails goes back to its saved
+    value, shows its error and keeps focus. A failed Save puts the error summary at the top of that group, under its
+    heading, titled "There is a problem", focused, with "Error: " at the start of the page title and the values kept.
+    A failure that is not one field's (the app did not answer) is a danger notice in the group, with what to do.
+    Never a toast for a settings error. *Why:* GOV.UK and NHS error summary; our pages save one group at a time, so
+    the summary sits with that group. *Do:* "Enter a port from 1 to 65535". *Do not:* "Invalid input".
+14. **Help text: label, hint, error, control.** The hint is one sentence about what the setting does or changes,
+    never the label again. Longer help is `help`: a "More about" link that opens the help slide-out. No placeholder
+    text as help and no tooltip help. *Why:* GOV.UK's order, joined by `aria-describedby`; Android: supporting text
+    says the state, longer help goes on its own screen. *Do:* "Small is 6% of the picture's height." *Do not:* a hint
+    after the control, or a placeholder that disappears.
+15. **A preview shows unsaved values, after the form.** A schema or group with `preview` uses the settings layout:
+    the preview after the form in the page, sticky only in two columns. It shows the values on screen before they are
+    saved; a polite status line says what changed after a pause. A control inside the preview only repeats a field in
+    the form, with the same name. Only for settings people judge by eye. *Why:* Microsoft reflects a change as it
+    happens; Apple keeps the result in view; WCAG 1.3.2 reading order. *Do:* the corner logo preview beside Branding.
+    *Do not:* a preview for a server setting, or a preview that is the only way to set a value.
+16. **Settings that live elsewhere are named, not copied.** A setting another app or page owns is listed in words
+    with its value and a link ("Change it in Jellyfin"), never as a second control. *Why:* Apple asks apps not to
+    copy system settings, because two controls for one value confuse people. *Do:* the TV studio's "Kept in
+    Starboard". *Do not:* a copy that saves to the same place.
+17. **Accessibility for all of it.** A group is a `section` with a heading. Radios and check boxes sit in a
+    `fieldset` with a `legend`; a single field never does. Ids come from the key (`f-<group>-<key>`). One polite
+    announcer per page says saved notes, test results, shown fields, Reset and restart; the error summary is the only
+    alert. Nothing secret is ever said. Focus: at once keeps it; a failed Save moves it to the summary; a good Save
+    keeps it on Save; Reset and Undo move it to the field; Replace moves it into the box and Keep returns it to
+    Replace; leaving a page moves it to the new page's h1. *Why:* WCAG 1.3.1, 2.4.3, 3.3.1, 4.1.3; GOV.UK fieldset.
+
+### 9.2 From schema to page
+
+`settings-form` reads one schema and its values and applies the rules in 9.1. Each schema field and what it draws:
+
+| Schema | What the renderer does | Rule |
+|---|---|---|
+| `title`, `about`, `help` | Page h1 or topic tab, the line under it, the "More about" link | 1, 14 |
+| `groups[]` (`id`, `title`, `about`) | A `section` with an h2 and its line; its save mode comes from its kinds | 1, 3 |
+| `kind` | The control and the save mode (Library, Settings form) | 3 |
+| `label`, `hint`, `required`, `min`, `max`, `pattern`, `max_length`, `unit` | Label, hint, error words, `required` star, unit beside the box | 13, 14 |
+| `advanced` (field or group) | Behind More settings; shown anyway with an error or override | 7 |
+| `show_if` | Placed after its control; hidden fields leave the Tab order | 8 |
+| `gate` | The password or app admin dialog before the save goes | 9, 10 |
+| `confirm` (new) | The dialog's words and outcome button before a risky save | 9 |
+| `secret` kind | Saved, Replace, Keep; own Save | 10 |
+| `needs_restart` | Hint line before; Restart notice after | 11 |
+| `test` (field or group, group is new) | Test in the save bar; result in `.tested` | 12 |
+| `cost` | The muted line under the hint (`.setting__cost`) | 14 |
+| `levels`, `scope` (new) | Origin badges, Reset at this level, the level that hides | 6 |
+| `inherits` (new, field) | `false` for a field that has no levels on a page that has them | 6 |
+| `preview` (new, schema or group) | The settings layout with the preview after the form | 15 |
+| Values: `origin`, `inherited` (new) | The badge words and what Reset gives back | 6 |
+| Values: `unavailable` (new) | Inactive control with the reason and a link | 8 |
+| Values: `elsewhere` (new) | Named in words with a link, no control | 16 |
+
+The fields marked new are not yet in the schema in the control plan; `settings-form` needs them before it can draw
+the TV studio, Alerts or any page with levels.
 
 ## 10. Repeated items: which one to use
 

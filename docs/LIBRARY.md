@@ -186,7 +186,7 @@ Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Me
 | Media card and grid | `.media-grid[data-size]`, `.media-card`, `.media-card__title`, `.media-card__meta`, `.media-row` | Books and films; Small, Medium, Large |
 | A to Z jump list | `nav.az-jump > ol > li > a.az-jump__letter`, `[aria-disabled="true"]`, `[aria-current="location"]`, `.wall-letter` headings (`#letter-a`, `#letter-num`) | Over a long wall: # then A to Z from the sort title, accents folded; letters with nothing shown but not choosable ("Q, no books" from the noun given to `azJump(nav, letters, noun)` or `data-noun`, or "Q, none"); sticky under the header; 44px targets; one Tab stop with Arrow keys, Home and End; focus moves to the heading after a jump; sideways scrolling on phones. `SharedComponents.azLetter`, `azJump`, `azGo` and the `az-jump` event |
 | Section toolbar (design D) | `.toolbar`, `.toolbar__row`, `.toolbar__search`, `.toolbar__end`, `.toolbar__count` | Same on every list |
-| Save bar | `.save-bar`, `.save-bar__text` | The one way to save a settings section: sticks to the bottom while there are unsaved changes |
+| Save bar | `.save-bar`, `.save-bar__text` | The foot of a settings group that saves with Save changes (DESIGN-SYSTEM.md 9.1, rule 4): Save changes, Test, Discard changes, the count and the saved note; sticks to the bottom only while there are unsaved changes and the foot is out of view. A group of choices only has no save bar: each change saves at once |
 | Timeline | `.timeline`, `.timeline__item[data-tone]`, `.timeline__title`, `.timeline__meta` | A request's history, a backup run; newest first |
 | List and detail | `.list-detail`, `.list-detail__list`, `.row[aria-current]` | Following: authors on the left, the chosen one on the right; list alone on phones |
 | Item header | `.item-header`, `.item-header__art` (`--round` for people), `.item-header__text`, `.item-header__byline`, `.item-header__chips` | Book, author, series and narrator pages |
@@ -368,6 +368,35 @@ One pattern, one part. A settings page with levels (a default, a group default, 
 | Settings workspace | `.settings-workspace`, `__menu`, `__main`, `__panel`, with `.side-tree--workspace` | Task-named sections ("Where alerts go") in the workspace side tree; use it from more than five sections or two levels, otherwise page topics. Leaves are links (real pages) or, with `data-section`, switch a section on the page and move focus to it. A narrow page folds the tree into a Sections button. |
 
 Where it applies: Alerts, Downloads, Apps and the Settings home in Starboard (the Settings pattern ideas note of 9 December 2026). It does not apply to a single value, one connection, one-off switches or danger actions.
+
+### Settings form (19 December 2026)
+
+Part `settings-form` (to be built in batch F1, `needs: error-summary, secret-field, settings-patterns, more-rows`) draws a settings schema as a page section. It is the only way to draw a group of plain fields; app pages keep their own parts (charts, accounts, library groups) and use it for the settings in them. The rules are DESIGN-SYSTEM.md section 9.1; the patterns page is [Settings](../patterns/settings.html). Mapping of each schema field: section 9.2.
+
+| Kind | Control | Saves | Focus after a save |
+|---|---|---|---|
+| `switch` | `.switch` with `role="switch"` in a settings row; a check box in a Save group | At once (in a Save group, with Save) | Stays on the control |
+| `choice` | Radios up to 5 (with hints, in a fieldset), select up to 15, combobox from 16 | At once | Stays |
+| `choices` | Check boxes in a fieldset with a legend | At once | Stays |
+| `folder` | Location (`.location`), folder picker slide-out | At once | Back to Browse |
+| `schedule`, `time`, `window` | Schedule picker, time input, time window | At once | Stays |
+| `order` | Sortable list | At once | Stays on the moved item |
+| `text`, `number`, `address` | `.input`; a unit with `.input-unit` | With the group's Save changes | Stays on Save; the saved note says it |
+| `list`, `pairs` | Tag input; key and value list | With Save changes | Stays on Save |
+| `people` | User and permission matrix | With Save changes | Stays on Save |
+| `secret` | Secret field: Saved, Replace, Save and Keep | Its own Save, behind the gate | Back to Replace |
+| `custom` | The plug-in's custom page | Its own | Its own |
+
+| Piece | Classes | Rules |
+|---|---|---|
+| Group | `section.settings-section` with `data-save="now\|group"` | The renderer sets `data-save` from the kinds: `group` when any field is entered text. Never both in one group. |
+| Save bar in a group | `.save-bar` as the group's last child | Save changes, Test, Discard changes, the count and the saved note. Sticky only while there are unsaved changes and the group's foot is out of view. |
+| Leave with unsaved changes | The library's dialog | "Save your changes to Address?" with Save changes, Discard changes and Cancel. |
+| Origin and Reset | `.inherit-row` (part `settings-patterns`) | Reset's description says what it gives back (`data-default-value` with the level's words). |
+| Needs restart | `.setting__cost` line, then the Restart notice | The hint line before the change; the notice in the group after it. |
+| Test | `.btn` in the save bar, `.tested[data-tone]` under it | Tests what is on screen; never saves; result cleared by a change. |
+| Unavailable | `aria-disabled="true"` on the control, the reason in the hint | With a link to where it is fixed. |
+| Set elsewhere | `.facts` row with a link | No control; "Change it in Jellyfin". |
 
 ## Text contrast: 7:1 (19 December 2026, issue 86)
 

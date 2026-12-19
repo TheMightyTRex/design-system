@@ -51,11 +51,12 @@ PARTS = [
     ("events", "patterns", "lists-and-changes", "Lists and changes", "history", "The event list, what will change, earlier and later, and recent checks."),
     ("help-article", "patterns", "help", "Help", "circle-help", "The help article, the help centre and what is new."),
     ("retiring", "patterns", "dates", "Dates", "calendar", "Retiring something, dated changes and time ago."),
+    ("set-form", "patterns", "settings", "Settings", "settings", "The rules every settings page keeps: saving by group, where a value comes from, secrets, errors, tests and previews, with the sources."),
 ]
 AREAS = {
     "foundations": ("Foundations", "Colour, accent colours, type, space and icons: the values every component uses."),
     "components": ("Components", "Every component of the shared library, live, with its markup and rules."),
-    "patterns": ("Patterns", "How components work together: choosing, the wizard, the terminal, help and dates."),
+    "patterns": ("Patterns", "How components work together: choosing, the wizard, the terminal, help, dates and settings."),
 }
 
 # The guides: file in docs/, page name, group.

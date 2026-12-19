@@ -108,6 +108,11 @@
    "patterns/dates.html",
    "calendar",
    "Dates"
+  ],
+  [
+   "patterns/settings.html",
+   "settings",
+   "Settings"
   ]
  ]
 }
