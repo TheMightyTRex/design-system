@@ -10049,9 +10049,8 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     display: none;
   }
   .task-runner__details summary {
-    display: flex;
-    align-items: center;
     min-height: var(--control-h);
+    padding: var(--space-3) 0;
     font-weight: var(--weight-strong);
     cursor: pointer;
   }
