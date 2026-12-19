@@ -217,7 +217,8 @@ def main():
             dest = dest.split("/", 1)[1] if dest.startswith(area + "/") else "../" + dest
             return f'href="{dest}#{target}"'
         body_secs = re.sub(r'href="#([\w-]+)"', fix, body_secs)
-        used_panels = "".join(h for pid, h in panel_html.items() if f'data-opens="{pid}"' in body_secs)
+        # The site header already holds the Display slide-out, so a demo that opens it uses that one (one id per page).
+        used_panels = "".join(h for pid, h in panel_html.items() if pid != "g-panel-display" and f'data-opens="{pid}"' in body_secs)
         used_panels = re.sub(r'href="#([\w-]+)"', fix, used_panels)
         script = "".join(code for cid, code in script_chunks.items() if f'id="{cid}"' in body_secs)
         script = script.replace('.g-nav ol a', '.s-nav ol a')

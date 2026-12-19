@@ -225,7 +225,7 @@ def page(*, root, main, current, title, body, side=None, css="", note="", script
     <button class="icon-btn phone-menu-button" type="button" data-opens="s-site-menu" aria-controls="s-site-menu" aria-expanded="false">{{{{i-lg:menu}}}}<span class="visually-hidden">Menu</span></button>
     <a class="site-header__brand" href="{root}index.html">{LOGO.replace('<svg class="g-logo"', '<svg class="g-logo" width="28" height="28"', 1)}<span>TRex Design System</span></a>
     <nav class="menu-tabs" aria-label="Main">{main_tabs}</nav>
-    <form class="site-header__search search-field" role="search" action="{root}search.html"><label class="visually-hidden" for="s-search">Search the design system</label><input class="input" id="s-search" name="q" type="search" placeholder="Search" autocomplete="off"></form>
+    <form class="site-header__search search-field" role="search" aria-label="Design system" action="{root}search.html"><label class="visually-hidden" for="s-search">Search the design system</label><input class="input" id="s-search" name="q" type="search" placeholder="Search" autocomplete="off"></form>
     <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false">{{{{i-lg:sun}}}}<span class="label">Display</span></button></div>
   </div>{row2}
 </header>

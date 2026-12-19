@@ -183,8 +183,8 @@
   color-scheme: light;
 
   /* Added 18 December 2026 for the accessibility gaps: named tokens for the colours that were hard-coded in the pages
-     (the terminal box, the QR code ink, the placeholder media covers, the Coming up panel and the settings tile
-     gradients). One value in every theme, so no colour changes on the pages. */
+     (the terminal box, the QR code ink and paper, the placeholder media covers and their text, the Coming up panel
+     and the settings tile gradients). One value in every theme, so no colour changes on the pages. */
   --color-terminal-bg: #14182e;
   --color-terminal-text: #e8eaf6;
   --color-qr-ink: #000000;
@@ -205,6 +205,13 @@
   --color-tile-amber-end: #c0712a;
   --color-tile-teal-start: #0f4c45;
   --color-tile-gold-end: #a8781a;
+  --color-qr-paper: #ffffff;
+  --color-cover-text: #ffffff;
+  --color-cover-blue: #154a96;
+  --color-cover-forest: #135c2e;
+  --color-cover-rust: #af4e24;
+  --color-cover-brown: #6b4500;
+  --color-cover-red: #9b1c14;
 }
 
 /* Dark: only when chosen (owner, 18 November 2026: "Light mode should be the default mode unless changed by the
