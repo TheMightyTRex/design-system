@@ -251,7 +251,7 @@ async function taskRunner(scope) {
   const still = await page.evaluate(() => [...document.querySelectorAll("dialog.task-runner *")].filter((e) => { const c = getComputedStyle(e); return c.animationName !== "none" && parseFloat(c.animationDuration) > 0.02; }).length);
   expect(!still, "task runner: nothing turns with reduced motion", still);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.waitForTimeout(2600);
+  await page.waitForTimeout(4400); // the first step ends at 2.2 seconds, and the dialog asks every 2
   const said = await page.evaluate(() => document.querySelector("dialog.task-runner [role=status].visually-hidden").textContent);
   expect(/Stop the apps: Done/.test(said), "task runner: a step's change is said", said);
   await page.keyboard.press("Escape");
@@ -259,7 +259,7 @@ async function taskRunner(scope) {
   expect(/Run the backup example/.test(await focused()), "task runner: closing returns focus to the button", await focused());
   expect(/still running/.test(await page.textContent("#g-runner-line")), "task runner: the page line says it is still running");
   await page.click("#g-runner-line button");
-  await page.waitForTimeout(9000);
+  await page.waitForTimeout(6500);
   const end = await page.evaluate(() => ({ focus: document.activeElement?.className, text: document.activeElement?.textContent, line: document.getElementById("g-runner-line").textContent }));
   expect(/notice/.test(end.focus) && /Finished/.test(end.text), "task runner: at the end focus moves to the result", JSON.stringify(end));
   expect(/finished/.test(end.line), "task runner: the page line says it finished", end.line);
@@ -278,8 +278,8 @@ async function taskRunner(scope) {
 async function peopleGrid(scope) {
   const walk = await tabWalk(scope);
   expect(/Can watch: everyone/.test(walk[0]) && /Every right: Sam/.test(walk[4]) && /Can watch: Sam/.test(walk[5]), "people grid: Tab walk is the column boxes, then each person's row", walk.slice(0, 6).join(" > "));
-  const mixed = await page.evaluate((s) => document.querySelector(`${s} input[data-row="jo"]`).indeterminate === false && document.querySelector(`${s} input[data-row="alex"]`).indeterminate === true, scope);
-  expect(mixed, "people grid: a row with some ticked is mixed");
+  const mixed = await page.evaluate((s) => document.querySelector(`${s} input[data-row="sam"]`).indeterminate === false && document.querySelector(`${s} input[data-row="alex"]`).indeterminate === true, scope);
+  expect(mixed, "people grid: a row with some ticked is mixed, a full row is not");
   await page.focus(`${scope} input[data-column="download"]`);
   await page.keyboard.press("Space");
   const col = await page.evaluate((s) => [...document.querySelectorAll(`${s} input[data-right="download"]`)].every((i) => i.checked), scope);
