@@ -106,6 +106,7 @@ async function common(id, part) {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   if (process.env.SHOTS) {
     fs.mkdirSync(process.env.SHOTS, { recursive: true });
+    await page.addStyleTag({ content: ".site-header, .g-subnav, [class*=subnav] { position: static !important; }" }); // the sticky header would cover the part
     for (const t of ["light", "dark"]) {
       await setTheme(t);
       await page.locator(`#${id}`).screenshot({ path: path.join(process.env.SHOTS, `${id}-${t}.png`) });
@@ -289,6 +290,8 @@ async function peopleGrid(scope) {
   await page.focus(`${scope} input[data-row="jo"]`);
   await page.keyboard.press("Space");
   expect(/Every right ticked for Jo/.test(await heard(scope)), "people grid: the whole row is said", await heard(scope));
+  const row = await page.evaluate((s) => getComputedStyle(document.querySelector(`${s} tbody tr`)).display, scope);
+  expect(row === "table-row", "people grid: a table at 1280", row);
   await page.setViewportSize({ width: 375, height: 900 });
   const card = await page.evaluate((s) => getComputedStyle(document.querySelector(`${s} tbody tr`)).display, scope);
   expect(card === "block", "people grid: each person is a card at 375", card);

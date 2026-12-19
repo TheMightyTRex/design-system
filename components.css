@@ -9915,6 +9915,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   .pairs {
     display: grid;
     gap: var(--space-3);
+    width: 100%;
     min-width: 0;
     container-type: inline-size;
   }
@@ -10082,6 +10083,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   /* part: people-grid */
   /* People and permission grid (DASH-855): a real table; each person is a card under 40rem. */
   .people-grid {
+    width: 100%;
     min-width: 0;
     container-type: inline-size;
   }
