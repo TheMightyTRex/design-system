@@ -303,6 +303,7 @@ still hold every component: the gallery, the boards and the help centre load the
 | `colour-picker` (styles only) | 0.5 KB | |
 | `broadcast-studio` (preview stage, colour contrast, workspace side tree, media intake) | 5.0 KB | `colour-picker` for the colour field, `settings-patterns` |
 | `settings-patterns` (origin badge, inheritance row with Reset and undo, level that hides, sticky preview, workspace) | 4.3 KB | |
+| `settings-fields` (key and value list, test connection field, dependent field group) | 5.4 KB | `error-summary` |
 | `page-topics` (styles only: tabs cut from a page's sections) | 1.0 KB | |
 | `places` (styles only: places and service logos) | 0.8 KB | |
 | `dashboard` (styles only: the dashboard grid and cards) | 1.1 KB | |
@@ -398,6 +399,16 @@ Part `settings-form` (to be built in batch F1, `needs: error-summary, secret-fie
 | Test | `.btn` in the save bar, `.tested[data-tone]` under it | Tests what is on screen; never saves; result cleared by a change. |
 | Unavailable | `aria-disabled="true"` on the control, the reason in the hint | With a link to where it is fixed. |
 | Set elsewhere | `.facts` row with a link | No control; "Change it in Jellyfin". |
+
+## Settings fields (19 December 2026, DASH-855)
+
+Fields made for settings pages and for the settings form, from the full-control plan (issue 90). Part `settings-fields` (5.4 KB compressed, needs `error-summary`). Gallery: [Settings fields](../components/settings-fields.html).
+
+| Component | Classes | Rules |
+|---|---|---|
+| Key and value list | `.pairs[data-pairs][data-noun]`, `[data-ordered]`, `__table`, `__row`, `__key`, `__value`, `__actions`, `__empty`, `__foot`, `[data-pairs-add]`; `pairsValue(box)`, `pairsErrors(box)`, `pairs-change` | A table with a caption and column headings. Each box is named by its column and row; Remove, Move up and Move down are named by the row's key. Add moves focus to the new row's first box; Remove to the next row's first box, or to Add after the last; a move keeps focus on its button. Each change is said politely. `pairsErrors` gives a row with a value and no key, and a key used twice, for `showErrors`. A box under 34rem shows each row as a card |
+| Test connection field | `.test-field[data-test-field][data-name]`, `__row`, `[data-test-run]`, `.tested`; `test-run` event with `{ value, done(ok, message) }` | Test is busy (`aria-busy`) and says "Testing"; focus stays on Test. The result is a polite status with an icon and words. A failure marks the field with its error and links to it. No answer in 30 seconds (`data-timeout`) is a failure |
+| Dependent field group | `.dependent[data-depends-on="id"]`, `data-depends-value` or `data-depends-not` | Shown under its controlling field when it applies; the field gets `aria-controls`. The change is said ("2 more settings shown"); hidden fields keep their values, and the server still checks every field. Never the only way to a setting that matters |
 
 ## Text contrast: 7:1 (19 December 2026, issue 86)
 
