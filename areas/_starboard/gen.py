@@ -12,7 +12,15 @@ Directives inside any part:
 Run: python3 gen.py, then python3 ../../tools/build.py ../starboard-*.src.html ../index-starboard.src.html
 Board scaffolding only; nothing here is part of the library.
 """
-import json, pathlib, re, html
+import json, pathlib, re, html, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
+import sitepage  # noqa: E402
+
+
+def site_footer():
+    """The design system footer, as tools/sitepage.py makes it for this folder (the sign-in pages have one too)."""
+    return sitepage.FOOTER.replace("https://github.com/TheMightyTRex/design-system/tree/main/docs", "../guides/index.html")
 
 here = pathlib.Path(__file__).resolve().parent
 areas = here.parent
@@ -81,7 +89,7 @@ def header(main, sub):
   <div class="site-header__bar">
     <a class="site-header__brand" href="starboard-apps.html" style="display:inline-flex;padding-left:var(--space-5)">{LOGO.format(s=28)}Starboard</a>
     {row1}
-    <form class="site-header__search search-field" role="search" action="starboard-search.html"><input class="input" type="search" name="q" aria-label="Search films, series, music and books" placeholder="Search films, series, music, books"><button class="visually-hidden" type="submit">Search</button></form>
+    <form class="site-header__search search-field" role="search" aria-label="Starboard" action="starboard-search.html"><input class="input" type="search" name="q" aria-label="Search films, series, music and books" placeholder="Search films, series, music, books"><button class="visually-hidden" type="submit">Search</button></form>
     <div class="site-header__actions"><button class="icon-btn" type="button" data-dialog="display-dialog">{{{{i-lg:sun}}}}<span class="label">Display</span></button></div>
   </div>
   {row2}
@@ -136,7 +144,7 @@ def phone_menu(main, sub):
   <div class="side-panel-backdrop"></div>
   <nav class="phone-menu" aria-label="Main menu">
     <div class="panel-header"><span class="panel-header__brand">{LOGO.format(s=24)}Starboard</span><button class="icon-btn" type="button" data-closes aria-label="Close menu">{{{{i:x}}}}</button></div>
-    <form class="phone-menu__search" role="search" action="starboard-search.html"><input class="input" type="search" name="q" aria-label="Search films, series, music and books" placeholder="Search films, series, music, books"></form>
+    <form class="phone-menu__search" role="search" aria-label="Starboard (phone menu)" action="starboard-search.html"><input class="input" type="search" name="q" aria-label="Search films, series, music and books" placeholder="Search films, series, music, books"></form>
     <div class="phone-menu__sections">{"".join(secs)}</div>
     <div class="phone-menu__foot"><span class="small muted">Starboard v0.2.0</span><button class="btn" type="button">{{{{i:log-out}}}}Sign out</button></div>
   </nav>
@@ -201,8 +209,10 @@ def chart(spec):
         for i in range(0, n, step))
     tone = spec.get("tone")
     tone_html = f' <span class="chip" data-tone="{tone[0]}">{tone[1]}</span>' if tone else ""
+    lvl = spec.get("level", 3)  # 2 where a chart comes first on a page, so the headings never skip from the page heading
+    hstyle = "" if lvl == 3 else ' style="font-size:var(--text-md)"'
     return f"""<section class="panel" aria-labelledby="{cid}-h">
-  <div class="panel__head"><h3 id="{cid}-h">{title}</h3><span class="numeric">{now}{tone_html}</span></div>
+  <div class="panel__head"><h{lvl} id="{cid}-h"{hstyle}>{title}</h{lvl}><span class="numeric">{now}{tone_html}</span></div>
   <svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="{cid}-h {cid}-d" style="display:block;width:100%;height:auto">{"".join(grid)}{"".join(lines)}</svg>
   <p class="visually-hidden" id="{cid}-d">{spec["desc"]}</p>
   {legend}
@@ -231,9 +241,12 @@ def board(slug, src):
     auth = meta.get("auth", False)
     head = auth_header() if auth else header(main, sub)
     phone_head = "" if auth else phone_header(main, sub)
-    footer = "" if auth else '<footer class="site-footer"><span>Starboard v0.2.0</span><a href="starboard-settings-about.html">About and updates</a></footer>'
+    footer = site_footer() if auth else '<footer class="site-footer"><span>Starboard v0.2.0</span><a href="starboard-settings-about.html">About and updates</a></footer>'
     phone = ""
     if p["phone"]:
+        # A region in the phone-width copy is also named after that part, so it is never a second region with the
+        # same name as the one on the page ("Needs attention", "Processor").
+        p["phone"] = re.sub(r'(<section\b[^>]*aria-labelledby=")(?!board-phone-h)', r"\1board-phone-h ", p["phone"])
         phone = f"""<section aria-labelledby="board-phone-h" style="display:grid;gap:var(--space-4);padding:var(--space-8);border-top:2px solid var(--color-text);background:var(--color-surface-sunken)">
   <div style="display:grid;gap:var(--space-1)"><h2 id="board-phone-h">On a phone (390px)</h2><p class="small muted">{meta.get("phone_note", "The part of the page whose layout changes on phones.")}</p></div>
   <div style="width:390px;border:1px solid var(--color-border);background:var(--color-bg);overflow:hidden">

@@ -11,9 +11,9 @@
   <div class="actions"><button class="btn" type="button" aria-pressed="false">{{i:pause}}Pause</button></div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:var(--space-4)">
-<!--chart {"id":"m-cpu","title":"Processor","now":"27% now","unit":"%","max":100,"labels":["3 min","2.5","2","1.5","1","0.5","now"],"series":[["Processor",[18,22,35,51,30,24,27]]],"desc":"Processor use over the last 3 minutes, between 18% and 51%, now 27%."}-->
+<!--chart {"level":2,"id":"m-cpu","title":"Processor","now":"27% now","unit":"%","max":100,"labels":["3 min","2.5","2","1.5","1","0.5","now"],"series":[["Processor",[18,22,35,51,30,24,27]]],"desc":"Processor use over the last 3 minutes, between 18% and 51%, now 27%."}-->
 <!--chart {"id":"m-mem","title":"Memory","now":"70% now","unit":"%","max":100,"labels":["3 min","2.5","2","1.5","1","0.5","now"],"series":[["Memory",[69,69,70,70,71,70,70]]],"desc":"Memory use steady at about 70% over the last 3 minutes."}-->
-<!--chart {"id":"m-temp","title":"Processor temperature","now":"78°C now","tone":["warning","Hot"],"unit":"°","max":100,"labels":["3 min","2.5","2","1.5","1","0.5","now"],"series":[["Temperature",[75,76,78,80,79,78,78]]],"desc":"Processor temperature between 75 and 80 degrees over the last 3 minutes, which is hot."}-->
+<!--chart {"level":2,"id":"m-temp","title":"Processor temperature","now":"78°C now","tone":["warning","Hot"],"unit":"°","max":100,"labels":["3 min","2.5","2","1.5","1","0.5","now"],"series":[["Temperature",[75,76,78,80,79,78,78]]],"desc":"Processor temperature between 75 and 80 degrees over the last 3 minutes, which is hot."}-->
 <!--chart {"id":"m-net","max":25,"title":"Network","now":"Download 18.4 MB/s · Upload 1.2 MB/s","unit":"","labels":["3 min","2.5","2","1.5","1","0.5","now"],"series":[["Download, MB/s",[16,17,19,21,18,18,18.4]],["Upload, MB/s",[1,1.1,1.3,1.4,1.2,1.2,1.2]]],"desc":"Download speed between 16 and 21 MB/s and upload around 1.2 MB/s over the last 3 minutes."}-->
 </div>
 <section class="panel" aria-labelledby="m-cores-h">
@@ -30,6 +30,6 @@
   </ul>
 </section>
 <!--phone-->
-<div class="page-head"><div class="page-head__text"><h1 style="font-size:var(--text-xl)">Monitor</h1><p class="page-head__summary">Live · every 2 seconds</p></div><div class="actions" style="width:100%;margin-left:0"><button class="btn" type="button" aria-pressed="false" style="flex:1">{{i:pause}}Pause</button></div></div>
+<div class="page-head"><div class="page-head__text"><h2 style="font-size:var(--text-xl)">Monitor</h2><p class="page-head__summary">Live · every 2 seconds</p></div><div class="actions" style="width:100%;margin-left:0"><button class="btn" type="button" aria-pressed="false" style="flex:1">{{i:pause}}Pause</button></div></div>
 <!--chart {"id":"p-m-cpu","title":"Processor","now":"27%","unit":"%","max":100,"labels":["3 min","2.5","2","1.5","1","0.5","now"],"series":[["Processor",[18,22,35,51,30,24,27]]],"desc":"Processor use over the last 3 minutes, now 27%."}-->
 <!--panels-->

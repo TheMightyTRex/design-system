@@ -225,7 +225,7 @@ def page(*, root, main, current, title, body, side=None, css="", note="", script
     <button class="icon-btn phone-menu-button" type="button" data-opens="s-site-menu" aria-controls="s-site-menu" aria-expanded="false">{{{{i-lg:menu}}}}<span class="visually-hidden">Menu</span></button>
     <a class="site-header__brand" href="{root}index.html">{LOGO.replace('<svg class="g-logo"', '<svg class="g-logo" width="28" height="28"', 1)}<span>TRex Design System</span></a>
     <nav class="menu-tabs" aria-label="Main">{main_tabs}</nav>
-    <form class="site-header__search search-field" role="search" action="{root}search.html"><label class="visually-hidden" for="s-search">Search the design system</label><input class="input" id="s-search" name="q" type="search" placeholder="Search" autocomplete="off"></form>
+    <form class="site-header__search search-field" role="search" aria-label="Design system" action="{root}search.html"><label class="visually-hidden" for="s-search">Search the design system</label><input class="input" id="s-search" name="q" type="search" placeholder="Search" autocomplete="off"></form>
     <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false">{{{{i-lg:sun}}}}<span class="label">Display</span></button></div>
   </div>{row2}
 </header>
@@ -262,7 +262,7 @@ BOARD_CSS = """
   .b-view { display: grid; grid-template-rows: auto minmax(0, 1fr); height: calc(100vh - var(--header-h) - var(--tabs-h)); }
   .b-view[hidden] { display: none; }
   .b-bar { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--color-divider); }
-  .b-bar h1 { font-size: var(--text-lg); }
+  .b-bar h2 { font-size: var(--text-lg); }
   .b-bar .actions { gap: var(--space-2); }
   .b-frame { width: 100%; height: 100%; border: 0; background: var(--color-bg); }
   .b-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-4); }
@@ -354,7 +354,7 @@ def boards_page(app, body, *, date, note, root="../", current=None):
 {body}
 </div>
 <section class="b-view" id="b-view" aria-labelledby="b-title" hidden>
-  <div class="b-bar"><h1 id="b-title" tabindex="-1">Board</h1><div class="actions"><a class="btn btn--compact" href="#">{{{{i:arrow-left}}}}All {a["name"]} boards</a><a class="btn btn--compact" id="b-own" href="#">{{{{i:external-link}}}}Open on its own</a></div></div>
+  <div class="b-bar"><h2 id="b-title" tabindex="-1">Board</h2><div class="actions"><a class="btn btn--compact" href="#">{{{{i:arrow-left}}}}All {a["name"]} boards</a><a class="btn btn--compact" id="b-own" href="#">{{{{i:external-link}}}}Open on its own</a></div></div>
   <iframe class="b-frame" title="Board"></iframe>
 </section>"""
     out = page(root=root, main="boards", current=current or f"areas/index-{app}.html", title=f"{a['name']} boards", body=main,

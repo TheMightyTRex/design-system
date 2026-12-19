@@ -54,7 +54,9 @@ const m = await page.evaluate(() => {
   const t = document.querySelector("#data-list table.table--list");
   const h = [...t.querySelectorAll(".btn")].map((b) => Math.round(b.getBoundingClientRect().height));
   const rows = [...t.querySelectorAll("tbody tr")].map((r) => Math.round(r.getBoundingClientRect().height));
-  const compact = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--control-h-compact"));
+  // The token is a calc(), so read it through a probe as the browser resolves it.
+  const probe = document.createElement("i"); probe.style.cssText = "display:block;height:var(--control-h-compact)"; document.body.append(probe);
+  const compact = Math.round(probe.getBoundingClientRect().height); probe.remove();
   return { h, rows, compact };
 });
 new Set(m.h).size === 1 && m.h[0] === m.compact ? ok(`every button is ${m.h[0]}px`) : bad(`button heights differ: ${m.h}`);

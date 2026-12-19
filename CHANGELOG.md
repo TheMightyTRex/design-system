@@ -7,6 +7,13 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 19 December 2026
+
+### Fixed
+- **Accessibility gaps from the 18 December review.** Every skip link says "Skip to main content". Every full page has a footer landmark, one h1 and no skipped heading levels (the gallery's note headings are h3). Links that open a new tab say "(opens in a new tab)". Each icon id is defined once in `icons.svg`, and no page repeats an id. Colours that were written into the pages are named tokens with one value in every theme (`--color-cover-*`, `--color-terminal-*`, `--color-qr-*`), so the placeholder covers and the QR code keep their colours in dark themes. Search forms and the phone-width copies of board panels have their own names, so no two landmarks share a name.
+- **Collection cards line up.** Names start at the same height on every card in a row, and a group card is as tall as a series card.
+- **Data list check.** `tools/check_data_list.mjs` reads the compact control height as the browser works it out.
+
 ## 16 December 2026
 
 ### Fixed
