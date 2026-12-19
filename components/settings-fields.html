@@ -301,9 +301,9 @@
   </nav>
 </div>
 <div class="s-shell">
-<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Components pages</h2><ol class="s-nav-pages"><li><a href="shell.html">Shell</a></li><li><a href="menus-and-tabs.html">Menus and tabs</a></li><li><a href="actions.html">Actions</a></li><li><a href="inputs.html">Inputs</a></li><li><a href="content.html">Content</a></li><li><a href="containers.html">Panels, cards and tabs</a></li><li><a href="media.html">Covers, media and shelves</a></li><li><a href="settings-and-tools.html">Settings and toolbars</a></li><li><a href="slide-outs-and-dialogs.html">Slide-outs and dialogs</a></li><li><a href="app-patterns.html">App patterns</a></li><li><a href="broadcast-and-studio.html">Broadcast and studio</a></li><li><a href="settings-patterns.html">Settings patterns</a></li><li><a href="settings-fields.html" aria-current="page">Settings fields</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#pairs">Key and value list</a></li><li><a href="#test-field">Test connection field</a></li><li><a href="#dependent">Dependent field group</a></li></ol></nav>
+<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Components pages</h2><ol class="s-nav-pages"><li><a href="shell.html">Shell</a></li><li><a href="menus-and-tabs.html">Menus and tabs</a></li><li><a href="actions.html">Actions</a></li><li><a href="inputs.html">Inputs</a></li><li><a href="content.html">Content</a></li><li><a href="containers.html">Panels, cards and tabs</a></li><li><a href="media.html">Covers, media and shelves</a></li><li><a href="settings-and-tools.html">Settings and toolbars</a></li><li><a href="slide-outs-and-dialogs.html">Slide-outs and dialogs</a></li><li><a href="app-patterns.html">App patterns</a></li><li><a href="broadcast-and-studio.html">Broadcast and studio</a></li><li><a href="settings-patterns.html">Settings patterns</a></li><li><a href="settings-fields.html" aria-current="page">Settings fields</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#pairs">Key and value list</a></li><li><a href="#test-field">Test connection field</a></li><li><a href="#dependent">Dependent field group</a></li><li><a href="#task-runner">Task runner</a></li><li><a href="#people-grid">People and permission grid</a></li></ol></nav>
 <main class="s-main" id="main" tabindex="-1">
-<nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../components/index.html">Components</a></li><li aria-current="page">Settings fields</li></ol></nav><div class="g-main"><div class="page-head"><div class="page-head__text"><h1>Settings fields</h1><p class="page-head__summary">Fields made for settings pages: a key and value list, a test connection field and a dependent field group.</p></div></div>
+<nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../components/index.html">Components</a></li><li aria-current="page">Settings fields</li></ol></nav><div class="g-main"><div class="page-head"><div class="page-head__text"><h1>Settings fields</h1><p class="page-head__summary">Parts made for settings pages: a key and value list, a test connection field, a dependent field group, the task runner and the people and permission grid.</p></div></div>
 <section class="g-section" id="pairs" aria-labelledby="pairs-h">
   <header><h2 id="pairs-h">Key and value list</h2><p class="muted">Rows of two fields that belong together, such as a remote path and the local path it maps to, or a request header and its value. Add a row, remove each by name, and move rows when their order counts.</p></header>
   <div class="g-demo">
@@ -360,6 +360,36 @@
     <div><p class="g-note-h">Classes and behaviour</p><ul><li><code>.dependent[data-depends-on="id"]</code> with <code>data-depends-value</code> or <code>data-depends-not</code>; with neither, it shows when a box is ticked or a field is not empty. Part <code>settings-fields</code>.</li></ul></div>
   </div>
 </section>
+
+<section class="g-section" id="task-runner" aria-labelledby="task-runner-h">
+  <header><h2 id="task-runner-h">Task runner</h2><p class="muted">A job that takes minutes, in a dialog: the bar, the steps with their state in words, what is happening now, the result at the end and the details behind Show the details. Closing it does not stop the work. Both examples are made up and take about ten seconds.</p></header>
+  <div class="g-demo">
+    <div class="actions"><button class="btn btn--primary" type="button" id="g-runner-ok"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Run the backup example</button><button class="btn" type="button" id="g-runner-bad"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Run an example that stops</button></div>
+    <div id="g-runner-line" class="stack-2"></div>
+  </div>
+  <div class="g-notes">
+    <div><p class="g-note-h">When to use it</p><ul><li>A job with steps that runs for more than a few seconds: a move, an update, a backup, a scan.</li><li>A plug-in task with progress (<code>task-progress</code>).</li></ul></div>
+    <div><p class="g-note-h">When not to</p><ul><li>A wait of a few seconds: use a busy button or <code>wait()</code>.</li><li>A job with no steps to show: use a notice with a busy bar.</li></ul></div>
+    <div><p class="g-note-h">Accessibility</p><ul><li>The dialog opens with focus on its heading. The bar follows the waiting standard and only steps with less motion; the turning icon stops too.</li><li>Each step's change is said once in the dialog's polite region ("Copy the settings: Done"). At the end focus moves to the result.</li><li>Close and Escape do not stop the work: focus returns to the button that opened it, and the page line says it is still running, with Show progress.</li><li>The details are a scrolling region that takes focus, named for the job.</li></ul></div>
+    <div><p class="g-note-h">Classes and behaviour</p><ul><li><code>SharedComponents.taskRunner({ title, url or poll, intro, failedWord, returnTo, onResult, eachMs })</code> gives <code>{ open(), follow(), pageLine, dialog, running() }</code>. Part <code>task-runner</code>; the step list is <code>.task-list</code>.</li><li>A job is <code>{ tasks: [{ id, label, state, detail }], now, finished, ok, error, notes, log }</code>. It asks every 2 seconds while open, every 15 seconds while closed, and never after it ends.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="people-grid" aria-labelledby="people-grid-h">
+  <header><h2 id="people-grid-h">People and permission grid</h2><p class="muted">People down the side, what they may do across the top, a box in each cell and one Save. On a phone each person is a card.</p></header>
+  <div class="g-demo">
+    <form class="form-stack" id="g-people-form" novalidate>
+      <div id="g-people"></div>
+      <div class="actions"><button class="btn btn--primary" type="submit">Save people</button><span class="saved-note" id="g-people-saved" hidden></span></div>
+    </form>
+  </div>
+  <div class="g-notes">
+    <div><p class="g-note-h">When to use it</p><ul><li>Several people and several rights to set at once: Jellyfin accounts, requests, downloads.</li><li>As the <code>people</code> kind in a settings form.</li></ul></div>
+    <div><p class="g-note-h">When not to</p><ul><li>One person: use switches in their slide-out.</li><li>More than about eight rights: group them, one grid each.</li></ul></div>
+    <div><p class="g-note-h">Accessibility</p><ul><li>A real table with a caption, column and row headings. Each box is named "Can download: Sam".</li><li>The box in a column heading ticks the whole column ("Can download: everyone"); the box in a row heading the whole row ("Every right: Sam"). Each is mixed when some are ticked, and the change is said politely.</li><li>Each box is 24px with a 44px target. One Save for the grid.</li></ul></div>
+    <div><p class="g-note-h">Classes and behaviour</p><ul><li><code>SharedComponents.peopleGrid({ caption, rights, people, value, id })</code> builds <code>.people-grid[data-people-grid]</code>; <code>peopleValue(box)</code> gives <code>{ id: [rights] }</code>, and <code>people-change</code> fires with it. Part <code>people-grid</code>.</li></ul></div>
+  </div>
+</section>
 </div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="settings-patterns.html" rel="prev"><small>Previous</small><span>Settings patterns</span></a><a class="s-next" href="../patterns/choosing.html" rel="next"><small>Next</small><span>Choosing</span></a></nav>
 </main>
 </div>
@@ -401,6 +431,46 @@
     const { value, done } = event.detail;
     setTimeout(() => (/fail/.test(value) ? done(false, "Jellyfin did not answer at that address. Check the address and that Jellyfin is running") : done(true, "Connected to Jellyfin 10.11.2")), 1000);
   });
+
+  // Task runner: a made-up job in four steps, one every two seconds; the second button stops at step 3.
+  (() => {
+    const steps = ["Stop the apps", "Copy the settings", "Copy the database", "Start the apps"];
+    const run = (stops) => {
+      const started = Date.now();
+      const poll = () => {
+        const at = Math.floor((Date.now() - started) / 2200);
+        const ended = stops ? at >= 3 : at >= steps.length;
+        const tasks = steps.map((label, i) => ({ id: String(i), label,
+          state: i < at ? (stops && i === 2 ? "failed" : "done") : i === at && !ended ? "running" : stops && ended && i > 2 ? "skipped" : "waiting",
+          detail: i === at && !ended ? "Working on it" : "" }));
+        if (stops && ended) tasks[2].state = "failed";
+        const log = steps.slice(0, Math.min(at + 1, steps.length)).map((l, i) => `${String(i + 1).padStart(2, "0")} ${l}${stops && i === 2 && ended ? ": the disk is full" : ""}`).join("\n");
+        return { tasks, now: ended ? "" : steps[Math.min(at, steps.length - 1)], finished: ended, ok: stops ? false : true, log,
+          error: stops && ended ? "The disk is full. Free some space, then try again." : "", notes: ended && !stops ? ["The backup is in Backups, dated today"] : [] };
+      };
+      const job = SharedComponents.taskRunner({ title: stops ? "Backing up (stops)" : "Backing up", poll, failedWord: "Stopped here", eachMs: 2200,
+        intro: "Each app stops while its settings are copied, then starts again." });
+      document.getElementById("g-runner-line").replaceChildren(job.pageLine);
+      job.open();
+      job.follow();
+    };
+    document.getElementById("g-runner-ok").addEventListener("click", () => run(false));
+    document.getElementById("g-runner-bad").addEventListener("click", () => run(true));
+  })();
+
+  // People and permission grid: four made-up people.
+  (() => {
+    const box = document.getElementById("g-people");
+    box.replaceWith(SharedComponents.peopleGrid({ id: "g-people", caption: "What each person can do",
+      rights: [{ key: "watch", label: "Can watch" }, { key: "request", label: "Can request" }, { key: "download", label: "Can download" }, { key: "manage", label: "Can manage" }],
+      people: [{ id: "sam", name: "Sam" }, { id: "alex", name: "Alex" }, { id: "jo", name: "Jo" }, { id: "kim", name: "Kim" }],
+      value: { sam: ["watch", "request", "download", "manage"], alex: ["watch", "request"], jo: ["watch"], kim: ["watch", "download"] } }));
+    SharedComponents.setupPeopleGrids(document.getElementById("g-people-form"));
+    document.getElementById("g-people-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      SharedComponents.savedNote("g-people-saved");
+    });
+  })();
 
 
 </script>

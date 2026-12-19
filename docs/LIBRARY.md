@@ -304,6 +304,8 @@ still hold every component: the gallery, the boards and the help centre load the
 | `broadcast-studio` (preview stage, colour contrast, workspace side tree, media intake) | 5.0 KB | `colour-picker` for the colour field, `settings-patterns` |
 | `settings-patterns` (origin badge, inheritance row with Reset and undo, level that hides, sticky preview, workspace) | 4.3 KB | |
 | `settings-fields` (key and value list, test connection field, dependent field group) | 5.4 KB | `error-summary` |
+| `task-runner` (a long job in a dialog: Starboard's taskJob, moved into the library) | 4.3 KB | the `.task-list` styles in `starboard-patterns` |
+| `people-grid` (people and permission grid) | 2.8 KB | |
 | `page-topics` (styles only: tabs cut from a page's sections) | 1.0 KB | |
 | `places` (styles only: places and service logos) | 0.8 KB | |
 | `dashboard` (styles only: the dashboard grid and cards) | 1.1 KB | |
@@ -400,14 +402,16 @@ Part `settings-form` (to be built in batch F1, `needs: error-summary, secret-fie
 | Unavailable | `aria-disabled="true"` on the control, the reason in the hint | With a link to where it is fixed. |
 | Set elsewhere | `.facts` row with a link | No control; "Change it in Jellyfin". |
 
-## Settings fields (19 December 2026, DASH-855)
+## Settings fields, task runner and people grid (19 December 2026, DASH-855)
 
-Fields made for settings pages and for the settings form, from the full-control plan (issue 90). Part `settings-fields` (5.4 KB compressed, needs `error-summary`). Gallery: [Settings fields](../components/settings-fields.html).
+Parts made for settings pages and for the settings form, from the full-control plan (issue 90). Parts `settings-fields` (5.4 KB compressed, needs `error-summary`), `task-runner` and `people-grid`. Gallery: [Settings fields](../components/settings-fields.html).
 
 | Component | Classes | Rules |
 |---|---|---|
 | Key and value list | `.pairs[data-pairs][data-noun]`, `[data-ordered]`, `__table`, `__row`, `__key`, `__value`, `__actions`, `__empty`, `__foot`, `[data-pairs-add]`; `pairsValue(box)`, `pairsErrors(box)`, `pairs-change` | A table with a caption and column headings. Each box is named by its column and row; Remove, Move up and Move down are named by the row's key. Add moves focus to the new row's first box; Remove to the next row's first box, or to Add after the last; a move keeps focus on its button. Each change is said politely. `pairsErrors` gives a row with a value and no key, and a key used twice, for `showErrors`. A box under 34rem shows each row as a card |
 | Test connection field | `.test-field[data-test-field][data-name]`, `__row`, `[data-test-run]`, `.tested`; `test-run` event with `{ value, done(ok, message) }` | Test is busy (`aria-busy`) and says "Testing"; focus stays on Test. The result is a polite status with an icon and words. A failure marks the field with its error and links to it. No answer in 30 seconds (`data-timeout`) is a failure |
+| Task runner | `taskRunner({ title, url or poll, intro, failedWord, returnTo, onResult, eachMs })` gives `{ open(), follow(), pageLine, dialog, running() }`; `.task-runner`, `__now`, `__result`, `__details`, `__log`, `__line`, with `.task-list` | Part `task-runner`, Starboard's `taskJob` moved into the library. A job is `{ tasks: [{ id, label, state, detail }], now, finished, ok, error, notes, log }`; a state is waiting, running (or working), done, failed or skipped. The dialog opens with focus on its heading; the bar follows the waiting standard; each step's change is said once; at the end focus moves to the result and a stop opens Show the details. Close does not stop the work: focus goes back to the opener (or `returnTo`) and `pageLine` says it is still running, with Show progress. It asks every 2 seconds while open, every 15 seconds while closed, never after it ends |
+| People and permission grid | `peopleGrid({ caption, rights, people, value, id })` builds `.people-grid[data-people-grid]`, `__table`, `__tick`, `__right`, `__name`; `peopleValue(box)`, `people-change` | Part `people-grid`. A real table: each box named "Can download: Sam"; the box in a column heading ticks the column, the box in a row heading the row, each mixed when some are ticked and said politely. 24px boxes with a 44px target. One Save. A box under 40rem shows each person as a card |
 | Dependent field group | `.dependent[data-depends-on="id"]`, `data-depends-value` or `data-depends-not` | Shown under its controlling field when it applies; the field gets `aria-controls`. The change is said ("2 more settings shown"); hidden fields keep their values, and the server still checks every field. Never the only way to a setting that matters |
 
 ## Text contrast: 7:1 (19 December 2026, issue 86)

@@ -111,7 +111,8 @@ def check():
     kit = set(re.search(r"kit: \{ ([^}]+) \}", core).group(1).split(", "))
     every = _names(source)
     problems = []
-    bare = lambda code: re.sub(r"/\*.*?\*/|//[^\n]*", "", code, flags=re.S)
+    # Comments and plain quoted words are not code: "Show progress" on a button does not use progress().
+    bare = lambda code: re.sub(r'"(?:[^"\\\n]|\\.)*"', '""', re.sub(r"/\*.*?\*/|//[^\n]*", "", code, flags=re.S))
     for name, p in parts.items():
         code = "\n".join(p["lines"])
         own = _names(code)

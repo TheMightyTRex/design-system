@@ -32,6 +32,8 @@ const PARTS = {
   pairs: { page: "components/settings-fields.html", run: pairs },
   "test-field": { page: "components/settings-fields.html", run: testField },
   dependent: { page: "components/settings-fields.html", run: dependent },
+  "task-runner": { page: "components/settings-fields.html", run: taskRunner },
+  "people-grid": { page: "components/settings-fields.html", run: peopleGrid },
 };
 const chosen = process.env.PARTS ? process.env.PARTS.split(",") : Object.keys(PARTS);
 
@@ -236,6 +238,61 @@ async function dependent(scope) {
   await page.selectOption(ctl, "nvenc");
   expect(/2 more settings shown/.test(await heard(scope)), "dependent: showing is said", await heard(scope));
   expect(await page.inputValue(`${scope} #g-dep-streams`) === "4", "dependent: a hidden field keeps its value");
+}
+
+async function taskRunner(scope) {
+  await page.focus("#g-runner-ok");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  expect(/h2 Backing up/.test(await focused()), "task runner: opens with focus on its heading", await focused());
+  const axeRes = await page.evaluate(async () => (await window.axe.run(document.querySelector("dialog.task-runner"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"] } })).violations.map((v) => `${v.id} (${v.nodes[0].target})`));
+  expect(!axeRes.length, "task runner: axe on the open dialog", axeRes.join("; "));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const still = await page.evaluate(() => [...document.querySelectorAll("dialog.task-runner *")].filter((e) => { const c = getComputedStyle(e); return c.animationName !== "none" && parseFloat(c.animationDuration) > 0.02; }).length);
+  expect(!still, "task runner: nothing turns with reduced motion", still);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.waitForTimeout(2600);
+  const said = await page.evaluate(() => document.querySelector("dialog.task-runner [role=status].visually-hidden").textContent);
+  expect(/Stop the apps: Done/.test(said), "task runner: a step's change is said", said);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(100);
+  expect(/Run the backup example/.test(await focused()), "task runner: closing returns focus to the button", await focused());
+  expect(/still running/.test(await page.textContent("#g-runner-line")), "task runner: the page line says it is still running");
+  await page.click("#g-runner-line button");
+  await page.waitForTimeout(9000);
+  const end = await page.evaluate(() => ({ focus: document.activeElement?.className, text: document.activeElement?.textContent, line: document.getElementById("g-runner-line").textContent }));
+  expect(/notice/.test(end.focus) && /Finished/.test(end.text), "task runner: at the end focus moves to the result", JSON.stringify(end));
+  expect(/finished/.test(end.line), "task runner: the page line says it finished", end.line);
+  await page.keyboard.press("Escape");
+  await page.click("#g-runner-bad");
+  await page.waitForTimeout(8500);
+  const bad = await page.evaluate(() => ({ text: document.activeElement?.textContent, open: document.querySelector("dialog.task-runner details")?.open, said: document.querySelector("dialog.task-runner [role=status].visually-hidden").textContent }));
+  expect(/Not everything finished/.test(bad.text) && bad.open && /Not everything finished/.test(bad.said), "task runner: a stop shows the result, says it and opens the details", JSON.stringify(bad));
+  if (process.env.SHOTS) {
+    for (const t of ["light", "dark"]) { await setTheme(t); await page.screenshot({ path: path.join(process.env.SHOTS, `task-runner-dialog-${t}.png`) }); }
+    await setTheme("light");
+  }
+  await page.keyboard.press("Escape");
+}
+
+async function peopleGrid(scope) {
+  const walk = await tabWalk(scope);
+  expect(/Can watch: everyone/.test(walk[0]) && /Every right: Sam/.test(walk[4]) && /Can watch: Sam/.test(walk[5]), "people grid: Tab walk is the column boxes, then each person's row", walk.slice(0, 6).join(" > "));
+  const mixed = await page.evaluate((s) => document.querySelector(`${s} input[data-row="jo"]`).indeterminate === false && document.querySelector(`${s} input[data-row="alex"]`).indeterminate === true, scope);
+  expect(mixed, "people grid: a row with some ticked is mixed");
+  await page.focus(`${scope} input[data-column="download"]`);
+  await page.keyboard.press("Space");
+  const col = await page.evaluate((s) => [...document.querySelectorAll(`${s} input[data-right="download"]`)].every((i) => i.checked), scope);
+  expect(col, "people grid: the column box ticks the whole column");
+  expect(/Can download: ticked for all 4 people/.test(await heard(scope)), "people grid: the whole column is said", await heard(scope));
+  expect(/Can download: everyone/.test(await focused()), "people grid: focus stays on the column box", await focused());
+  await page.focus(`${scope} input[data-row="jo"]`);
+  await page.keyboard.press("Space");
+  expect(/Every right ticked for Jo/.test(await heard(scope)), "people grid: the whole row is said", await heard(scope));
+  await page.setViewportSize({ width: 375, height: 900 });
+  const card = await page.evaluate((s) => getComputedStyle(document.querySelector(`${s} tbody tr`)).display, scope);
+  expect(card === "block", "people grid: each person is a card at 375", card);
+  await page.setViewportSize({ width: 1280, height: 900 });
 }
 
 for (const id of chosen) {
