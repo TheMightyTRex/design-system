@@ -9,6 +9,9 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 
 ## 19 December 2026
 
+### Changed
+- **Text contrast is 7:1 (issue 86).** Every text pair meets the preferred 7:1, not only AA's 4.5:1, in every theme and with every accent. Secondary text, links, count badges and status words are darker in Light and lighter in Dark and Soft dark, so dark-theme accents are paler. An accent's soft tint mixes in more of the page where it needs to. `tools/contrast.py` and `tools/check_accents.py` fail any text pair under 7:1.
+
 ### Fixed
 - **Accessibility gaps from the 18 December review.** Every skip link says "Skip to main content". Every full page has a footer landmark, one h1 and no skipped heading levels (the gallery's note headings are h3). Links that open a new tab say "(opens in a new tab)". Each icon id is defined once in `icons.svg`, and no page repeats an id. Colours that were written into the pages are named tokens with one value in every theme (`--color-cover-*`, `--color-terminal-*`, `--color-qr-*`), so the placeholder covers and the QR code keep their colours in dark themes. Search forms and the phone-width copies of board panels have their own names, so no two landmarks share a name.
 - **Collection cards line up.** Names start at the same height on every card in a row, and a group card is as tall as a series card.

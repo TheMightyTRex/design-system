@@ -241,8 +241,8 @@ Every control stays at `--control-h` (44px). In a dense desktop-only inspector t
 
 WCAG 1.4.1, 1.4.3, 1.4.11.
 
-- **Check:** body text 4.5:1, large text and parts of controls 3:1, in Light, Dark, Soft dark, High contrast and High contrast dark. `tools/contrast.py` and
-  `tools/check_accents.py` measure every pair, for every accent, and fail any pair under its ratio.
+- **Check:** text 7:1, the preferred target (WCAG 2.2 AA asks 4.5:1; never design to the minimum), and parts of controls 3:1, in Light, Dark, Soft dark, High contrast and High contrast dark. `tools/contrast.py` and
+  `tools/check_accents.py` measure every pair, for every accent, and fail any pair under its ratio. A pair kept at AA is a decision: write it in `docs/LIBRARY.md` with the reason. None is kept now (19 December 2026).
 - **Check:** status is never shown by colour alone: every chip has text and its icon or shape.
 - **Check:** links in body text are distinguishable without colour (underline, or Underline links on).
 - No instruction depends on colour, shape, icon or position alone (`CONTENT-DESIGN.md` section 8).

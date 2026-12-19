@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks the contrast of every token pair the components draw, for every accent colour, in Light, Dark, High
-contrast and High contrast dark (WCAG 2.2 AA: 4.5:1 for text, 3:1 for the parts of controls, card edges and rules,
+contrast and High contrast dark (7:1 for text, the preferred target above WCAG 2.2 AA's 4.5:1, and 3:1 for the parts of controls, card edges and rules,
 the glass layers at their worst case (black or white right behind them) and the page wash,
 hover edges, the current-item bar and the focus ring). Fails on any pair that falls short.
 
@@ -82,6 +82,8 @@ def resolve(t, name, over=None, seen=()):
     return v.lower() if re.fullmatch(r"#[0-9a-fA-F]{6}", v) else None
 
 
+# Text needs the preferred 7:1 (issue 86, 19 December 2026), not only WCAG 2.2 AA's 4.5:1; parts of controls need 3:1.
+TEXT = 7.0
 SURFACES = ["color-bg", "color-header", "color-surface", "color-surface-raised", "color-surface-sunken",
             "color-panel-header", "color-slide-header"]
 TONES = ["success", "info", "neutral", "warning", "danger", "muted"]
@@ -94,16 +96,16 @@ def pairs(glass=True):
     out = []
     if glass:
         for layer in ("color-header", "color-surface-raised"):
-            out += [("color-text", f"glass:{layer}", 4.5, "text on glass"), ("color-text-muted", f"glass:{layer}", 4.5, "secondary text on glass"),
-                    ("color-accent", f"glass:{layer}", 4.5, "links on glass"), ("color-text", f"glass-hover:{layer}", 4.5, "a hovered menu item on glass"),
+            out += [("color-text", f"glass:{layer}", TEXT, "text on glass"), ("color-text-muted", f"glass:{layer}", TEXT, "secondary text on glass"),
+                    ("color-accent", f"glass:{layer}", TEXT, "links on glass"), ("color-text", f"glass-hover:{layer}", TEXT, "a hovered menu item on glass"),
                     ("color-border", f"glass:{layer}", 3, "buttons and fields on glass"), ("color-focus", f"glass:{layer}", 3, "the focus ring on glass"),
                     ("color-hover-edge", f"glass-hover:{layer}", 3, "the hover edge on glass")]
-        out += [("color-text", "tint", 4.5, "text on the page wash"), ("color-text-muted", "tint", 4.5, "secondary text on the page wash"),
-                ("color-accent", "tint", 4.5, "links on the page wash"), ("color-divider", "tint", 3, "card edges on the page wash"),
+        out += [("color-text", "tint", TEXT, "text on the page wash"), ("color-text-muted", "tint", TEXT, "secondary text on the page wash"),
+                ("color-accent", "tint", TEXT, "links on the page wash"), ("color-divider", "tint", 3, "card edges on the page wash"),
                 ("color-border", "tint", 3, "fields and buttons on the page wash"), ("color-focus", "tint", 3, "the focus ring on the page wash")]
     for bg in SURFACES + ["color-accent-soft", "color-control-active"] + [f"hover:{s}" for s in SURFACES]:
-        out += [("color-text", bg, 4.5, "text"), ("color-text-muted", bg, 4.5, "secondary text"),
-                ("color-accent", bg, 4.5, "links and quiet buttons")]
+        out += [("color-text", bg, TEXT, "text"), ("color-text-muted", bg, TEXT, "secondary text"),
+                ("color-accent", bg, TEXT, "links and quiet buttons")]
     for bg in SURFACES:
         out += [("color-border", bg, 3, "edges of fields and buttons"), ("color-focus", bg, 3, "the focus ring"),
                 ("color-accent", bg, 3, "the current-item bar"), ("color-hover-edge", bg, 3, "the hover edge on menus"),
@@ -111,16 +113,16 @@ def pairs(glass=True):
     for bg in ["color-bg", "color-surface"]:
         out.append(("color-divider", bg, 3, "card edges and rules"))
     out += [("color-accent", "color-control-active", 3, "the current-item bar on its fill"),
-            ("color-accent-text", "color-accent", 4.5, "words on main buttons"),
-            ("color-count-text", "color-count", 4.5, "the number on a count badge"),
+            ("color-accent-text", "color-accent", TEXT, "words on main buttons"),
+            ("color-count-text", "color-count", TEXT, "the number on a count badge"),
             ("color-logo-tile", "color-header", 3, "the logo"),
-            ("color-text", "status-danger-bg", 4.5, "words on an error message"),
-            ("color-text-muted", "status-danger-bg", 4.5, "detail on an error message"),
-            ("color-surface-raised", "status-danger-fg", 4.5, "words on a red main button")]
+            ("color-text", "status-danger-bg", TEXT, "words on an error message"),
+            ("color-text-muted", "status-danger-bg", TEXT, "detail on an error message"),
+            ("color-surface-raised", "status-danger-fg", TEXT, "words on a red main button")]
     for tone in TONES:
-        out += [(f"status-{tone}-fg", f"status-{tone}-bg", 4.5, f"{tone} chips and messages")]
+        out += [(f"status-{tone}-fg", f"status-{tone}-bg", TEXT, f"{tone} chips and messages")]
         for bg in ["color-bg", "color-surface", "color-surface-raised"]:
-            out.append((f"status-{tone}-fg", bg, 4.5, f"{tone} words and edges on a card"))
+            out.append((f"status-{tone}-fg", bg, TEXT, f"{tone} words and edges on a card"))
     for n in (1, 2):
         out += [(f"chart-{n}", "color-surface", 3, "chart lines"), (f"chart-{n}", "color-surface-raised", 3, "chart lines")]
     for n in range(1, 8):
@@ -162,7 +164,7 @@ def main():
                     continue
                 f = f if not f.startswith("#") or len(f) == 7 else f
                 r = ratio(f, b)
-                if need >= 4.5:
+                if need >= TEXT:
                     worst_text = min(worst_text, r)
                 else:
                     worst_ui = min(worst_ui, r)
@@ -172,7 +174,7 @@ def main():
             summary.append(f"{label:16} {theme:19} lowest text {worst_text:5.2f}:1  lowest UI part {worst_ui:5.2f}:1  "
                            f"{'pass' if not bad else str(len(bad)) + ' failing'}")
             report += [summary[-1], *bad]
-    text = "\n".join(["Contrast of every token pair, for every accent and theme (WCAG 2.2 AA: 4.5:1 text, 3:1 UI parts)",
+    text = "\n".join(["Contrast of every token pair, for every accent and theme (7:1 text, the preferred target; 3:1 UI parts)",
                       f"{len(pairs())} pairs each in Light, Dark and Soft dark (glass and the page wash included), {len(pairs(False))} in High contrast", "", *report, "", f"{fails} failures"])
     if "--report" in sys.argv:
         (ROOT / sys.argv[sys.argv.index("--report") + 1]).write_text(text + "\n")
