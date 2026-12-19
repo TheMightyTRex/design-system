@@ -1824,7 +1824,12 @@
      new state politely; Copy confirms in a toast without the value; Replace empties the box to enter a new one, with
      Save and Cancel (Enter and Escape), and fires secret-change with { value } for the app to save. The value is
      never written to an attribute, a message, the page title or the console. Set it with input.value, not in the
-     markup, so it is not in the page's source. */
+     markup, so it is not in the page's source.
+     Kept state (19 December 2026, DASH-855): with data-saved="set" or "not-set" the server never sends the value, so
+     there is nothing to show or copy. The box says Saved (or Not set), with Replace (Add when not set) and, with
+     data-secret-clear, Clear. Replace shows the empty box with Save and Keep: Keep cancels and says the saved one
+     stays. Clear fires secret-change with { value: "", clear: true }. Focus: Replace moves into the box; Save, Keep and
+     Clear return it to Replace. An app that cannot save calls preventDefault() on the event: the box stays open. */
   function setupSecrets(root = document) {
     root.querySelectorAll(".secret-field[data-secret]").forEach((box) => {
       if (box.dataset.ready) return;
@@ -1834,13 +1839,39 @@
       const show = box.querySelector("[data-secret-show]");
       const copy = box.querySelector("[data-secret-copy]");
       const replace = box.querySelector("[data-secret-replace]");
-      let kept = "";
+      const clear = box.querySelector("[data-secret-clear]");
+      const kept = box.hasAttribute("data-saved");
+      let state = null;
+      if (kept) {
+        state = box.querySelector(".secret-field__state");
+        if (!state) {
+          state = document.createElement("span");
+          state.className = "secret-field__state";
+          input.before(state);
+        }
+        if (!state.id && input.id) state.id = `${input.id}-state`;
+        input.value = "";
+        input.readOnly = true;
+        input.hidden = true;
+      }
+      let before = "";
       let cancel = null;
       const label = (button, words, icon) => {
         // Built from nodes: the name comes from data-name, so it never goes into HTML (CodeQL, 20 November 2026).
         const hidden = Object.assign(document.createElement("span"), { className: "visually-hidden", textContent: ` ${name}` });
         button.innerHTML = sprite(icon);
         button.append(words, hidden);
+      };
+      const isSet = () => box.dataset.saved === "set";
+      const drawState = () => {
+        if (!kept) return;
+        state.innerHTML = sprite(isSet() ? "lock" : "lock-open");
+        state.append(isSet() ? "Saved, not shown" : "Not set");
+        label(replace, isSet() ? "Replace" : "Add", isSet() ? "pencil" : "plus");
+        if (clear) {
+          clear.hidden = !isSet();
+          label(clear, "Clear", "x");
+        }
       };
       const setShown = (shown, tell = true) => {
         input.type = shown ? "text" : "password";
@@ -1851,20 +1882,27 @@
       const editing = (on) => {
         input.readOnly = !on;
         if (copy) copy.hidden = on;
+        if (kept) {
+          input.hidden = !on;
+          state.hidden = on;
+          if (clear) clear.hidden = on || !isSet();
+        }
         if (on) {
           label(replace, "Save", "check");
           replace.classList.add("btn--primary");
           cancel = document.createElement("button");
           cancel.type = "button";
           cancel.className = "btn btn--quiet";
-          cancel.textContent = "Cancel";
+          if (kept && isSet()) label(cancel, "Keep", "undo-2");
+          else cancel.textContent = "Cancel";
           cancel.addEventListener("click", () => stop(false));
           replace.after(cancel);
         } else {
-          label(replace, "Replace", "pencil");
           replace.classList.remove("btn--primary");
           cancel?.remove();
           cancel = null;
+          if (kept) drawState();
+          else label(replace, "Replace", "pencil");
         }
       };
       const stop = (save) => {
@@ -1876,17 +1914,20 @@
         setFieldError(input, "");
         if (save) {
           const ok = box.dispatchEvent(new CustomEvent("secret-change", { cancelable: true, detail: { value: input.value } }));
-          if (ok) say(`${name} replaced`);
+          if (!ok) return; // the app could not save it: the box stays open with its own error
+          say(kept && !isSet() ? `${name} saved` : `${name} replaced`);
+          if (kept) box.dataset.saved = "set";
         } else {
-          input.value = kept;
-          say(`${name} not changed`);
+          say(kept && isSet() ? `${name} kept. The saved one stays` : `${name} not changed`);
         }
-        kept = "";
+        input.value = kept ? "" : save ? input.value : before; // a kept secret never stays in the page
+        before = "";
         editing(false);
         setShown(false, false);
         replace.focus();
       };
       if (show) setShown(false, false);
+      drawState();
       show?.addEventListener("click", () => setShown(input.type === "password"));
       copy?.addEventListener("click", async () => {
         if (await copyText(input.value)) toast(`${name} copied`);
@@ -1894,11 +1935,19 @@
       });
       replace?.addEventListener("click", () => {
         if (!input.readOnly) return stop(true);
-        kept = input.value;
+        before = input.value;
         input.value = "";
         editing(true);
         input.focus();
-        say(`Enter the new ${name}, then select Save`);
+        say(kept && isSet() ? `Enter the new ${name}, then select Save. Keep leaves the saved one as it is` : `Enter the new ${name}, then select Save`);
+      });
+      clear?.addEventListener("click", () => {
+        const ok = box.dispatchEvent(new CustomEvent("secret-change", { cancelable: true, detail: { value: "", clear: true } }));
+        if (!ok) return;
+        box.dataset.saved = "not-set";
+        drawState();
+        say(`${name} cleared`);
+        replace.focus();
       });
       input.addEventListener("keydown", (event) => {
         if (input.readOnly) return;
@@ -1914,24 +1963,34 @@
   }
   /* /part */
 
-  /* part: schedule; exports: scheduleWords, nextRun, setupSchedules; setup: setupSchedules */
-  /* Schedule picker: .schedule[data-schedule] with [data-schedule-repeat] (day, week or hour), [data-schedule-time],
-     [data-schedule-minute], day checkboxes valued 0 (Sunday) to 6 in [data-schedule-days], and [data-schedule-words]
-     and [data-schedule-next] in a polite status. It reads the choice back in words ("Every weekday at 07:00", "Next:
-     tomorrow at 07:00") and fires schedule-change with { repeat, days, time, minute, words }. scheduleWords(value) and
-     nextRun(value) are exported for an app's own lists. */
+  /* part: schedule; exports: scheduleWords, nextRun, setupSchedules, windowWords, setupTimeWindows; setup: setupSchedules */
+  /* Schedule picker: .schedule[data-schedule] with [data-schedule-repeat] (day, week, month or hour),
+     [data-schedule-time], [data-schedule-minute], day checkboxes valued 0 (Sunday) to 6 in [data-schedule-days],
+     [data-schedule-date] (the day of the month, 1 to 28 or "last", for month) and [data-schedule-words] and
+     [data-schedule-next] in a polite status. It reads the choice back in words ("Every weekday at 07:00", "Every month
+     on the 1st at 03:00", "Next: tomorrow at 07:00") and fires schedule-change with { repeat, days, date, time, minute,
+     words }. scheduleWords(value) and nextRun(value) are exported for an app's own lists. Days run to the 28th, so a
+     date is in every month; "last" is the last day of each month. */
   const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  function scheduleWords({ repeat, days = [], time = "", minute = 0 }) {
+  const ordinal = (n) => `${n}${[11, 12, 13].includes(n % 100) ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
+  const dayOrder = (days) => [...days].map(Number).sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
+  function daysWords(days) {
+    if (days.length === 7) return "Every day";
+    const order = dayOrder(days);
+    if (order.join() === "1,2,3,4,5") return "Every weekday";
+    if (order.join() === "6,0") return "Every weekend";
+    return `Every ${andList(order.map((d) => DAY_NAMES[d]))}`;
+  }
+  function scheduleWords({ repeat, days = [], date = 1, time = "", minute = 0 }) {
     if (repeat === "hour") return Number(minute) ? `Every hour at ${Number(minute)} minute${Number(minute) === 1 ? "" : "s"} past` : "Every hour, on the hour";
     if (!time) return "Choose a time";
+    if (repeat === "month") return date === "last" ? `On the last day of every month at ${time}` : `Every month on the ${ordinal(Number(date) || 1)} at ${time}`;
     if (repeat === "day" || days.length === 7) return `Every day at ${time}`;
     if (!days.length) return "No days chosen. Choose at least one day";
-    const order = [...days].map(Number).sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
-    if (order.join() === "1,2,3,4,5") return `Every weekday at ${time}`;
-    return `Every ${andList(order.map((d) => DAY_NAMES[d]))} at ${time}`;
+    return `${daysWords(days)} at ${time}`;
   }
-  function nextRun({ repeat, days = [], time = "", minute = 0 }, now = new Date()) {
+  function nextRun({ repeat, days = [], date = 1, time = "", minute = 0 }, now = new Date()) {
     if (repeat === "hour") {
       const t = new Date(now);
       t.setSeconds(0, 0);
@@ -1941,6 +2000,14 @@
     }
     if (!time) return null;
     const [h, m] = time.split(":").map(Number);
+    if (repeat === "month") {
+      for (let add = 0; add < 2; add++) {
+        const day = date === "last" ? new Date(now.getFullYear(), now.getMonth() + add + 1, 0).getDate() : Number(date) || 1;
+        const t = new Date(now.getFullYear(), now.getMonth() + add, day, h, m);
+        if (t > now) return t;
+      }
+      return null;
+    }
     const allowed = repeat === "day" ? [0, 1, 2, 3, 4, 5, 6] : days.map(Number);
     for (let add = 0; add < 8; add++) {
       const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + add, h, m);
@@ -1964,16 +2031,19 @@
       const time = box.querySelector("[data-schedule-time]");
       const minute = box.querySelector("[data-schedule-minute]");
       const days = box.querySelector("[data-schedule-days]");
+      const date = box.querySelector("[data-schedule-date]");
       const words = box.querySelector("[data-schedule-words]");
       const next = box.querySelector("[data-schedule-next]");
       const update = (tell) => {
         const value = {
           repeat: repeat.value,
           days: [...days.querySelectorAll("input:checked")].map((d) => Number(d.value)),
+          date: date ? (date.value === "last" ? "last" : Number(date.value) || 1) : 1,
           time: time?.value || "",
           minute: Number(minute?.value || 0),
         };
         days.closest("fieldset, .field").hidden = value.repeat !== "week";
+        if (date) date.closest(".field").hidden = value.repeat !== "month";
         if (time) time.closest(".field").hidden = value.repeat === "hour";
         if (minute) minute.closest(".field").hidden = value.repeat !== "hour";
         value.words = scheduleWords(value);
@@ -1981,6 +2051,49 @@
         if (words) words.textContent = value.words;
         if (next) next.textContent = t ? `Next: ${whenWords(t)}` : "";
         if (tell) box.dispatchEvent(new CustomEvent("schedule-change", { detail: value }));
+      };
+      box.addEventListener("change", () => update(true));
+      update(false);
+    });
+    setupTimeWindows(root);
+  }
+
+  /* Time window (19 December 2026, DASH-855): .time-window[data-time-window], a fieldset with [data-window-from] and
+     [data-window-to] (24-hour time boxes), day checkboxes in [data-schedule-days] (the schedule's day buttons) and
+     [data-window-words] and [data-window-next] in a polite status. Read back in words: "Every night from 01:00 to
+     06:00"; a window that crosses midnight says so ("from 23:00 to 06:00 the next morning"). Fires window-change with
+     { from, to, days, overnight, words }. windowWords(value) is exported for an app's own lists. */
+  function windowWords({ from = "", to = "", days = [0, 1, 2, 3, 4, 5, 6] }) {
+    if (!from || !to) return "Choose a start and an end time";
+    if (from === to) return "The start and end are the same. Choose a different end time";
+    if (!days.length) return "No days chosen. Choose at least one day";
+    const overnight = to < from;
+    const night = days.length === 7 && (overnight || to <= "08:00");
+    const lead = night ? "Every night" : daysWords(days);
+    return `${lead} from ${from} to ${to}${overnight ? " the next morning" : ""}`;
+  }
+  function setupTimeWindows(root = document) {
+    root.querySelectorAll(".time-window[data-time-window]").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const from = box.querySelector("[data-window-from]");
+      const to = box.querySelector("[data-window-to]");
+      const days = box.querySelector("[data-schedule-days]");
+      const words = box.querySelector("[data-window-words]");
+      const next = box.querySelector("[data-window-next]");
+      const update = (tell) => {
+        const value = {
+          from: from.value,
+          to: to.value,
+          days: days ? [...days.querySelectorAll("input:checked")].map((d) => Number(d.value)) : [0, 1, 2, 3, 4, 5, 6],
+        };
+        value.overnight = Boolean(value.from && value.to && value.to < value.from);
+        value.words = windowWords(value);
+        const ok = value.from && value.to && value.from !== value.to && value.days.length;
+        const t = ok ? nextRun({ repeat: "week", days: value.days, time: value.from }) : null;
+        if (words) words.textContent = value.words;
+        if (next) next.textContent = t ? `Next start: ${whenWords(t)}` : "";
+        if (tell) box.dispatchEvent(new CustomEvent("window-change", { detail: value }));
       };
       box.addEventListener("change", () => update(true));
       update(false);
@@ -3461,7 +3574,7 @@
   Object.assign(window.SharedComponents, { progress, setProgress }); // the progress bar builder
   Object.assign(window.SharedComponents, { logView, setupTabs, combobox, sparkline, gauge, pagination, showErrors, clearErrors, setFieldError, // part
     setupWizards, setPreview, setupPreviewPanes, setupOptionMedia, setupSentences, setupMoreRows, setupDataList, setupPictureViewers, // part
-    setupSecrets, scheduleWords, nextRun, setupSchedules, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
+    setupSecrets, scheduleWords, nextRun, setupSchedules, windowWords, setupTimeWindows, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
     setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast, setupSettingsPatterns }); // part
   // An app that wires its own behaviour (Starboard's page scripts) loads this file with data-manual, or
   // sets window.SharedComponentsManual = true first, and calls setup() or openLayer() itself.

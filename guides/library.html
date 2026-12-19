@@ -689,12 +689,17 @@ and wider spacing.</p>
 <tr>
 <td>Secret field</td>
 <td><code>.secret-field[data-secret][data-name]</code>, <code>.secret-field__input</code> (<code>type="password"</code>, <code>readonly</code>), <code>[data-secret-show]</code> (<code>aria-pressed</code>), <code>[data-secret-copy]</code>, <code>[data-secret-replace]</code>; <code>secret-change</code> event with <code>{ value }</code></td>
-<td>An API key, token or password the app keeps (20 November 2026). Show and Hide named with the thing ("Show API key"), said politely. Copy confirms in a toast without the value. Replace empties the box with Save and Cancel (Enter and Escape); an empty Save shows the field's error. Set the value with <code>input.value</code>, never in markup; it is never in an attribute, a message, the title or the console. A key the server must not send back shows "Saved" and Replace only</td>
+<td>An API key, token or password the app keeps (20 November 2026). Show and Hide named with the thing ("Show API key"), said politely. Copy confirms in a toast without the value. Replace empties the box with Save and Cancel (Enter and Escape); an empty Save shows the field's error. Set the value with <code>input.value</code>, never in markup; it is never in an attribute, a message, the title or the console. <strong>Kept state</strong> (19 December 2026, DASH-855): for a key the server must not send back, <code>data-saved="set"</code> or <code>"not-set"</code> and <code>.secret-field__state</code> say "Saved, not shown" or "Not set" in words; Replace (Add when not set) opens the empty box with Save and Keep, Keep cancels and says the saved one stays, and <code>[data-secret-clear]</code> sends <code>{ value: "", clear: true }</code>. Focus: Replace into the box; Save, Keep and Clear back to Replace. <code>preventDefault()</code> on <code>secret-change</code> keeps the box open when a save fails</td>
 </tr>
 <tr>
 <td>Schedule picker</td>
-<td><code>fieldset.schedule[data-schedule]</code>, <code>.schedule__row</code>, <code>.schedule__days</code> (a fieldset named Days), <code>.schedule__day</code> (checkbox valued 0 to 6, short name shown, full name for screen readers), <code>.schedule__words</code> (<code>role="status"</code>); <code>[data-schedule-repeat]</code> (day, week, hour), <code>-time</code>, <code>-minute</code>, <code>-days</code>, <code>-words</code>, <code>-next</code>; <code>scheduleWords()</code>, <code>nextRun()</code>, <code>schedule-change</code> event</td>
-<td>How often, which days and what time, read back in words ("Every weekday at 07:00", "Every hour at 15 minutes past") with the next run ("Next: tomorrow at 07:00"), 20 November 2026. 24-hour times. Days show only for On chosen days; the minute only for Every hour. Chosen days have a tick, not colour alone</td>
+<td><code>fieldset.schedule[data-schedule]</code>, <code>.schedule__row</code>, <code>.schedule__days</code> (a fieldset named Days), <code>.schedule__day</code> (checkbox valued 0 to 6, short name shown, full name for screen readers), <code>.schedule__words</code> (<code>role="status"</code>); <code>[data-schedule-repeat]</code> (day, week, month, hour), <code>-time</code>, <code>-minute</code>, <code>-days</code>, <code>-date</code> (1 to 28 or <code>last</code>), <code>-words</code>, <code>-next</code>; <code>scheduleWords()</code>, <code>nextRun()</code>, <code>schedule-change</code> event</td>
+<td>How often, which days and what time, read back in words ("Every weekday at 07:00", "Every hour at 15 minutes past") with the next run ("Next: tomorrow at 07:00"), 20 November 2026. 24-hour times. Days show only for On chosen days; the day of the month only for Every month ("Every month on the 1st at 03:00", "On the last day of every month at 03:00"; 19 December 2026); the minute only for Every hour. Chosen days have a tick, not colour alone</td>
+</tr>
+<tr>
+<td>Time window</td>
+<td><code>fieldset.time-window[data-time-window]</code>, <code>[data-window-from]</code>, <code>[data-window-to]</code>, the schedule's <code>.schedule__row</code>, <code>.schedule__days</code> and <code>.schedule__words</code>, <code>[data-window-words]</code>, <code>[data-window-next]</code>; <code>windowWords()</code>, <code>window-change</code> event with <code>{ from, to, days, overnight, words }</code></td>
+<td>A span that repeats, such as download hours (19 December 2026, DASH-855). Part <code>schedule</code>. Read back in words ("Every night from 01:00 to 06:00"); a window that crosses midnight says "the next morning". The same start and end is refused in words</td>
 </tr>
 <tr>
 <td>Error summary</td>
@@ -1284,13 +1289,13 @@ still hold every component: the gallery, the boards and the help centre load the
 <td></td>
 </tr>
 <tr>
-<td><code>secret-field</code></td>
-<td>2.2 KB</td>
+<td><code>secret-field</code> (with the kept state)</td>
+<td>2.9 KB</td>
 <td><code>error-summary</code></td>
 </tr>
 <tr>
-<td><code>schedule</code></td>
-<td>2.7 KB</td>
+<td><code>schedule</code> (with the time window)</td>
+<td>3.6 KB</td>
 <td></td>
 </tr>
 <tr>

@@ -773,7 +773,8 @@ rule today; a per-control target size confirmation is <strong>in progress</stron
 <li><strong>Check:</strong> name, email, username and password fields have <code>autocomplete</code>; signing in allows pasting and password managers, with no puzzle or CAPTCHA (1.3.5, 3.3.8).</li>
 <li><strong>Check:</strong> nothing asks for the same information twice in one task (3.3.7). A wizard fills in what someone already gave, or lets them choose it.</li>
 <li>A required field's label ends with a star (<code>.field__required</code>, <code>aria-hidden</code>) and the control has <code>required</code>; the key "* = Required" is in the help slide-out.</li>
-<li>Secret fields say "Show API key" politely, never place the value in markup or a message, and copy confirms without the value.</li>
+<li>Secret fields say "Show API key" politely, never place the value in markup or a message, and copy confirms without the value. A kept secret says "Saved, not shown" in words; Replace moves focus into the box, and Save, Keep and Clear return it to Replace.</li>
+<li>A time window says when it crosses midnight ("the next morning"), so the span is clear without the clock.</li>
 <li>The schedule picker reads the schedule back in words and shows the next run through <code>role="status"</code>.</li>
 </ul>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 9"><table>

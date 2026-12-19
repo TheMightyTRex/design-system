@@ -267,7 +267,8 @@ WCAG 1.3.5, 3.3.1, 3.3.2, 3.3.3, 3.3.7, 3.3.8.
 - **Check:** name, email, username and password fields have `autocomplete`; signing in allows pasting and password managers, with no puzzle or CAPTCHA (1.3.5, 3.3.8).
 - **Check:** nothing asks for the same information twice in one task (3.3.7). A wizard fills in what someone already gave, or lets them choose it.
 - A required field's label ends with a star (`.field__required`, `aria-hidden`) and the control has `required`; the key "* = Required" is in the help slide-out.
-- Secret fields say "Show API key" politely, never place the value in markup or a message, and copy confirms without the value.
+- Secret fields say "Show API key" politely, never place the value in markup or a message, and copy confirms without the value. A kept secret says "Saved, not shown" in words; Replace moves focus into the box, and Save, Keep and Clear return it to Replace.
+- A time window says when it crosses midnight ("the next morning"), so the span is clear without the clock.
 - The schedule picker reads the schedule back in words and shows the next run through `role="status"`.
 
 | Do | Do not |

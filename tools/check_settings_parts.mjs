@@ -1,0 +1,187 @@
+// Checks the parts made for settings pages (DASH-855): axe (WCAG 2.2 AA, so contrast) on each part's demo in Light,
+// Dark, Soft dark, High contrast and High contrast dark and at 175% text; no sideways scroll at 375 and 320; one control
+// height; reading order and the Tab walk; focus after each action; and what each live region says. Run with Playwright
+// and axe-core, from the repository folder:
+//   AXE=/path/to/axe.min.js node tools/check_settings_parts.mjs        Exits 1 on any problem.
+// Env: PARTS (default every part below, such as PARTS=secret-field,time-window), SHOTS (a folder: a picture of each
+// part in Light and Dark), ROOT (the folder to serve; default this repository).
+import { chromium } from "playwright";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+
+const root = process.env.ROOT || path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const AXE = fs.readFileSync(process.env.AXE || "axe.min.js", "utf8");
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json" };
+const server = http.createServer((req, res) => {
+  const file = path.join(root, decodeURIComponent(req.url.split("?")[0]));
+  fs.readFile(file, (err, data) => { if (err) { res.writeHead(404); res.end(); return; } res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream" }); res.end(data); });
+}).listen(19932);
+const base = "http://127.0.0.1:19932";
+const problems = [];
+const bad = (m) => { problems.push(m); console.log("FAIL", m); };
+const ok = (m) => console.log("ok  ", m);
+const expect = (cond, m, detail = "") => (cond ? ok(m) : bad(`${m}${detail ? `: ${detail}` : ""}`));
+const themes = { light: ["light", false, false], dark: ["dark", false, false], soft: ["dark", false, true], hc: ["light", true, false], hcd: ["dark", true, false] };
+
+// Each part: the page, the section, and a scenario of keyboard steps with what must follow.
+const PARTS = {
+  "secret-field": { page: "components/inputs.html", run: secretKept },
+  schedule: { page: "components/inputs.html", run: scheduleMonth },
+  "time-window": { page: "components/inputs.html", run: timeWindow },
+};
+const chosen = process.env.PARTS ? process.env.PARTS.split(",") : Object.keys(PARTS);
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, bypassCSP: true });
+const page = await ctx.newPage();
+page.on("pageerror", (e) => bad(`script error: ${e}`));
+
+const setTheme = (name, text = "100") => page.evaluate(([m, c, sd, tx]) => {
+  const h = document.documentElement;
+  h.setAttribute("data-theme", m);
+  if (sd) h.setAttribute("data-dark", "soft"); else h.removeAttribute("data-dark");
+  h.classList.toggle("pref-contrast", c);
+  for (const z of ["125", "150", "175"]) h.classList.toggle(`pref-text-${z}`, tx === z);
+}, [...themes[name], text]);
+const focused = () => page.evaluate(() => {
+  const a = document.activeElement;
+  if (!a || a === document.body) return "body";
+  const name = a.getAttribute("aria-label") || (a.id && document.querySelector(`label[for="${a.id}"]`)?.textContent) || a.closest("label")?.textContent || a.textContent || a.value || "";
+  return `${a.tagName.toLowerCase()} ${name.replace(/\s+/g, " ").trim()}`.trim();
+});
+// The text a live region inside (or the shared one) holds once it settles.
+const heard = async (scope) => {
+  await page.waitForTimeout(120);
+  return page.evaluate((s) => {
+    const own = [...document.querySelectorAll(`${s} [role=status], ${s} [aria-live], ${s} [role=alert]`)].map((r) => r.textContent.trim()).filter(Boolean);
+    const shared = ["toast-status", "toast-alert"].map((id) => document.getElementById(id)?.textContent.trim()).filter(Boolean);
+    return [...own, ...shared].join(" | ");
+  }, scope);
+};
+const tabWalk = (scope) => page.evaluate((s) => {
+  const box = document.querySelector(s);
+  const sel = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  return [...box.querySelectorAll(sel)].filter((e) => e.offsetParent && !e.closest("[hidden], [inert]")).map((e) => {
+    const name = e.getAttribute("aria-label") || (e.id && document.querySelector(`label[for="${e.id}"]`)?.textContent) || e.closest("label")?.textContent || e.textContent || "";
+    return `${e.tagName.toLowerCase()}${e.type ? `[${e.type}]` : ""} ${name.replace(/\s+/g, " ").trim()}`;
+  });
+}, scope);
+
+async function common(id, part) {
+  const scope = `#${id} .g-demo`;
+  await page.goto(`${base}/${part.page}#${id}`, { waitUntil: "load" });
+  await page.addScriptTag({ content: AXE });
+  for (const [name] of Object.entries(themes)) {
+    for (const text of name === "light" ? ["100", "175"] : ["100"]) {
+      await setTheme(name, text);
+      const res = await page.evaluate(async (s) => (await window.axe.run({ include: [[s]] }, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"] } })).violations.map((v) => `${v.id} x${v.nodes.length} (${v.nodes[0].target})`), scope);
+      expect(!res.length, `${id}: axe in ${name}${text !== "100" ? ` at ${text}% text` : ""}`, res.join("; "));
+    }
+  }
+  await setTheme("light");
+  for (const w of [375, 320]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    const wide = await page.evaluate((s) => [...document.querySelectorAll(`${s} *`)].filter((e) => e.offsetParent && e.getBoundingClientRect().right > innerWidth + 1).map((e) => `${e.tagName}.${e.className}`).slice(0, 3), scope);
+    expect(!wide.length, `${id}: no sideways scroll at ${w}`, wide.join(", "));
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  // One height for the controls side by side: buttons, boxes and selects at the shared token.
+  const h = await page.evaluate((s) => {
+    const probe = document.createElement("i"); probe.style.cssText = "display:block;height:var(--control-h)"; document.body.append(probe);
+    const want = Math.round(probe.getBoundingClientRect().height); probe.remove();
+    const odd = [...document.querySelectorAll(`${s} .btn:not(.btn--compact), ${s} .input, ${s} .select`)].filter((e) => e.offsetParent).map((e) => Math.round(e.getBoundingClientRect().height)).filter((x) => x !== want);
+    return { want, odd };
+  }, scope);
+  expect(!h.odd.length, `${id}: controls are ${h.want}px (--control-h)`, `others: ${h.odd}`);
+  // Reduced motion: nothing in the part moves for longer than a frame.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const moving = await page.evaluate((s) => [...document.querySelectorAll(`${s} *`)].filter((e) => { const c = getComputedStyle(e); return parseFloat(c.transitionDuration) > 0.02 || (c.animationName !== "none" && parseFloat(c.animationDuration) > 0.02); }).map((e) => e.className).slice(0, 3), scope);
+  expect(!moving.length, `${id}: still with reduced motion`, moving.join(", "));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  if (process.env.SHOTS) {
+    fs.mkdirSync(process.env.SHOTS, { recursive: true });
+    for (const t of ["light", "dark"]) {
+      await setTheme(t);
+      await page.locator(`#${id}`).screenshot({ path: path.join(process.env.SHOTS, `${id}-${t}.png`) });
+    }
+    await setTheme("light");
+  }
+  return scope;
+}
+
+async function secretKept(scope) {
+  const box = `${scope} [data-saved]`;
+  const walk = await tabWalk(box);
+  expect(walk.length === 2 && /Replace/.test(walk[0]) && /Clear/.test(walk[1]), "secret kept: Tab walk is Replace, Clear", walk.join(" > "));
+  expect(await page.evaluate((b) => /Saved, not shown/.test(document.querySelector(b).textContent), box), "secret kept: says Saved, not shown");
+  await page.focus(`${box} [data-secret-replace]`);
+  await page.keyboard.press("Enter");
+  expect(/input/.test(await focused()), "secret kept: Replace moves focus into the box", await focused());
+  const w2 = await tabWalk(box);
+  expect(w2.length === 3 && /input/.test(w2[0]) && /Save/.test(w2[1]) && /Keep/.test(w2[2]), "secret kept: Tab walk is box, Save, Keep", w2.join(" > "));
+  expect(/Keep leaves the saved one/.test(await heard(box)), "secret kept: says what Keep does");
+  await page.keyboard.type("new-value-123");
+  await page.keyboard.press("Escape");
+  expect(/Replace/.test(await focused()), "secret kept: Keep (Escape) returns focus to Replace", await focused());
+  expect(/kept\. The saved one stays/.test(await heard(box)), "secret kept: Keep is said");
+  expect(await page.evaluate((b) => document.querySelector(`${b} input`).value === "", box), "secret kept: the typed value left the page");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Enter");
+  expect(/Enter the new/.test(await page.evaluate((b) => document.querySelector(`${b} .field-error`)?.textContent || document.querySelector(b).parentElement.querySelector(".field-error")?.textContent || "", box)), "secret kept: an empty Save shows its error");
+  await page.keyboard.type("new-value-123");
+  await page.evaluate((b) => { window.__got = null; document.querySelector(b).addEventListener("secret-change", (e) => { window.__got = e.detail; }, { once: true }); }, box);
+  await page.keyboard.press("Enter");
+  const got = await page.evaluate(() => window.__got);
+  expect(got && got.value === "new-value-123", "secret kept: Save sends the new value in secret-change");
+  expect(/Replace/.test(await focused()), "secret kept: Save returns focus to Replace", await focused());
+  const said = await heard(box);
+  expect(!said.includes("new-value-123") && /replaced/.test(said), "secret kept: says replaced, never the value", said);
+  await page.focus(`${box} [data-secret-clear]`);
+  await page.keyboard.press("Enter");
+  expect(/Add/.test(await focused()), "secret kept: Clear returns focus to Replace, now Add", await focused());
+  expect(/Not set/.test(await page.evaluate((b) => document.querySelector(b).textContent, box)) && /cleared/.test(await heard(box)), "secret kept: says Not set and cleared");
+}
+
+async function scheduleMonth(scope) {
+  await page.selectOption(`${scope} [data-schedule-repeat]`, "month");
+  const vis = await page.evaluate((s) => ({ date: !document.querySelector(`${s} [data-schedule-date]`).closest(".field").hidden, days: !document.querySelector(`${s} [data-schedule-days]`).closest("fieldset").hidden }), scope);
+  expect(vis.date && !vis.days, "schedule: Every month shows the day of the month and hides the days");
+  const walk = await tabWalk(scope);
+  expect(/Repeat/.test(walk[0]) && /Day of the month/.test(walk[1]) && /Time/.test(walk[2]), "schedule: reading and Tab order is Repeat, Day of the month, Time", walk.join(" > "));
+  await page.selectOption(`${scope} [data-schedule-date]`, "last");
+  expect(/On the last day of every month at 07:00/.test(await heard(scope)), "schedule: last day read back in words", await heard(scope));
+  await page.selectOption(`${scope} [data-schedule-date]`, "22");
+  expect(/Every month on the 22nd at 07:00/.test(await heard(scope)), "schedule: 22nd read back in words", await heard(scope));
+  const next = await page.evaluate(() => { const S = window.SharedComponents; const t = S.nextRun({ repeat: "month", date: "last", time: "03:00" }, new Date(2027, 1, 10)); return t.getDate(); });
+  expect(next === 28, "schedule: the last day of February 2027 is the 28th", next);
+  await page.selectOption(`${scope} [data-schedule-repeat]`, "week");
+}
+
+async function timeWindow(scope) {
+  const walk = await tabWalk(scope);
+  expect(/From/.test(walk[0]) && /To/.test(walk[1]) && /Monday/.test(walk[2]), "time window: Tab order is From, To, then the days", walk.slice(0, 3).join(" > "));
+  expect(/Every night from 23:00 to 06:00 the next morning/.test(await heard(scope)), "time window: says it crosses midnight", await heard(scope));
+  await page.fill(`${scope} [data-window-from]`, "01:00");
+  await page.dispatchEvent(`${scope} [data-window-from]`, "change");
+  const night = await heard(scope);
+  expect(night.includes("Every night from 01:00 to 06:00") && !night.includes("next morning"), "time window: Every night from 01:00 to 06:00", night);
+  await page.click(`${scope} .schedule__day:nth-child(6)`);
+  await page.click(`${scope} .schedule__day:nth-child(7)`);
+  expect(/Every weekday from 01:00 to 06:00/.test(await heard(scope)), "time window: Every weekday", await heard(scope));
+  expect(/Saturday/.test(await focused()) || /Sunday/.test(await focused()), "time window: focus stays on the day", await focused());
+  await page.fill(`${scope} [data-window-to]`, "01:00");
+  await page.dispatchEvent(`${scope} [data-window-to]`, "change");
+  expect(/same/.test(await heard(scope)), "time window: the same start and end is said", await heard(scope));
+}
+
+for (const id of chosen) {
+  const part = PARTS[id];
+  if (!part) { bad(`no part called ${id}`); continue; }
+  const scope = await common(id, part);
+  await part.run(scope);
+}
+await browser.close();
+server.close();
+console.log(problems.length ? `${problems.length} problems` : "No problems");
+process.exit(problems.length ? 1 : 0);
