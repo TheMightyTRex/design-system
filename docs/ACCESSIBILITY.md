@@ -432,11 +432,15 @@ WCAG 2.2.2, 2.3.1.
 - **Check:** with Reduce motion inactive, everything moves, even when the device asks for reduced motion. Every `prefers-reduced-motion` query leaves out `:root.pref-motion-off`, and scripts ask `motionStill()`, never the media query alone.
 - **Check:** nothing flashes more than three times a second; anything moving for over five seconds can be paused.
 - A progress bar eases only when motion is allowed (`creepProgress`). Scrolling a tab into view is a jump, not an animation.
+- Motion is controlled part by part, never by one rule for every element (19 December 2026, issue 87). Each part that
+  moves has its own reduced motion rule next to it: it stops, or it changes to a calmer movement that still shows
+  progress (the loading bar and busy marks fade). Print stills only the parts that move.
 
 | Do | Do not |
 |---|---|
 | Ask `motionStill()` in script | Test the media query alone |
 | Use the motion tokens | Write a duration in a component |
+| Give each moving part its own reduced motion rule | Turn off every animation with one `*` rule |
 
 **Shows it:** [Shell](../components/shell.html) (Display). **Proved by:** the scan's reduced motion step.
 
@@ -470,6 +474,7 @@ WCAG 1.4.11, 1.4.3.
 - The library's own High contrast switch raises borders, focus rings and muted text, and removes shadows as separators. Borders carry the structure where a shadow cannot.
 - A part of the library (`LIBRARY.md`, Parts) has its own Windows Contrast rules inside it.
 - Use system colours (`Highlight`, `ButtonText`) where forced colours are on. Never rely on a background image or a shadow for meaning.
+- The focus ring is `Highlight` in forced colours, on controls and on the rings drawn round a card, row or field (issue 87).
 
 | Do | Do not |
 |---|---|
