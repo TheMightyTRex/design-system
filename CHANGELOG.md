@@ -10,9 +10,11 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 ## 19 December 2026
 
 ### Added
+- **Settings pattern for the shared renderer.** A new patterns page, Settings, with the rules every settings page keeps (DESIGN-SYSTEM.md 9.1): a group saves one way, the save bar as the group's foot, unsaved changes, where a value comes from and Reset, secrets, risky changes, needs restart, Test, errors, help text and previews, each with a do and a do not and its sources. 9.2 maps each schema field onto the renderer; LIBRARY.md gains Settings form, and ACCESSIBILITY.md 16.2.
 - **Focus ring in forced colours (issue 87).** In Windows Contrast themes the focus ring is the system's `Highlight` colour, also where the ring is drawn round a card, a row or a field.
 
 ### Changed
+- **Numbers in settings save with Save changes.** Setting rows (pattern 2) save at once only in a group of choices; a group with any entered text, numbers included, saves with Save changes.
 - **Text contrast is 7:1 (issue 86).** Every text pair meets the preferred 7:1, not only AA's 4.5:1, in every theme and with every accent. Secondary text, links, count badges and status words are darker in Light and lighter in Dark and Soft dark, so dark-theme accents are paler. An accent's soft tint mixes in more of the page where it needs to. `tools/contrast.py` and `tools/check_accents.py` fail any text pair under 7:1.
 - **Motion is controlled part by part (issue 87).** Print no longer turns off every animation with one rule for all elements; it stills only the parts that move. The slide-out backdrop and the tooltip have their own reduced motion rules, like every other moving part.
 
