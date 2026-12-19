@@ -7,11 +7,11 @@
   --color-surface-sunken: #e9e6df;
   --color-border: #706c66;
   --color-divider: #83807a;
-  --color-accent: #874e00;
-  --color-accent-soft: #f1eae0;
-  --color-control-active: #f1eae0;
+  --color-accent: #603900;
+  --color-accent-soft: #ece7e0;
+  --color-control-active: #ece7e0;
   --color-accent-text: #ffffff;
-  --color-count: #1d4ed8;
+  --color-count: #1d4bd2;
   --color-count-text: #ffffff;
   --color-logo-tile: #693200;
   --color-logo-star: #1e40af;
@@ -26,37 +26,37 @@
   --color-text-muted: #c4c8cc;
   --color-border: #8e959c;
   --color-divider: #6b7279;
-  --color-accent: #f7b83d;
-  --color-accent-soft: #40351c;
-  --color-control-active: #40351c;
+  --color-accent: #f7e291;
+  --color-accent-soft: #39382b;
+  --color-control-active: #39382b;
   --color-accent-text: #000000;
-  --color-count: #2563eb;
+  --color-count: #1449d7;
   --color-count-text: #ffffff;
   --color-logo-tile: #fde68a;
   --color-logo-star: #93c5fd;
 }
 :root.pref-contrast:not([data-theme="dark"]):not(.is-dark) {
-  --color-accent: #824b00;
-  --color-accent-soft: #ece4d9;
-  --color-control-active: #ece4d9;
+  --color-accent: #603900;
+  --color-accent-soft: #e7e1d9;
+  --color-control-active: #e7e1d9;
   --color-accent-text: #ffffff;
-  --color-logo-tile: #824b00;
+  --color-logo-tile: #603900;
   --color-logo-star: #000000;
 }
 :root.pref-contrast:is([data-theme="dark"], .is-dark) {
-  --color-accent: #f7b83d;
-  --color-accent-soft: #36280d;
-  --color-control-active: #36280d;
+  --color-accent: #f7e291;
+  --color-accent-soft: #363220;
+  --color-control-active: #363220;
   --color-accent-text: #000000;
-  --color-logo-tile: #f7b83d;
+  --color-logo-tile: #f7e291;
   --color-logo-star: #ffffff;
 }
 :root[data-theme="dark"][data-dark="soft"]:not(.pref-contrast) {
-  --color-accent: #f7b83d;
-  --color-accent-soft: #474034;
-  --color-control-active: #474034;
+  --color-accent: #f7e291;
+  --color-accent-soft: #474640;
+  --color-control-active: #474640;
   --color-accent-text: #000000;
-  --color-count: #2563eb;
+  --color-count: #1449d7;
   --color-count-text: #ffffff;
   --color-logo-tile: #fde68a;
   --color-logo-star: #93c5fd;

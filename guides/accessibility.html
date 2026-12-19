@@ -736,8 +736,8 @@ rule today; a per-control target size confirmation is <strong>in progress</stron
 <h2 id="9-colour-and-contrast">9. Colour and contrast</h2>
 <p>WCAG 1.4.1, 1.4.3, 1.4.11.</p>
 <ul>
-<li><strong>Check:</strong> body text 4.5:1, large text and parts of controls 3:1, in Light, Dark, Soft dark, High contrast and High contrast dark. <code>tools/contrast.py</code> and
-  <code>tools/check_accents.py</code> measure every pair, for every accent, and fail any pair under its ratio.</li>
+<li><strong>Check:</strong> text 7:1, the preferred target (WCAG 2.2 AA asks 4.5:1; never design to the minimum), and parts of controls 3:1, in Light, Dark, Soft dark, High contrast and High contrast dark. <code>tools/contrast.py</code> and
+  <code>tools/check_accents.py</code> measure every pair, for every accent, and fail any pair under its ratio. A pair kept at AA is a decision: write it in <code>docs/LIBRARY.md</code> with the reason. None is kept now (19 December 2026).</li>
 <li><strong>Check:</strong> status is never shown by colour alone: every chip has text and its icon or shape.</li>
 <li><strong>Check:</strong> links in body text are distinguishable without colour (underline, or Underline links on).</li>
 <li>No instruction depends on colour, shape, icon or position alone (<code>CONTENT-DESIGN.md</code> section 8).</li>

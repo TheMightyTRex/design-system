@@ -32,6 +32,7 @@ NEUTRAL_KEYS = ("color-bg", "color-header", "color-surface", "color-surface-rais
 NEUTRALS = {"light": {k: _LIGHT[k] for k in NEUTRAL_KEYS},
             "dark": {k: {**_LIGHT, **_block(':root[data-theme="dark"] {')}[k] for k in NEUTRAL_KEYS}}
 HC_BG = {"light": "#ffffff", "dark": "#000000"}
+HC_HOVER = {"light": "#d8d8d8", "dark": "#000000"}  # High contrast: the hover fill over the sunken surface
 # Soft dark (DASH-716): the neutrals come from tokens.css, so there is one source. A palette's Soft dark rule sets only its
 # accent colours; the surfaces are Soft dark's own with every accent.
 SOFT = _block(':root[data-theme="dark"][data-dark="soft"]:not(.pref-contrast) {')
@@ -71,23 +72,23 @@ LIME_SURFACES = {
 }
 PALETTES = {
     "teal": ("Teal", "The colour before Mica: calm and clear",
-             dict(accent="#0b5f5a", count="#af4e24", tile="#0b5f5a", star="#af4e24"),
-             dict(accent="#5ed3c6", count="#c0401a", tile="#5ed3c6", star="#ffb38a")),
+             dict(accent="#0b4d48", count="#934024", tile="#0b5f5a", star="#af4e24"),
+             dict(accent="#b4eded", count="#a2311a", tile="#5ed3c6", star="#ffb38a")),
     "dusk": ("Dusk", "Periwinkle on blue slate: quiet evenings, reading",
-             dict(accent="#4753ab", count="#a61e4d", tile="#2e368b", star="#c2410c"),
-             dict(accent="#acbcff", count="#b8336a", tile="#c7d2fe", star="#fdba74"), DUSK_SURFACES),
+             dict(accent="#313d7f", count="#a61e4d", tile="#2e368b", star="#c2410c"),
+             dict(accent="#e2e2ff", count="#a0275e", tile="#c7d2fe", star="#fdba74"), DUSK_SURFACES),
     "lime": ("Lime", "Lime on blue-black: sharp and technical",
-             dict(accent="#3a5700", count="#a61e4d", tile="#2e4e00", star="#c2410c"),
-             dict(accent="#bcf053", count="#b8336a", tile="#d9f99d", star="#fdba74"), LIME_SURFACES),
+             dict(accent="#324b00", count="#a61e4d", tile="#2e4e00", star="#c2410c"),
+             dict(accent="#cbf071", count="#a0275e", tile="#d9f99d", star="#fdba74"), LIME_SURFACES),
     "rose": ("Rose", "Fluorescent pink on warm paper: playful, media",
-             dict(accent="#a62a65", count="#1d4ed8", tile="#880046", star="#c2410c"),
-             dict(accent="#ff99c0", count="#2563eb", tile="#ff99c0", star="#93c5fd"), ROSE_SURFACES),
+             dict(accent="#7c1e50", count="#1d4bd2", tile="#880046", star="#c2410c"),
+             dict(accent="#ffd8e8", count="#1449d7", tile="#ff99c0", star="#93c5fd"), ROSE_SURFACES),
     "amber": ("Amber", "Amber on graphite: signals, servers, night",
-              dict(accent="#874e00", count="#1d4ed8", tile="#693200", star="#1e40af"),
-              dict(accent="#f7b83d", count="#2563eb", tile="#fde68a", star="#93c5fd"), AMBER_SURFACES),
+              dict(accent="#603900", count="#1d4bd2", tile="#693200", star="#1e40af"),
+              dict(accent="#f7e291", count="#1449d7", tile="#fde68a", star="#93c5fd"), AMBER_SURFACES),
     "graphite": ("Graphite", "Neutral and technical: servers, admin, documents",
-                 dict(accent="#3d4f6b", count="#b4461b", tile="#1f2937", star="#c2410c"),
-                 dict(accent="#b9c6da", count="#b4461b", tile="#e5e7eb", star="#fdba74")),
+                 dict(accent="#344659", count="#9a391b", tile="#1f2937", star="#c2410c"),
+                 dict(accent="#e1e3ee", count="#9a391b", tile="#e5e7eb", star="#fdba74")),
 }
 # Palettes saved before 20 November 2026, for an app to move people on: the nearest new one.
 RENAMED = {"indigo": "dusk", "plum": "rose", "ember": "amber", "forest": "lime"}
@@ -124,6 +125,14 @@ def stronger(h, bg, need=7.0):
     return hexa(colorsys.hls_to_rgb(hue, max(0, min(1, l)), s))
 
 
+def soft_tint(accent, base, share, words, need=7.0):
+    """The accent's soft tint (the chosen item, the current menu item): `share` of the page colour mixed into the accent,
+    and more of it until the accent, the text and the secondary text on the tint keep the preferred 7:1 (issue 86)."""
+    while share < 0.97 and min(ratio(w, mix(accent, base, share)) for w in words) < need:
+        share += 0.01
+    return mix(accent, base, share)
+
+
 def accent_set(mode, c, surfaces=None):
     """The accent colours for one theme (light, dark, contrast, contrast-dark), with the palette's own surfaces in
     Light and Dark."""
@@ -135,13 +144,17 @@ def accent_set(mode, c, surfaces=None):
         for k in (surfaces or {}).get("light", {}):
             own.setdefault(k, NEUTRALS["dark"][k])
     if mode.startswith("contrast"):
-        a = stronger(c["accent"], HC_BG[base])
+        # 7:1 on the page and on the hover fill over the sunken surface, the darkest place a link sits (issue 86).
+        a = stronger(stronger(c["accent"], HC_BG[base]), HC_HOVER[base])
         soft = mix(a, HC_BG[base], 0.85 if base == "light" else 0.78)
         return {"color-accent": a, "color-accent-soft": soft, "color-control-active": soft,
                 "color-accent-text": "#ffffff" if base == "light" else "#000000",
                 "color-logo-tile": a, "color-logo-star": "#000000" if base == "light" else "#ffffff"}
     bg = SOFT["color-bg"] if mode == "soft" else own.get("color-bg", NEUTRALS[base]["color-bg"])
-    soft = mix(c["accent"], "#ffffff", 0.88) if base == "light" else mix(c["accent"], bg, 0.86 if mode == "soft" else 0.78)
+    neutrals = SOFT_NEUTRALS if mode == "soft" else {**NEUTRALS[base], **own}
+    words = (c["accent"], neutrals["color-text"], neutrals["color-text-muted"])
+    soft = soft_tint(c["accent"], "#ffffff" if base == "light" else bg,
+                     0.88 if base == "light" else 0.86 if mode == "soft" else 0.78, words)
     if mode == "soft":  # the accent colours only; the surfaces are Soft dark's
         return {"color-accent": c["accent"], "color-accent-soft": soft, "color-control-active": soft,
                 "color-accent-text": "#ffffff" if lum(c["accent"]) < 0.3 else "#000000",

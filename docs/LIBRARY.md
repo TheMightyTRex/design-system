@@ -369,6 +369,18 @@ One pattern, one part. A settings page with levels (a default, a group default, 
 
 Where it applies: Alerts, Downloads, Apps and the Settings home in Starboard (the Settings pattern ideas note of 9 December 2026). It does not apply to a single value, one connection, one-off switches or danger actions.
 
+## Text contrast: 7:1 (19 December 2026, issue 86)
+
+Text meets the preferred 7:1, not only WCAG 2.2 AA's 4.5:1, in every theme and with every accent: on cards, the page,
+glass, hover fills, the page wash, the chosen-item tint, status tints and count badges. Borders of controls, hover
+edges and the focus ring keep 3:1. `tools/contrast.py` and `tools/check_accents.py` fail any text pair under 7:1.
+
+- Light: secondary text, links, count badges and status words are darker. Dark and Soft dark: they are lighter, so
+  the accents in dark themes are paler than before.
+- An accent's soft tint (the chosen item) mixes in more of the page until the accent and both text colours on it
+  keep 7:1 (`soft_tint` in `tools/palettes.py`). High contrast accents keep 7:1 on the hover fill too.
+- No pair is kept at AA. If one ever has to be, it is written here with the reason.
+
 ## Page topics: tabs, not a jump list (owner decision, 28 November 2026)
 
 A page that holds more than one topic uses **page topics** (`.topic-tabs`, the tabs Settings uses). An "On this page" list of jump links is not used for separate topics. The owner's words, on Backup/Logs: "The on this page should be separate tabs as standard." It applies to every app that uses the library: Starboard, Stallboard, Snaglist and the plug-ins' own pages. The Reelix fork's interface is not restyled.
