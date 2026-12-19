@@ -410,8 +410,8 @@ WCAG 1.3.1, 4.1.3, 2.2.1.
 
 The shared renderer `settings-form` applies DESIGN-SYSTEM.md section 9.1, so every settings page gets these at once:
 
-- **A group saves one way.** Choices save at once and keep focus; a group with entered text saves with Save changes, and a yes or no there is a check box, never a switch that waits.
-- **Focus after actions.** A failed Save moves focus to the error summary at the top of that group; a good Save keeps it on Save and says "Saved" politely; Test keeps it on Test; Replace moves it into the secret box and Keep returns it to Replace; Reset and Undo move it to the field.
+- **A group saves one way.** Choices save at once and keep focus. A group with entered text saves with Save changes; a yes or no there is a check box.
+- **Focus after actions.** A failed Save moves focus to the error summary at the top of that group. A good Save keeps it on Save and says "Saved" politely. Test keeps it on Test. Replace moves it into the secret box, and Keep returns it. Reset and Undo move it to the field.
 - **One polite announcer per page** for saved notes, test results, fields shown or hidden and restart notes. The error summary is the only alert. Nothing secret is said.
 - **Reading order** follows the schema: label, hint, error, control, then the saved note; a preview comes after the form.
 - **Groups and fieldsets.** Each group is a `section` with a heading. Radios and check boxes sit in a `fieldset` with a `legend`; a single field never does.

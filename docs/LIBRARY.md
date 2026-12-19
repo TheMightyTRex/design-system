@@ -186,7 +186,7 @@ Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Me
 | Media card and grid | `.media-grid[data-size]`, `.media-card`, `.media-card__title`, `.media-card__meta`, `.media-row` | Books and films; Small, Medium, Large |
 | A to Z jump list | `nav.az-jump > ol > li > a.az-jump__letter`, `[aria-disabled="true"]`, `[aria-current="location"]`, `.wall-letter` headings (`#letter-a`, `#letter-num`) | Over a long wall: # then A to Z from the sort title, accents folded; letters with nothing shown but not choosable ("Q, no books" from the noun given to `azJump(nav, letters, noun)` or `data-noun`, or "Q, none"); sticky under the header; 44px targets; one Tab stop with Arrow keys, Home and End; focus moves to the heading after a jump; sideways scrolling on phones. `SharedComponents.azLetter`, `azJump`, `azGo` and the `az-jump` event |
 | Section toolbar (design D) | `.toolbar`, `.toolbar__row`, `.toolbar__search`, `.toolbar__end`, `.toolbar__count` | Same on every list |
-| Save bar | `.save-bar`, `.save-bar__text` | The foot of a settings group that saves with Save changes (DESIGN-SYSTEM.md 9.1, rule 4): Save changes, Test, Discard changes, the count and the saved note; sticks to the bottom only while there are unsaved changes and the foot is out of view. A group of choices only has no save bar: each change saves at once |
+| Save bar | `.save-bar`, `.save-bar__text` | The foot of a group that saves with Save changes (DESIGN-SYSTEM.md 9.1, rule 4). It holds Save changes, Test, Discard changes, the count and the saved note. It sticks to the bottom only while there are unsaved changes and the foot is out of view. A group of choices only has no save bar: each change saves at once |
 | Timeline | `.timeline`, `.timeline__item[data-tone]`, `.timeline__title`, `.timeline__meta` | A request's history, a backup run; newest first |
 | List and detail | `.list-detail`, `.list-detail__list`, `.row[aria-current]` | Following: authors on the left, the chosen one on the right; list alone on phones |
 | Item header | `.item-header`, `.item-header__art` (`--round` for people), `.item-header__text`, `.item-header__byline`, `.item-header__chips` | Book, author, series and narrator pages |
@@ -371,7 +371,7 @@ Where it applies: Alerts, Downloads, Apps and the Settings home in Starboard (th
 
 ### Settings form (19 December 2026)
 
-Part `settings-form` (to be built in batch F1, `needs: error-summary, secret-field, settings-patterns, more-rows`) draws a settings schema as a page section. It is the only way to draw a group of plain fields; app pages keep their own parts (charts, accounts, library groups) and use it for the settings in them. The rules are DESIGN-SYSTEM.md section 9.1; the patterns page is [Settings](../patterns/settings.html). Mapping of each schema field: section 9.2.
+Part `settings-form` (to be built in batch F1, `needs: error-summary, secret-field, settings-patterns, more-rows`) draws a settings schema as a page section. It is the only way to draw a group of plain fields. App pages keep their own parts, such as charts and accounts, and use it for their settings. The rules are DESIGN-SYSTEM.md section 9.1; the patterns page is [Settings](../patterns/settings.html). Mapping of each schema field: section 9.2.
 
 | Kind | Control | Saves | Focus after a save |
 |---|---|---|---|

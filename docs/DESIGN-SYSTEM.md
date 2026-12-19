@@ -327,9 +327,8 @@ Rules:
 
 ### 9.1 The rules for every settings page (19 December 2026)
 
-Research: GOV.UK and NHS design systems, Apple HIG, the Android settings guide (Material), Microsoft's app settings
-guidelines, Nielsen Norman Group, WCAG 2.2 and the WAI-ARIA Authoring Practices, merged with what worked in the TV
-channel studio. Where they disagree, the rule takes the way that suits a keyboard-first, screen-reader-friendly,
+The research read GOV.UK, NHS, Apple HIG, Android (Material), Microsoft, Nielsen Norman Group, WCAG 2.2 and the
+WAI-ARIA Authoring Practices. It is merged with what worked in the TV channel studio. Where they disagree, the rule takes the way that suits a keyboard-first, screen-reader-friendly,
 lightweight app. Sources and the disagreements are listed on the [Settings](../patterns/settings.html) page.
 
 1. **One schema is one page; each group is a section.** A page has a heading and one line about it; each group is a
@@ -347,8 +346,8 @@ lightweight app. Sources and the disagreements are listed on the [Settings](../p
    `schedule`, `time`, `window`, `order`) saves each change at once, keeps focus on the control and shows the saved
    note beside it. A group with any entered text (`text`, `number`, `address`, `list`, `pairs`, `people`) saves as a
    whole with Save changes; a yes or no in that group is a check box, not a switch.
-   *Why:* Microsoft and Nielsen Norman Group say a switch takes effect at once; Nielsen Norman Group says never mix
-   at-once controls with a Save button; GOV.UK checks entered answers when they are sent. *Do:* "Converting video"
+   *Why:* Microsoft and Nielsen Norman Group say a switch takes effect at once. Nielsen Norman Group says never mix
+   at-once controls with a Save button. GOV.UK checks entered answers when they are sent. *Do:* "Converting video"
    (two selects) saves at once; "Address" (server, port, Use HTTPS check box) saves with Save changes. *Do not:* a
    switch beside a text box that waits for Save, or a number that saves when focus leaves it.
 4. **The save bar is the group's foot.** Save changes, then Test (when the group has one), then Discard changes, the
@@ -361,8 +360,8 @@ lightweight app. Sources and the disagreements are listed on the [Settings](../p
    warning. Nothing asks when nothing changed. *Why:* Nielsen Norman Group's user control and freedom, and WCAG 3.3.4.
    *Do:* the dialog names the group. *Do not:* lose entered values without a word.
 6. **Say where a value comes from, and Reset to the inherited value.** A page with levels names them in the schema
-   (`levels`, `scope`). Each field that inherits shows an origin badge in words; Reset shows only on a value this page
-   owns, is named for its field and says what it gives back ("Reset size. Gives Medium, the network default"). After
+   (`levels`, `scope`). Each field that inherits shows an origin badge in words. Reset shows only on a value this page
+   owns. It is named for its field and says what it gives back ("Reset size. Gives Medium, the network default"). After
    it, focus goes to the field, a status line says what happened and the toast offers Undo. A level with one member
    hides ("Station default"). A change at this level becomes an override when it is saved. A page without levels
    shows no badges; the hint may say the default ("Default: 8"), and putting back every default is a danger zone
@@ -383,8 +382,7 @@ lightweight app. Sources and the disagreements are listed on the [Settings](../p
    setting that vanishes with no word about why.
 9. **Risky settings ask; destructive actions live in the danger zone.** A setting that can cut people off (address,
    port, network, sign-in) carries `confirm` words and at least `gate: password`. Save opens a dialog that says what
-   happens, with the outcome on the button ("Change the port") and focus starting on Cancel, then asks for the
-   password. Ordinary settings never ask. Remove, delete, clear and put back every default are buttons in the danger
+   happens, with the outcome on the button ("Change the port"). Focus starts on Cancel. Then it asks for the password. Ordinary settings never ask. Remove, delete, clear and put back every default are buttons in the danger
    zone, never fields. *Why:* Nielsen Norman Group: too many confirmations teach people to say yes without reading;
    WCAG 3.3.4. *Do:* "Change the port to 8097? Devices that use 8096 stop connecting until you change them too."
    *Do not:* "Are you sure?" with Yes and No.
@@ -406,8 +404,8 @@ lightweight app. Sources and the disagreements are listed on the [Settings](../p
     status messages; people want to try a key before they keep it. *Do:* "Connected to Jellyfin 10.11.2". *Do not:*
     a Test that saves, or a result in a toast.
 13. **Errors: inline at once, the summary for a Save.** A field that saves at once and fails goes back to its saved
-    value, shows its error and keeps focus. A failed Save puts the error summary at the top of that group, under its
-    heading, titled "There is a problem", focused, with "Error: " at the start of the page title and the values kept.
+    value, shows its error and keeps focus. A failed Save puts the error summary, "There is a problem", at the top of that group and
+    focuses it. The page title starts with "Error: " and the values are kept.
     A failure that is not one field's (the app did not answer) is a danger notice in the group, with what to do.
     Never a toast for a settings error. *Why:* GOV.UK and NHS error summary; our pages save one group at a time, so
     the summary sits with that group. *Do:* "Enter a port from 1 to 65535". *Do not:* "Invalid input".
@@ -429,9 +427,9 @@ lightweight app. Sources and the disagreements are listed on the [Settings](../p
 17. **Accessibility for all of it.** A group is a `section` with a heading. Radios and check boxes sit in a
     `fieldset` with a `legend`; a single field never does. Ids come from the key (`f-<group>-<key>`). One polite
     announcer per page says saved notes, test results, shown fields, Reset and restart; the error summary is the only
-    alert. Nothing secret is ever said. Focus: at once keeps it; a failed Save moves it to the summary; a good Save
-    keeps it on Save; Reset and Undo move it to the field; Replace moves it into the box and Keep returns it to
-    Replace; leaving a page moves it to the new page's h1. *Why:* WCAG 1.3.1, 2.4.3, 3.3.1, 4.1.3; GOV.UK fieldset.
+    alert. Nothing secret is ever said. Focus stays on a control that saves at once, and on Save after a good Save. A
+    failed Save moves it to the summary. Reset and Undo move it to the field. Replace moves it into the box, and Keep
+    returns it to Replace. A new page moves it to its h1. *Why:* WCAG 1.3.1, 2.4.3, 3.3.1, 4.1.3; GOV.UK fieldset.
 
 ### 9.2 From schema to page
 
