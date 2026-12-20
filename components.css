@@ -9915,6 +9915,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   .pairs {
     display: grid;
     gap: var(--space-3);
+    width: 100%;
     min-width: 0;
     container-type: inline-size;
   }
@@ -10033,6 +10034,160 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   @media (forced-colors: active) {
     .dependent { border-left-color: CanvasText; }
     .pairs__actions .btn[aria-disabled="true"] { color: GrayText; }
+  }
+  /* /part */
+
+  /* part: task-runner */
+  /* Task runner: a long job in a dialog (DASH-855). The step list is .task-list (styles in starboard-patterns). */
+  .task-runner .dialog__body {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .task-runner__now {
+    margin: 0;
+  }
+  .task-runner__result:empty {
+    display: none;
+  }
+  .task-runner__details summary {
+    min-height: var(--control-h);
+    padding: var(--space-3) 0;
+    font-weight: var(--weight-strong);
+    cursor: pointer;
+  }
+  .task-runner__log {
+    max-height: 16rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .task-runner .task-list__item > span:first-child svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  /* The step that runs turns its icon, only with full movement. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(.pref-motion) .task-runner .task-list__item[data-state="running"] > span:first-child svg {
+      animation: task-runner-turn 1.6s linear infinite;
+    }
+  }
+  :root.pref-motion-off .task-runner .task-list__item[data-state="running"] > span:first-child svg {
+    animation: task-runner-turn 1.6s linear infinite;
+  }
+  @keyframes task-runner-turn {
+    to { transform: rotate(360deg); }
+  }
+  /* /part */
+
+  /* part: people-grid */
+  /* People and permission grid (DASH-855): a real table; each person is a card under 40rem. */
+  .people-grid {
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .people-grid__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .people-grid__table caption {
+    margin-bottom: var(--space-2);
+    font-weight: var(--weight-strong);
+    text-align: left;
+  }
+  .people-grid__table th,
+  .people-grid__table td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--list-rule);
+    text-align: center;
+    vertical-align: middle;
+  }
+  .people-grid__table thead th {
+    background: var(--list-head-bg);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+  }
+  .people-grid__table th[scope="row"],
+  .people-grid__table thead th:first-child {
+    text-align: left;
+  }
+  .people-grid__table th[scope="row"] {
+    font-weight: var(--weight-strong);
+  }
+  .people-grid__table thead th > span,
+  .people-grid__table th[scope="row"] > span {
+    display: block;
+  }
+  .people-grid__table th[scope="row"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .people-grid__table tbody tr:hover {
+    background: var(--list-hover-bg);
+  }
+  /* The box stays 24px; its label is the 44px target. */
+  .people-grid__tick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--control-h);
+    min-height: var(--control-h);
+    cursor: pointer;
+  }
+  .people-grid__tick input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+  @container (max-width: 40rem) {
+    .people-grid__table,
+    .people-grid__table caption,
+    .people-grid__table tbody,
+    .people-grid__table thead,
+    .people-grid__table tr {
+      display: block;
+    }
+    .people-grid__table tr {
+      margin-bottom: var(--space-3);
+      border: 1px solid var(--color-divider);
+      border-radius: var(--radius);
+    }
+    .people-grid__table thead tr {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+      background: var(--list-head-bg);
+    }
+    .people-grid__table thead th:first-child {
+      grid-column: 1 / -1;
+    }
+    .people-grid__table thead th {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 0;
+      text-align: left;
+    }
+    .people-grid__table td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0;
+      text-align: left;
+    }
+    .people-grid__table td::before {
+      content: attr(data-label);
+    }
+    .people-grid__table th[scope="row"] {
+      border-bottom: 1px solid var(--list-rule);
+    }
+  }
+  @media (forced-colors: active) {
+    .people-grid__table tr { border-color: CanvasText; }
   }
   /* /part */
 

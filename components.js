@@ -2368,9 +2368,9 @@
     return box;
   }
 
-  /* Progress builder: progress({ label, value, max, tone, busy, valuetext, decorative, img, labelledby, id }) returns a
+  /* Progress builder: progress({ label, value, max, tone, busy, running, valuetext, decorative, img, labelledby, id }) returns a
      .progress with the right role. A count or share: role="progressbar" with aria-valuenow. busy: the striped band, for a
-     wait with no count (aria-valuetext "Waiting"). img: a bar that shows how full something is, not a task, so
+     wait with no count (aria-valuetext "Waiting"). running: the striped count bar that creepProgress() moves. img: a bar that shows how full something is, not a task, so
      role="img" with the value in its label ("79% used"). decorative: aria-hidden, when words beside it say the same.
      setProgress(bar, value, valuetext) moves it (the width is set in script: a page's policy can block style attributes). */
   function setProgress(bar, value, valuetext) {
@@ -2382,7 +2382,7 @@
   }
   function progress(options = {}) {
     const bar = document.createElement("div");
-    bar.className = options.busy ? "progress progress--busy" : "progress";
+    bar.className = options.busy ? "progress progress--busy" : options.running ? "progress progress--running" : "progress";
     bar._max = options.max || 100;
     if (options.tone) bar.dataset.tone = options.tone;
     if (options.id) bar.id = options.id;
@@ -3734,6 +3734,278 @@
   }
   /* /part */
 
+  /* part: task-runner; exports: taskRunner */
+  /* Task runner (19 December 2026, DASH-855; Starboard's taskJob, moved into the library). A long job in a dialog:
+     the bar (the waiting standard: it creeps between steps, and only steps with less motion), the steps with their
+     state in words, what is happening now, the result notice at the end, and the log behind Show the details. Closing
+     it does not stop the work: pageLine says it is still running, with Show progress. Each step's change is said once
+     in the dialog's polite region; at the end focus moves to the result. It asks for the job every 2 seconds while the
+     dialog is open, every 15 seconds while it is closed, and never after the job ends (lightweight first).
+     taskRunner({ title, url or poll, intro, failedWord, returnTo, onResult, eachMs }) returns { open(), follow(),
+     pageLine, dialog, running() }. follow(onResult) resolves with the last job. A job is { tasks: [{ id, label, state,
+     detail }], now, finished, ok, error, notes, log }; a state is waiting, running (or working), done, failed or
+     skipped. onResult(job, ok) may give { title, text } for the result. */
+  const TASK_WORDS = { waiting: ["Waiting", "muted"], running: ["In progress", "info"], done: ["Done", "success"], failed: ["Failed", "danger"], skipped: ["Skipped", "warning"] };
+  const TASK_ICONS = { waiting: "hourglass", running: "refresh-cw", done: "circle-check", failed: "circle-alert", skipped: "triangle-alert" };
+  let taskRunnerCount = 0;
+  function taskRunner({ title, url = "", poll = null, intro = "", failedWord = "Failed", returnTo = "", onResult = null, eachMs = 0 }) {
+    const lib = window.SharedComponents;
+    const id = `task-runner-${++taskRunnerCount}`;
+    const make = (tag, props = {}, ...kids) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...kids.filter((k) => k != null && k !== false));
+      return node;
+    };
+    const words = { ...TASK_WORDS, failed: [failedWord, "danger"] };
+    const heading = make("h2", { className: "panel-header__title", id: `${id}-h`, textContent: title, tabIndex: -1 });
+    const close = make("button", { type: "button", className: "icon-btn" });
+    close.setAttribute("aria-label", `Close ${title}`);
+    close.innerHTML = sprite("x");
+    const label = make("span", { textContent: `${title}: working` });
+    const count = make("span", { className: "numeric" });
+    let bar = lib.progress({ busy: true, labelledby: `${id}-bar`, valuetext: "Starting" });
+    let counted = false;
+    // From busy to a count, and to the end: a fresh bar from the builder, so the classes stay the builder's.
+    const swapBar = (options) => {
+      const fresh = lib.progress({ labelledby: `${id}-bar`, ...options });
+      bar.replaceWith(fresh);
+      clearTimeout(bar._creep);
+      bar = fresh;
+    };
+    const meter = make("div", { className: "meter" }, make("div", { className: "meter__label", id: `${id}-bar` }, label, count), bar);
+    const now = make("p", { className: "task-runner__now small", hidden: true });
+    const list = make("ol", { className: "task-list" });
+    list.setAttribute("aria-label", "Steps");
+    const result = make("div", { className: "task-runner__result" });
+    const logText = make("pre", { className: "code-block task-runner__log", tabIndex: 0 });
+    logText.setAttribute("aria-label", `Details of ${title}`);
+    const details = make("details", { className: "task-runner__details", hidden: true }, make("summary", { textContent: "Show the details" }), logText);
+    const live = make("p", { className: "visually-hidden" });
+    live.setAttribute("role", "status");
+    const shut = make("button", { type: "button", className: "btn", textContent: "Close" });
+    const shutHint = make("p", { className: "small muted", textContent: "Closing this does not stop it. The page shows it is still running." });
+    const dialog = make("dialog", { className: "dialog dialog--scroll task-runner" },
+      make("div", { className: "panel-header" }, heading, close),
+      make("div", { className: "dialog__body" }, intro ? make("p", { textContent: intro }) : null, meter, now, list, result, details, live),
+      make("div", { className: "dialog__foot" }, shut, shutHint));
+    dialog.setAttribute("aria-labelledby", `${id}-h`);
+    const tell = (text) => {
+      live.textContent = "";
+      setTimeout(() => (live.textContent = text), 50);
+    };
+    close.addEventListener("click", () => dialog.close());
+    shut.addEventListener("click", () => dialog.close());
+    let opener = null;
+    let finished = false;
+    let wake = null; // asks again at once when the dialog opens
+    // Focus goes back to what opened it; when the page was drawn again meanwhile, to the heading named by returnTo.
+    dialog.addEventListener("close", () => {
+      if (finished) setTimeout(() => dialog.remove(), 0); // nothing more to show once it has finished
+      if (opener?.isConnected) return opener.focus();
+      const head = returnTo && document.getElementById(returnTo);
+      if (head) {
+        head.setAttribute("tabindex", "-1");
+        head.focus();
+      }
+    });
+    const showAgain = make("button", { type: "button", className: "btn", textContent: "Show progress" });
+    showAgain.addEventListener("click", () => open());
+    const pageLine = notice("info", `${title}: still running`, "It carries on if you close the dialog or leave this page.", { actions: showAgain });
+    pageLine.classList.add("task-runner__line");
+    const states = new Map();
+    let lastNow = "";
+    const draw = (j) => {
+      const tasks = j.tasks || [];
+      const doneCount = tasks.filter((t) => ["done", "failed", "skipped"].includes(t.state)).length;
+      count.textContent = tasks.length ? `${doneCount} of ${tasks.length}` : "";
+      if (tasks.length && !j.finished) {
+        if (!counted) {
+          counted = true;
+          swapBar({ max: tasks.length, value: 0, running: true });
+        }
+        bar.setAttribute("aria-valuetext", `${doneCount} of ${tasks.length} steps`);
+        lib.creepProgress(bar, doneCount, tasks.length, eachMs);
+      }
+      const changed = [];
+      list.replaceChildren(...tasks.map((t) => {
+        const state = t.state === "working" ? "running" : t.state in words ? t.state : "waiting";
+        const [word, tone] = words[state];
+        const chip = make("span", { className: "chip", textContent: word });
+        if (tone !== "muted") chip.dataset.tone = tone;
+        const li = make("li", { className: "task-list__item" },
+          make("span", { innerHTML: sprite(TASK_ICONS[state]) }),
+          make("div", {}, make("div", { className: "task-list__title", textContent: t.label }), t.detail ? make("div", { className: "task-list__detail", textContent: t.detail }) : null),
+          chip);
+        li.dataset.state = state;
+        li.firstChild.setAttribute("aria-hidden", "true");
+        if (state === "running") li.setAttribute("aria-current", "step");
+        const before = states.get(t.id);
+        if (before && before !== state && state !== "running") changed.push(`${t.label}: ${word}`); // each step's change, once
+        states.set(t.id, state);
+        return li;
+      }));
+      if (changed.length) tell(changed.join(". "));
+      const nowText = j.finished ? "" : j.now || "";
+      if (nowText !== lastNow) {
+        now.textContent = nowText ? `Now: ${nowText}` : "";
+        now.hidden = !nowText;
+        lastNow = nowText;
+      }
+      if (j.log) {
+        details.hidden = false;
+        const atEnd = logText.scrollTop + logText.clientHeight >= logText.scrollHeight - 4;
+        logText.textContent = j.log;
+        if (atEnd) logText.scrollTop = logText.scrollHeight;
+      }
+    };
+    const end = (j, onEnd) => {
+      finished = true;
+      const tasks = j.tasks || [];
+      const badSteps = tasks.filter((t) => t.state === "failed" || t.state === "skipped");
+      const ok = j.ok !== false && !badSteps.length && !j.error;
+      swapBar({ value: 100, valuetext: ok ? "Finished" : "Stopped", tone: ok ? "" : j.ok === false ? "danger" : "warning" });
+      label.textContent = ok ? `${title}: finished` : j.ok === false ? `${title}: stopped` : `${title}: finished, with things that need attention`;
+      count.textContent = "";
+      shutHint.hidden = true;
+      shut.textContent = "Done";
+      const summary = (onEnd || onResult)?.(j, ok) || null;
+      const tone = ok ? "success" : j.ok === false ? "danger" : "warning";
+      const head = summary?.title || (ok ? "Finished" : "Not everything finished");
+      const box = notice(tone, head, summary?.text || (j.notes || []).join(". ") || j.error || "", { tabindex: -1 });
+      result.replaceChildren(box);
+      if (j.ok === false && j.log) details.open = true;
+      tell(`${title}: ${head}`);
+      const line = notice(tone, `${title}: ${head.toLowerCase()}`, summary?.text || "");
+      line.classList.add("task-runner__line");
+      pageLine.replaceWith(line);
+      if (dialog.open) box.focus();
+    };
+    const open = () => {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && active !== document.body && !dialog.contains(active)) opener = active;
+      if (!dialog.isConnected) document.body.append(dialog);
+      if (!dialog.open) dialog.showModal();
+      heading.focus();
+      wake?.();
+    };
+    const ask = poll || (() => fetch(url, { credentials: "same-origin" }).then((r) => (r.ok ? r.json() : null)));
+    const follow = (onEnd) => new Promise((resolve) => {
+      const look = async () => {
+        wake = null;
+        const j = await Promise.resolve().then(ask).catch(() => null);
+        if (j) draw(j);
+        if (j && j.finished) {
+          end(j, onEnd);
+          resolve(j);
+          return;
+        }
+        const timer = setTimeout(look, dialog.open ? 2000 : 15000);
+        wake = () => { clearTimeout(timer); look(); };
+      };
+      look();
+    });
+    return { open, follow, pageLine, dialog, running: () => !finished };
+  }
+  /* /part */
+
+  /* part: people-grid; exports: peopleGrid, peopleValue, setupPeopleGrids; setup: setupPeopleGrids */
+  /* People and permission grid (19 December 2026, DASH-855): people down the side, rights across the top, a check box in
+     each cell, saved with one Save. A real table with a caption: each box is named "Can download: Sam"; the box in a
+     column's heading ticks the whole column ("Can download: everyone") and the box in a row's heading the whole row
+     ("Every right: Sam"), each mixed when some are ticked. A whole row or column is said politely. Under 40rem each
+     person is a card. peopleGrid({ caption, rights: [{ key, label }], people: [{ id, name }], value: { id: [keys] },
+     id }) builds it; peopleValue(box) gives { id: [keys] } back, and people-change fires with it. */
+  let peopleCount = 0;
+  function peopleGrid({ caption, rights = [], people = [], value = {}, id = "" }) {
+    const gid = id || `people-${++peopleCount}`;
+    const box = document.createElement("div");
+    box.className = "people-grid";
+    box.id = gid;
+    box.dataset.peopleGrid = "";
+    const table = box.appendChild(document.createElement("table"));
+    table.className = "people-grid__table";
+    table.createCaption().textContent = caption || "People and what they can do";
+    const tick = (name, props = {}) => {
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.setAttribute("aria-label", name);
+      Object.entries(props).forEach(([k, v]) => (input.dataset[k] = v));
+      const wrap = document.createElement("label");
+      wrap.className = "people-grid__tick";
+      wrap.append(input);
+      return wrap;
+    };
+    const headRow = table.createTHead().insertRow();
+    const corner = document.createElement("th");
+    corner.scope = "col";
+    corner.textContent = "Person";
+    headRow.append(corner);
+    rights.forEach((r) => {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.append(Object.assign(document.createElement("span"), { className: "people-grid__right", textContent: r.label }), tick(`${r.label}: everyone`, { column: r.key }));
+      headRow.append(th);
+    });
+    const body = table.createTBody();
+    people.forEach((p) => {
+      const tr = body.insertRow();
+      tr.dataset.person = p.id;
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.append(Object.assign(document.createElement("span"), { className: "people-grid__name", textContent: p.name }), tick(`Every right: ${p.name}`, { row: p.id }));
+      tr.append(th);
+      rights.forEach((r) => {
+        const td = tr.insertCell();
+        td.dataset.label = r.label;
+        const t = tick(`${r.label}: ${p.name}`, { right: r.key });
+        t.firstChild.checked = (value[p.id] || []).includes(r.key);
+        td.append(t);
+      });
+    });
+    return box;
+  }
+  function peopleValue(box) {
+    const out = {};
+    box.querySelectorAll("tbody tr[data-person]").forEach((tr) => {
+      out[tr.dataset.person] = [...tr.querySelectorAll("input[data-right]:checked")].map((i) => i.dataset.right);
+    });
+    return out;
+  }
+  function setupPeopleGrids(root = document) {
+    root.querySelectorAll(".people-grid[data-people-grid]").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const tell = ownStatus(box);
+      const cells = (sel) => [...box.querySelectorAll(`tbody input[data-right]${sel}`)];
+      const mark = (all, list) => {
+        const on = list.filter((i) => i.checked).length;
+        all.checked = list.length > 0 && on === list.length;
+        all.indeterminate = on > 0 && on < list.length;
+      };
+      const sync = () => {
+        box.querySelectorAll("thead input[data-column]").forEach((c) => mark(c, cells(`[data-right="${c.dataset.column}"]`)));
+        box.querySelectorAll("tbody input[data-row]").forEach((r) => mark(r, [...r.closest("tr").querySelectorAll("input[data-right]")]));
+      };
+      box.addEventListener("change", (event) => {
+        const t = event.target;
+        const people = box.querySelectorAll("tbody tr").length;
+        if (t.dataset.column) {
+          cells(`[data-right="${t.dataset.column}"]`).forEach((i) => (i.checked = t.checked));
+          const right = t.closest("th").querySelector(".people-grid__right").textContent;
+          tell(`${right}: ${t.checked ? "ticked" : "cleared"} for all ${people} people`);
+        } else if (t.dataset.row) {
+          const tr = t.closest("tr");
+          tr.querySelectorAll("input[data-right]").forEach((i) => (i.checked = t.checked));
+          tell(`Every right ${t.checked ? "ticked" : "cleared"} for ${tr.querySelector(".people-grid__name").textContent}`);
+        }
+        sync();
+        box.dispatchEvent(new CustomEvent("people-change", { detail: { value: peopleValue(box) } }));
+      });
+      sync();
+    });
+  }
+  /* /part */
+
   // Parts loaded as their own files (see the note above) add their set-up here; setup() runs them with the rest.
   const partSetups = { first: [], last: [] };
   function addSetup(run, first = false) {
@@ -3781,6 +4053,7 @@
     setupBroadcast(root); // part
     setupSettingsPatterns(root); // part
     setupSettingsFields(root); // part
+    setupPeopleGrids(root); // part
 
     partSetups.last.forEach((run) => run(root));
   }
@@ -3816,7 +4089,7 @@
     setupWizards, setPreview, setupPreviewPanes, setupOptionMedia, setupSentences, setupMoreRows, setupDataList, setupPictureViewers, // part
     setupSecrets, scheduleWords, nextRun, setupSchedules, windowWords, setupTimeWindows, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
     setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast, setupSettingsPatterns, // part
-    setupPairs, pairsValue, pairsErrors, setupTestFields, setupDependents }); // part
+    setupPairs, pairsValue, pairsErrors, setupTestFields, setupDependents, taskRunner, peopleGrid, peopleValue, setupPeopleGrids }); // part
   // An app that wires its own behaviour (Starboard's page scripts) loads this file with data-manual, or
   // sets window.SharedComponentsManual = true first, and calls setup() or openLayer() itself.
   const manual = window.SharedComponentsManual || document.currentScript?.hasAttribute("data-manual");
