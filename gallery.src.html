@@ -2379,6 +2379,63 @@ Your choice [1]:</pre></div>
   </div>
 </section>
 
+<section class="g-section" id="pairs" aria-labelledby="pairs-h">
+  <header><h2 id="pairs-h">Key and value list</h2><p class="muted">Rows of two fields that belong together, such as a remote path and the local path it maps to, or a request header and its value. Add a row, remove each by name, and move rows when their order counts.</p></header>
+  <div class="g-demo">
+    <div class="pairs" id="g-pairs" data-pairs data-noun="mapping" data-ordered>
+      <table class="pairs__table"><caption>Path mappings</caption>
+        <thead><tr><th scope="col">Remote path</th><th scope="col">Local path</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody><tr class="pairs__row"><td><input class="input pairs__key" type="text" value="/downloads/complete" autocomplete="off" spellcheck="false"></td><td><input class="input pairs__value" type="text" value="/data/downloads" autocomplete="off" spellcheck="false"></td></tr><tr class="pairs__row"><td><input class="input pairs__key" type="text" value="/media/films" autocomplete="off" spellcheck="false"></td><td><input class="input pairs__value" type="text" value="/data/media/films" autocomplete="off" spellcheck="false"></td></tr><tr class="pairs__row"><td><input class="input pairs__key" type="text" value="/media/series" autocomplete="off" spellcheck="false"></td><td><input class="input pairs__value" type="text" value="/data/media/series" autocomplete="off" spellcheck="false"></td></tr></tbody>
+      </table>
+      <p class="pairs__empty" hidden>No path mappings yet.</p>
+      <div class="pairs__foot"><button class="btn" type="button" data-pairs-add>{{i:plus}}Add a mapping</button></div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>Path mappings, request headers, tags with a value, anything that is a list of pairs.</li><li>As the <code>pairs</code> kind in a settings form, saved with the group's Save.</li></ul></div>
+    <div><h3>When not to</h3><ul><li>A list of single words: use the tag input.</li><li>Rows with more than two fields: open a slide-out for each.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>A real table with a caption and column headings. Each box is named by its column and row ("Remote path, row 2"); Remove is named by the key ("Remove /media/films").</li><li>Add moves focus to the new row's first box. Remove moves focus to the next row's first box, or to Add after the last. Move up and Move down keep focus on the button.</li><li>Each change is said politely ("Removed /media/films. 2 mappings left"). Each row's problem goes in the error summary, linked to its box.</li><li>A narrow box shows each row as a card, the boxes named by their column.</li></ul></div>
+    <div><h3>Classes and behaviour</h3><ul><li><code>.pairs[data-pairs][data-noun]</code>, <code>[data-ordered]</code>, <code>__table</code>, <code>__row</code>, <code>__key</code>, <code>__value</code>, <code>__actions</code>, <code>__empty</code>, <code>__foot</code>, <code>[data-pairs-add]</code>. Part <code>settings-fields</code>.</li><li><code>SharedComponents.pairsValue(box)</code>, <code>pairsErrors(box)</code> (for <code>showErrors</code>) and the <code>pairs-change</code> event.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="test-field" aria-labelledby="test-field-h">
+  <header><h2 id="test-field-h">Test connection field</h2><p class="muted">An address or key with Test beside it, and the result under it. In this example an address with "fail" in it does not connect.</p></header>
+  <div class="g-demo">
+    <div class="test-field" data-test-field data-name="Address" id="g-test">
+      <div class="field"><label class="field__label" for="g-test-input">Jellyfin address</label><p class="hint" id="g-test-hint">Such as http://jellyfin:8096.</p>
+        <div class="test-field__row"><input class="input" id="g-test-input" type="url" value="http://jellyfin:8096" autocomplete="off" spellcheck="false" aria-describedby="g-test-hint"><button class="btn" type="button" data-test-run>{{i:plug}}Test<span class="visually-hidden"> Jellyfin address</span></button></div>
+      </div>
+      <p class="tested"></p>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>An address, key or account that can be tried before it is saved.</li><li>As a field with <code>test</code> in a settings form.</li></ul></div>
+    <div><h3>When not to</h3><ul><li>A test with several checks: use the task runner or <code>.test-checks</code>.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>Test is busy while it works (<code>aria-busy</code>), and says "Testing". Focus stays on Test.</li><li>The result is a polite status, in words and with an icon. A failure marks the field with its error and offers a link that moves focus to it.</li></ul></div>
+    <div><h3>Classes and behaviour</h3><ul><li><code>.test-field[data-test-field][data-name]</code>, <code>__row</code>, <code>[data-test-run]</code>, <code>.tested</code>. Part <code>settings-fields</code>.</li><li>The <code>test-run</code> event carries <code>{ value, done(ok, message) }</code>: the app tests and calls <code>done</code>. With no answer in 30 seconds (<code>data-timeout</code>) it says nothing answered.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="dependent" aria-labelledby="dependent-h">
+  <header><h2 id="dependent-h">Dependent field group</h2><p class="muted">Settings that only mean something when another field has a value, shown under it when they apply.</p></header>
+  <div class="g-demo">
+    <div class="form-stack">
+      <div class="field"><label class="field__label" for="g-dep-accel">Graphics card for converting</label><select class="select" id="g-dep-accel"><option value="none">None</option><option value="vaapi" selected>Intel or AMD (VA-API)</option><option value="nvenc">Nvidia (NVENC)</option></select></div>
+      <div class="dependent" data-depends-on="g-dep-accel" data-depends-not="none">
+        <div class="field"><label class="field__label" for="g-dep-streams">Most videos converted at once</label><span class="input-unit"><input class="input" id="g-dep-streams" type="number" min="1" max="8" value="2" inputmode="numeric"><span class="input-unit__unit">videos</span></span></div>
+        <div class="field"><label class="field__label" for="g-dep-device">Graphics device</label><input class="input" id="g-dep-device" type="text" value="/dev/dri/renderD128" spellcheck="false"></div>
+      </div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>Settings that only apply to one choice of another field: the graphics device when a graphics card is chosen.</li><li>As <code>show_if</code> in a settings form.</li></ul></div>
+    <div><h3>When not to</h3><ul><li>A setting that matters on its own: never hide the only way to it.</li><li>Settings for people who know what they are doing: use More settings.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>The group follows its controlling field in the page and the Tab order. The controlling field has <code>aria-controls</code>.</li><li>The change is said politely ("2 more settings shown", "2 settings hidden"). Hidden fields keep their values; the server still checks every field it gets.</li></ul></div>
+    <div><h3>Classes and behaviour</h3><ul><li><code>.dependent[data-depends-on="id"]</code> with <code>data-depends-value</code> or <code>data-depends-not</code>; with neither, it shows when a box is ticked or a field is not empty. Part <code>settings-fields</code>.</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="which" aria-labelledby="which-h">
   <header><h2 id="which-h">Slide-out, dialog or page</h2><p class="muted">The rule both apps follow when something opens.</p></header>
   <table class="g-table">
@@ -3004,6 +3061,13 @@ Pending sectors: 0</code></div></details>
   // @chunk secret-field
   // Secret field: a made-up value, set in script so it is not in the page source.
   document.getElementById("g-secret").value = "example-key-Q7w2-not-real-9F4d";
+
+  // @chunk test-field
+  // Test connection field: a made-up test that takes a second; an address with "fail" in it does not connect.
+  document.getElementById("g-test").addEventListener("test-run", (event) => {
+    const { value, done } = event.detail;
+    setTimeout(() => (/fail/.test(value) ? done(false, "Jellyfin did not answer at that address. Check the address and that Jellyfin is running") : done(true, "Connected to Jellyfin 10.11.2")), 1000);
+  });
 
   // @chunk pagination
   // Pagination: 312 made-up downloads, 10 to a page, starting on page 3.

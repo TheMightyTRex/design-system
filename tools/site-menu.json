@@ -76,6 +76,11 @@
    "components/settings-patterns.html",
    "sliders-horizontal",
    "Settings patterns"
+  ],
+  [
+   "components/settings-fields.html",
+   "list-checks",
+   "Settings fields"
   ]
  ],
  "patterns": [

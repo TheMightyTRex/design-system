@@ -29,6 +29,9 @@ const PARTS = {
   "secret-field": { page: "components/inputs.html", run: secretKept },
   schedule: { page: "components/inputs.html", run: scheduleMonth },
   "time-window": { page: "components/inputs.html", run: timeWindow },
+  pairs: { page: "components/settings-fields.html", run: pairs },
+  "test-field": { page: "components/settings-fields.html", run: testField },
+  dependent: { page: "components/settings-fields.html", run: dependent },
 };
 const chosen = process.env.PARTS ? process.env.PARTS.split(",") : Object.keys(PARTS);
 
@@ -173,6 +176,66 @@ async function timeWindow(scope) {
   await page.fill(`${scope} [data-window-to]`, "01:00");
   await page.dispatchEvent(`${scope} [data-window-to]`, "change");
   expect(/same/.test(await heard(scope)), "time window: the same start and end is said", await heard(scope));
+}
+
+async function pairs(scope) {
+  const walk = await tabWalk(scope);
+  expect(/Remote path, row 1/.test(walk[0]) && /Local path, row 1/.test(walk[1]) && /Move up \/downloads/.test(walk[2]) && /Remove \/downloads/.test(walk[4]), "pairs: Tab walk is key, value, Move up, Move down, Remove, row by row", walk.slice(0, 5).join(" > "));
+  expect(/Add a mapping/.test(walk[walk.length - 1]), "pairs: Add is last", walk[walk.length - 1]);
+  await page.click(`${scope} [data-pairs-add]`);
+  expect(/Remote path, row 4/.test(await focused()), "pairs: Add moves focus to the new row's first box", await focused());
+  expect(/added as row 4/.test(await heard(scope)), "pairs: Add is said", await heard(scope));
+  await page.keyboard.type("/media/films");
+  await page.keyboard.press("Tab");
+  await page.keyboard.type("/x");
+  const errs = await page.evaluate((s) => window.SharedComponents.pairsErrors(document.querySelector(`${s} .pairs`)), scope);
+  expect(errs.length === 1 && /Row 4 has the same remote path as row 2/.test(errs[0].message), "pairs: a key used twice is an error for the error summary", JSON.stringify(errs));
+  await page.focus(`${scope} tbody tr:nth-child(2) [data-pairs-action=remove]`);
+  await page.keyboard.press("Enter");
+  expect(/Remote path, row 2/.test(await focused()), "pairs: Remove moves focus to the next row's first box", await focused());
+  expect(/Removed \/media\/films\. 3 mappings left/.test(await heard(scope)), "pairs: Remove is said with the count", await heard(scope));
+  await page.focus(`${scope} tbody tr:last-child [data-pairs-action=remove]`);
+  await page.keyboard.press("Enter");
+  expect(/Add a mapping/.test(await focused()), "pairs: removing the last row moves focus to Add", await focused());
+  await page.focus(`${scope} tbody tr:nth-child(2) [data-pairs-action=up]`);
+  await page.keyboard.press("Enter");
+  expect(/Move up \/media\/series/.test(await focused()) && /moved to row 1 of 2/.test(await heard(scope)), "pairs: Move up keeps focus on the button and says the new row", `${await focused()} / ${await heard(scope)}`);
+  await page.setViewportSize({ width: 375, height: 900 });
+  const card = await page.evaluate((s) => getComputedStyle(document.querySelector(`${s} tbody tr`)).display, scope);
+  expect(card === "grid", "pairs: a row is a card at 375", card);
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
+
+async function testField(scope) {
+  await page.focus(`${scope} [data-test-run]`);
+  await page.keyboard.press("Enter");
+  const busy = await page.evaluate((s) => document.querySelector(`${s} [data-test-run]`).getAttribute("aria-busy"), scope);
+  expect(busy === "true", "test field: Test is busy while it works");
+  await page.waitForTimeout(1300);
+  expect(/Test/.test(await focused()), "test field: focus stays on Test", await focused());
+  expect(/Connected to Jellyfin/.test(await heard(scope)), "test field: the result is said politely", await heard(scope));
+  await page.fill(`${scope} input`, "http://fail:8096");
+  await page.click(`${scope} [data-test-run]`);
+  await page.waitForTimeout(1300);
+  const f = await page.evaluate((s) => ({ invalid: document.querySelector(`${s} input`).getAttribute("aria-invalid"), link: document.querySelector(`${s} .tested a`)?.textContent }), scope);
+  expect(f.invalid === "true" && /Change the address/.test(f.link || ""), "test field: a failure marks the field and links to it", JSON.stringify(f));
+  await page.click(`${scope} .tested a`);
+  expect(/Jellyfin address/.test(await focused()), "test field: the link moves focus to the field", await focused());
+}
+
+async function dependent(scope) {
+  const ctl = `${scope} select`;
+  expect(await page.evaluate((c) => document.querySelector(c).getAttribute("aria-controls"), ctl), "dependent: the controlling field has aria-controls");
+  let walk = await tabWalk(scope);
+  expect(walk.length === 3 && /Graphics card/.test(walk[0]), "dependent: the group follows its field in the Tab order", walk.join(" > "));
+  await page.fill(`${scope} #g-dep-streams`, "4");
+  await page.selectOption(ctl, "none");
+  expect(/2 settings hidden/.test(await heard(scope)), "dependent: hiding is said", await heard(scope));
+  walk = await tabWalk(scope);
+  expect(walk.length === 1, "dependent: hidden fields leave the Tab order", walk.join(" > "));
+  await page.selectOption(ctl, "nvenc");
+  expect(/2 more settings shown/.test(await heard(scope)), "dependent: showing is said", await heard(scope));
+  expect(await page.inputValue(`${scope} #g-dep-streams`) === "4", "dependent: a hidden field keeps its value");
 }
 
 for (const id of chosen) {
