@@ -7189,6 +7189,21 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     display: none;
   }
   .secret-field__state > svg { flex: none; width: 18px; height: 18px; }
+  .secret-field__ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-2);
+    padding: var(--space-3);
+    border-left: 4px solid var(--status-danger-fg);
+    border-radius: var(--radius);
+    background: var(--status-danger-bg);
+  }
+  .secret-field__ask p {
+    flex: 1 1 100%;
+    margin: 0;
+  }
   /* /part */
 
   /* part: schedule */
@@ -10188,6 +10203,60 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   }
   @media (forced-colors: active) {
     .people-grid__table tr { border-color: CanvasText; }
+  }
+  /* /part */
+
+  /* part: settings-form */
+  /* Settings form (DASH-855): one schema drawn as sections. The pieces are the library's; this only spaces them. */
+  .settings-form {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+  .settings-form__fields {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+    max-width: 44rem;
+  }
+  .settings-form__fields > .setting {
+    padding-block: var(--space-2);
+  }
+  .settings-form__set {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .settings-form__set > legend {
+    margin-bottom: var(--space-1);
+    padding: 0;
+  }
+  .settings-form__choices {
+    display: grid;
+  }
+  .settings-form__choices .check__text {
+    display: grid;
+  }
+  /* The save bar is the group's foot; it sticks to the window only while the group has unsaved changes (rule 4). */
+  .settings-form .save-bar {
+    position: static;
+    box-shadow: none;
+  }
+  .settings-form [data-dirty="true"] .save-bar {
+    position: sticky;
+    box-shadow: var(--shadow-raised);
+  }
+  .settings-form .tested:empty {
+    display: none;
+  }
+  .settings-form__custom:empty {
+    display: none;
+  }
+  .restart-notice .actions {
+    margin-top: var(--space-2);
   }
   /* /part */
 

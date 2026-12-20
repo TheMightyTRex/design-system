@@ -81,6 +81,11 @@
    "components/settings-fields.html",
    "list-checks",
    "Settings fields"
+  ],
+  [
+   "components/settings-form.html",
+   "sliders-horizontal",
+   "Settings form"
   ]
  ],
  "patterns": [
