@@ -10146,6 +10146,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   }
   @container (max-width: 40rem) {
     .people-grid__table,
+    .people-grid__table caption,
     .people-grid__table tbody,
     .people-grid__table thead,
     .people-grid__table tr {
