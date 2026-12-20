@@ -7316,6 +7316,9 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     padding: 0;
     border: 0;
   }
+  .time-window .schedule__days {
+    width: fit-content;
+  }
   .time-window fieldset > legend {
     margin-bottom: var(--space-1);
     padding: 0;
