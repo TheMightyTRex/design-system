@@ -7171,6 +7171,24 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   .secret-field .btn {
     flex: none;
   }
+  /* Kept state: the server never sends the value, so the box says Saved or Not set in words, with a lock. */
+  .secret-field__state {
+    display: inline-flex;
+    flex: 1 1 16rem;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    min-height: var(--control-h);
+    padding: 0 var(--space-3);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface-sunken);
+    color: var(--color-text);
+  }
+  .secret-field__state[hidden] {
+    display: none;
+  }
+  .secret-field__state > svg { flex: none; width: 18px; height: 18px; }
   /* /part */
 
   /* part: schedule */
@@ -7262,9 +7280,36 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   .schedule__words strong {
     display: block;
   }
+  /* Time window: from and to with days, read back in words. Built on the schedule's rows, days and words. */
+  .time-window {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+    max-width: 40rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .time-window > legend {
+    margin-bottom: var(--space-2);
+    padding: 0;
+    font-weight: var(--weight-strong);
+  }
+  .time-window fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .time-window fieldset > legend {
+    margin-bottom: var(--space-1);
+    padding: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+  }
   /* Windows Contrast themes: every state shown by a fill or a colour gets a system colour. */
   @media (forced-colors: active) {
-    .schedule__day input:checked + span { outline: 2px solid Highlight; outline-offset: -2px; }
+    .schedule__day input:checked + span, .time-window .schedule__day input:checked + span { outline: 2px solid Highlight; outline-offset: -2px; }
   }
   /* /part */
 

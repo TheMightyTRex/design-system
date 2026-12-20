@@ -10,6 +10,7 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 ## 19 December 2026
 
 ### Added
+- **Parts for settings pages, first set (DASH-855, issue 90).** The secret field has a kept state for a key the server never sends back: Saved, not shown, with Replace, Keep and Clear. The schedule picker runs every month on a chosen day or the last day. A new time window, built on the schedule, reads a span such as download hours back in words and says when it crosses midnight. `tools/check_settings_parts.mjs` checks each part with axe in five themes and at 175% text, and walks its keyboard, focus and live regions.
 - **Settings pattern for the shared renderer.** A new patterns page, Settings, with the rules every settings page keeps (DESIGN-SYSTEM.md 9.1): a group saves one way, the save bar as the group's foot, unsaved changes, where a value comes from and Reset, secrets, risky changes, needs restart, Test, errors, help text and previews, each with a do and a do not and its sources. 9.2 maps each schema field onto the renderer; LIBRARY.md gains Settings form, and ACCESSIBILITY.md 16.2.
 - **Focus ring in forced colours (issue 87).** In Windows Contrast themes the focus ring is the system's `Highlight` colour, also where the ring is drawn round a card, a row or a field.
 
