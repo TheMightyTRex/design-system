@@ -3760,7 +3760,9 @@
       control.setAttribute("aria-controls", [...ids].join(" "));
       const box = control.closest(".field, .setting, fieldset") || control.parentElement;
       const tell = ownStatus(box);
-      const value = () => (control.type === "checkbox" ? (control.checked ? "on" : "off") : control.type === "radio" ? document.querySelector(`input[name="${control.name}"]:checked`)?.value || "" : control.value);
+      // Radios are found next to the control, so a form not yet in the page works too.
+      const near = control.closest("form, fieldset") || document;
+      const value = () => (control.type === "checkbox" ? (control.checked ? "on" : "off") : control.type === "radio" ? near.querySelector(`input[name="${control.name}"]:checked`)?.value || "" : control.value);
       const apply = (told) => {
         const v = value();
         let shown = 0, hid = 0;
@@ -3776,7 +3778,7 @@
         if (shown) tell(`${window.SharedComponents.plural(shown, "more setting", "more settings")} shown`);
         else if (hid) tell(`${window.SharedComponents.plural(hid, "setting")} hidden`);
       };
-      const watch = control.type === "radio" ? document.querySelectorAll(`input[name="${control.name}"]`) : [control];
+      const watch = control.type === "radio" ? near.querySelectorAll(`input[name="${control.name}"]`) : [control];
       watch.forEach((c) => c.addEventListener("change", () => apply(true)));
       apply(false);
     });
