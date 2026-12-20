@@ -656,15 +656,15 @@
       <div class="secret-field" data-secret data-name="API key"><input class="input secret-field__input" id="g-secret" type="password" readonly autocomplete="off" spellcheck="false" aria-describedby="g-secret-hint"><button class="btn" type="button" data-secret-show aria-controls="g-secret">{{i:eye}}Show<span class="visually-hidden"> API key</span></button><button class="btn" type="button" data-secret-copy>{{i:copy}}Copy<span class="visually-hidden"> API key</span></button><button class="btn" type="button" data-secret-replace>{{i:pencil}}Replace<span class="visually-hidden"> API key</span></button></div>
   
 
-    <div class="field" style="max-width:720px"><label class="field__label" for="g-secret-kept">Usenet server password</label><p class="hint" id="g-secret-kept-hint">Kept on the server and never sent back to this page. Replace it, keep it or clear it.</p>
-      <div class="secret-field" data-secret data-saved="set" data-name="Usenet server password"><span class="secret-field__state" id="g-secret-kept-state"></span><input class="input secret-field__input" id="g-secret-kept" type="password" autocomplete="new-password" spellcheck="false" aria-describedby="g-secret-kept-hint"><button class="btn" type="button" data-secret-replace>{{i:pencil}}Replace<span class="visually-hidden"> Usenet server password</span></button><button class="btn btn--quiet" type="button" data-secret-clear>{{i:x}}Clear<span class="visually-hidden"> Usenet server password</span></button></div>
+    <div class="field" style="max-width:720px"><label class="field__label" for="g-secret-kept">Usenet server password</label><p class="hint" id="g-secret-kept-hint">Kept on the server and never sent back to this page. Replace it, keep it or remove it.</p>
+      <div class="secret-field" data-secret data-saved="set" data-name="Usenet server password"><span class="secret-field__state" id="g-secret-kept-state"></span><input class="input secret-field__input" id="g-secret-kept" type="password" autocomplete="new-password" spellcheck="false" aria-describedby="g-secret-kept-hint"><button class="btn" type="button" data-secret-replace>{{i:pencil}}Replace<span class="visually-hidden"> Usenet server password</span></button><button class="btn btn--quiet" type="button" data-secret-clear>{{i:trash-2}}Remove<span class="visually-hidden"> Usenet server password</span></button></div>
     </div>
   </div>
   <div class="g-notes">
     <div><h3>When to use it</h3><ul><li>A key, token or password that is saved and people may need to read, copy or change.</li><li>In a settings section or an app's slide-out.</li></ul></div>
     <div><h3>When not to</h3><ul><li>Signing in: use a password field with <code>autocomplete="current-password"</code>.</li><li>A key the server must never send back: use the kept state, the second example, with <code>data-saved</code>.</li></ul></div>
-    <div><h3>Accessibility</h3><ul><li>Show and Hide are one button with <code>aria-pressed</code>, named with the thing ("Show API key"); the change is said politely.</li><li>Copy confirms in a toast that never holds the value. Replace moves focus into the empty box and says what to do; Enter saves and Escape cancels.</li><li>The value is never in an attribute, a message, the page title or the console.</li><li>Kept state: the box says "Saved, not shown" in words. Replace moves focus into the empty box; Save, Keep and Clear return it to Replace. Keep says the saved one stays.</li></ul></div>
-    <div><h3>Classes and behaviour</h3><ul><li><code>.secret-field[data-secret][data-name]</code>, <code>__input</code>, <code>[data-secret-show]</code>, <code>[data-secret-copy]</code>, <code>[data-secret-replace]</code>.</li><li>The <code>secret-change</code> event with <code>{{ value }}</code> for the app to save; set the value with <code>input.value</code>, never in the markup.</li><li>Kept state: <code>data-saved="set"</code> or <code>"not-set"</code>, <code>.secret-field__state</code>, <code>[data-secret-clear]</code>; Clear sends <code>{ value: "", clear: true }</code>. The server sends only whether it is set, and keeps the old value when nothing comes. Call <code>preventDefault()</code> on the event when the save fails: the box stays open.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>Show and Hide are one button with <code>aria-pressed</code>, named with the thing ("Show API key"); the change is said politely.</li><li>Copy confirms in a toast that never holds the value. Replace moves focus into the empty box and says what to do; Enter saves and Escape cancels.</li><li>The value is never in an attribute, a message, the page title or the console.</li><li>Kept state: the box says "Saved, not shown" in words. Replace moves focus into the empty box; Save, Keep and Remove return it to Replace. Keep says the saved one stays. Remove asks first, with focus on Cancel, and is offered only for a key that is not required.</li></ul></div>
+    <div><h3>Classes and behaviour</h3><ul><li><code>.secret-field[data-secret][data-name]</code>, <code>__input</code>, <code>[data-secret-show]</code>, <code>[data-secret-copy]</code>, <code>[data-secret-replace]</code>.</li><li>The <code>secret-change</code> event with <code>{{ value }}</code> for the app to save; set the value with <code>input.value</code>, never in the markup.</li><li>Kept state: <code>data-saved="set"</code> or <code>"not-set"</code>, <code>.secret-field__state</code>, <code>[data-secret-clear]</code> (Remove); Remove sends <code>{ value: "", clear: true }</code>. An app that saves later calls <code>event.detail.later()</code>, which gives <code>done(ok, message)</code>. The server sends only whether it is set, and keeps the old value when nothing comes. Call <code>preventDefault()</code> on the event when the save fails: the box stays open.</li></ul></div>
   </div>
 </section>
 
@@ -2466,6 +2466,17 @@ Your choice [1]:</pre></div>
   </div>
 </section>
 
+<section class="g-section" id="settings-form" aria-labelledby="settings-form-h">
+  <header><h2 id="settings-form-h">Settings form</h2><p class="muted">One settings schema drawn as a page: each group a section, the control for each kind, saving at once or with Save changes, secrets on their own, needs restart, show if, Test and More settings. The rules are DESIGN-SYSTEM.md 9.1. This example is made up: an address with "fail" in it does not connect or save.</p></header>
+  <div class="g-demo"><div id="g-sform"></div></div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>Every group of plain settings in an app page, a plug-in's settings and Starboard's own.</li><li>With the app's own parts (charts, accounts, libraries) beside it, never instead of them.</li></ul></div>
+    <div><h3>When not to</h3><ul><li>A wizard step: use the wizard.</li><li>A page with levels or a preview: those schema fields (<code>levels</code>, <code>preview</code>) come later; use the settings patterns until then.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>Each group is a section with a heading; radios and check boxes sit in a fieldset with a legend. Label, hint, control, then the error.</li><li>A change that saves at once keeps focus and shows the saved note; a failure puts the old value back with its error. Save changes keeps focus on Save; a failed Save moves focus to the error summary; Discard changes says so.</li><li>Shown fields, saved notes, test results and restart are said politely; the error summary is the only alert. No secret is ever said.</li><li>Restart asks first, with focus on Cancel, and focus moves to the result.</li></ul></div>
+    <div><h3>Classes and behaviour</h3><ul><li><code>SharedComponents.settingsForm({ schema, values, save, test, gate, restart, browse, heading, showTitle })</code> gives <code>.settings-form</code>; each group is <code>section.settings-section[data-save="now|group"]</code>. Part <code>settings-form</code>.</li><li><code>restartNotice({ app, run })</code> gives the Restart notice. The <code>settings-help</code> event carries the help topic.</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="which" aria-labelledby="which-h">
   <header><h2 id="which-h">Slide-out, dialog or page</h2><p class="muted">The rule both apps follow when something opens.</p></header>
   <table class="g-table">
@@ -3139,6 +3150,36 @@ Pending sectors: 0</code></div></details>
       event.preventDefault();
       SharedComponents.savedNote("g-people-saved");
     });
+  })();
+
+  // @chunk settings-form
+  // Settings form: a made-up app's schema and values. Saving and testing take half a second; an address with "fail" in
+  // it fails. A real app asks for its password in gate(); this example goes straight on.
+  (() => {
+    const schema = { schema: 1, id: "example.playback", title: "Playback", about: "How the example app plays films and series.", app: "the example app",
+      groups: [
+        { id: "convert", title: "Converting video", about: "Saved as you choose.", fields: [
+          { key: "hw_accel", kind: "choice", label: "Graphics card for converting", choices: [{ value: "none", label: "None", hint: "The processor converts every video." }, { value: "vaapi", label: "Intel or AMD (VA-API)" }, { value: "nvenc", label: "Nvidia (NVENC)" }], needs_restart: "app" },
+          { key: "hw_decode", kind: "switch", label: "Decode with the graphics card too", hint: "Uses less of the processor.", show_if: { key: "hw_accel", not: "none" } },
+          { key: "tone_map", kind: "switch", label: "Tone mapping", hint: "Makes HDR films look right on ordinary screens.", cost: "Uses more of the graphics card.", advanced: true } ] },
+        { id: "address", title: "Address", about: "Where the app answers. Saved with Save changes.", test: true, fields: [
+          { key: "server", kind: "address", label: "Server address", hint: "Such as http://example:8096.", required: true, test: "connection", gate: "password" },
+          { key: "port", kind: "number", label: "Port", hint: "A number from 1 to 65535.", min: 1, max: 65535, required: true, gate: "password" },
+          { key: "https", kind: "switch", label: "Use HTTPS" },
+          { key: "api_key", kind: "secret", label: "API key", gate: "password" } ] },
+        { id: "hours", title: "Download hours", fields: [ { key: "window", kind: "window", label: "When downloads may run" } ] },
+        { id: "paths", title: "Path mappings", about: "When the app sees your folders under other names.", fields: [
+          { key: "mappings", kind: "pairs", label: "Path mappings", columns: ["Remote path", "Local path"], noun: "mapping" },
+          { key: "skip", kind: "list", label: "Words to leave out", hint: "Releases with these words are skipped.", advanced: true } ] } ] };
+    const values = { hw_accel: "vaapi", hw_decode: true, tone_map: false, server: "http://example:8096", port: 8096, https: false, api_key: { set: true },
+      window: { from: "23:00", to: "06:00", days: [0, 1, 2, 3, 4, 5, 6] }, mappings: [{ key: "/downloads", value: "/data/downloads" }], skip: ["cam", "telesync"] };
+    const later = (r) => new Promise((ok) => setTimeout(() => ok(r), 500));
+    const form = SharedComponents.settingsForm({ schema, values, id: "g-sform", heading: 3,
+      save: (changes) => later(/fail/.test(changes.server || "") ? { ok: false, errors: [{ key: "server", message: "Nothing answered at that address. Check it, then save again" }] } : { ok: true, restart_needed: "hw_accel" in changes }),
+      test: ({ values: v }) => later(/fail/.test(v.server || "") ? { ok: false, key: "server", message: "Nothing answered at that address" } : { ok: true, message: "Connected to the example app 10.11.2" }),
+      restart: () => later({ ok: true }) });
+    document.getElementById("g-sform").replaceWith(form);
+    SharedComponents.setup(form);
   })();
 
   // @chunk pagination

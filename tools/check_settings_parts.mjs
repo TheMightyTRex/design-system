@@ -34,6 +34,7 @@ const PARTS = {
   dependent: { page: "components/settings-fields.html", run: dependent },
   "task-runner": { page: "components/settings-fields.html", run: taskRunner },
   "people-grid": { page: "components/settings-fields.html", run: peopleGrid },
+  "settings-form": { page: "components/settings-form.html", run: settingsFormCheck },
 };
 const chosen = process.env.PARTS ? process.env.PARTS.split(",") : Object.keys(PARTS);
 
@@ -119,7 +120,7 @@ async function common(id, part) {
 async function secretKept(scope) {
   const box = `${scope} [data-saved]`;
   const walk = await tabWalk(box);
-  expect(walk.length === 2 && /Replace/.test(walk[0]) && /Clear/.test(walk[1]), "secret kept: Tab walk is Replace, Clear", walk.join(" > "));
+  expect(walk.length === 2 && /Replace/.test(walk[0]) && /Remove/.test(walk[1]), "secret kept: Tab walk is Replace, Remove", walk.join(" > "));
   expect(await page.evaluate((b) => /Saved, not shown/.test(document.querySelector(b).textContent), box), "secret kept: says Saved, not shown");
   await page.focus(`${box} [data-secret-replace]`);
   await page.keyboard.press("Enter");
@@ -145,8 +146,14 @@ async function secretKept(scope) {
   expect(!said.includes("new-value-123") && /replaced/.test(said), "secret kept: says replaced, never the value", said);
   await page.focus(`${box} [data-secret-clear]`);
   await page.keyboard.press("Enter");
-  expect(/Add/.test(await focused()), "secret kept: Clear returns focus to Replace, now Add", await focused());
-  expect(/Not set/.test(await page.evaluate((b) => document.querySelector(b).textContent, box)) && /cleared/.test(await heard(box)), "secret kept: says Not set and cleared");
+  expect(/Cancel/.test(await focused()), "secret kept: Remove asks first, with focus on Cancel", await focused());
+  await page.keyboard.press("Enter");
+  expect(/Remove/.test(await focused()) || /Replace/.test(await focused()), "secret kept: Cancel returns focus", await focused());
+  await page.focus(`${box} [data-secret-clear]`);
+  await page.keyboard.press("Enter");
+  await page.click(`${scope} .secret-field__ask .btn--danger`);
+  expect(/Add/.test(await focused()), "secret kept: Remove returns focus to Replace, now Add", await focused());
+  expect(/Not set/.test(await page.evaluate((b) => document.querySelector(b).textContent, box)) && /removed/.test(await heard(box)), "secret kept: says Not set and removed");
 }
 
 async function scheduleMonth(scope) {
@@ -296,6 +303,67 @@ async function peopleGrid(scope) {
   const card = await page.evaluate((s) => getComputedStyle(document.querySelector(`${s} tbody tr`)).display, scope);
   expect(card === "block", "people grid: each person is a card at 375", card);
   await page.setViewportSize({ width: 1280, height: 900 });
+}
+
+async function settingsFormCheck(scope) {
+  const form = `${scope} .settings-form`;
+  const groups = await page.evaluate((f) => [...document.querySelectorAll(`${f} section.settings-section`)].map((s) => `${s.dataset.save}:${s.querySelector("h3")?.textContent}`), form);
+  expect(groups.join() === "now:Converting video,group:Address,now:Download hours,group:Path mappings", "settings form: each group is a section with its heading and save mode", groups.join());
+  const sets = await page.evaluate((f) => [...document.querySelectorAll(`${f} input[type=radio]`)].every((r) => r.closest("fieldset")?.querySelector("legend")), form);
+  expect(sets, "settings form: radios sit in a fieldset with a legend");
+  // At once: the choice saves, keeps focus, shows the saved note and the restart notice.
+  await page.click(`${form} input[value=nvenc]`);
+  await page.waitForTimeout(800);
+  const now = await page.evaluate((f) => ({ note: !document.querySelector(`${f} [data-group=convert] .saved-note`).hidden, restart: !!document.querySelector(`${f} [data-group=convert] .restart-notice`) }), form);
+  expect(now.note && /Nvidia/.test(await focused()), "settings form: a choice saves at once, keeps focus and shows the saved note", `${JSON.stringify(now)} ${await focused()}`);
+  expect(now.restart && /Restart needed/.test(await heard(form)), "settings form: needs restart shows the Restart notice and says so", await heard(form));
+  await page.click(`${form} input[value=none]`);
+  expect(/1 setting hidden/.test(await heard(form)), "settings form: show_if hides the dependent field and says so", await heard(form));
+  await page.click(`${form} input[value=vaapi]`);
+  await page.waitForTimeout(700);
+  // Restart asks first with focus on Cancel; then focus moves to the result.
+  await page.click(`${form} .restart-notice .btn--primary`);
+  expect(/Cancel/.test(await focused()), "settings form: Restart asks first, with focus on Cancel", await focused());
+  await page.keyboard.press("Enter");
+  expect(/Restart the example app/.test(await focused()), "settings form: Cancel returns focus to Restart", await focused());
+  await page.keyboard.press("Enter");
+  await page.click(`${form} .restart-notice__ask .btn--primary`);
+  await page.waitForTimeout(800);
+  expect(/restarted/.test(await page.evaluate(() => document.activeElement?.textContent || "")), "settings form: after the restart focus moves to the result", await focused());
+  // With Save changes: the error summary, then a good save.
+  const port = `${form} [data-key=port] input`;
+  await page.fill(port, "70000");
+  expect(/1 unsaved change/.test(await page.textContent(`${form} [data-group=address] .save-bar`)), "settings form: the save bar counts the changes");
+  await page.click(`${form} [data-group=address] button[type=submit]`);
+  const summary = await page.evaluate(() => ({ cls: document.activeElement?.className, text: document.activeElement?.textContent }));
+  expect(/error-summary/.test(summary.cls) && /Enter port from 1 to 65535/.test(summary.text), "settings form: a failed Save moves focus to the error summary", JSON.stringify(summary));
+  await page.fill(port, "8097");
+  await page.click(`${form} [data-group=address] button[type=submit]`);
+  await page.waitForTimeout(800);
+  const good = await page.evaluate((f) => ({ note: !document.querySelector(`${f} [data-group=address] .save-bar .saved-note`).hidden, summary: document.querySelector(`${f} [data-group=address] .error-summary`)?.hidden ?? true }), form);
+  expect(good.note && good.summary && /Save changes/.test(await focused()), "settings form: a good Save keeps focus on Save and shows the saved note", `${JSON.stringify(good)} ${await focused()}`);
+  await page.click(`${form} [data-group=address] button[type=submit]`);
+  expect(/Nothing to save/.test(await heard(form)), "settings form: Save with nothing changed says Nothing to save", await heard(form));
+  // Test checks what is on screen.
+  await page.fill(`${form} [data-key=server] input`, "http://fail:8096");
+  await page.click(`${form} [data-key=server] [data-test-run]`);
+  await page.waitForTimeout(800);
+  const t = await page.evaluate((f) => ({ link: document.querySelector(`${f} [data-key=server] .tested a`)?.textContent, words: document.querySelector(`${f} [data-key=server] [data-test-run]`).textContent }), form);
+  expect(/Change the server address/.test(t.link || "") && /Test Server address/.test(t.words), "settings form: a failed test links to its field and Test keeps its words", JSON.stringify(t));
+  await page.click(`${form} [data-group=address] .btn--quiet:has-text("Discard changes")`);
+  expect(/discarded/.test(await heard(form)), "settings form: Discard changes is said", await heard(form));
+  // The secret saves on its own.
+  await page.click(`${form} [data-key=api_key] [data-secret-replace]`);
+  await page.keyboard.type("example-secret-value");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(800);
+  const said = await heard(form);
+  expect(/API key/.test(await focused()) && /Replace/.test(await focused()) && !said.includes("example-secret-value"), "settings form: a secret saves on its own and focus returns to Replace", `${await focused()} / ${said}`);
+  // More settings.
+  const hidden = await page.evaluate((f) => document.querySelector(`${f} [data-key=tone_map]`).hidden, form);
+  await page.click(`${form} [data-more-switch]`);
+  const shown = await page.evaluate((f) => !document.querySelector(`${f} [data-key=tone_map]`).hidden, form);
+  expect(hidden && shown && /More settings shown: 2/.test(await heard(form)), "settings form: advanced fields wait behind More settings", await heard(form));
 }
 
 for (const id of chosen) {
