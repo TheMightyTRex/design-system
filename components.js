@@ -3261,11 +3261,15 @@
           li.querySelector('[data-break-act="up"]')?.toggleAttribute("aria-disabled", li === list.firstElementChild);
           li.querySelector('[data-break-act="down"]')?.toggleAttribute("aria-disabled", li === list.lastElementChild);
         });
-        bar?.replaceChildren(...items.map((li) => {
+        bar?.replaceChildren(...items.map((li, i) => {
           const seg = document.createElement("div");
           seg.className = "break-timeline__segment";
           seg.dataset.kind = li.dataset.kind || "bumper";
           seg.style.width = `${(secs(li) / total) * 100}%`;
+          const num = document.createElement("span");
+          num.className = "break-timeline__num";
+          num.textContent = String(i + 1);
+          seg.append(num);
           return seg;
         }));
         legend?.replaceChildren(...items.map((li) => {

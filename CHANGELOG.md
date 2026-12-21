@@ -7,6 +7,15 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 21 December 2026
+
+### Added
+- **Numbered break timeline (DASH-866).** Each piece of the break timeline carries its number on a surface chip (`.break-timeline__num`) and a different left edge for each kind, so colour is never the only way to tell the pieces apart. A new kind, `announcement`. Taken from the TV channel studio, which now uses the library's timeline.
+
+### Changed
+- **One copy for the plug-ins (DASH-866).** `tools/sync.py` writes one copy of the tokens and the components into the plug-ins' `_shared/` folder (`ds-tokens.css`, `ds-components.css`) in place of a copy in `tv-station/` and another in `outside-services/`. The old copies are listed as retired.
+
+
 ## 19 December 2026
 
 ### Added

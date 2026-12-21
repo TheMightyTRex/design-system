@@ -9906,15 +9906,37 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     border: 1px solid var(--color-border);
     background: var(--series-empty);
   }
+  /* Each piece carries its number (on a surface chip, so it reads on every series colour) and a different left edge
+     for each kind, so colour is never the only way to tell the pieces apart (from the TV channel studio, DASH-866). */
   .break-timeline__segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-width: 6px;
+    overflow: hidden;
+    border-inline-start: 3px solid var(--color-text);
     border-inline-end: 1px solid var(--color-surface);
   }
+  .break-timeline__num {
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .break-timeline__segment[data-kind="bumper"] { background: var(--series-1); }
-  .break-timeline__segment[data-kind="promo"] { background: var(--series-2); }
-  .break-timeline__segment[data-kind="ident"] { background: var(--series-3); }
-  .break-timeline__segment[data-kind="advert"] { background: var(--series-4); }
+  .break-timeline__segment[data-kind="promo"] { background: var(--series-2); border-inline-start-style: dashed; }
+  .break-timeline__segment[data-kind="ident"] { background: var(--series-3); border-inline-start-style: double; }
+  .break-timeline__segment[data-kind="advert"] { background: var(--series-4); border-inline-start-style: dotted; }
   .break-timeline__segment[data-kind="filler"] { background: var(--series-5); }
+  .break-timeline__segment[data-kind="announcement"] { background: var(--series-6); border-inline-start-style: dashed; }
+  @media (forced-colors: active) {
+    .break-timeline__segment { forced-color-adjust: none; background: Canvas; border: 2px solid CanvasText; }
+    .break-timeline__num { background: Canvas; color: CanvasText; }
+  }
   .break-timeline__legend {
     display: flex;
     flex-wrap: wrap;
