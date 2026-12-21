@@ -12,8 +12,9 @@ It writes (folders set in tools/paths.py):
                lib/terminal-frame.sh, the copy in run-first.sh, starboard/qr.py (from terminal/) and
                tools/verbose-check.py, the Plain English check (warns only)
   Stallboard   STALLBOARD_DS/tokens.css, components.css, components.js and fonts/ (the store's assets/ds folder)
-  Plug-ins     PLUGINS_DIR/tv-station/ds-tokens.css (the tokens, for the schedule grid pages), tv-station/ds-components.css (the components, for the wizard page) and
-               PLUGINS_DIR/outside-services/ds.css (tokens and components) with font.woff2, for the status page.
+  Plug-ins     PLUGINS_DIR/_shared/ds-tokens.css and _shared/ds-components.css: one copy for every plug-in page of its own
+               (the TV channel studio and home page, the Uptime and status page; DASH-866). Each plug-in image takes them
+               from _shared at build, and serves the font as font.woff2 next to them. outside-services also gets font.woff2.
                A plug-in whose copy changes needs a patch version bump and a changelog line in the plug-ins repository.
 It does not commit. A file the library no longer has (RETIRED) is listed as "retired" while an app still has a
 copy, for the app to remove with git rm; sync.py never deletes anything. Commit in each repo, then rebuild and test each app.
@@ -56,7 +57,9 @@ components = (HERE / "components.css").read_text()
 behaviour = (HERE / "components.js").read_text()
 # No longer in the library: ux-notes.js, the UX notes tester, replaced by Snaglist (DEV-05, 13 November 2026:
 # github.com/TheMightyTRex/snaglist, which each app copies in itself).
-RETIRED = {"Starboard": ["js/ux-notes.js"]}
+RETIRED = {"Starboard": ["js/ux-notes.js"],
+           # One shared copy in _shared/ since 21 December 2026 (DASH-866), in place of one copy in each plug-in.
+           "the plug-ins": ["tv-station/ds-tokens.css", "tv-station/ds-components.css", "outside-services/ds.css"]}
 icons = dict(re.findall(r'<symbol id="i-([^"]+)"[^>]*>(.*?)</symbol>', (HERE / "icons.svg").read_text(), re.S))
 note = "\n * Copied by tools/sync.py from github.com/TheMightyTRex/design-system: change it there, not here."
 
@@ -137,14 +140,12 @@ if STALLBOARD.exists():
 PLUGIN_HEAD = ("/* The TRex Design System's {what}, copied by tools/sync.py (github.com/TheMightyTRex/design-system).\n"
                "   Do not change this copy: change the design system and run sync.py again. */\n")
 if PLUGINS.exists():
-    # tv-station serves the font as font.woff2; outside-services serves it from fonts/, as the library does.
-    tv_tokens = tokens.replace('url("fonts/atkinson-hyperlegible-next.woff2")', 'url("font.woff2")')
-    if (PLUGINS / "tv-station").is_dir():
-        write(PLUGINS / "tv-station/ds-tokens.css", PLUGIN_HEAD.format(what="tokens.css") + tv_tokens)
-        # The components too (28 November 2026), for the pages that use the library's wizard (Choose a style for my channel).
-        write(PLUGINS / "tv-station/ds-components.css", PLUGIN_HEAD.format(what="components.css") + components)
+    # One copy for every plug-in page (DASH-866). The pages serve the font as font.woff2 next to the tokens.
+    plugin_tokens = tokens.replace('url("fonts/atkinson-hyperlegible-next.woff2")', 'url("font.woff2")')
+    if (PLUGINS / "_shared").is_dir():
+        write(PLUGINS / "_shared/ds-tokens.css", PLUGIN_HEAD.format(what="tokens.css") + plugin_tokens, new=True)
+        write(PLUGINS / "_shared/ds-components.css", PLUGIN_HEAD.format(what="components.css") + components, new=True)
     if (PLUGINS / "outside-services").is_dir():
-        write(PLUGINS / "outside-services/ds.css", PLUGIN_HEAD.format(what="tokens.css and components.css") + tokens + "\n" + components)
         font = HERE / "fonts/atkinson-hyperlegible-next.woff2"
         target = PLUGINS / "outside-services/font.woff2"
         if target.exists() and target.read_bytes() == font.read_bytes():
