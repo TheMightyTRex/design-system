@@ -7,6 +7,11 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 23 December 2026
+
+### Changed
+- **A form that makes something new waits for Save changes (DASH-864).** A settings schema group may say `save: "group"`. It then has Save changes even when it holds only choices, which otherwise save at once. A form such as Make an invitation no longer makes the invitation on the first click.
+
 ## 21 December 2026
 
 ### Added
