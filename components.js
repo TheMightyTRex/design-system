@@ -2607,7 +2607,7 @@
   /* /part */
 
 
-  /* part: wizard-steps; exports: setupWizards; setup: setupWizards; needs: error-summary */
+  /* part: wizard-steps; exports: setupWizards, leaveWizards; setup: setupWizards; needs: error-summary */
   /* The shared wizard in script (28 November 2026, docs/WIZARD.md, Variants). Markup: `.wizard[data-wizard="id"]`, with
      `data-mode="new"|"again"`, `data-finish="Words that name the action"`, holding
      an optional `ol.steps` (one li for each step), `p.wizard__count`, one `section.wizard__step[data-step][data-title]` for
@@ -2747,7 +2747,7 @@
         const fin = act("finish");
         if (fin) { fin.hidden = !on; fin.textContent = box.dataset.finish || "Finish"; }
         if (!fromHistory) {
-          try { history.pushState({ wizard: id, step: at }, ""); } catch { /* no history here */ }
+          try { history.pushState({ wizard: id, step: at, depth: (history.state?.wizard === id ? history.state.depth || 0 : 0) + 1 }, ""); } catch { /* no history here */ }
         }
         box.dispatchEvent(new CustomEvent("wizard-step", { bubbles: true, detail: { step: steps[at].dataset.step, index: at } }));
         // The wizard speaks only after a step changes, never when it opens
@@ -2788,12 +2788,28 @@
       });
       // The browser's Back button goes step to step, to the step as it was left
       window.addEventListener("popstate", (e) => {
+        if (left) return;
         if (e.state?.wizard === id && box.isConnected) show(e.state.step, false, true);
         else if (!e.state && at !== 0 && box.isConnected) show(0, false, true);
       });
-      try { history.replaceState({ wizard: id, step: 0 }, ""); } catch { /* no history here */ }
+      // A wizard that closes before the page does (a slide-out): leaveWizards() takes the browser back past its steps and
+      // gives the page its own history state again, so the page's Back button works as it did before the wizard opened.
+      const base = history.state;
+      let left = false;
+      box.leaveWizard = () => {
+        if (left) return;
+        left = true;
+        const depth = history.state?.wizard === id ? history.state.depth || 0 : 0;
+        const restore = () => { try { history.replaceState(base, ""); } catch { /* no history here */ } };
+        if (depth > 0) { window.addEventListener("popstate", restore, { once: true }); history.go(-depth); } else restore();
+      };
+      try { history.replaceState({ wizard: id, step: 0, depth: 0 }, ""); } catch { /* no history here */ }
       show(0, false, true);
     });
+  }
+  /* Call when a wizard's slide-out closes (finished, Cancel, Close or Escape): each wizard in root leaves its history. */
+  function leaveWizards(root = document) {
+    [root, ...root.querySelectorAll(".wizard[data-wizard]")].forEach((b) => b?.leaveWizard?.());
   }
   /* /part */
 
@@ -4646,7 +4662,7 @@
   Object.assign(window.SharedComponents, { plural, clock, num }); // counts and clock times in words
   Object.assign(window.SharedComponents, { progress, setProgress }); // the progress bar builder
   Object.assign(window.SharedComponents, { logView, setupTabs, combobox, sparkline, gauge, pagination, showErrors, clearErrors, setFieldError, // part
-    setupWizards, setPreview, setupPreviewPanes, setupOptionMedia, setupSentences, setupMoreRows, setupDataList, setupPictureViewers, // part
+    setupWizards, leaveWizards, setPreview, setupPreviewPanes, setupOptionMedia, setupSentences, setupMoreRows, setupDataList, setupPictureViewers, // part
     setupSecrets, scheduleWords, nextRun, setupSchedules, windowWords, setupTimeWindows, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
     setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast, setupSettingsPatterns, // part
     setupPairs, pairsValue, pairsErrors, setupTestFields, setupDependents, taskRunner, peopleGrid, peopleValue, setupPeopleGrids, // part

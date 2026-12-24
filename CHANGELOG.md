@@ -7,6 +7,11 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 24 December 2026
+
+### Changed
+- **A wizard in a slide-out leaves its history when it closes (DASH-630).** The part `wizard-steps` keeps how many steps it has put in the browser's history, and `SharedComponents.leaveWizards(root)` takes the browser back past them and gives the page its own history state again. A slide-out calls it when it closes, so the page's Back button works as it did before the wizard opened.
+
 ## 23 December 2026
 
 ### Changed

@@ -312,6 +312,7 @@ Most wizards are pages (section 1). A job of three steps or fewer, started from 
 - **Focus and words.** When the step changes, focus moves to the step's heading and the step's result goes into a polite live region. The last step's button names the action ("Switch to Plex"), not "Finish".
 - **Nothing changes until the last step.** The first step says so, and says what can be undone and for how long ("You can go back for 24 hours afterwards").
 - **What moves.** A `.plain-list` where each item has a state chip in words (Works after the switch, Waits after the switch, Needs pointing at the new media server). The chips come from the status table in `CONTENT-DESIGN.md` section 6, or are added to it.
+- **History.** Each step is a history entry while the slide-out is open, so the browser's Back goes step to step (section 4). When the slide-out closes, for any reason, it calls `SharedComponents.leaveWizards(panel)`, which takes the browser back past the wizard's steps, so the page's own Back works as before.
 - **Help.** A "What is..." link in the step opens in a new slide-out only when the step is not itself in one; inside a slide-out, give the answer in the step.
 - **Feedback.** The Snaglist link of section 12 sits in the foot of the last step.
 
