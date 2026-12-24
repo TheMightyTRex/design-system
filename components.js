@@ -2817,7 +2817,16 @@
         if (left) return;
         left = true;
         const depth = history.state?.wizard === id ? history.state.depth || 0 : 0;
-        const restore = () => { try { history.replaceState(base, ""); } catch { /* no history here */ } };
+        const restore = () => {
+          try { history.replaceState(base, ""); } catch { /* no history here */ }
+          // Going back to an address with #part, the browser puts focus on that part: focus stays where the slide-out left it
+          const keep = document.activeElement;
+          const hash = decodeURIComponent(location.hash.slice(1));
+          if (!hash || !keep || keep === document.body) return;
+          const guard = (e) => { if (e.target.id === hash && keep.isConnected) keep.focus({ preventScroll: true }); };
+          document.addEventListener("focusin", guard);
+          setTimeout(() => document.removeEventListener("focusin", guard), 500);
+        };
         if (depth > 0) { window.addEventListener("popstate", restore, { once: true }); history.go(-depth); } else restore();
       };
       try { history.replaceState({ wizard: id, step: 0, depth: 0 }, ""); } catch { /* no history here */ }
