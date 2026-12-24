@@ -312,6 +312,7 @@ Most wizards are pages (section 1). A job of three steps or fewer, started from 
 - **Focus and words.** When the step changes, focus moves to the step's heading and the step's result goes into a polite live region. The last step's button names the action ("Switch to Plex"), not "Finish".
 - **Nothing changes until the last step.** The first step says so, and says what can be undone and for how long ("You can go back for 24 hours afterwards").
 - **What moves.** A `.plain-list` where each item has a state chip in words (Works after the switch, Waits after the switch, Needs pointing at the new media server). The chips come from the status table in `CONTENT-DESIGN.md` section 6, or are added to it.
+- **History.** Each step is a history entry while the slide-out is open, so the browser's Back goes step to step (section 4). When the slide-out closes, it calls `SharedComponents.leaveWizards(panel)`. That takes the browser back past the wizard's steps, so the page's own Back works as before.
 - **Help.** A "What is..." link in the step opens in a new slide-out only when the step is not itself in one; inside a slide-out, give the answer in the step.
 - **Feedback.** The Snaglist link of section 12 sits in the foot of the last step.
 
@@ -334,7 +335,7 @@ page, Wizard variants, shows each one working.
 | **Media card in an option card** | Choosing files by sight or sound (title clips, music) | `.option-card--media` inside `.option-cards`. A small picture made once and kept; the preview plays only when **Play preview** is pressed, one at a time, never by itself |
 | **A step that needs an answer** | A question has no safe default | `data-required` on the step: no Skip, and an empty answer shows the error summary "There is a problem" |
 | **Desktop only** | A page cannot work on a phone | Put `.desktop-notice` first on the page: "This page is for a computer screen. It is not made for phones." It shows on windows narrower than 768 pixels. Use it only on a page that cannot be made to work; every other wizard works on a phone |
-| **In a slide-out** | Three steps or fewer (section 14) | Same rules; the history entries are made while it is open |
+| **In a slide-out** | Three steps or fewer (section 14) | Same rules, with the step in script markup in the slide-out's body and `data-foot` naming its foot; the history entries are made while it is open and left with `leaveWizards()` when it closes |
 | **In a terminal** | The same job in a terminal | `TERMINAL.md`: the same questions, order, words and Check your answers, drawn as text |
 
 Choose the lightest variant that does the job. A variant never changes a word that another variant already uses.

@@ -7,6 +7,12 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 24 December 2026
+
+### Changed
+- **A wizard in a slide-out leaves its history when it closes (DASH-630).** The part `wizard-steps` counts the steps it put in the browser's history. `SharedComponents.leaveWizards(root)` takes the browser back past them and puts back the page's own history state. A slide-out calls it when it closes.
+- **The wizard in script can wait for a step's own check (DASH-630).** A step that checks its answer first, with the server say, cancels `wizard-next` and then calls `box.wizardNext()`. `box.wizardGoTo(step)` goes to a step by its name. `data-answer` on a step is what Check your answers shows for it, for a sign-in or a test. `data-foot` names the slide-out foot that holds the buttons.
+
 ## 23 December 2026
 
 ### Changed
