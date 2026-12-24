@@ -623,6 +623,7 @@ wrong while they are in it (5 November 2026):</p>
 <li><strong>Focus and words.</strong> When the step changes, focus moves to the step's heading and the step's result goes into a polite live region. The last step's button names the action ("Switch to Plex"), not "Finish".</li>
 <li><strong>Nothing changes until the last step.</strong> The first step says so, and says what can be undone and for how long ("You can go back for 24 hours afterwards").</li>
 <li><strong>What moves.</strong> A <code>.plain-list</code> where each item has a state chip in words (Works after the switch, Waits after the switch, Needs pointing at the new media server). The chips come from the status table in <code>CONTENT-DESIGN.md</code> section 6, or are added to it.</li>
+<li><strong>History.</strong> Each step is a history entry while the slide-out is open, so the browser's Back goes step to step (section 4). When the slide-out closes, it calls <code>SharedComponents.leaveWizards(panel)</code>. That takes the browser back past the wizard's steps, so the page's own Back works as before.</li>
 <li><strong>Help.</strong> A "What is..." link in the step opens in a new slide-out only when the step is not itself in one; inside a slide-out, give the answer in the step.</li>
 <li><strong>Feedback.</strong> The Snaglist link of section 12 sits in the foot of the last step.</li>
 </ul>
@@ -678,7 +679,7 @@ page, Wizard variants, shows each one working.</p>
 <tr>
 <td><strong>In a slide-out</strong></td>
 <td>Three steps or fewer (section 14)</td>
-<td>Same rules; the history entries are made while it is open</td>
+<td>Same rules, with the step in script markup in the slide-out's body and <code>data-foot</code> naming its foot; the history entries are made while it is open and left with <code>leaveWizards()</code> when it closes</td>
 </tr>
 <tr>
 <td><strong>In a terminal</strong></td>

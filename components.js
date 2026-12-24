@@ -2616,7 +2616,9 @@
      `data-wizard-act="next|back|skip|recommended|finish"`. A choice is an input with `data-label`, and perhaps
      `data-current` (how it is now) and `data-recommended`. The browser's Back button goes step to step (history states);
      Change on Check your answers returns to that step and then to the answers. Fires `wizard-step` and `wizard-finish`
-     (`detail: { answers, skipped, changed }`). */
+     (`detail: { answers, skipped, changed }`). A step may cancel `wizard-next` (`detail: { step, index, toCheck }`) to check its
+     answer first, then call `box.wizardNext()`; `box.wizardGoTo(step, thenCheck)` goes to a step. `data-answer` on a step gives
+     the words Check your answers shows for it, and `data-foot="id"` names a foot outside the wizard (a slide-out's) that holds the buttons. */
   function wizardValue(step) {
     const out = [];
     step.querySelectorAll("input, select, textarea").forEach((c) => {
@@ -2643,7 +2645,9 @@
       let at = 0;
       let reached = 0;
       let back = false; // Change was pressed: after this step, go to Check your answers
-      const act = (n) => box.querySelector(`[data-wizard-act="${n}"]`);
+      // The buttons sit in .wizard__foot, or in the foot named by data-foot (a slide-out's own foot, outside its body)
+      const foot = box.dataset.foot ? document.getElementById(box.dataset.foot) : null;
+      const act = (n) => box.querySelector(`[data-wizard-act="${n}"]`) || foot?.querySelector(`[data-wizard-act="${n}"]`);
       const title = (s) => s.dataset.title || s.querySelector(".wizard__q")?.textContent.replace(/\(optional\)/, "").trim() || s.dataset.step;
       const skippable = (s) => s.hasAttribute("data-optional") && !s.hasAttribute("data-required");
       const before = (s) => [...s.querySelectorAll("[data-current]")].map((c) => ({ value: c.value, label: c.dataset.label || c.value }));
@@ -2670,7 +2674,8 @@
           const b = document.createElement("b");
           b.textContent = title(s);
           const a = document.createElement("span");
-          a.textContent = changed ? `Now: ${words(now)}` : skipped.has(s.dataset.step) ? `${words(now)} (skipped)` : words(now);
+          const said = s.dataset.answer || words(now); // data-answer: the words for a step whose answer is not its inputs (a sign-in, a test)
+          a.textContent = changed ? `Now: ${words(now)}` : skipped.has(s.dataset.step) ? `${said} (skipped)` : said;
           text.append(b, a);
           if (changed) { const w = document.createElement("span"); w.className = "wizard__was"; w.textContent = `Was: ${words(was)}`; text.append(w); }
           const link = document.createElement("a");
@@ -2765,9 +2770,21 @@
       act("next")?.addEventListener("click", () => {
         const found = problems(steps[at]);
         if (found.length) { window.SharedComponents.showErrors(steps[at], found); return; }
+        // wizard-next can be cancelled by a step that checks its answer first (with the server, say): it then calls box.wizardNext()
+        const go = box.dispatchEvent(new CustomEvent("wizard-next", { bubbles: true, cancelable: true, detail: { step: steps[at].dataset.step, index: at, toCheck: back || at === last - 1 } }));
+        if (go) box.wizardNext();
+      });
+      box.wizardNext = () => {
         skipped.delete(steps[at].dataset.step);
         if (back) { back = false; show(last, true); } else show(at + 1, true);
-      });
+      };
+      // Goes to a step by its name, as a new history entry; thenCheck (true or false) says where its Continue goes, else that stays as it was
+      box.wizardGoTo = (name, thenCheck) => {
+        const i = steps.findIndex((s) => s.dataset.step === name);
+        if (i < 0) return;
+        if (typeof thenCheck === "boolean") back = thenCheck;
+        show(i, true);
+      };
       act("back")?.addEventListener("click", () => { back = false; if (history.state?.wizard === id && history.state.step === at && at > 0 && reached >= at) history.back(); else show(at - 1, true); });
       act("skip")?.addEventListener("click", () => { skipped.add(steps[at].dataset.step); show(at + 1, true); });
       act("recommended")?.addEventListener("click", () => {
