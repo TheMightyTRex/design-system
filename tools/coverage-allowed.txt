@@ -1,0 +1,5 @@
+# Library classes the apps use that need no gallery section (tools/check_coverage.py): the class, a tab, the reason.
+stack-5	A spacing utility from the stack family: space between stacked parts, with no look of its own to demo.
+clamp-3	A text utility that cuts a long description to three lines; it has no look of its own to demo.
+pref-contrast	A class the app sets on the root for the More contrast setting; every page shows it once the setting is on.
+pref-underline	A class the app sets on the root for the Underline links setting; it changes every link, not one part.

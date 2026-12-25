@@ -301,7 +301,7 @@
   </nav>
 </div>
 <div class="s-shell">
-<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Components pages</h2><ol class="s-nav-pages"><li><a href="shell.html">Shell</a></li><li><a href="menus-and-tabs.html">Menus and tabs</a></li><li><a href="actions.html">Actions</a></li><li><a href="inputs.html">Inputs</a></li><li><a href="content.html">Content</a></li><li><a href="containers.html">Panels, cards and tabs</a></li><li><a href="media.html">Covers, media and shelves</a></li><li><a href="settings-and-tools.html" aria-current="page">Settings and toolbars</a></li><li><a href="slide-outs-and-dialogs.html">Slide-outs and dialogs</a></li><li><a href="app-patterns.html">App patterns</a></li><li><a href="broadcast-and-studio.html">Broadcast and studio</a></li><li><a href="settings-patterns.html">Settings patterns</a></li><li><a href="settings-fields.html">Settings fields</a></li><li><a href="settings-form.html">Settings form</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#toolbar">Section toolbar</a></li><li><a href="#settings">Settings rows and save bar</a></li><li><a href="#settings-patterns">Nine parts of a Settings page</a></li><li><a href="#folder-picker">Folder picker</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#calendar-month">Calendar month</a></li><li><a href="#sentence">Sentence</a></li><li><a href="#more-rows">More rows</a></li></ol></nav>
+<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Components pages</h2><ol class="s-nav-pages"><li><a href="shell.html">Shell</a></li><li><a href="menus-and-tabs.html">Menus and tabs</a></li><li><a href="actions.html">Actions</a></li><li><a href="inputs.html">Inputs</a></li><li><a href="content.html">Content</a></li><li><a href="containers.html">Panels, cards and tabs</a></li><li><a href="media.html">Covers, media and shelves</a></li><li><a href="settings-and-tools.html" aria-current="page">Settings and toolbars</a></li><li><a href="slide-outs-and-dialogs.html">Slide-outs and dialogs</a></li><li><a href="app-patterns.html">App patterns</a></li><li><a href="broadcast-and-studio.html">Broadcast and studio</a></li><li><a href="settings-patterns.html">Settings patterns</a></li><li><a href="settings-fields.html">Settings fields</a></li><li><a href="settings-form.html">Settings form</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#toolbar">Section toolbar</a></li><li><a href="#settings">Settings rows and save bar</a></li><li><a href="#settings-patterns">Nine parts of a Settings page</a></li><li><a href="#folder-picker">Folder picker</a></li><li><a href="#folder-field">Folder field</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#calendar-month">Calendar month</a></li><li><a href="#sentence">Sentence</a></li><li><a href="#more-rows">More rows</a></li><li><a href="#selection-bar">Selection bar</a></li></ol></nav>
 <main class="s-main" id="main" tabindex="-1">
 <nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../components/index.html">Components</a></li><li aria-current="page">Settings and toolbars</li></ol></nav><div class="g-main"><div class="page-head"><div class="page-head__text"><h1>Settings and toolbars</h1><p class="page-head__summary">The section toolbar, settings rows, the save bar, settings patterns, the folder picker, timeline and calendar.</p></div></div>
 <section class="g-section" id="toolbar" aria-labelledby="toolbar-h">
@@ -394,6 +394,21 @@
   <div class="g-notes"><div><p class="g-note-h">Rules</p><ul><li>Places first: This computer, each disk, then each network share and cloud service where the page brings things in from them.</li><li>Back goes up a folder, and from the top of a place back to the places.</li><li>Sizes and what is in each folder are counted after the list shows, so it never waits; Counting… until then.</li><li>Up and Down move, Enter or Right opens, Left or Backspace goes up, letters jump to a folder.</li><li>Use this folder chooses the folder you are in. One picker for every page that picks a folder.</li></ul></div></div>
 </section>
 
+<section class="g-section" id="folder-field" aria-labelledby="folder-field-h">
+  <header><h2 id="folder-field-h">Folder field</h2><p class="muted">The field for a folder, with Browse beside it to open the folder picker, and what Starboard found under it.</p></header>
+  <div class="g-demo">
+    <div class="field" style="max-inline-size:36rem"><label for="g-folder">TV folder</label>
+      <div class="folder-field"><input class="input" id="g-folder" value="/mnt/media/tv" spellcheck="false" autocomplete="off" aria-describedby="g-folder-check"><button type="button" class="btn" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-folder-open"/></svg>Browse<span class="visually-hidden"> for TV folder</span></button></div>
+      <div class="small folder-check" id="g-folder-check" aria-live="polite"><p>Found 86 series in this folder.</p></div>
+      <div class="small folder-check" data-tone="danger"><p>Starboard cannot read /mnt/old. Choose another folder.</p></div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><p class="g-note-h">Rules</p><ul><li>The field and Browse share one height (<code>--control-h</code>); Browse is named for its field for screen readers.</li><li>What was found is said in a live region under the field, and the field is described by it.</li><li>A folder that cannot be used shows in the danger colour, with what to do.</li></ul></div>
+    <div><p class="g-note-h">Classes</p><ul><li><code>.folder-field</code>, <code>.folder-check</code> (<code>data-tone="danger"</code>)</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="timeline" aria-labelledby="timeline-h">
   <header><h2 id="timeline-h">Timeline</h2><p class="muted">What happened to one thing, newest first. Used in a request's slide-out and a backup run's details. Shapes match the status chips.</p></header>
   <div class="g-demo">
@@ -436,6 +451,17 @@
     </div>
   </div>
   <div class="g-notes"><div><p class="g-note-h">Classes</p><ul><li><code>.more</code>, <code>.more__switch</code>, <code>[data-more]</code>, <code>[data-more-switch]</code>. Part <code>more-rows</code>.</li></ul></div><div><p class="g-note-h">Rules</p><ul><li>The switch is a real switch, named Show more settings. It stays in place, so focus never moves. The change is said in a status: "More settings shown: 2".</li><li>A setting that is required or has a problem is never put under more.</li></ul></div></div>
+</section>
+
+<section class="g-section" id="selection-bar" aria-labelledby="selection-bar-h">
+  <header><h2 id="selection-bar-h">Selection bar</h2><p class="muted">How many are chosen, with the actions for them, in the same place and style as the save bar.</p></header>
+  <div class="g-demo">
+    <div class="selection-bar" role="region" aria-label="Chosen updates" style="position:static"><span class="selection-bar__text" aria-live="polite">3 chosen</span><div class="actions"><button type="button" class="btn btn--primary">Update 3</button><button type="button" class="btn btn--quiet">Clear the choices</button></div></div>
+  </div>
+  <div class="g-notes">
+    <div><p class="g-note-h">Rules</p><ul><li>It shows only while something is chosen, and its count is said in a live region.</li><li>It is a named region, so it can be reached from a screen reader's list of landmarks.</li><li>It sticks to the foot of the page, as the save bar does.</li></ul></div>
+    <div><p class="g-note-h">Classes</p><ul><li><code>.selection-bar</code> (<code>__text</code>)</li></ul></div>
+  </div>
 </section>
 </div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="media.html" rel="prev"><small>Previous</small><span>Covers, media and shelves</span></a><a class="s-next" href="slide-outs-and-dialogs.html" rel="next"><small>Next</small><span>Slide-outs and dialogs</span></a></nav>
 </main>

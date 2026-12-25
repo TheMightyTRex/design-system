@@ -445,6 +445,20 @@
 </section>
 
 <!-- ACTIONS -->
+<section class="g-section" id="style-swatch" aria-labelledby="style-swatch-h">
+  <header><h2 id="style-swatch-h">Style swatch</h2><p class="muted">A plug-in style's two colours beside its name in the Display panel. Decoration only: the name says which style it is.</p></header>
+  <div class="g-demo">
+    <fieldset class="choices"><legend>Style</legend>
+      <label class="check"><input type="radio" name="g-style" checked><span class="check__text"><span class="style-swatch" aria-hidden="true" style="--sw-a:var(--color-cover-slate);--sw-b:var(--color-cover-rust)"></span>Harbour</span></label>
+      <label class="check"><input type="radio" name="g-style"><span class="check__text"><span class="style-swatch" aria-hidden="true" style="--sw-a:var(--color-cover-forest);--sw-b:var(--color-cover-blue)"></span>Woodland</span></label>
+    </fieldset>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>The swatch is hidden from screen readers (<code>aria-hidden</code>); the style's name is always written beside it.</li><li>Set the two colours with <code>--sw-a</code> and <code>--sw-b</code> on the swatch.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.style-swatch</code> (<code>--sw-a</code>, <code>--sw-b</code>)</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="menu-rows" aria-labelledby="menu-rows-h">
   <header><h2 id="menu-rows-h">Menu rows: condensing, and how to use them</h2><p class="muted">The 2nd level menu is a row of links under the header. When the names do not fit it shows icons only, and the current tab keeps its name. The rule is the same for every row, so a phone, large text and a translation all get the same answer from the same measurement.</p></header>
   <div class="g-demo">
@@ -473,6 +487,21 @@
       <h4>What we test</h4><ul><li>Automated: axe in Light, Dark, High contrast and High contrast dark on this page; target size; the measured minimum tab at 320, 375, 430 and 768px at 100% and 175% text.</li><li>Manual: Tab walk and arrow keys on a row of 9; focus after a width or text-size change; reading order; layout states (first, middle, last current).</li><li>Not covered: a full pass with each screen reader on each system; the announcements in this section for JAWS, VoiceOver and TalkBack are expected, not run.</li></ul>
       <p class="muted">Standards: WCAG 2.2 (1.3.1, 1.4.4, 1.4.10, 1.4.11, 1.4.12, 2.1.1, 2.4.3, 2.4.7, 2.4.11, 2.5.3, 2.5.8, 4.1.2); WAI-ARIA Authoring Practices, Tabs and Navigation patterns; GOV.UK Design System, Service navigation.</p></div>
     <div><h3>Classes</h3><ul><li><code>.site-header__tabs</code>, <code>.menu-tabs</code>, <code>.is-compact</code>, <code>.menu-tabs__label</code>, <code>.can-scroll-start</code>, <code>.can-scroll-end</code></li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="breadcrumbs" aria-labelledby="breadcrumbs-h">
+  <header><h2 id="breadcrumbs-h">Breadcrumbs and back link</h2><p class="muted">Breadcrumbs show a path, such as folders. The back link returns to where you came from, named for it.</p></header>
+  <div class="g-demo">
+    <div class="stack-4">
+      <a class="back-link" href="#breadcrumbs">{{i:arrow-left}}All series</a>
+      <button type="button" class="back-link back-link--button">{{i:arrow-left}}Back to Series 2</button>
+      <nav class="breadcrumbs" aria-label="Folder"><ol><li><a href="#breadcrumbs">Media</a></li><li><a href="#breadcrumbs">TV</a></li><li><span aria-current="page">Harbour Lights</span></li></ol></nav>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>Name the back link for where it goes ("All series", "Back to Series 2"), never only "Back".</li><li>The back link is 44px tall, so it is a large target. Use the button form when it goes back inside the page, such as a slide-out.</li><li>The last breadcrumb is the page you are on: text with <code>aria-current="page"</code>, not a link.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.back-link</code> (<code>--button</code>)</li><li><code>.breadcrumbs</code> &gt; <code>ol</code> &gt; <code>li</code></li></ul></div>
   </div>
 </section>
 
@@ -730,6 +759,20 @@
 </section>
 
 <!-- CONTENT -->
+<section class="g-section" id="slider" aria-labelledby="slider-h">
+  <header><h2 id="slider-h">Slider and cut-out check</h2><p class="muted">A slider for a value in a range, 44px tall, and a checked tile that shows what is transparent in a picture, such as a cut-out logo.</p></header>
+  <div class="g-demo">
+    <div class="stack-4" style="max-inline-size:24rem">
+      <div class="field"><label for="g-range">Logo size</label><input class="range" id="g-range" type="range" min="10" max="100" value="60"></div>
+      <div class="checker" style="inline-size:12rem"><div class="logo-tile"><span class="logo-tile__text">Harbour TV</span></div></div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>The slider has a visible label, and its value is said by the browser as it moves.</li><li>Put a picture with see-through parts on <code>.checker</code>, so a white or clear edge shows.</li><li>The eraser and paintbrush set <code>data-tool</code> on the checker, which gives the cut-out a crosshair.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.range</code> (on <code>input type="range"</code>)</li><li><code>.checker</code> (<code>data-tool</code>: erase or paint)</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="status" aria-labelledby="status-h">
   <header><h2 id="status-h">Status, counts and tags</h2><p class="muted">A status chip shows a word, a shape and a colour together, so it works without colour. One vocabulary across both apps (guides/CONTENT-DESIGN.md).</p></header>
   <div class="g-demo g-demo--row">
@@ -897,6 +940,7 @@
       <div class="stack-4">
     <section class="status-group" aria-labelledby="g-media-services">
       <div class="status-group__head"><h2 id="g-media-services">Media services</h2><span class="chip" data-tone="warning"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-triangle-alert"/></svg><span class="visually-hidden">Status: </span>Slow</span><p class="status-count">2 of 3 up</p></div>
+      <p class="status-note">Maintenance: the film server is moving disks. Alerts are paused.</p>
       <ul class="status-rows">
         <li class="status-row"><div><span class="status-row__title">Jellyfin</span><span class="status-kind">Web page · 14 ms</span></div><span class="chip" data-tone="success"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-circle-check"/></svg><span class="visually-hidden">Status: </span>Up</span><div class="status-row__strip"><div class="uptime-strip" role="img" aria-label="Jellyfin, last 24 hours: 24 hours up"><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span></div><p class="small muted">Last 24 hours 100%. Last 30 days 99.98%.</p></div></li>
         <li class="status-row"><div><span class="status-row__title">Navidrome</span><span class="status-kind">Web page · 9 ms</span></div><span class="chip" data-tone="success"><svg class="i" aria-hidden="true" focusable="false"><use href="##i-circle-check"/></svg><span class="visually-hidden">Status: </span>Up</span><div class="status-row__strip"><div class="uptime-strip" role="img" aria-label="Navidrome, last 24 hours: 24 hours up"><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span><span class="uptime-strip__cell"></span></div><p class="small muted">Last 24 hours 100%. Last 30 days 100%.</p></div></li>
@@ -918,7 +962,7 @@
     <div><h3>When to use it</h3><ul><li>A page people open to check on a server, a home network or a set of services, that only shows state.</li></ul></div>
     <div><h3>When not to</h3><ul><li>A page that can restart or change something: use the dashboard. A single number: use a stat tile.</li></ul></div>
     <div><h3>Accessibility</h3><ul><li>Each service has a word chip (Up, Slow, Down) with a shape and a hidden "Status: ", so colour is never the only sign. The strip is <code>role="img"</code> with the hours in its label, and a cell that is not fine is shorter as well as another colour.</li><li>The page is read only, so nothing takes focus but the skip link. At large text or on a phone each strip goes under its service's name at full width and keeps its 24 cells in one row. It has no motion.</li></ul></div>
-    <div><h3>Classes</h3><ul><li><code>.status-page</code>, <code>.status-head</code>, <code>.status-summary</code>, <code>.status-when</code>, <code>.status-group</code> (<code>__head</code>), <code>.status-count</code>, <code>.status-note</code>, <code>.status-kind</code>, <code>.status-rows</code>, <code>.status-row</code> (<code>__title</code>, <code>__strip</code>), with <code>.uptime-strip</code>. Styles only (part <code>status-page</code>).</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.status-page</code>, <code>.status-head</code>, <code>.status-summary</code>, <code>.status-when</code>, <code>.status-group</code> (<code>__head</code>), <code>.status-count</code>, <code>.status-note</code>, <code>.status-note</code>, <code>.status-kind</code>, <code>.status-rows</code>, <code>.status-row</code> (<code>__title</code>, <code>__strip</code>), with <code>.uptime-strip</code>. Styles only (part <code>status-page</code>).</li></ul></div>
   </div>
 </section>
 
@@ -1207,6 +1251,18 @@ Used with permission.</p></div>
   <div class="g-notes"><div><h3>Rules</h3><ul><li>Only the two shadow tokens change; the 3px accent bars and hover edges are inset lines, not drop shadows, and stay.</li><li>The note beside the switch: "Drop shadows cost a little processor on every scroll; turning them off helps small and older computers".</li><li>High contrast already has none.</li></ul></div></div>
 </section>
 
+<section class="g-section" id="group-heading" aria-labelledby="group-heading-h">
+  <header><h2 id="group-heading-h">Group heading</h2><p class="muted">A quiet heading over a group of rows or cards on a long page, such as Starboard's own jobs and Custom cards.</p></header>
+  <div class="g-demo">
+    <h3 class="group-heading" id="g-own-jobs-h">Starboard's own jobs</h3>
+    <ul class="rows" aria-labelledby="g-own-jobs-h"><li class="row row--no-lead"><div><h4 class="row__title">Check for updates</h4><div class="row__meta">Every day at 03:00</div></div></li></ul>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>Use it to split one list into named groups; it is a real heading, at the level the page needs.</li><li>The list under it is named by the heading (<code>aria-labelledby</code>).</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.group-heading</code></li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="cards" aria-labelledby="cards-h">
   <header><h2 id="cards-h">Panels and cards</h2><p class="muted">A panel groups content. A card is one thing that opens its slide-out or page; the whole card is the target, and its other buttons sit on top of it.</p></header>
   <div class="g-demo">
@@ -1253,6 +1309,20 @@ Used with permission.</p></div>
     <div><h3>When not to</h3><ul><li>Moving between pages: use the level 2 menu (<code>.menu-tabs</code>), which has links and <code>aria-current</code>.</li><li>One of several views of the same list: use a segmented control. Steps in order: use a wizard.</li></ul></div>
     <div><h3>Accessibility</h3><ul><li>The ARIA tabs pattern: <code>role="tablist"</code>, <code>tab</code> and <code>tabpanel</code>, with <code>aria-selected</code> and <code>aria-controls</code>.</li><li>Left and Right move round, Home and End go to the ends. A tab is chosen as focus reaches it, or with <code>data-activation="manual"</code> by Enter or Space, for parts that take a moment to fill.</li><li>Without script every part shows, one after another. A link to a panel's id opens its tab.</li></ul></div>
     <div><h3>Classes and behaviour</h3><ul><li><code>.tabs</code> (<code>data-activation="manual"</code>), <code>__list</code>, <code>__tab</code>, <code>__panel</code>; a <code>.count</code> in a tab.</li><li><code>SharedComponents.setupTabs(root)</code> and the <code>tabs-change</code> event. The logo slide-out's <code>.logo-tabs</code> can move to these.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="plugin-screen-card" aria-labelledby="plugin-screen-card-h">
+  <header><h2 id="plugin-screen-card-h">Plug-in screen cards</h2><p class="muted">A plug-in's own screen split into cards: each group of rows on a card with the grey band, its sentence under the band, and a small picture on a row.</p></header>
+  <div class="g-demo">
+    <div class="cards" style="--card-rows:3">
+      <section class="card has-band plugin-screen-card" aria-labelledby="g-psc-a"><div class="card-band"><h4 class="card-band__title" id="g-psc-a">Channels</h4></div><p>The channels this plug-in plays, in order.</p><ul class="rows"><li class="row row--no-lead"><div><h5 class="row__title">Harbour TV</h5><div class="row__meta">24 hours</div></div></li><li class="row row--no-lead"><div><h5 class="row__title">Late Shift</h5><div class="row__meta">Evenings</div></div></li></ul></section>
+      <section class="card has-band plugin-screen-card" aria-labelledby="g-psc-b"><div class="card-band"><h4 class="card-band__title" id="g-psc-b">Logos</h4></div><p>An uploaded logo shows on its row, kept small.</p><ul class="rows"><li class="row row--no-lead"><div><h5 class="row__title">Harbour TV</h5><div class="logo-tile row__image" style="inline-size:6rem"><span class="logo-tile__text">Harbour TV</span></div></div></li></ul></section>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>One card for each group of rows; the band names the group and the sentence says what it holds.</li><li>Cards in a row line up: they sit in <code>.cards</code> with <code>--card-rows</code> set to their parts (band, sentence, rows).</li><li>A picture on a row (<code>.row__image</code>) is at most 10rem by 4rem.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>section.card.has-band.plugin-screen-card</code> &gt; <code>.card-band</code> (<code>h4.card-band__title</code>) + <code>p</code> + <code>ul.rows</code></li><li><code>.row__image</code></li></ul></div>
   </div>
 </section>
 
@@ -1393,6 +1463,98 @@ Used with permission.</p></div>
   </div>
 </section>
 
+<section class="g-section" id="library-wall" aria-labelledby="library-wall-h">
+  <header><h2 id="library-wall-h">Library wall</h2><p class="muted">The library's walls of covers with their groups, the toolbar and Several at once, the list rows, an item page and the search start. Starboard's TV, Films and Books pages.</p></header>
+  <div class="g-demo">
+    <div class="lib">
+      <div class="lib-group-head"><h3 class="lib-group-title"><img class="lib-group-logo" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 32'%3E%3Crect width='80' height='32' rx='4' fill='%23246'/%3E%3C/svg%3E">Harbour TV</h3><span class="small muted">4 series</span></div>
+      <div class="toolbar"><div class="toolbar__row"><div class="toolbar__end">
+        <div class="field lib-field"><label class="visually-hidden" for="g-lib-sort">Sort</label><select class="select" id="g-lib-sort"><option>A to Z</option><option>Recently added</option><option>Year</option></select></div>
+        <span class="toolbar__count">4 series</span></div></div></div>
+      <div class="lib-bulk" role="region" aria-label="Change several"><span id="g-lib-bulk-count" aria-live="polite">2 ticked</span><button type="button" class="btn">Mark as watched</button><button type="button" class="btn btn--quiet">Clear the ticks</button></div>
+      <div class="lib-wall" aria-label="TV"><section class="lib-group" aria-labelledby="g-letter-h"><h4 class="wall-letter" id="g-letter-h">H</h4>
+        <ul class="media-grid"><li class="media-card lib-card"><input type="checkbox" class="lib-tick" value="Harbour Lights" aria-label="Tick Harbour Lights"><div class="cover" aria-hidden="true"><span class="lib-cover-title">Harbour Lights</span></div><span class="media-card__title"><a href="#library-wall">Harbour Lights</a></span><span class="media-card__meta">2019 · 3 series</span><span class="lib-card__status"><span class="chip" data-tone="success">Complete</span></span><a class="btn play-link" href="#library-wall">{{i:play}}Play<span class="visually-hidden"> Harbour Lights</span></a></li><li class="media-card lib-card"><input type="checkbox" class="lib-tick" value="Half a Lantern" aria-label="Tick Half a Lantern"><div class="cover" aria-hidden="true"><span class="lib-cover-title">Half a Lantern</span></div><span class="media-card__title"><a href="#library-wall">Half a Lantern</a></span><span class="media-card__meta">2021 · 1 series</span><span class="lib-card__status"><span class="chip" data-tone="warning">Wanted</span></span></li><li class="media-card lib-card"><input type="checkbox" class="lib-tick" value="High Water" aria-label="Tick High Water"><div class="cover" aria-hidden="true"><span class="lib-cover-title">High Water</span></div><span class="media-card__title"><a href="#library-wall">High Water</a></span><span class="media-card__meta">2024</span><span class="lib-card__status"></span><a class="btn play-link" href="#library-wall">{{i:play}}Play<span class="visually-hidden"> High Water</span></a></li><li class="media-card lib-card"><input type="checkbox" class="lib-tick" value="Hollow Fields, a Very Long Name for One Series" aria-label="Tick Hollow Fields, a Very Long Name for One Series"><div class="cover" aria-hidden="true"><span class="lib-cover-title">Hollow Fields, a Very Long Name for One Series</span></div><span class="media-card__title"><a href="#library-wall">Hollow Fields, a Very Long Name for One Series</a></span><span class="media-card__meta">2016 · 5 series</span><span class="lib-card__status"><span class="chip" data-tone="warning">Missing 2</span></span></li></ul></section></div>
+      <ul class="rows"><li class="row row--opens lib-row"><div class="cover cover--result" aria-hidden="true"><span class="lib-cover-title">Harbour Lights</span></div><div><h4 class="row__title"><a href="#library-wall">Harbour Lights</a></h4><div class="row__meta">2019 · 3 series</div></div><div class="row__side"><span class="chip" data-tone="success">Complete</span></div></li></ul>
+    </div>
+  </div>
+  <div class="g-demo">
+    <div class="lib">
+      <a class="back-link" href="#library-wall">{{i:arrow-left}}All series</a>
+      <div class="lib-item">
+        <div class="lib-fan" aria-hidden="true"><div class="cover" aria-hidden="true"><span class="lib-cover-title">Harbour Lights</span></div></div>
+        <h4 class="lib-panel-heading">Series 1</h4>
+        <ul class="rows lib-order"><li class="row"><span class="lib-order__number">1</span><div><h5 class="row__title">The Ferry</h5></div><div class="row__side lib-order__side"><span class="lib-order__status"><span class="chip" data-tone="success">Here</span></span><span class="lib-order__watched"><span class="small muted">Watched</span></span><span class="lib-order__play"><a class="btn" href="#library-wall">Play<span class="visually-hidden"> The Ferry</span></a></span></div></li><li class="row"><span class="lib-order__number">2</span><div><h5 class="row__title">Low Tide</h5></div><div class="row__side lib-order__side"><span class="lib-order__status"><span class="chip" data-tone="warning">Wanted</span></span><span class="lib-order__watched"></span><span class="lib-order__play"><button type="button" class="btn">Get it<span class="visually-hidden"> Low Tide</span></button></span></div></li></ul>
+        <h4 class="lib-panel-heading">Renames</h4>
+        <ul class="rows lib-rename"><li class="row row--no-lead"><div><h5 class="row__title">Harbour.Lights.S01E01.mkv</h5><div class="row__meta">Becomes Harbour Lights - S01E01 - The Ferry.mkv</div></div></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="g-demo">
+    <div class="lib stack-4">
+      <ul class="lib-kinds"><li><a href="#library-wall"><strong>Films</strong><span class="small muted">412 in your library</span></a></li><li><a href="#library-wall"><strong>TV</strong><span class="small muted">86 series</span></a></li><li><a href="#library-wall"><strong>Books</strong><span class="small muted">1,204 books</span></a></li></ul>
+      <section class="lib-search-group" aria-labelledby="g-lib-recent-h"><h3 id="g-lib-recent-h">Recently added</h3><ul class="media-grid lib-recent" data-size="small"><li class="media-card lib-card"><div class="cover" aria-hidden="true"><span class="lib-cover-title">Salt Roads</span></div><span class="media-card__title"><a href="#library-wall">Salt Roads</a></span><span class="media-card__meta">Film · 2023</span><span class="lib-card__status"></span></li><li class="media-card lib-card"><div class="cover" aria-hidden="true"><span class="lib-cover-title">Night Ferry</span></div><span class="media-card__title"><a href="#library-wall">Night Ferry</a></span><span class="media-card__meta">Audiobook</span><span class="lib-card__status"></span></li><li class="media-card lib-card"><div class="cover" aria-hidden="true"><span class="lib-cover-title">The Glass Harbour</span></div><span class="media-card__title"><a href="#library-wall">The Glass Harbour</a></span><span class="media-card__meta">Book</span><span class="lib-card__status"></span></li></ul></section>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>Every cover has its title written under it; a cover with no picture shows the title on a plain tile (<code>.lib-cover-title</code>).</li><li>Cards in a row line up: every card has the same parts in the same order, and the status and Play sit at the foot.</li><li>Each tick is named for its title ("Tick Harbour Lights"); the bar says how many are ticked in a live region.</li><li>Play is its own target over the card's link, 44px tall, never compact.</li><li>Episode rows keep the status, Watched and Play in fixed columns, so they line up down the list.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.lib</code> (the page), <code>.lib-field</code>, <code>.lib-bulk</code></li><li><code>.lib-wall</code>, <code>.lib-group</code>, <code>.lib-group-head</code>, <code>.lib-group-title</code>, <code>.lib-group-logo</code> (<code>data-tone</code>)</li><li><code>.lib-card</code> (<code>__status</code>), <code>.lib-tick</code>, <code>.lib-cover-title</code>, <code>.play-link</code>, <code>.lib-row</code></li><li><code>.lib-item</code>, <code>.lib-fan</code>, <code>.lib-panel-heading</code>, <code>.lib-order</code> (<code>__number</code>, <code>__side</code>, <code>__status</code>, <code>__watched</code>, <code>__play</code>), <code>.lib-rename</code></li><li><code>.lib-kinds</code>, <code>.lib-recent</code>, <code>.lib-search-group</code>. Part <code>media-library</code>.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="discover-rows" aria-labelledby="discover-rows-h">
+  <header><h2 id="discover-rows-h">Discover rows</h2><p class="muted">Discover's rows of covers that scroll sideways, each with Add or its state, the genre chips over them, and an opened collection with what is missing.</p></header>
+  <div class="g-demo">
+    <div class="discover-rows">
+      <div class="filter-chips discover-genres" role="group" aria-label="Genres"><button class="filter-chip" type="button" aria-pressed="true">Drama</button><button class="filter-chip" type="button" aria-pressed="false">Comedy</button><button class="filter-chip" type="button" aria-pressed="false">Crime</button></div>
+      <section class="discover-row" aria-labelledby="g-disc-h"><div class="discover-row__head"><h3 id="g-disc-h">Popular this week</h3></div>
+        <ul class="discover-shelf" aria-label="Popular this week"><li class="discover-card"><div class="cover discover-card__cover" aria-hidden="true" style="background:var(--color-cover-slate);color:var(--color-cover-text);font-weight:700;padding:var(--space-2)">The Salt Road</div><h4 class="discover-card__title">The Salt Road</h4><p class="discover-card__meta">2024 · Drama</p><div class="discover-card__action"><button type="button" class="btn btn--compact">Add<span class="visually-hidden"> The Salt Road</span></button></div></li><li class="discover-card"><div class="cover discover-card__cover" aria-hidden="true" style="background:var(--color-cover-wine);color:var(--color-cover-text);font-weight:700;padding:var(--space-2)">Half a Lantern</div><h4 class="discover-card__title">Half a Lantern</h4><p class="discover-card__meta">2023 · Crime</p><div class="discover-card__action"><span class="chip" data-tone="warning">Wanted</span></div></li><li class="discover-card"><div class="cover discover-card__cover" aria-hidden="true" style="background:var(--color-cover-forest);color:var(--color-cover-text);font-weight:700;padding:var(--space-2)">Harbour Lights and the Very Long Title</div><h4 class="discover-card__title">Harbour Lights and the Very Long Title</h4><p class="discover-card__meta">2019 · Drama</p><div class="discover-card__action"><span class="chip" data-tone="success">In your library</span></div></li><li class="discover-card"><div class="cover discover-card__cover" aria-hidden="true" style="background:var(--color-cover-blue);color:var(--color-cover-text);font-weight:700;padding:var(--space-2)">Low Tide</div><h4 class="discover-card__title">Low Tide</h4><p class="discover-card__meta">2022 · Comedy</p><div class="discover-card__action"><button type="button" class="btn btn--compact">Add<span class="visually-hidden"> Low Tide</span></button></div></li></ul></section>
+      <section class="group-complete" aria-label="The whole collection"><p class="group-complete__count">2 of 3 in your library</p>
+        <ol class="group-complete__strip"><li><span class="group-complete__blank"></span><span class="group-complete__title">The Ferry</span></li><li><span class="group-complete__blank"></span><span class="group-complete__title">Low Tide</span></li><li class="is-missing"><span class="group-complete__blank"></span><span class="group-complete__title">Harbour Lights 3 (missing)</span></li></ol></section>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>Each title takes two lines' room, so every card's Add button or state lines up along the row.</li><li>Wanted and In your library sit where the Add button does, centred on its height.</li><li>Each Add button is named for its title. The shelf scrolls inside itself, never the page; in an app, wrap it in the shelf's scroller for the arrows.</li><li>A missing title in a collection is faded behind a dashed outline, and its name says it is missing.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.discover-rows</code>, <code>.discover-genres</code>, <code>.discover-row</code> (<code>__head</code>), <code>.discover-shelf</code> (<code>--wrap</code>)</li><li><code>.discover-card</code> (<code>__cover</code>, <code>__title</code>, <code>__meta</code>, <code>__action</code>)</li><li><code>.group-complete</code> (<code>__count</code>, <code>__strip</code>, <code>__blank</code>, <code>__title</code>, <code>.is-missing</code>)</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="networks" aria-labelledby="networks-h">
+  <header><h2 id="networks-h">Networks and logo tiles</h2><p class="muted">TV networks as a grid of square cards: the logo in its own colours on a tile, the name and counts under it. A station's or channel's logo tile shows its name when there is no logo.</p></header>
+  <div class="g-demo">
+    <div class="media">
+      <ul class="network-grid" aria-label="Networks, A to Z"><li class="network-card"><div class="cover cover--result network-logo" aria-hidden="true"><span class="network-logo__name">Harbour TV</span></div><h4 class="network-card__name"><a class="network-card__link" href="#networks">Harbour TV</a></h4><p class="network-card__meta">12 series</p></li><li class="network-card"><div class="cover cover--result network-logo" aria-hidden="true"><span class="network-logo__name">Late Shift Channel</span></div><h4 class="network-card__name"><a class="network-card__link" href="#networks">Late Shift Channel</a></h4><p class="network-card__meta">3 series</p></li><li class="network-card"><div class="cover cover--result network-logo" aria-hidden="true"><span class="network-logo__name">North Coast</span></div><h4 class="network-card__name"><a class="network-card__link" href="#networks">North Coast</a></h4><p class="network-card__meta">1 series</p></li></ul>
+    </div>
+  </div>
+  <div class="g-demo">
+    <div class="stack-3" style="max-inline-size:12rem"><div class="logo-tile"><span class="logo-tile__text">Harbour Radio</span></div></div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>The logo is decoration: the network's name is always written under it, and the whole card opens the network.</li><li>A logo keeps its own colours; its measured tone (<code>data-tone</code> on the picture) only picks the tile behind it.</li><li>A network with no logo gets a plain name tile.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.network-grid</code>, <code>.network-card</code> (<code>__name</code>, <code>__link</code>, <code>__meta</code>), <code>.network-logo</code> (<code>__name</code>)</li><li><code>.logo-tile</code> &gt; <code>img</code> (alt="") or <code>.logo-tile__text</code></li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="radio-discover" aria-labelledby="radio-discover-h">
+  <header><h2 id="radio-discover-h">Radio search and pickers</h2><p class="muted">Discover, Radio: one search across every source with its two filters, and the station and category pickers, each with Show beside it.</p></header>
+  <div class="g-demo">
+    <div class="stack-4">
+      <form class="radio-search" role="search" aria-label="Search radio">
+        <label for="g-radio-q">Search radio</label>
+        <div class="search-field"><input class="input" id="g-radio-q" type="search" autocomplete="off" placeholder="A show, a presenter or a subject"><button type="button" class="btn btn--primary">Search</button></div>
+        <div class="filter-chips" role="group" aria-label="Only"><button class="filter-chip" type="button" aria-pressed="false">From radio stations</button><button class="filter-chip" type="button" aria-pressed="false">Podcast feeds only</button></div>
+      </form>
+      <div class="radio-pickers">
+        <div class="field radio-picker"><label for="g-radio-station">A BBC station</label><div class="radio-picker__row"><select class="select" id="g-radio-station"><option value="">Choose…</option><optgroup label="National"><option>Radio 4</option><option>Radio 6 Music</option></optgroup></select><button type="button" class="btn">Show</button></div></div>
+        <div class="field radio-picker"><label for="g-radio-more">More categories</label><div class="radio-picker__row"><select class="select" id="g-radio-more"><option value="">Choose…</option><option>Comedy</option><option>Science</option></select><button type="button" class="btn">Show</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>The search field, its button, each select and its Show button share one height (<code>--control-h</code>).</li><li>On a phone each picker's row wraps, and the select takes the full width.</li><li>Enter in a picker's select shows the choice, as Show does.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.radio-search</code> (with <code>.search-field</code>), <code>.radio-pickers</code>, <code>.radio-picker</code> (<code>__row</code>)</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="toolbar" aria-labelledby="toolbar-h">
   <header><h2 id="toolbar-h">Section toolbar</h2><p class="muted">Design D: everything that changes what the list shows, on one line under the heading. The same on every list in both apps.</p></header>
   <div class="g-demo">
@@ -1483,6 +1645,21 @@ Used with permission.</p></div>
   <div class="g-notes"><div><h3>Rules</h3><ul><li>Places first: This computer, each disk, then each network share and cloud service where the page brings things in from them.</li><li>Back goes up a folder, and from the top of a place back to the places.</li><li>Sizes and what is in each folder are counted after the list shows, so it never waits; Counting… until then.</li><li>Up and Down move, Enter or Right opens, Left or Backspace goes up, letters jump to a folder.</li><li>Use this folder chooses the folder you are in. One picker for every page that picks a folder.</li></ul></div></div>
 </section>
 
+<section class="g-section" id="folder-field" aria-labelledby="folder-field-h">
+  <header><h2 id="folder-field-h">Folder field</h2><p class="muted">The field for a folder, with Browse beside it to open the folder picker, and what Starboard found under it.</p></header>
+  <div class="g-demo">
+    <div class="field" style="max-inline-size:36rem"><label for="g-folder">TV folder</label>
+      <div class="folder-field"><input class="input" id="g-folder" value="/mnt/media/tv" spellcheck="false" autocomplete="off" aria-describedby="g-folder-check"><button type="button" class="btn" aria-haspopup="dialog">{{i:folder-open}}Browse<span class="visually-hidden"> for TV folder</span></button></div>
+      <div class="small folder-check" id="g-folder-check" aria-live="polite"><p>Found 86 series in this folder.</p></div>
+      <div class="small folder-check" data-tone="danger"><p>Starboard cannot read /mnt/old. Choose another folder.</p></div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>The field and Browse share one height (<code>--control-h</code>); Browse is named for its field for screen readers.</li><li>What was found is said in a live region under the field, and the field is described by it.</li><li>A folder that cannot be used shows in the danger colour, with what to do.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.folder-field</code>, <code>.folder-check</code> (<code>data-tone="danger"</code>)</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="timeline" aria-labelledby="timeline-h">
   <header><h2 id="timeline-h">Timeline</h2><p class="muted">What happened to one thing, newest first. Used in a request's slide-out and a backup run's details. Shapes match the status chips.</p></header>
   <div class="g-demo">
@@ -1526,6 +1703,17 @@ Used with permission.</p></div>
     </div>
   </div>
   <div class="g-notes"><div><h3>Classes</h3><ul><li><code>.more</code>, <code>.more__switch</code>, <code>[data-more]</code>, <code>[data-more-switch]</code>. Part <code>more-rows</code>.</li></ul></div><div><h3>Rules</h3><ul><li>The switch is a real switch, named Show more settings. It stays in place, so focus never moves. The change is said in a status: "More settings shown: 2".</li><li>A setting that is required or has a problem is never put under more.</li></ul></div></div>
+</section>
+
+<section class="g-section" id="selection-bar" aria-labelledby="selection-bar-h">
+  <header><h2 id="selection-bar-h">Selection bar</h2><p class="muted">How many are chosen, with the actions for them, in the same place and style as the save bar.</p></header>
+  <div class="g-demo">
+    <div class="selection-bar" role="region" aria-label="Chosen updates" style="position:static"><span class="selection-bar__text" aria-live="polite">3 chosen</span><div class="actions"><button type="button" class="btn btn--primary">Update 3</button><button type="button" class="btn btn--quiet">Clear the choices</button></div></div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>It shows only while something is chosen, and its count is said in a live region.</li><li>It is a named region, so it can be reached from a screen reader's list of landmarks.</li><li>It sticks to the foot of the page, as the save bar does.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.selection-bar</code> (<code>__text</code>)</li></ul></div>
+  </div>
 </section>
 
 <section class="g-section" id="slide-out" aria-labelledby="slide-out-h">
@@ -1971,6 +2159,22 @@ Used with permission.</p></div>
   </div>
 </section>
 
+<section class="g-section" id="wizard-page-step" aria-labelledby="wizard-page-step-h">
+  <header><h2 id="wizard-page-step-h">A step that shows a page</h2><p class="muted">Still to set up: each step shows its own Starboard page in the slide-out, under the step's title and marks, so the set-up is done there.</p></header>
+  <div class="g-demo">
+    <div class="wizard-step wizard-step--framed" style="block-size:22rem;border:1px solid var(--color-divider)">
+      <div class="stack-4 wizard-step__head"><div class="wizard-step__count"><p class="small muted">Step 2 of 3</p><a href="#wizard-page-step">Open as a page</a></div>
+        <div class="wizard-steps" aria-hidden="true"><span class="is-past"></span><span class="is-now"></span><span></span></div>
+        <h3>Add your TV folder</h3><p>Starboard shows your series from this folder.</p></div>
+      <iframe class="panel-frame wizard-frame" title="Add your TV folder: set it up here" srcdoc="&lt;p style=&quot;font:16px system-ui;padding:16px&quot;&gt;The settings page shows here.&lt;/p&gt;"></iframe>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>The marks are a picture only (<code>aria-hidden</code>); "Step 2 of 3" says the same in words.</li><li>The frame is named for the step ("Add your TV folder: set it up here"), and the page in it shows only its content.</li><li>A frame with no step (the upgrade guide) is <code>.panel-frame</code> alone, filling the slide-out.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.wizard-step</code> (<code>--framed</code>, <code>__head</code>, <code>__count</code>)</li><li><code>.wizard-steps</code> &gt; <code>span</code> (<code>.is-past</code>, <code>.is-now</code>)</li><li><code>.panel-frame</code>, <code>.wizard-frame</code></li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="terminal" aria-labelledby="terminal-h">
   <header><h2 id="terminal-h">Terminal</h2><p class="muted">The same wizard drawn in a terminal (<code>docs/TERMINAL.md</code>; the code is in <code>terminal/</code>). Each drawing is 80 columns, the usual window.</p></header>
   <div class="g-demo stack-4">
@@ -2172,9 +2376,15 @@ Your choice [1]:</pre></div>
         </ol></div></div>
     </div>
   </div>
+  <div class="g-demo">
+    <div class="break-layout">
+      <div class="break-palette"><h3>Add to a column</h3><ul><li><button type="button" class="btn btn--quiet">Add a promo</button></li><li><button type="button" class="btn btn--quiet">Add an ident</button></li></ul></div>
+      <div class="break-columns"><div class="break-col" role="group" aria-labelledby="g-bl-col"><h3 id="g-bl-col">Before the news</h3><ol aria-label="Before the news"><li class="break-item"><div class="break-item__head"><button type="button" class="btn break-item__grab" aria-pressed="false">Station ident</button></div><details class="break-more"><summary aria-label="More for Station ident">More</summary><div class="break-more__acts"><button type="button" class="btn btn--quiet">Move later<span class="visually-hidden">: Station ident</span></button><button type="button" class="btn btn--quiet">Remove<span class="visually-hidden">: Station ident</span></button></div></details></li></ol></div></div>
+    </div>
+  </div>
   <div class="g-notes">
     <div><h3>Rules</h3><ul><li>Each button is named for its item ("Move earlier: Coming-up trailer"), so voice control never meets two the same.</li><li>Every move and removal is said in a live status line. After a removal, focus goes to the next item.</li><li>The bar is a picture only (<code>aria-hidden</code>); the numbered legend gives the same order and seconds in words. Each kind has its own series colour and a divider line.</li></ul></div>
-    <div><h3>Classes</h3><ul><li><code>[data-break-board]</code>, <code>.break-columns</code>, <code>.break-col</code>, <code>.break-item</code>, <code>.break-timeline</code>, <code>.break-timeline__segment</code> (with <code>data-kind</code>: bumper, promo, ident, advert, filler or announcement), <code>.break-timeline__num</code>, <code>.break-timeline__legend</code>. Part <code>break-board</code>.</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>[data-break-board]</code>, <code>.break-columns</code>, <code>.break-col</code>, <code>.break-item</code>, <code>.break-timeline</code>, <code>.break-timeline__segment</code> (with <code>data-kind</code>: bumper, promo, ident, advert, filler or announcement), <code>.break-timeline__num</code>, <code>.break-timeline__legend</code>. The studio's layout: <code>.break-layout</code>, <code>.break-palette</code>, <code>.break-more</code> (<code>__acts</code>). Part <code>break-board</code>.</li></ul></div>
   </div>
 </section>
 

@@ -301,7 +301,7 @@
   </nav>
 </div>
 <div class="s-shell">
-<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Patterns pages</h2><ol class="s-nav-pages"><li><a href="choosing.html">Choosing</a></li><li><a href="wizard.html" aria-current="page">Wizard</a></li><li><a href="terminal.html">Terminal</a></li><li><a href="lists-and-changes.html">Lists and changes</a></li><li><a href="help.html">Help</a></li><li><a href="dates.html">Dates</a></li><li><a href="settings.html">Settings</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#wizard">Wizard</a></li><li><a href="#wizard-pieces">Wizard pieces</a></li><li><a href="#wizard-variants">Wizard variants</a></li><li><a href="#wizard-signin">Signing in to an outside service</a></li></ol></nav>
+<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Patterns pages</h2><ol class="s-nav-pages"><li><a href="choosing.html">Choosing</a></li><li><a href="wizard.html" aria-current="page">Wizard</a></li><li><a href="terminal.html">Terminal</a></li><li><a href="lists-and-changes.html">Lists and changes</a></li><li><a href="help.html">Help</a></li><li><a href="dates.html">Dates</a></li><li><a href="settings.html">Settings</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#wizard">Wizard</a></li><li><a href="#wizard-pieces">Wizard pieces</a></li><li><a href="#wizard-variants">Wizard variants</a></li><li><a href="#wizard-signin">Signing in to an outside service</a></li><li><a href="#wizard-page-step">A step that shows a page</a></li></ol></nav>
 <main class="s-main" id="main" tabindex="-1">
 <nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../patterns/index.html">Patterns</a></li><li aria-current="page">Wizard</li></ol></nav><div class="g-main"><div class="page-head"><div class="page-head__text"><h1>Wizard</h1><p class="page-head__summary">Every job done in steps: the pieces, and signing in to a service.</p></div></div>
 <section class="g-section" id="wizard" aria-labelledby="wizard-h">
@@ -502,6 +502,22 @@
     <div><p class="g-note-h">QR code</p><ul><li>Dark on white in every theme. Never alone: the page and the code are written out, each with Copy.</li></ul></div>
     <div><p class="g-note-h">Waiting</p><ul><li>A polite live region with the words and the time left; a time limit, then Try again.</li></ul></div>
     <div><p class="g-note-h">Classes</p><ul><li><code>.signin-card</code>, <code>.signin-steps</code>, <code>.signin-example</code>, <code>.qr-card</code>, <code>.device-code</code>, <code>.signin-wait</code>, <code>.test-checks</code>, <code>.tested</code></li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="wizard-page-step" aria-labelledby="wizard-page-step-h">
+  <header><h2 id="wizard-page-step-h">A step that shows a page</h2><p class="muted">Still to set up: each step shows its own Starboard page in the slide-out, under the step's title and marks, so the set-up is done there.</p></header>
+  <div class="g-demo">
+    <div class="wizard-step wizard-step--framed" style="block-size:22rem;border:1px solid var(--color-divider)">
+      <div class="stack-4 wizard-step__head"><div class="wizard-step__count"><p class="small muted">Step 2 of 3</p><a href="#wizard-page-step">Open as a page</a></div>
+        <div class="wizard-steps" aria-hidden="true"><span class="is-past"></span><span class="is-now"></span><span></span></div>
+        <h3>Add your TV folder</h3><p>Starboard shows your series from this folder.</p></div>
+      <iframe class="panel-frame wizard-frame" title="Add your TV folder: set it up here" srcdoc="&lt;p style=&quot;font:16px system-ui;padding:16px&quot;&gt;The settings page shows here.&lt;/p&gt;"></iframe>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><p class="g-note-h">Rules</p><ul><li>The marks are a picture only (<code>aria-hidden</code>); "Step 2 of 3" says the same in words.</li><li>The frame is named for the step ("Add your TV folder: set it up here"), and the page in it shows only its content.</li><li>A frame with no step (the upgrade guide) is <code>.panel-frame</code> alone, filling the slide-out.</li></ul></div>
+    <div><p class="g-note-h">Classes</p><ul><li><code>.wizard-step</code> (<code>--framed</code>, <code>__head</code>, <code>__count</code>)</li><li><code>.wizard-steps</code> &gt; <code>span</code> (<code>.is-past</code>, <code>.is-now</code>)</li><li><code>.panel-frame</code>, <code>.wizard-frame</code></li></ul></div>
   </div>
 </section>
 </div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="choosing.html" rel="prev"><small>Previous</small><span>Choosing</span></a><a class="s-next" href="terminal.html" rel="next"><small>Next</small><span>Terminal</span></a></nav>
