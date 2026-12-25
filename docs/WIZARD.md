@@ -109,6 +109,7 @@ wizard (`TERMINAL.md`).
   returns to the step before, with the answers as the person left them, and Forward returns to where they were. A wizard
   in a slide-out does the same while it is open (the slide-out's own Close and Escape still close it). The Back button
   never leaves the wizard from the second step on, and never discards an answer.
+  On a page opened at an address with #part, focus goes to the step's question, not to the part the address names.
 - A step that cannot be left (a job is running) has no Back button, and says why.
 
 ## 5. Progress bar
