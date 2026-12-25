@@ -12,6 +12,8 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 ### Added
 - **Every library class an app uses has a live demo in the gallery (DASH-600).** New sections: Style swatch; Breadcrumbs and back link; Slider and cut-out check; Group heading; Plug-in screen cards; Library wall; Discover rows; Networks and logo tiles; Radio search and pickers; Folder field; Selection bar; A step that shows a page. The break board shows the studio's layout with the palette and More, and the status page a group's maintenance note.
 - **`tools/check_coverage.py` (DASH-600)** fails on each class in `components.css` that Starboard, the plug-ins or Stallboard use and the gallery never shows. `tools/coverage-allowed.txt` names the utilities that need no section, with the reason.
+- **Dates and times in one standard (DASH-601).** `SharedComponents.formatWhen(when, style)` writes a moment in one of eight named styles (`time`, `day`, `dayTime`, `date`, `weekday`, `month`, `at` and `ago`), with the year only when it is not this year. The names are written by the library, so every browser says the same. `clock()` now uses it. The gallery has a Dates and times section.
+- **Check now and the checked line (DASH-601).** `SharedComponents.checkNow()` builds the button that asks again and `SharedComponents.checkedLine(when)` writes "Checked at 14:05". The gallery has a section for them.
 
 ### Fixed
 - **Focus after the browser's Back button on a page opened at #part (DASH-895).** The part `wizard-steps` gives focus back to the step's question when the browser moved it to the part named in the address. An app no longer needs its own work-round.

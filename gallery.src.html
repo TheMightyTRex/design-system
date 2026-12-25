@@ -2905,6 +2905,38 @@ Your choice [1]:</pre></div>
   <div class="g-notes"><div><h3>Markup</h3><ul><li><code>&lt;time datetime="2026-11-03T16:31:00"&gt;</code> with the words, and the exact time in <code>.visually-hidden</code>.</li></ul></div></div>
 </section>
 
+<section class="g-section" id="when-words" aria-labelledby="when-words-h">
+  <header><h2 id="when-words-h">Dates and times</h2><p class="muted">One way to write a moment, so the same time never reads three ways. A page script calls <code>SharedComponents.formatWhen(when, style)</code> and never sets its own date options.</p></header>
+  <div class="g-demo">
+    <dl class="facts">
+      <dt><code>time</code></dt><dd>14:05</dd>
+      <dt><code>day</code></dt><dd>26 Nov</dd>
+      <dt><code>dayTime</code></dt><dd>Thu 26 Nov, 14:05</dd>
+      <dt><code>date</code></dt><dd>26 November 2026</dd>
+      <dt><code>weekday</code></dt><dd>Thursday 26 November</dd>
+      <dt><code>month</code></dt><dd>November 2026</dd>
+      <dt><code>at</code></dt><dd>at 14:05, yesterday at 21:04, on 26 Nov at 14:05</dd>
+      <dt><code>ago</code></dt><dd>2 minutes ago, yesterday at 21:04, then as <code>dayTime</code></dd>
+    </dl>
+  </div>
+  <div class="g-notes">
+    <div><h3>Do</h3><ul><li>Pick the style by what the reader needs: a time of day today, a day for a list, a full date for a record.</li><li>Leave the year off <code>day</code>, <code>dayTime</code> and <code>weekday</code> in this year; it shows by itself otherwise.</li><li>Use <code>ago</code> only where the page already counts back, and only under two days.</li></ul></div>
+    <div><h3>Do not</h3><ul><li>Call <code>toLocaleString</code> with date options in a page script.</li><li>Write "26th", a comma after the weekday or a 12 hour clock.</li></ul></div>
+  </div>
+</section>
+
+<section class="g-section" id="check-now" aria-labelledby="check-now-h">
+  <header><h2 id="check-now-h">Check now and the checked line</h2><p class="muted">A page that shows what it found asks again with one button, and says when it last checked. <code>SharedComponents.checkNow()</code> builds the button; <code>SharedComponents.checkedLine(when)</code> writes the line.</p></header>
+  <div class="g-demo g-demo--row">
+    <button type="button" class="btn">{{i:refresh-cw}}<span>Check now</span></button>
+    <p class="small muted">3 apps up to date, checked at 14:05</p>
+    <p class="small muted">Checked yesterday at 21:04</p>
+  </div>
+  <div class="g-notes">
+    <div><h3>Words</h3><ul><li>The button always says Check now, before and after the first check, in an app and in a plug-in.</li><li>The line says Checked and the moment in the <code>at</code> style; at the end of a line it starts with a small c.</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="set-form" aria-labelledby="set-form-h">
   <header><h2 id="set-form-h">A settings page, group by group</h2><p class="muted">The rules every settings page keeps, decided on 19 December 2026 for the shared renderer <code>settings-form</code> (DESIGN-SYSTEM.md section 9.1). One schema is one page; each group is a section; a group saves one way, never two.</p></header>
   <div class="g-demo">
