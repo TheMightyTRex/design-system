@@ -21,13 +21,15 @@ Every word, in the components, the gallery, the guides and commit messages, foll
 
 `python3 tools/check_words.py` finds the banned words in the text people read, and fails on each one.
 
-`python3 tools/check_coverage.py` lists the block classes in `components.css`, finds the ones Starboard, the plug-ins and Stallboard use (`STARBOARD_WEB`, `PLUGINS_DIR` and `STALLBOARD_DIR`, from the command line, the environment or `tools/paths.local.json`; a folder that does not exist is skipped), and fails on each used class that the gallery never shows in a live demo. Add a gallery section for it. A utility that needs no section, such as `stack-5`, is named in `tools/coverage-allowed.txt` with the reason.
+`python3 tools/check_coverage.py` lists the block classes in `components.css` that Starboard, the plug-ins and Stallboard use. It fails on each one the gallery never shows in a live demo.
 
-`python3 tools/check_on_this_page.py` fails a page that has an "On this page" list of jump links. A page with more than one topic uses page topics (tabs) instead; only a long single-topic document may keep the list, and `tools/on-this-page-allowed.txt` names it with the reason.
+It finds the apps from `STARBOARD_WEB`, `PLUGINS_DIR` and `STALLBOARD_DIR`, given on the command line, in the environment or in `tools/paths.local.json`. It skips a folder that does not exist. Add a gallery section for it. A utility that needs no section, such as `stack-5`, is named in `tools/coverage-allowed.txt` with the reason.
+
+`python3 tools/check_on_this_page.py` fails a page that has an "On this page" list of jump links. A page with more than one topic uses page topics (tabs) instead. Only a long single-topic document may keep the list, and `tools/on-this-page-allowed.txt` names it with the reason.
 
 ## Rows of cards line up
 
-In every row or grid of cards, the action button sits in the same place on every card (the foot), and pictures, titles, descriptions and meta line up across the row. Build it with `.cards` (subgrid, `--card-rows`), never with fixed heights. Run `node tools/check_card_align.mjs` (Playwright) before you push; it exits 1 on a card row that is out of line. Add a card example with uneven content to the gallery for any new card part.
+In every row or grid of cards, the action button sits in the same place on every card (the foot). Pictures, titles, descriptions and meta line up across the row: build it with `.cards` (subgrid, `--card-rows`), never with fixed heights. Run `node tools/check_card_align.mjs` (Playwright) before you push; it exits 1 on a card row that is out of line. Add a card example with uneven content to the gallery for any new card part.
 
 ## Making a change
 

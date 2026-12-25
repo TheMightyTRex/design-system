@@ -1,7 +1,7 @@
 # AI-triggered checks
 
-Version 1.0, 26 November 2026. How the owner asks an AI assistant to run a standard check with a short phrase, what
-the assistant must do, what it must report, and what it cannot do without a person. The first check is the
+Version 1.0, 26 November 2026, on how the owner asks an AI assistant to run a standard check with a short phrase. It also
+says what the assistant must do and report, and what it cannot do without a person. The first check is the
 **Accessibility check** (section 5). Every word follows `CONTENT-DESIGN.md`.
 
 ## About this guide
@@ -9,7 +9,7 @@ the assistant must do, what it must report, and what it cannot do without a pers
 ### What it is for
 
 Some checks are long, and a quick version is tempting. A person who says "do an accessibility check" may mean a quick scan,
-and an assistant may do only a quick scan. An AI-triggered check fixes that. It gives the check a name, a trigger
+and an assistant may do only a quick scan. An AI-triggered check fixes that by giving the check a name, a trigger
 phrase, a fixed list of steps and a fixed report. When the owner uses the phrase, the assistant does all of it.
 
 ### Who it is for
@@ -46,14 +46,14 @@ It is not a replacement for people. It is a way to get the same careful work, ev
 
 ## 2. How the owner starts one
 
-The owner enters the trigger phrase and, if needed, the scope. For example:
+The owner enters the trigger phrase and, where useful, the scope. For example:
 
 - "Accessibility check on the Updates page."
 - "Run the accessibility check on the whole design system."
 - "A11y check, plug-in tabs only."
 
-If the owner gives no scope, the assistant asks one short question: "Which pages, plug-in or part?" It does not
-guess a wider or narrower scope.
+If the owner gives no scope, the assistant does not guess a wider or narrower scope. It asks one short
+question: "Which pages, plug-in or part?"
 
 The skill file that holds the assistant's copy of a check lives in the assistant's skills folder (`SKILL.md`) on the
 owner's computer. **The skill is the AI's copy of this guide.** This guide is the published version. When they
@@ -81,21 +81,21 @@ differ, the newer one wins, and whoever notices the difference tells the owner s
 An assistant can run tools, read code and use a browser. It cannot do these, and the report must say so:
 
 - **Hear a screen reader on a device it does not have.** JAWS, NVDA, Narrator, VoiceOver, TalkBack and Dragon run
-  on Windows, Apple or Android devices. An assistant on a Linux server may be able to run Orca, and that is all.
+  on Windows, Apple or Android devices. An assistant on a Linux server may run Orca, and that is all.
   Everything else is marked **Expected**: the steps and wording are written, and a person must confirm them.
 - **Judge comfort.** Whether a page is tiring, confusing or slow to use for a real person.
 - **Replace people who use assistive technology.** The check reduces the problems that testing with those people
   would find. It does not remove the need for that testing.
 - **Be sure about wording.** Each screen reader says the same thing in its own way, and versions change. The
-  wording in this guide is a guide, not a promise.
+  wording given here is a guide, not a promise.
 
 Anything an assistant cannot verify goes in the report under "What needs a person", with exact steps.
 
 ## 5. The Accessibility check
 
-Added 26 November 2026 at the owner's request (task DASH-606): "do a full accessibility check for all types of
-assistive technology and check it is in a logical order and is not repeating words and actions where it is not
-needed."
+Added 26 November 2026 at the owner's request (task DASH-606). The owner asked for a full accessibility check for all
+types of assistive technology. It also checks for a logical order, and for words and actions repeated where they are
+not needed.
 
 ### 5.1 Trigger phrases
 
@@ -107,7 +107,7 @@ Any of these starts the Accessibility check:
 - "Screen reader check", "keyboard check" or "logical order check" (all of the check still runs, not only the
   part named)
 
-An accessibility check is never only a scan. The assistant does every step in this section, or says what it did not do.
+An accessibility check is never only a scan. The assistant does every step of this procedure, or says what it did not do.
 
 ### 5.2 Before you start
 
@@ -128,8 +128,8 @@ An accessibility check is never only a scan. The assistant does every step in th
 | Focus after actions | The walk | Focus stays where the person was after a save, delete or redraw |
 | What is said | The walk | Short spoken summaries only; a whole list is never a live region |
 
-For the design system itself, which has no `a11y.sh`, run axe-core on each changed page in the five themes (Light,
-Dark, Soft dark, High contrast, High contrast dark) and run `node tools/check_demos.mjs`. Also try large text (175%), wider
+The design system itself has no `a11y.sh`. Run axe-core on each changed page in the five themes (Light,
+Dark, Soft dark, High contrast, High contrast dark), and run `node tools/check_demos.mjs`. Also try large text (175%), wider
 text spacing, a short window, 320 px wide and zoom to 400%. Record the numbers.
 
 **Step 2: every type of assistive technology.** Section 5.4 lists the exact steps for each. Run each one you can.
@@ -137,15 +137,15 @@ Write "Not tested" and give the steps for the rest.
 
 **Step 3: logical reading and focus order.** On every page, slide-out, dialog and wizard:
 
-1. Tab through from the top. Focus moves in the same order as the eye: top to bottom, left to right in a language
-   that reads that way, and in the order of the task.
+1. Tab through from the top. Focus follows the eye and the task: top to bottom, and left to right where
+   the language reads that way.
 2. Read the page with a screen reader or the accessibility tree. The reading order matches the visual order.
 3. The headings list reads like a contents page: one h1, no skipped levels.
 4. The landmarks (header, navigation, main, footer) are in order and each has a distinct name when there is more
    than one of a kind.
-5. After every action, focus lands in a sensible place: a dialog or slide-out moves it in and returns it to the
-   opener on close; a menu returns it to its button; an error moves it to the error summary or first bad field; a
-   save, delete or update keeps it where the person was; a bulk action moves it to the next sensible item.
+5. After every action, focus lands in a sensible place. A dialog or slide-out moves it in, and returns it to the
+   opener on close. A menu returns it to its button, and an error moves it to the error summary or first bad field. A
+   save, delete or update keeps it where the person was, and a bulk action moves it to the next sensible item.
 6. Nothing opens or moves focus by itself when the page loads.
 7. Each live region says the right short thing, once.
 
@@ -159,7 +159,7 @@ Write "Not tested" and give the steps for the rest.
 - a section intro that repeats its heading;
 - landmarks that add nothing, such as a `nav` around one link;
 - tab stops that add nothing, such as a decorative icon that can take focus;
-- an icon beside a name that is read as well as the name.
+- an icon beside a name that is read out along with the name.
 
 For each one, write the fix. Where a script can catch the problem (order, duplicate names), add or extend an
 automatic check rather than fixing it by hand only.
@@ -172,8 +172,8 @@ For each technology: how to start it, the steps for one page, what you expect to
 can verify it. **Verified** means a person or assistant ran it and heard the result. **Expected** means the steps
 and wording come from the vendors' guides and the standards in section 5.5, and nobody has run them on this page.
 
-Use the same short test page set for every technology: the page's heading, its main navigation, one form with a
-required field and an error, a button that opens a dialog, and a change that is announced (a save).
+Use the same short test page set for every technology. It holds the page's heading, its main navigation and one form with a
+required field and an error. It also holds a button that opens a dialog, and a change that is announced (a save).
 
 #### Screen readers
 
@@ -212,7 +212,7 @@ point and check the vendor's guide for the version in use.
 
 | Need | Steps | What to expect | Can an AI verify it? |
 |---|---|---|---|
-| **Touch on a phone and target size** | Use a real phone or a 375 px emulation with touch. Measure each control. | Targets are at least 44 px, apart from dense table rows at 32 px (WCAG 2.5.8 sets 24 px as the floor, and nothing is smaller). No action needs a gesture with more than one finger or a drag with no button. The page works upright and sideways. | Yes for size and layout: the scan checks target size today, and a per-control confirmation is in progress in Starboard. A person confirms touch comfort. |
+| **Touch on a phone and target size** | Use a real phone or a 375 px emulation with touch. Measure each control. | Targets are at least 44 px, apart from dense table rows at 32 px. WCAG 2.5.8 sets 24 px as the floor, and nothing is smaller. No action needs a gesture with more than one finger or a drag with no button. The page works upright and sideways. | Yes for size and layout: the scan checks target size today, and a per-control confirmation is in progress in Starboard. A person confirms touch comfort. |
 | **Reading and cognitive needs** | Read the page text. Run `tools/verbose-check.py`. Read the error messages and the steps of every task. | Plain English (the Plain English Campaign rules in `CONTENT-DESIGN.md`). One idea for each step. Clear errors that say what went wrong and how to fix it. No time limits without a warning and a way to extend. | Partly. An AI checks wording and reading level. A person judges clarity. |
 
 ### 5.5 Where the steps come from

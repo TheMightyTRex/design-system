@@ -374,7 +374,7 @@ def boards_landing(counts):
 <div class="prose">
 <h2>What a board is</h2>
 <p>A board is one page of an app, designed with the library before it is built. Each one starts with what changed and why, then shows the whole page at desktop width, then the part that changes on a phone.</p>
-<p>Slide-outs, menus and dialogs work, so a board can be tried as well as read. Choose an app, then a category and a board in the menu.</p>
+<p>Slide-outs, menus and dialogs work, so a board can be tried, not only read. Choose an app, then a category and a board in the menu.</p>
 </div>
 </div>"""
     return page(root="../", main="boards", current="areas/index.html", title="Boards", body=body, css=BOARD_CSS,

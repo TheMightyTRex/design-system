@@ -69,7 +69,8 @@ The help centre standard (owner, 14 November 2026) added these components to `co
 ## Open the gallery
 
 Open `index.html` in a browser; it needs no server and no build. Each part of the design system has its own page:
-Foundations, Components, Patterns, Guides, Boards and Resources, with Previous and Next, a search and a skip link.
+Foundations, Components, Patterns, Guides, Boards and Resources. Each page has Previous and Next, a search and a skip link.
+
 Display, in the header, changes the theme (Light, Dark, Soft dark, High contrast and High contrast dark), the text size, wider
 spacing and reduced motion. Menus, slide-outs, the phone menu and the dialog all work. The site is also published at
 <https://themightytrex.github.io/design-system/>. The old address `gallery.html` still works: it sends each old link,

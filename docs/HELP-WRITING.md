@@ -8,11 +8,11 @@ layout, the menus, flow charts, the journey, the problem solver and plug-in mode
 
 ### What it is for
 
-Help answers the question someone has at the moment they have it. This guide sets out how that help is organised and
-laid out. Every app's help centre then works in the same way, with the same three tiers, kinds of topic, layouts and
+Help answers the question someone has when they have it. This guide sets out how that help is organised and
+laid out. Every app's help centre then works alike, with the same three tiers, kinds of topic, layouts and
 checks. Someone who has used one help centre already knows how the next one is organised.
 
-Readers may know very little about computers. Write so that someone who has never opened a terminal can
+Readers may know little about computers. Write so that someone who has never opened a terminal can
 follow every step, and link to the basics for anything they might not know.
 
 ### Who it is for
@@ -151,11 +151,12 @@ The idea in two or three sentences, with an everyday comparison where one helps.
 4. **Commands are copied, not entered by hand.** Put each command in its own `bash` block, and say what it does in the
    sentence before it. Mark anything the reader must change, such as `<your server>`, and say what to put there.
 
-   **Some people enter them by hand anyway.** A command with a symbol that moves between keyboards (`|`, `~`, `\`,
-   `"`, `@`, `$`, `&`) links to the app's keyboard help. That help covers US, UK and Ireland, German, French and
-   Spanish keyboards. A one-line command with `|` also shows a version without it.
+    **Some people enter them by hand anyway.** A command with a symbol that moves between keyboards (`|`, `~`, `\`,
+    `"`, `@`, `$`, `&`) links to the app's keyboard help. That help covers US, UK and Ireland, German, French and
+    Spanish keyboards. A one-line command with `|` also shows a version without it.
 
-   On UK keyboards the `¦` key is not `|`, so say so.
+    On UK keyboards the `¦` key is not `|`, so say so.
+
 5. **One action per step,** starting with the verb. Start from a page the reader can find, and give the full
    path the first time (`CONTENT-DESIGN.md` rule 2.19).
 6. **Callouts by meaning** (`CONTENT-DESIGN.md` section 7): "Before you begin:", "Limitation:", "Warning:",
@@ -169,10 +170,11 @@ more options apart from it.
 1. **Split by need, not by person.** A guide walks a new person through one path with no choices. A how-to assumes
    some context and does one task. A reference lists every setting.
 
-   A basics article says why. Do not mix them. Explanation and lists of options do not belong inside a guide's steps.
+    A basics article says why. Do not mix them. Explanation and lists of options do not belong inside a guide's steps.
+
 2. **Name sections by what they hold,** never by who the reader is. Write "The default set-up", "Add more apps" and
    "More options", not "For beginners" or "For experts". People misjudge themselves, and the line is blurred.
-3. **Default path first.** The main steps use the defaults as they are. A choice a new person can skip says so in one
+3. **Default path first:** the main steps use the defaults as they are. A choice a new person can skip says so in one
    line ("You can change this later in More options") and links to it. Additional apps and more options come after the
    main steps, under their own headings or, when short, in a disclosure (`details`). **The test:** a new person
    finishes the main task without opening or reading anything after the main steps.
@@ -229,7 +231,7 @@ the words this guide bans. Treat its draft as a first draft that you check.
 
 | Check | How |
 |---|---|
-| Banned words and punctuation | Run **The sweep**, in this section. Fix every hit, or confirm it is an on-screen label. "See" is the one that slips through most, inside friendly sentences ("so you can see what is left"). |
+| Banned words and punctuation | Run **The sweep**, in this same section. Fix every hit, or confirm it is an on-screen label. "See" is the one that slips through most, inside friendly sentences ("so you can see what is left"). |
 | Labels | Open the page in the app and compare every bold label, letter for letter. |
 | Steps | Follow the steps on a test install or a preview, from the starting page the topic names. A step you cannot follow is wrong. |
 | Facts | Every number, limit, default and version matches the code or the release notes. Clear every `[needs checking]`. |
@@ -303,6 +305,7 @@ Change the Markdown or the settings, and build again. The pieces are components 
 
 A side menu that folds (`.side-tree`) lists **Home**, then each area, then the groups in it, then every article in
 each group.
+
 - Areas and groups are `details` and `summary`, so they work with no script and a screen reader hears each one as
   expanded or collapsed. Each group shows how many articles it holds.
 - The page you are on is marked (`aria-current="page"`), and its area and group are open. The rest are shut.
@@ -363,14 +366,15 @@ q2: Does the app open in your browser?
 ````
 
 - One node a line:
-  - `start:` (exactly one, first)
-  - `q:` or `q<name>:` for a question (at least two answers)
-  - `step<name>:` for something that happens
-  - `end<name>:` for a good end
-  - `warn<name>:` for the last thing to try
-  - a number for a **numbered answer**
+    - `start:` (exactly one, first)
+    - `q:` or `q<name>:` for a question (at least two answers)
+    - `step<name>:` for something that happens
+    - `end<name>:` for a good end
+    - `warn<name>:` for the last thing to try
+    - a number for a **numbered answer**
 
-  `| words` adds a short second line.
+    `| words` adds a short second line.
+
 - Answers are indented under the node they leave from: `<what the reader sees or chooses> -> <target>`. The target
   is a question, a number, a step or end, or another article (`check-disk-health.md`). A start or a step with no
   answers leads to the next line.
@@ -378,7 +382,8 @@ q2: Does the app open in your browser?
   heading that starts with the number ("1. Start the app again"). The builder shows each as an answer card
   (`.answer-card`), with the number and heading on a grey band and the steps under it.
 
-  Using `#its-id` keeps the heading's words and its address, so links to it from release notes still work.
+    Using `#its-id` keeps the heading's words and its address, so links to it from release notes still work.
+
 - An answer reached from another answer ("Still does not open -> 5") is drawn as the next thing to try.
 - Keep questions short (under eight words), answers to what is on the reader's page, and a chart to about ten nodes. A
   chart that will not fit is two articles.
@@ -463,6 +468,6 @@ with a flow chart, as any troubleshooting topic does.
   `https://<code>.goatcounter.com/count`. Every page loads its counter, and the footer says that visits are counted
   without cookies or personal data. Leave it out and nothing is counted.
 - `--strict` stops on an article with no group. It also stops on a page left as a placeholder ("still to be written",
-  TODO, TBD, TBC or lorem ipsum, outside code). `placeholders` gives a help centre its own list of patterns.
+  TODO, TBD, TBC or lorem ipsum, outside code). A help centre's own list of patterns goes in `placeholders`.
 - The older settings still work: `leave_out`, `sections`, `footer_note`, `banner` or `banners`, `sponsored_links`,
   `strip_between`, `search_example`, `front_door`, `logo_file`, `favicon_file`.

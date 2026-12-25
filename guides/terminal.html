@@ -312,21 +312,25 @@ terminal.</p>
 <ul>
 <li><strong>Boxed</strong> is the default in a terminal at least 60 characters wide and 20 lines tall. Each step starts on a cleared
   screen, with a heading box, a progress bar and a menu fixed on the bottom line.</li>
-<li><strong>Plain</strong> applies with an <code>APP_PLAIN=1</code> setting such as <code>STARBOARD_PLAIN=1</code>, a <code>--plain</code> option, a smaller window,
+<li>
+<p><strong>Plain</strong> applies with an <code>APP_PLAIN=1</code> setting such as <code>STARBOARD_PLAIN=1</code>, a <code>--plain</code> option, a smaller window,
   <code>TERM=dumb</code>, or output that is not a terminal. It gives numbered lines that scroll, with nothing cleared, redrawn or
   drawn over. Screen readers lose their place when a screen is redrawn, and they read box characters aloud. So plain
-  mode is the one for them.</li>
-</ul>
-<p>Say how to choose it in the help.
-- Both ask the same questions in the same order, with the same answers. Only the drawing changes.
-- <strong>The browser set-up too.</strong> The terminal wizard asks the same questions, in the same order, with the same
+  mode is the one for them.</p>
+<p>Say how to choose it in the help.</p>
+</li>
+<li>
+<p>Both ask the same questions in the same order, with the same answers. Only the drawing changes.</p>
+</li>
+<li><strong>The browser set-up too.</strong> The terminal wizard asks the same questions, in the same order, with the same
   answers and help as the app's browser wizard. A change to one is made to the other in the same change
-  (<code>WIZARD.md</code> section 2, One wizard, two ways to show it).
-- <code>NO_COLOR</code> keeps the boxes and drops the colour.</p>
+  (<code>WIZARD.md</code> section 2, One wizard, two ways to show it).</li>
+<li><code>NO_COLOR</code> keeps the boxes and drops the colour.</li>
+</ul>
 <h2 id="2-fit-the-window-and-keep-the-frame-in-place">2. Fit the window, and keep the frame in place</h2>
 <ul>
-<li><strong>The frame never moves.</strong> The heading box and the progress bar stay at the top, and the menu stays on the bottom
-  two lines, at all times. Only the lines between them scroll (a scrolling area set between the two). A long list,
+<li><strong>The frame never moves.</strong> The heading box and the progress bar stay at the top, and the menu always stays on the bottom
+  two lines. Only the lines between them scroll (a scrolling area set between the two). A long list,
   a card or a message never pushes the heading or the menu out of view.</li>
 <li><strong>Measure the window at every step,</strong> and again when it changes size (SIGWINCH). Draw the step again to fit. Draw
   the frame, then the step's last lines, then the question that is waiting, so the person can carry on entering the
@@ -351,45 +355,54 @@ terminal.</p>
 <li>One question at a time, numbered answers, the recommended one first, marked with a dot and the word
   "(recommended)". Colour never carries the meaning on its own.</li>
 <li>The default is in brackets, and Enter takes it: <code>› Your choice [1]:</code>.</li>
-<li><strong>Several answers at once:</strong> in the boxed way, a list with <code>[x]</code> and <code>[ ]</code>. Up and Down move, Space ticks or
+<li>
+<p><strong>Several answers at once:</strong> in the boxed way, a list with <code>[x]</code> and <code>[ ]</code>. Up and Down move, Space ticks or
   unticks, Enter carries on, and a line under the list says so. Entering a number ticks that line too. The list is
-  drawn in place, never repeated.</li>
-</ul>
-<p>In plain mode (screen readers), you enter the numbers with commas: <code>1,2,7</code>.
-- <strong>A job's progress:</strong> one line, drawn in place and cut to the column. On a failure the line stays, marked, and the
+  drawn in place, never repeated.</p>
+<p>In plain mode (screen readers), you enter the numbers with commas: <code>1,2,7</code>.</p>
+</li>
+<li>
+<p><strong>A job's progress:</strong> one line, drawn in place and cut to the column. On a failure the line stays, marked, and the
   problem and its choices go under it (<code>WIZARD.md</code> section 5, A job's progress). The line reads the job, which job of
   how many, what it is doing now and the timer. It then says how far the job has got, when it can tell ("· 5 of 12
-  installed", then "· 9 of 12 running").
-- <strong>A long job in plain mode is never silent.</strong> It writes a line when it starts, "Still working: the job (12 min)"
-  every 2 minutes while it runs, and "Done" or "Did not finish" at the end. Each "Still working" line says how far the
-  job has got, when it can tell. A screen reader user then knows it has not stopped. Never write more often than every
-  2 minutes, because each line is read aloud.
-- <strong>An optional question says "(optional)"</strong> after its words, as the browser's does (<code>WIZARD.md</code> section 3), and offers
-  <code>s</code> to skip it. A question that needs an answer has no skip. Never an asterisk.
-- <strong>Check your answers (28 November 2026, <code>WIZARD.md</code> section 10).</strong> Before anything is written, the terminal shows the same
-  page as the browser: the heading "Check your answers", one numbered line for each answer (the question, then the
-  answer), and a menu line "Enter writes it  ·  1 to 9 changes that answer  ·  b goes back". Entering a number asks that
-  one question again, with its answer ready to keep, and then returns to Check your answers. The last line names
-  what Enter does ("Enter writes the files"). In a Run again, only what changes is listed, each with "Was" and "Now".
-- <strong>Errors are plain lines under the question</strong>, in the app's own words (<code>WIZARD.md</code> section 11), after the heading line
-  "There is a problem". The question is asked again with the answer kept.
-- <strong>Progress stays.</strong> The heading box shows the step count in every terminal wizard (<code>WIZARD.md</code>, section 15, owner
-  decision, 28 November 2026). Back stays on <code>b</code>, as before.
-- A long list on a short screen shows what fits, then "4 more: press m to show them".
-- Passwords and keys are entered hidden: say "(nothing appears as you enter it)". After Back, Enter keeps the one
-  entered before, without showing it.
-- An answer the app refuses is explained on the next line in the app's own words, and the question is asked
+  installed", then "· 9 of 12 running").</p>
+</li>
+<li><strong>A long job in plain mode is never silent.</strong> It writes a line when it starts, then "Still working: the job (12 min)"
+  every 2 minutes while it runs. Each "Still working" line says how far the job has got, when it can tell, and "Done"
+  or "Did not finish" ends it. So a screen reader user knows it has not stopped; never write more often than every
+  2 minutes, as each line is read aloud.</li>
+<li><strong>An optional question says "(optional)"</strong> after its words, as the browser's does (<code>WIZARD.md</code> section 3), and offers
+  <code>s</code> to skip it. A question that needs an answer has no skip. Never an asterisk.</li>
+<li>
+<p><strong>Check your answers (28 November 2026, <code>WIZARD.md</code> section 10):</strong> before anything is written, the terminal shows the same
+  page as the browser. It has the heading "Check your answers" and one numbered line for each answer (the question, then
+  the answer). Its menu line is "Enter writes it  ·  1 to 9 changes that answer  ·  b goes back", and a number asks that
+  question again. Its answer is ready to keep, and Check your answers comes back after it; the last line names what Enter
+  does ("Enter writes the files").</p>
+<p>In a Run again, only what changes is listed, each with "Was" and "Now".</p>
+</li>
+<li>
+<p><strong>Errors are plain lines under the question</strong>, in the app's own words (<code>WIZARD.md</code> section 11), after the heading line
+  "There is a problem". The question is asked again with the answer kept.</p>
+</li>
+<li><strong>Progress stays.</strong> The heading box shows the step count in every terminal wizard (<code>WIZARD.md</code>, section 15, owner
+  decision, 28 November 2026). Back stays on <code>b</code>, as before.</li>
+<li>A long list on a short screen shows what fits, then "4 more: press m to show them".</li>
+<li>Passwords and keys are entered hidden: say "(nothing appears as you enter it)". After Back, Enter keeps the one
+  entered before, without showing it.</li>
+<li>An answer the app refuses is explained on the next line in the app's own words, and the question is asked
   again. Refused again, the message and the question replace the last ones in place: the step never fills with
-  the same two lines.
-- A question with no default (the person's own service, such as their VPN provider) shows "Your choice:" with no
-  brackets. The menu does not say what Enter does, and Enter alone says "Choose one: enter a number from 1 to 7".
-- A question longer than the column wraps between words, its first lines first, so the line the answer is
-  entered on fits. An address is never cut: it may run past the edge so it copies whole.
-- Keys pressed show only while a question waits. Keys pressed between questions (Enter pressed twice, say) would
+  the same two lines.</li>
+<li>A question with no default (the person's own service, such as their VPN provider) shows "Your choice:" with no
+  brackets. The menu does not say what Enter does, and Enter alone says "Choose one: enter a number from 1 to 7".</li>
+<li>A question longer than the column wraps between words, its first lines first, so the line the answer is
+  entered on fits. An address is never cut: it may run past the edge so it copies whole.</li>
+<li>Keys pressed show only while a question waits. Keys pressed between questions (Enter pressed twice, say) would
   otherwise move the lines the step writes next. A line entered ahead like that is shown after the next question,
-  as if entered there.
-- A password is not a question of choice: run with <code>--yes</code> in a real window, the script still asks for it there,
-  rather than stopping.</p>
+  as if entered there.</li>
+<li>A password is not a question of choice: run with <code>--yes</code> in a real window, the script still asks for it there,
+  rather than stopping.</li>
+</ul>
 <h2 id="5-the-menu-on-the-bottom-line">5. The menu on the bottom line</h2>
 <ul>
 <li>Always the keys that work on this step, then what Enter does on the right:
@@ -414,8 +427,8 @@ terminal.</p>
 <h2 id="7-feedback-sent-with-a-qr-code">7. Feedback, sent with a QR code</h2>
 <p>The terminal version of Snaglist ("Feedback in a wizard" in <code>WIZARD.md</code>):</p>
 <ol>
-<li>The kind, numbered, as Snaglist offers them. They are Something is broken, Confusing to use, Words are wrong, Hard
-   to use with my tools or needs, A new feature, Make something better and Something else.</li>
+<li>The kind, numbered, as Snaglist offers them. They are Something is broken, Confusing to use, Words are wrong and Hard
+   to use with my tools or needs. The rest are A new feature, Make something better and Something else.</li>
 <li>One or two questions, the same as Snaglist asks.</li>
 <li>The whole report, before anything leaves the machine.</li>
 <li>How to send it: <strong>Show as a QR code</strong> (recommended), Show the link, Save to a file, or Cancel.</li>
@@ -427,12 +440,12 @@ terminal.</p>
 <li><strong>The QR code</strong> holds a short pre-filled new-issue address. The address has the kind, the step, the person's words
   cut to fit, and the version and system on one line. The whole report is saved on the server at the same time, and
   the issue says where.</li>
-<li><strong>It fits the window, and a larger window holds more.</strong> Half-block characters draw two rows of the code on each
-  line, so the code's width is its number of modules and its height is half that. Use every line but the title line
-  and the two menu lines. Work out the largest version from the window's width and height.</li>
-</ul>
+<li>
+<p><strong>It fits the window, and a larger window holds more.</strong> Half-block characters draw two rows of the code on each
+  line. So the code's width is its number of modules, and its height is half that. Use every line but the title line
+  and the two menu lines, and work out the largest version from the window's width and height.</p>
 <p>Use the standard 4-module quiet zone, or a 2-module one (which phones still read) when the window is small. Then put
-  in as much of the report as that version holds at error correction level L, from the most to the least:</p>
+in as much of the report as that version holds at error correction level L, from the most to the least:</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 1"><table>
 <thead>
 <tr>
@@ -465,13 +478,17 @@ terminal.</p>
 </tbody>
 </table></div>
 <p>The line before the code says which ("It holds a short report"); if there is no room there, the link's view
-  says it. The whole report is always saved on the server. If not even the title fits, say "Make the window
-  larger, or use Show the link".
-- Draw it dark on light, in forced colours, so it scans on a dark terminal too. Show it on a view of its own. The view
-  has the title "Scan it with your phone's camera to open the report there", the code, and the menu (Enter Done, l
-  Show the link).
-- Plain mode never draws the code (a screen reader cannot read it): it prints the link and saves the file.
-- When a step fails, offer <strong>Report this problem</strong> with the error already in the report.</p>
+says it. The whole report is always saved on the server. If not even the title fits, say "Make the window
+larger, or use Show the link".</p>
+</li>
+<li>
+<p>Draw it dark on light, in forced colours, so it scans on a dark terminal too. Show it on a view of its own. The view
+  has the title "Scan it with your phone's camera to open the report there" and the code. It also has the menu (Enter Done, l
+  Show the link).</p>
+</li>
+<li>Plain mode never draws the code (a screen reader cannot read it): it prints the link and saves the file.</li>
+<li>When a step fails, offer <strong>Report this problem</strong> with the error already in the report.</li>
+</ul>
 <h3 id="how-the-qr-code-is-made">How the QR code is made</h3>
 <p>The code is <code>terminal/qr.py</code> (standard library only, every QR version, levels L and M); Starboard's terminal
 set-up (<code>starboard/terminal_setup.py</code>, <code>qr_fit</code> and <code>_show_qr</code>) is the worked example. In order:</p>
@@ -482,40 +499,46 @@ set-up (<code>starboard/terminal_setup.py</code>, <code>qr_fit</code> and <code>
    quiet zone, then with a 2-module one. Two module rows go on each line (half blocks). So a code of <em>n</em> modules is
    <em>n</em> columns wide and <em>n</em>/2 lines high, plus the quiet zone. Keep the 4-module edge, unless it leaves room for less
    than about 180 bytes and the 2-module edge allows a larger code.</li>
-<li><strong>Fill it from the most to the least:</strong> the room is <code>qr.byte_capacity(version, "L")</code>, at most 1,200 bytes, because
-   larger codes are hard to scan off a screen. Try these in order:
-   - the pre-filled new-issue address with the report without its technical details
-   - shorter reports, with the person's words cut to 300, 200, 140, 90 and 50 characters
-   - the step, the version and where the whole report is saved
-   - the title alone</li>
-</ol>
-<p>Take the first that fits.
-5. <strong>Encode and draw:</strong> <code>code = qr.encode(address, largest=version)</code>, then <code>qr.draw(code, quiet=edge)</code> gives the
-   lines, dark on light with the colours forced. Centre it.
-6. <strong>Show it on a page of its own.</strong> It has the title line "Scan it with your phone's camera to open the report
+<li>
+<p><strong>Fill it from the most to the least:</strong> the room is <code>qr.byte_capacity(version, "L")</code>, at most 1,200 bytes.
+   Larger codes are hard to scan off a screen. Try these in order:</p>
+<ul>
+<li>the pre-filled new-issue address with the report without its technical details</li>
+<li>shorter reports, with the person's words cut to 300, 200, 140, 90 and 50 characters</li>
+<li>the step, the version and where the whole report is saved</li>
+<li>the title alone</li>
+</ul>
+<p>Take the first that fits.</p>
+</li>
+<li>
+<p><strong>Encode and draw:</strong> <code>code = qr.encode(address, largest=version)</code>, then <code>qr.draw(code, quiet=edge)</code> gives the
+   lines, dark on light with the colours forced. Centre it.</p>
+</li>
+<li><strong>Show it on a page of its own,</strong> with the title line "Scan it with your phone's camera to open the report
    there". Beside it, when it fits, it says what the code holds ("It holds a short report. The whole report is in …").
-   Then come the code, the link under it when there is room, and the menu, Enter Done and l Show the link.
-7. <strong>When nothing fits,</strong> show the link with "The QR code does not fit this window. Make the window larger, or use
-   Show the link". Plain mode never draws a code: it prints the link and saves the file.</p>
+   Then come the code, the link under it when there is room, and the menu, Enter Done and l Show the link.</li>
+<li><strong>When nothing fits,</strong> show the link with "The QR code does not fit this window. Make the window larger, or use
+   Show the link". Plain mode never draws a code: it prints the link and saves the file.</li>
+</ol>
 <p>The address is a GitHub new-issue link (<code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/issues/new?title=…&amp;body=…&amp;labels=…</code>) with
 every part URL-encoded. A phone opens the report ready to send, already saying the app, its version, the system and
 the step. Before the app itself is on the computer (a Run first script's first steps), the frame's own feedback shows
-that link without a code (<code>terminal-frame.sh</code>, <code>feedback</code>).</p>
-<p>In the browser, Snaglist offers the same choice, Show as a QR code (<code>WIZARD.md</code>, section 12), using the same
+that link without a code. This is in <code>terminal-frame.sh</code>, under <code>feedback</code>.</p>
+<p>In the browser, Snaglist offers the same choice, Show as a QR code (<code>WIZARD.md</code>, section 12). It uses the same
 address and the same order of what goes in.</p>
 <h3 id="when-it-stops">When it stops</h3>
 <ul>
 <li>Every way a script can stop has an error number, such as <code>RF-11</code> or <code>IN-21</code>, explained on one help page. The last
-  lines say why it stopped. Then come "Error IN-21. What it means and how to fix it:" and the address of that number's
-  help on a line of its own, so it is never cut and copies whole.</li>
+  lines say why it stopped. Then come "Error IN-21. What it means and how to fix it:" and that number's help address,
+  alone on a line so it is never cut and copies whole.</li>
 <li>When one job does not finish, the job's line stays, marked, and the choices go under it. First come the problem, its
-  error number and the address of its help on a line of its own, the same in the boxed frame and in plain lines. Then
+  error number and the address of its help on a line of its own. This is the same in the boxed frame and in plain lines. Then
   come Try again (recommended), Show the details, Carry on without it (when the rest can), Report this problem and
   Stop.</li>
-<li>When one script runs another (a Run first script runs the app's installer) and the inner one stops with its own
-  error number, the outer one ends on that number and its address, never on a second number of its own. The outer
-  one's own number is only for a stop the inner one gave no number for. A person's own stop (q or Ctrl+C) is not an
-  error and has no number. The frame writes "stopped" to STOP_FILE so the outer script can tell.</li>
+<li>One script may run another, as a Run first script runs the app's installer. If the inner one stops with its own
+  error number, the outer one ends on that number and its address. It never adds a second number of its own; that
+  is only for a stop the inner one gave no number for. A person's own stop (q or Ctrl+C) has no error number, and
+  the frame writes "stopped" to STOP_FILE for the outer script.</li>
 </ul>
 <h2 id="8-the-end">8. The end</h2>
 <ul>
@@ -531,16 +554,16 @@ Starboard's <code>run-first.sh</code> (the "Run first script") is the first one.
 <li><strong>One command,</strong> shown first in the README and the help: <code>curl -fsSL …/run-first.sh | bash</code>. Show the careful
   way too (download, read, run) and a <code>--check</code> option that only reports.</li>
 <li><strong>Ask about the layout first, in plain words, before anything is drawn:</strong> "Press Enter to start, or press a for
-  accessible mode". Software that reads text aloud must be able to read that line. Accessible mode is the plain way
+  accessible mode". That line must work with software that reads text aloud. Accessible mode is the plain way
   (section 1). The script passes it on to everything it starts (<code>--plain</code>), so it holds for the whole installation.</li>
 <li><strong>The same frame as the wizard it starts:</strong> heading box, progress bar, menu, help over the step. The first step
-  is a welcome with the app's logo (The logo in a terminal, in this section) and what will happen.</li>
+  is a welcome with the app's logo (The logo in a terminal, in this same section) and what will happen.</li>
 <li><strong>Check, then ask, then change.</strong> List what is there and what is missing, with a tick or a cross and the word,
   changing nothing. Then show the exact commands and ask once before running them. Install only what is missing,
   and never run as root by itself: sudo asks for the password, and the script never types or keeps it.</li>
 <li><strong>Choose the next wizard for the computer.</strong> With a desktop, recommend the browser wizard and open it at the end.
   Fill in any one-time code from the address (after <code>#</code>, so it never reaches the server's log). With no desktop,
-  recommend the terminal wizard. Always offer the other one.</li>
+  recommend the terminal wizard; always offer the other one.</li>
 <li><strong>Safe to run again:</strong> a second run finds everything in place, says so, and updates rather than downloads again.</li>
 <li><strong>Answers come from the terminal</strong> (<code>/dev/tty</code>), so it works when the script arrives through a pipe.</li>
 </ul>
@@ -571,7 +594,7 @@ Starboard's <code>run-first.sh</code> (the "Run first script") is the first one.
 <li><strong>Places first:</strong> a numbered list of This computer, each disk, and each network share where the step brings
    things in from them. A cloud service says it needs the browser to sign in.</li>
 <li><strong>Then the folders:</strong> the path first (<code>Where you are: Disk 2 / Video</code>), then <code>1. Use this folder</code>. Then comes one
-   line for each folder with its size and what is in it (<code>2. Films (1.9 TB, 412 films)</code>), and <code>b</code> to go back a level
+   line for each folder with its size and what is in it (<code>2. Films (1.9 TB, 412 films)</code>). Last, <code>b</code> goes back a level
    (from the top of a place, back to the places). Enter takes Use this folder.</li>
 <li>A long list pages as every other list does. The words are the browser's.</li>
 </ol>

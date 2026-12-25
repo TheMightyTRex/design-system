@@ -14,7 +14,7 @@ A script sets these, then sources `terminal-frame.sh`:
 
 - `APP_NAME` (shown in the heading box), `APP_VERSION`, and `ISSUES`, the GitHub repository for the feedback link
   (`owner/name`).
-- `IN`, the terminal to read answers from (empty when there is none). - `PLAIN` (1 for plain lines), `LOG` (the file
+- `IN`, the terminal to read answers from (empty when there is none). Also `PLAIN` (1 for plain lines), `LOG` (the file
   the jobs' output goes to), and an `err` function.
 - `STEPS` and `TITLES` (each step's name), and `FIRST_BACK` when Back should start later than step 1.
 - `app_feedback`, a function, when the app has its own feedback flow. It returns non-zero when it cannot run yet, and

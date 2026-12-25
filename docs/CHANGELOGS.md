@@ -71,7 +71,7 @@ versions were never published, say so in one line under the next version.
 
 2.4 **Rule: the version heading is `## [1.2.3] (4 November 2026)`.** Put the version in square brackets, so it links
 (rule 2.6), then the release date in brackets. Dates follow `CONTENT-DESIGN.md`: "4 November 2026", never "2026-11-04"
-or "04/11/26". This is where we differ from Keep a Changelog, which uses year, month, day. Our way matches the dates
+or "04/11/26". Unlike Keep a Changelog, which uses year, month, day, our way matches the dates
 in every app and leaves no doubt about the month.
 
 2.5 **Rule: a short summary is allowed** under the version heading, in one or two sentences. It can give the theme of
@@ -79,7 +79,7 @@ the release, what to do when upgrading, database changes, and the way back to th
 change of its own. Changes go under their types.
 
 2.6 **Rule: every version links.** Link references go at the end of the file, one per version, in the same order as
-the sections. Each one compares the version with the one before. Unreleased compares the newest tag with `HEAD`. The
+the sections. Each one compares the version with the one before, and Unreleased compares the newest tag with `HEAD`. The
 first version links to its tag or release page.
 
 ```markdown
@@ -119,8 +119,8 @@ last entry names the checks the release passed (`SECURITY-CHECKS.md`).
 
 4.1 **Rule: one entry is one change, written as one plain sentence,** as a bullet. The sentence says what the
 person can now do or what works differently, in about 15 to 20 words and never over 25. Add a second short
-sentence only for a real warning or a number people need. The long detail belongs in the task list and the help,
-not in the changelog. Do not quote the owner or a requester, and keep ticket numbers out of the sentence. Add
+sentence only for a real warning or a number people need; long detail goes in the task list and help. Do not
+quote the owner or a requester or put ticket numbers in it, and add
 "Find out more in **<help topic>**" when a topic exists.
 
 4.2 **Rule: write each entry so it reads alone.** Expand abbreviations in every entry, name the page with its
@@ -141,7 +141,7 @@ the last 3 releases. Older releases may be shortened to one line each, with a li
 
 5.1 **Rule: mark a withdrawn release.** A release taken back because of a serious bug or a security problem keeps its
 section. Put `[Withdrawn]` after the date, and a first line saying why and which version to use instead. Keep a
-Changelog calls this "yanked" and writes it in capitals. We use the plain word in sentence case, in square brackets so
+Changelog calls this "yanked", in capitals; we use the plain word in sentence case, in square brackets so
 tools can still find it.
 
 ```markdown

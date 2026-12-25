@@ -10,9 +10,9 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 ## 25 December 2026
 
 ### Added
-- **Every library class an app uses has a live demo in the gallery (DASH-600).** New sections: Style swatch; Breadcrumbs and back link; Slider and cut-out check; Group heading; Plug-in screen cards; Library wall; Discover rows; Networks and logo tiles; Radio search and pickers; Folder field; Selection bar; A step that shows a page. The break board shows the studio's layout with the palette and More, and the status page a group's maintenance note.
-- **`tools/check_coverage.py` (DASH-600)** fails on each class in `components.css` that Starboard, the plug-ins or Stallboard use and the gallery never shows. `tools/coverage-allowed.txt` names the utilities that need no section, with the reason.
-- **Dates and times in one standard (DASH-601).** `SharedComponents.formatWhen(when, style)` writes a moment in one of eight named styles (`time`, `day`, `dayTime`, `date`, `weekday`, `month`, `at` and `ago`), with the year only when it is not this year. The names are written by the library, so every browser says the same. `clock()` now uses it. The gallery has a Dates and times section.
+- **Every library class an app uses has a live demo in the gallery (DASH-600).** New sections: Style swatch, Breadcrumbs and back link, Slider and cut-out check, Group heading and Plug-in screen cards. Also Library wall, Discover rows, Networks and logo tiles, Radio search and pickers, Folder field, Selection bar and A step that shows a page. The break board shows the studio's layout with the palette and More, and the status page a group's maintenance note.
+- **`tools/check_coverage.py` (DASH-600)** finds each class in `components.css` that Starboard, the plug-ins or Stallboard use. It fails when the gallery never shows one. `tools/coverage-allowed.txt` names the utilities that need no section, with the reason.
+- **Dates and times in one standard (DASH-601).** `SharedComponents.formatWhen(when, style)` formats a moment in one of eight styles: `time`, `day`, `dayTime`, `date`, `weekday`, `month`, `at` and `ago`. It adds the year only when it is not this year. The names are written by the library, so every browser says the same. `clock()` now uses it. The gallery has a Dates and times section.
 - **Check now and the checked line (DASH-601).** `SharedComponents.checkNow()` builds the button that asks again and `SharedComponents.checkedLine(when)` writes "Checked at 14:05". The gallery has a section for them.
 
 ### Fixed
@@ -22,8 +22,8 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 ## 24 December 2026
 
 ### Changed
-- **A wizard in a slide-out leaves its history when it closes (DASH-630).** The part `wizard-steps` counts the steps it put in the browser's history. `SharedComponents.leaveWizards(root)` takes the browser back past them and puts back the page's own history state. A slide-out calls it when it closes.
-- **The wizard in script can wait for a step's own check (DASH-630).** A step that checks its answer first, with the server say, cancels `wizard-next` and then calls `box.wizardNext()`. `box.wizardGoTo(step)` goes to a step by its name. `data-answer` on a step is what Check your answers shows for it, for a sign-in or a test. `data-foot` names the slide-out foot that holds the buttons.
+- **A wizard in a slide-out leaves its history when it closes (DASH-630).** The part `wizard-steps` counts the steps it put in the browser's history. The function `SharedComponents.leaveWizards(root)` takes the browser back past them and puts back the page's own history state. A slide-out calls it when it closes.
+- **The wizard in script can wait for a step's own check (DASH-630).** A step that checks its answer first, with the server say, cancels `wizard-next`, then calls `box.wizardNext()`. The function `box.wizardGoTo(step)` goes to a step by its name. On a step, `data-answer` is what Check your answers shows for a sign-in or a test, and `data-foot` names the slide-out foot for the buttons.
 
 ## 23 December 2026
 

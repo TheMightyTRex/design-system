@@ -50,7 +50,7 @@ reviews one.
 | Kind | What it is | What its description does |
 |---|---|---|
 | Decorative | Adds nothing to the meaning: a border, a background pattern, an icon beside its own words | Empty: `alt=""`, or `aria-hidden="true"` on an SVG |
-| Informative | Shows something the reader needs, or sets the scene | Says what it shows, in this page's context |
+| Informative | Shows something the reader needs, or sets the scene | Says what it shows, in the context of the page |
 | Functional | Part of a link or button | Says what happens, not its appearance |
 | Image of text | Words in a picture: a screenshot, a sign, a banner | Gives the words that matter |
 | Chart or diagram | A chart, diagram, map or infographic | Gives the main point; the full data is on the page |

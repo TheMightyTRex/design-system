@@ -309,10 +309,10 @@ collection and any later one) and any help shown inside the apps. Section 11 is 
 layout, the menus, flow charts, the journey, the problem solver and plug-in mode. Every word also follows <code>CONTENT-DESIGN.md</code>.</p>
 <h2 id="about-this-guide">About this guide</h2>
 <h3 id="what-it-is-for">What it is for</h3>
-<p>Help answers the question someone has at the moment they have it. This guide sets out how that help is organised and
-laid out. Every app's help centre then works in the same way, with the same three tiers, kinds of topic, layouts and
+<p>Help answers the question someone has when they have it. This guide sets out how that help is organised and
+laid out. Every app's help centre then works alike, with the same three tiers, kinds of topic, layouts and
 checks. Someone who has used one help centre already knows how the next one is organised.</p>
-<p>Readers may know very little about computers. Write so that someone who has never opened a terminal can
+<p>Readers may know little about computers. Write so that someone who has never opened a terminal can
 follow every step, and link to the basics for anything they might not know.</p>
 <h3 id="who-it-is-for">Who it is for</h3>
 <p>Anyone who writes or checks help: the help centre in an app's repository, help shown inside an app, and
@@ -476,37 +476,45 @@ The idea in two or three sentences, with an everyday comparison where one helps.
 <li><strong>Other names once, near the top:</strong> "two-step sign-in, also called 2FA or two-factor authentication".
    Search and screen readers both use them.</li>
 <li><strong>Every child links to its parent,</strong> and each topic links to its nearest neighbours under "Find out more".</li>
-<li><strong>Commands are copied, not entered by hand.</strong> Put each command in its own <code>bash</code> block, and say what it does in the
-   sentence before it. Mark anything the reader must change, such as <code>&lt;your server&gt;</code>, and say what to put there.</li>
-</ol>
+<li>
+<p><strong>Commands are copied, not entered by hand.</strong> Put each command in its own <code>bash</code> block, and say what it does in the
+   sentence before it. Mark anything the reader must change, such as <code>&lt;your server&gt;</code>, and say what to put there.</p>
 <p><strong>Some people enter them by hand anyway.</strong> A command with a symbol that moves between keyboards (<code>|</code>, <code>~</code>, <code>\</code>,
-   <code>"</code>, <code>@</code>, <code>$</code>, <code>&amp;</code>) links to the app's keyboard help. That help covers US, UK and Ireland, German, French and
-   Spanish keyboards. A one-line command with <code>|</code> also shows a version without it.</p>
-<p>On UK keyboards the <code>¦</code> key is not <code>|</code>, so say so.
-5. <strong>One action per step,</strong> starting with the verb. Start from a page the reader can find, and give the full
-   path the first time (<code>CONTENT-DESIGN.md</code> rule 2.19).
-6. <strong>Callouts by meaning</strong> (<code>CONTENT-DESIGN.md</code> section 7): "Before you begin:", "Limitation:", "Warning:",
-   "Tip:", "Example:". Never a callout without its lead word.</p>
+<code>"</code>, <code>@</code>, <code>$</code>, <code>&amp;</code>) links to the app's keyboard help. That help covers US, UK and Ireland, German, French and
+Spanish keyboards. A one-line command with <code>|</code> also shows a version without it.</p>
+<p>On UK keyboards the <code>¦</code> key is not <code>|</code>, so say so.</p>
+</li>
+<li>
+<p><strong>One action per step,</strong> starting with the verb. Start from a page the reader can find, and give the full
+   path the first time (<code>CONTENT-DESIGN.md</code> rule 2.19).</p>
+</li>
+<li><strong>Callouts by meaning</strong> (<code>CONTENT-DESIGN.md</code> section 7): "Before you begin:", "Limitation:", "Warning:",
+   "Tip:", "Example:". Never a callout without its lead word.</li>
+</ol>
 <h3 id="default-set-up-first-more-options-apart">Default set-up first, more options apart</h3>
 <p>Owner, 15 November 2026 (Starboard DASH-439): help shows the default set-up first, with additional apps and
 more options apart from it.</p>
 <ol>
-<li><strong>Split by need, not by person.</strong> A guide walks a new person through one path with no choices. A how-to assumes
-   some context and does one task. A reference lists every setting.</li>
-</ol>
-<p>A basics article says why. Do not mix them. Explanation and lists of options do not belong inside a guide's steps.
-2. <strong>Name sections by what they hold,</strong> never by who the reader is. Write "The default set-up", "Add more apps" and
-   "More options", not "For beginners" or "For experts". People misjudge themselves, and the line is blurred.
-3. <strong>Default path first.</strong> The main steps use the defaults as they are. A choice a new person can skip says so in one
+<li>
+<p><strong>Split by need, not by person.</strong> A guide walks a new person through one path with no choices. A how-to assumes
+   some context and does one task. A reference lists every setting.</p>
+<p>A basics article says why. Do not mix them. Explanation and lists of options do not belong inside a guide's steps.</p>
+</li>
+<li>
+<p><strong>Name sections by what they hold,</strong> never by who the reader is. Write "The default set-up", "Add more apps" and
+   "More options", not "For beginners" or "For experts". People misjudge themselves, and the line is blurred.</p>
+</li>
+<li><strong>Default path first:</strong> the main steps use the defaults as they are. A choice a new person can skip says so in one
    line ("You can change this later in More options") and links to it. Additional apps and more options come after the
    main steps, under their own headings or, when short, in a disclosure (<code>details</code>). <strong>The test:</strong> a new person
-   finishes the main task without opening or reading anything after the main steps.
-4. <strong>Signpost at the top:</strong> one line saying what the page covers (such as the default install) and where the rest
-   is.
-5. <strong>One plain-language baseline.</strong> Sections of more options follow the same writing rules; they are separate, not harder
-   to read.
-6. <strong>Navigation:</strong> Get started holds only the default path. More options and additional topics are found through the
-   side menu, search and links, and Developers stays its own area.</p>
+   finishes the main task without opening or reading anything after the main steps.</li>
+<li><strong>Signpost at the top:</strong> one line saying what the page covers (such as the default install) and where the rest
+   is.</li>
+<li><strong>One plain-language baseline.</strong> Sections of more options follow the same writing rules; they are separate, not harder
+   to read.</li>
+<li><strong>Navigation:</strong> Get started holds only the default path. More options and additional topics are found through the
+   side menu, search and links, and Developers stays its own area.</li>
+</ol>
 <h2 id="8-screenshots">8. Screenshots</h2>
 <p>The full rules, for people and AI tools, are in <code>SCREENSHOTS.md</code>, with a mark-up helper in <code>tools/annotate.js</code>.
 In short:</p>
@@ -557,7 +565,7 @@ the words this guide bans. Treat its draft as a first draft that you check.</p>
 <tbody>
 <tr>
 <td>Banned words and punctuation</td>
-<td>Run <strong>The sweep</strong>, in this section. Fix every hit, or confirm it is an on-screen label. "See" is the one that slips through most, inside friendly sentences ("so you can see what is left").</td>
+<td>Run <strong>The sweep</strong>, in this same section. Fix every hit, or confirm it is an on-screen label. "See" is the one that slips through most, inside friendly sentences ("so you can see what is left").</td>
 </tr>
 <tr>
 <td>Labels</td>
@@ -638,15 +646,17 @@ build.</p>
 </ul>
 <h3 id="112-the-side-menu">11.2 The side menu</h3>
 <p>A side menu that folds (<code>.side-tree</code>) lists <strong>Home</strong>, then each area, then the groups in it, then every article in
-each group.
-- Areas and groups are <code>details</code> and <code>summary</code>, so they work with no script and a screen reader hears each one as
-  expanded or collapsed. Each group shows how many articles it holds.
-- The page you are on is marked (<code>aria-current="page"</code>), and its area and group are open. The rest are shut.
-- Each area starts with <strong>Overview</strong>, its area page. Fix a problem also lists the <strong>Problem solver</strong>.
-- On tablets and phones the menu opens from <strong>Menu</strong> over the page. The area you are in is already open, and the focus
+each group.</p>
+<ul>
+<li>Areas and groups are <code>details</code> and <code>summary</code>, so they work with no script and a screen reader hears each one as
+  expanded or collapsed. Each group shows how many articles it holds.</li>
+<li>The page you are on is marked (<code>aria-current="page"</code>), and its area and group are open. The rest are shut.</li>
+<li>Each area starts with <strong>Overview</strong>, its area page. Fix a problem also lists the <strong>Problem solver</strong>.</li>
+<li>On tablets and phones the menu opens from <strong>Menu</strong> over the page. The area you are in is already open, and the focus
   is on the page you are on. The page behind cannot be reached while the menu is open. Escape, <strong>Menu</strong> again or
-  choosing a page closes it, and the focus goes back to <strong>Menu</strong>.
-- With no script, the menu comes before the page.</p>
+  choosing a page closes it, and the focus goes back to <strong>Menu</strong>.</li>
+<li>With no script, the menu comes before the page.</li>
+</ul>
 <p>Each article says where it belongs, on the line after its trail line:</p>
 <pre tabindex="0"><code class="language-markdown">[Help centre](../README.md) · When something is wrong · troubleshooting
 &lt;!-- help: fix / starboard --&gt;
@@ -686,7 +696,9 @@ q2: Does the app open in your browser?
 ```
 </code></pre>
 <ul>
-<li>One node a line:</li>
+<li>
+<p>One node a line:</p>
+<ul>
 <li><code>start:</code> (exactly one, first)</li>
 <li><code>q:</code> or <code>q&lt;name&gt;:</code> for a question (at least two answers)</li>
 <li><code>step&lt;name&gt;:</code> for something that happens</li>
@@ -694,19 +706,27 @@ q2: Does the app open in your browser?
 <li><code>warn&lt;name&gt;:</code> for the last thing to try</li>
 <li>a number for a <strong>numbered answer</strong></li>
 </ul>
-<p><code>| words</code> adds a short second line.
-- Answers are indented under the node they leave from: <code>&lt;what the reader sees or chooses&gt; -&gt; &lt;target&gt;</code>. The target
+<p><code>| words</code> adds a short second line.</p>
+</li>
+<li>
+<p>Answers are indented under the node they leave from: <code>&lt;what the reader sees or chooses&gt; -&gt; &lt;target&gt;</code>. The target
   is a question, a number, a step or end, or another article (<code>check-disk-health.md</code>). A start or a step with no
-  answers leads to the next line.
-- Each numbered answer is a section of the article. Give its heading with <code>#its-id</code> at the end of the line, or use the
+  answers leads to the next line.</p>
+</li>
+<li>
+<p>Each numbered answer is a section of the article. Give its heading with <code>#its-id</code> at the end of the line, or use the
   heading that starts with the number ("1. Start the app again"). The builder shows each as an answer card
   (<code>.answer-card</code>), with the number and heading on a grey band and the steps under it.</p>
-<p>Using <code>#its-id</code> keeps the heading's words and its address, so links to it from release notes still work.
-- An answer reached from another answer ("Still does not open -&gt; 5") is drawn as the next thing to try.
-- Keep questions short (under eight words), answers to what is on the reader's page, and a chart to about ten nodes. A
-  chart that will not fit is two articles.
-- Plain Mermaid flowcharts (<code>flowchart TD</code> with <code>A[...] --&gt; B{...}</code>) are drawn the same way, so older guides need
-  no change; write new charts as <code>flow</code> blocks. No chart library is loaded in the browser.</p>
+<p>Using <code>#its-id</code> keeps the heading's words and its address, so links to it from release notes still work.</p>
+</li>
+<li>
+<p>An answer reached from another answer ("Still does not open -&gt; 5") is drawn as the next thing to try.</p>
+</li>
+<li>Keep questions short (under eight words), answers to what is on the reader's page, and a chart to about ten nodes. A
+  chart that will not fit is two articles.</li>
+<li>Plain Mermaid flowcharts (<code>flowchart TD</code> with <code>A[...] --&gt; B{...}</code>) are drawn the same way, so older guides need
+  no change; write new charts as <code>flow</code> blocks. No chart library is loaded in the browser.</li>
+</ul>
 <h3 id="115-the-problem-solver">11.5 The problem solver</h3>
 <p><code>solver.html</code> asks up to four questions and takes the reader to the article that fixes the problem. It is written in
 <code>help-centre.json</code> under <code>solver</code> as a tree. Each answer has <code>to</code> (an article) or <code>next</code> (the next question). With no
@@ -775,7 +795,7 @@ with a flow chart, as any troubleshooting topic does.</p>
   <code>https://&lt;code&gt;.goatcounter.com/count</code>. Every page loads its counter, and the footer says that visits are counted
   without cookies or personal data. Leave it out and nothing is counted.</li>
 <li><code>--strict</code> stops on an article with no group. It also stops on a page left as a placeholder ("still to be written",
-  TODO, TBD, TBC or lorem ipsum, outside code). <code>placeholders</code> gives a help centre its own list of patterns.</li>
+  TODO, TBD, TBC or lorem ipsum, outside code). A help centre's own list of patterns goes in <code>placeholders</code>.</li>
 <li>The older settings still work: <code>leave_out</code>, <code>sections</code>, <code>footer_note</code>, <code>banner</code> or <code>banners</code>, <code>sponsored_links</code>,
   <code>strip_between</code>, <code>search_example</code>, <code>front_door</code>, <code>logo_file</code>, <code>favicon_file</code>.</li>
 </ul>

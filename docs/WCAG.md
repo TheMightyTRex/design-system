@@ -1,6 +1,6 @@
 # Meeting WCAG 2.2
 
-Version 1.0, 4 November 2026. This page shows how the TRex Design System meets WCAG 2.2 level AA (the Web Content
+Version 1.0, 4 November 2026. Here is how the TRex Design System meets WCAG 2.2 level AA (the Web Content
 Accessibility Guidelines), point by point. It follows the GOV.UK Service Manual's
 [Understanding WCAG 2.2](https://www.gov.uk/service-manual/helping-people-to-use-your-service/understanding-wcag).
 Every word follows `CONTENT-DESIGN.md`.
@@ -58,7 +58,7 @@ In each table, "The library" is what `tokens.css`, `components.css` and `compone
 | Reflow to one column at 400% zoom, 320px wide | 1.4.10 | Every component reflows; tables stack into cards on phones | Check each page at 320px with no sideways scrolling |
 | Contrast of 3:1 for controls and focus | 1.4.11 | Control borders and the focus ring are checked by `tools/contrast.py` | Use the library's controls |
 | Wider text spacing | 1.4.12 | The Wider text spacing setting; nothing clips when it is active | Leave room for text to grow |
-| Hover and focus content that can be dismissed | 1.4.13 | Help is a disclosure button; the tooltip (`data-tooltip`) shows on focus as well as hover, stays while the pointer is on it and closes with Escape; menus and popovers close with Escape | No content that appears only on hover; a tooltip only names an icon |
+| Hover and focus content that can be dismissed | 1.4.13 | Help is a disclosure button. The tooltip (`data-tooltip`) shows on focus and on hover, stays while the pointer is on it and closes with Escape. Menus and popovers close with Escape | No content that appears only on hover; a tooltip only names an icon |
 | Important messages announced | 1.3.1, 4.1.3 | Toasts, saved notes, the page banner, the error summary and the log viewer's new errors use `role="status"` or `role="alert"` | Announce changes that happen without a page load |
 
 ## 3. Operable

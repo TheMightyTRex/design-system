@@ -9,4 +9,4 @@ Plain pages that load `tokens.css`, `components.css`, `components.js` and `icons
 | `status-page.html` | Read-only status pages | Groups by area, a status chip and a 24-hour uptime strip for each service, written in words for a screen reader |
 | `printable-card.html` | Sign-in cards, pairing codes and credits | The sign-in code card with labelled Copy, an answer list, and a clean printed page (needs the sign-in code card from adoption part 1) |
 
-The settings page, wizard page and plug-in tool page templates are not here: the settings page stays as it was, and the others are not adopted yet.
+The settings page, wizard page and plug-in tool page templates are not here. The settings page stays as it was, and the others are not adopted yet.

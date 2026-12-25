@@ -1495,7 +1495,7 @@
   /* Combobox (ARIA 1.2, a list that filters as you enter text, without choosing by itself): SharedComponents.combobox
      (box, { options, onChoose, always }) or .combobox[data-combobox] with role="option" items in the markup. Focus
      stays in the box: Down and Up move through the list (Down opens it, Alt and Down only opens it), Enter chooses,
-     Escape closes the list and then clears the box, Tab leaves. The number found is said politely, and "No <noun>
+     Escape closes the list, then clears the box, Tab leaves. The number found is said politely, and "No <noun>
      match" shows when nothing does. On leaving, an exact name is chosen; anything else goes back to the choice.
      Fires combobox-change with { value, label }. Returns { setOptions, open, close, input }. */
   function combobox(box, options = {}) {

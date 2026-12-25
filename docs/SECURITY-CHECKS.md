@@ -1,7 +1,7 @@
 # Security checks guide
 
 Version 1.0, 3 November 2026. How Starboard and the other apps that use this design system check their security, sort what the checks find, and
-report the results. Every app runs the same checks and record them in the same way, so a person can compare
+report the results. Every app runs the same checks and records them alike, so a person can compare
 them and trust what each one says. Every word follows `CONTENT-DESIGN.md`.
 
 ## About this guide
@@ -13,7 +13,7 @@ checks, says what each one finds and misses, and sets the rules for sorting find
 
 ### Who it is for
 
-Anyone who builds or releases Starboard or another app of the design system, including AI agents, and anyone who wants to know how
+Anyone who builds or releases Starboard or another app of the design system, including AI agents. Also anyone who wants to know how
 far to trust them. No security background is needed: each check is explained from the start.
 
 ### How to use it
@@ -71,14 +71,14 @@ rule an ID (`SEC-01`, `SEC-02`) that the test prints beside its result and the s
 
 - What it is: a real browser, driven by a script, that signs in and goes through the app like a person.
 - What it finds: problems that only exist in a browser:
-  - code shown as text: a book title or app name that contains HTML or a script appears as plain text and
+    - code shown as text: a book title or app name that contains HTML or a script appears as plain text and
     never runs;
-  - the content policy on every page: each page sends a `Content-Security-Policy` header, and the browser
+    - the content policy on every page: each page sends a `Content-Security-Policy` header, and the browser
     blocks nothing the page needs;
-  - keys never in a page: no API key, password or token appears in any page, answer or browser storage;
-  - sign-in redirects: after signing in, the `next` address cannot send someone to another site.
-- How it works: the journeys run against a copy of the app with made-up data, in the Playwright browser
-  image, and fail when a page breaks a rule.
+    - keys never in a page: no API key, password or token appears in any page, answer or browser storage;
+    - sign-in redirects: after signing in, the `next` address cannot send someone to another site.
+- How it works: the journeys run in the Playwright browser image, against a copy of the app with made-up data. They
+  fail when a page breaks a rule.
 - Run it: Starboard `tools/journeys.sh`.
 - Pass: every journey passes.
 - Limits: a journey checks only the pages and data it is given.
@@ -89,13 +89,13 @@ Each scanner runs in Docker from a pinned image, so nothing is installed and eve
 
 ### 3.1 Trivy
 
-- What it is: a scanner that compares everything inside the app's image with public lists of known problems
-  (CVEs, the public catalogue of known security problems).
+- What it is: a scanner that compares everything inside the app's image with public lists of known problems.
+  These are CVEs, the public catalogue of known security problems.
 - What it finds: system packages and libraries (Python, npm) with known problems, and risky settings in the
   Dockerfile, such as running as root.
 - How it works: it reads the version of every package in the image and checks each one against the list of known problems. It never runs the
   app.
-- Run it, for the image and then the Dockerfile:
+- Run it for the image, then for the Dockerfile:
 
   ```bash
   docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.69.1 image --scanners vuln,secret --exit-code 1 starboard:scan
@@ -113,17 +113,17 @@ Each scanner runs in Docker from a pinned image, so nothing is installed and eve
 
 - What it is: a free scanner that attacks a running web app from outside, the way someone on the network
   would.
-- What it finds: missing security headers, cookies without the right settings, forms that leak data, and,
-  in the active scan, injection, path tricks and other attacks that work.
+- What it finds: missing security headers, cookies without the right settings and forms that leak data. The active scan also finds
+  injection, path tricks and other attacks that work.
 - How it works: it has two modes.
-  - Baseline, signed out: ZAP follows every link it can find and reads each answer. It sends no attacks, and
+    - Baseline, signed out: ZAP follows every link it can find and reads each answer. It sends no attacks, and
     takes a few minutes.
-  - Active scan, signed in: ZAP is given a sign-in cookie and sends attacks to every page and API route it
+    - Active scan, signed in: ZAP is given a sign-in cookie and sends attacks to every page and API route it
     finds. It changes data, so it runs only against a throwaway copy, never the live app. It takes about 45
     minutes.
-- Where it runs: the throwaway copy and ZAP share a private Docker network made with `--internal`, which has
-  no way out. The reason: ZAP's crawler treats every port on one address as one site. The apps link to other
-  apps on the same computer, so a scan of `localhost:8095` would follow a link to `localhost:8096` and attack
+- Where it runs: the throwaway copy and ZAP share a private Docker network with no way out, made with
+  `--internal`. This is because ZAP's crawler treats every port on one address as one site, and the apps link to other
+  apps on the same computer. So a scan of `localhost:8095` would follow a link to `localhost:8096` and attack
   that app too. On the private network, the copy is the only thing ZAP can reach, and nothing reaches the
   internet.
 - Rules file: `tools/zap-rules.tsv` lists each ZAP rule the app ignores, one a line, with the reason:
@@ -133,6 +133,7 @@ Each scanner runs in Docker from a pinned image, so nothing is installed and eve
   ```
 
   The same reason is on the security page. A rule is never ignored without one.
+
 - Run it: `tools/security-scan.sh` runs the baseline; `tools/security-scan.sh --full` adds the active scan.
 - Pass: no FAIL. Every WARN is either fixed or ignored in the rules file with its reason.
 - Limits: ZAP finds only the pages it can reach, and does not understand what the app is for. It cannot tell
@@ -180,6 +181,7 @@ Each scanner runs in Docker from a pinned image, so nothing is installed and eve
   ```
 
   Pin the Semgrep version in the app's own script, as for the other scanners.
+
 - Pass: 0 medium or high findings. A line that has been checked by hand and is safe is marked, with the
   reason in the same comment: `# only http and https addresses reach this line  # nosec B310` (Bandit). For
   Semgrep, put the reason in a comment on the line before `// nosemgrep: <rule ID>`.
@@ -189,7 +191,7 @@ Each scanner runs in Docker from a pinned image, so nothing is installed and eve
 ### 3.5 ShellCheck
 
 - What it is: a checker for shell scripts.
-- What it finds: unquoted names that break on a space, commands that fail silently, and other mistakes that
+- What it finds: unquoted names that break on a space, and commands that fail silently. It also finds other mistakes that
   can make an installer or updater do the wrong thing.
 - Run it: `docker run --rm -v "$PWD:/mnt:ro" koalaman/shellcheck:v0.11.0 -S warning install.sh tools/*.sh`
 - Pass: 0 warnings.
@@ -210,9 +212,8 @@ Each scanner runs in Docker from a pinned image, so nothing is installed and eve
 These are free for public repositories. Turn them on in the repository's **Settings**, under
 **Code security**.
 
-- CodeQL code scanning: GitHub's own analysis runs on every push. It follows data from where it comes in,
-  such as a request, to where it is used, such as a file path, and raises an alert when nothing checks it on
-  the way. Scan Python, JavaScript and TypeScript, and the workflow files. Pass: no open alert that has not
+- CodeQL code scanning: GitHub's own analysis runs on every push. It follows data from its entry (a request) to its use
+  (a file path), and raises an alert when nothing checks it on the way. Scan Python, JavaScript and TypeScript, and the workflow files. Pass: no open alert that has not
   been read and sorted (section 8).
 - Secret scanning: GitHub checks every push for keys from known providers and tells the owner.
 - Push protection: stops a push that contains a known kind of key, before it becomes public.
@@ -226,9 +227,9 @@ scanning knows only the providers it has patterns for.
 
 - What it is: a reviewer, a person or an AI agent, that did not write the code. It has not read the other
   checks or the reasoning behind the changes.
-- What it finds: what tools cannot: a rule that is right in one place and missing in another, a trust that
-  should not be given, a design that leaks by being used as intended.
-- How it works: give the reviewer the code, how the app is used and who might attack it, and ask for each
+- What it finds: what tools cannot. That includes a rule that is right in one place and missing in another, and a trust that
+  should not be given. It also finds a design that leaks by being used as intended.
+- How it works: give the reviewer the code, how the app is used and who might attack it. Ask for each
   finding with its severity, the evidence and a way to show it. Do not give it your own conclusions.
 - Pass: every finding is sorted (section 8) and recorded (section 9).
 - Limits: a review is as good as the time and knowledge behind it, and its mistakes sound as sure as its
@@ -237,7 +238,7 @@ scanning knows only the providers it has patterns for.
 ### 5.2 Install tests on clean systems
 
 - What it is: a fresh install on throwaway systems, from the same instructions people follow.
-- What it finds: security settings that only exist after a real install: file permissions, the user the app
+- What it finds: security settings that only exist after a real install. These are file permissions, the user the app
   runs as, ports it opens, and options that should stay inactive until someone turns them on.
 - Run it: Starboard `tools/vm/vm.sh test <system>` on Ubuntu, Debian, Fedora and 64-bit ARM.
 - Pass: every install check passes on every system.
@@ -248,10 +249,10 @@ scanning knows only the providers it has patterns for.
 These check the computer the apps run on. Run them when the server changes, not for each release, and keep
 their results private: they describe a home network.
 
-- Docker Bench for Security: checks Docker's own set-up against the CIS benchmark (a public list of good
-  settings), such as who can use Docker and how containers are limited. The command, with the folders it
+- Docker Bench for Security: checks Docker's own set-up against the CIS benchmark, a public list of good
+  settings. It covers who can use Docker and how containers are limited. The command, with the folders it
   needs, is in [Docker Bench for Security](https://github.com/docker/docker-bench-security).
-- [Nmap](https://nmap.org), from another device: lists the ports the server really has open, as anyone else on the network finds
+- [Nmap](https://nmap.org), from another device: lists the ports the server has open, as anyone else on the network finds
   them. Run it from a different computer, or the server's own firewall is not tested.
   `nmap -p- 192.0.2.10` (use the server's own address)
 - [Lynis](https://cisofy.com/lynis/): audits the server's system settings, such as updates, sign-in and firewall, and suggests changes.
@@ -283,8 +284,8 @@ Every finding is sorted before a release, by a person or an agent who has read i
 
 1. Read the finding in full: the file, the line or address, and what the tool says can happen.
 2. Decide whether it is real, with evidence:
-   - Real: show it happening, with a request, a test or the exact data that does it.
-   - Not real: name the check that stops it, such as the line that validates the path, or the test that
+    - Real: show it happening, with a request, a test or the exact data that does it.
+    - Not real: name the check that stops it, such as the line that validates the path, or the test that
      proves it. "It seems fine" is not evidence.
 3. Give a real finding a severity (critical, high, medium, low or information) from what it lets someone do,
    and who could do it.
@@ -313,13 +314,13 @@ dismissed alert says "someone checked this", so it must be true.
 |---|---|---|---|---|---|---|
 | 0.7.4 (3 November 2026) | 117 passed | 19 passed | Trivy 0, ZAP no failures, Gitleaks 0, Bandit 0, ShellCheck 0, Hadolint 0 | 19 alerts, 3 fixed | 4 systems: 17 of 17 each | Pillow 13.0.0 |
 
-Write a result as a number or a word ("117 passed", "0", "Not run"), never a tick, so it reads the same with a
+Write a result as a number or a word ("117 passed", "0", "Not run"), never a tick. Words and numbers read the same with a
 screen reader. A check that was not run says "Not run" and why.
 
 ## 10. Security in the release notes
 
 **Rule: release notes have a Security section that lists every security fix,** one title and one sentence
-each, written so a person can judge it: what could happen before, and what happens now. Leave out the
+each. Write each so a person can judge it: what could happen before, and what happens now. Leave out the
 section only when a release has no security fixes. The pattern is in `CONTENT-DESIGN.md`, section 7, under
 "Release notes and upgrade wizard".
 

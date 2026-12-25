@@ -25,8 +25,8 @@ than added at the end. It has four layers:
 
 ### Who it is for
 
-Anyone who puts words in front of the people who use Starboard or Stallboard: developers writing a button or
-an error, designers making a board, people writing help or release notes, and AI assistants doing any of
+Anyone who puts words in front of the people who use Starboard or Stallboard. That includes developers writing buttons or
+errors, designers making boards, people writing help or release notes, and AI assistants doing any of
 these. It is public, so you may also use it in your own projects under the guide licence (CC BY 4.0).
 
 ### How to use it
@@ -57,7 +57,7 @@ To get an AI assistant to write instructions, and to check what it writes, follo
 
 ## 1. Voice and tone
 
-Every app is calm and capable. Starboard cares for the server like a good caretaker: it tells you what is
+Every app is calm and capable. Starboard cares for the server like a good caretaker. It tells you what is
 running, what needs attention, what it is doing about it, and what you can do next.
 
 | Always | Never |
@@ -86,45 +86,49 @@ Starboard, Audiobookshelf, Jellyfin, Docker, Hardcover, Prowlarr, qBittorrent, S
 
 2.5 **Rule: "select", not "click" or "tap".** "Select Save." For navigation: "Go to Settings, then Sources."
 
-2.6 **Rule: no "see" or "look".** Make the subject act: "A message appears", not "You will see a message".
-"The results appear below the search", not "see the results". "to show today's downloads", not "to see".
-"Find", not "look for". A cross-reference is "Read **Add an app**", with the link text naming the article.
+2.6 **Rule: no "see" or "look".** Make the subject act: "A message appears", not "You will see a message";
+"The results appear below the search", not "see the results". Write "to show today's downloads", not "to see",
+and "Find", not "look for". A cross-reference is "Read **Add an app**", with the link text naming the article.
 
 2.7 **Rule: no positional directions.** Never "top right", "the menu on the left", "scroll down", "shown
 above", "listed below" or "the table below". Name the control, the section or the item: "Select Display in
-the header." Positions change between layouts, phone and desktop, and they mean nothing to a screen reader
+the header". Positions change between layouts, phone and desktop, and they mean nothing to a screen reader
 user.
 
 2.8 **Rule: "page", not "screen".**
 
-2.9 **Rule: "turn on" and "turn off".** "Turn on **Upgrade automatically**", "Turn off alerts", "Turn off all
-plug-ins", "Save and turn on". In a sentence, say a setting "is on" or "is off", or "turned on" when something did
-it ("while it is on", "until you turn it on"). A status chip says "Active" or "Inactive" (section 6). Never
-"activate", "deactivate", "activation", "enable", "disable" or "toggle" (owner decision, 28 November 2026: the
-first two read as technical and are easy to confuse with each other). Where the word meant a licence key, an
+2.9 **Rule: "turn on" and "turn off".** Write "Turn on **Upgrade automatically**", "Turn off alerts", "Turn off all
+plug-ins" and "Save and turn on". In sentences: "is on", "is off", or "turned on" when something did
+it ("while it is on", "until you turn it on"). A status chip says "Active" or "Inactive" (section 6).
+
+Never "activate", "deactivate", "activation", "enable", "disable" or "toggle". The owner decided this on 28 November
+2026: the first two read as technical and are easy to confuse with each other. Where the word meant a licence key, an
 account or an email, say what happens in plain English: "Use this key", "Confirm your email". State the result:
 "Active: Starboard backs up your settings and keeps the defaults."
 
 2.10 **Rule: no exclamation marks and no emoji.**
 
 2.11 **Rule: on-screen labels beat every rule.** When text refers to a control, copy its label exactly and
-put it in bold inside steps: "Select **Add missing books**." Outside a step, put the label in single
-quotation marks: "the 'Upgrade automatically' setting". Double quotation marks are for words people say or
+put it in bold inside steps: "Select **Add missing books**". Outside a step, put the label in single
+quotation marks ("the 'Upgrade automatically' setting"); double ones are for words people say or
 type. If a label breaks a rule, fix the label in the app rather than misquoting it.
 
 2.12 **Rule: short sentences, one idea each.** The average sentence is 15 to 20 words, and no sentence is
 longer than 25. Paragraphs have two to four sentences. Use the active voice and the present tense, and name who
-does the action: "Starboard keeps the file", not "The file is kept". Address the reader as "you". The
-organisation behind the app may say "we" ("We could not reach Hardcover", "We update the list each week"), and
-the app may also name itself ("Starboard searches again in 6 hours"). Use one of the two in a given text, not
-both. A passive is allowed when the doer is unknown or does not matter. Aim for about 80 to 90% active. The
+does the action: "Starboard keeps the file", not "The file is kept".
+
+Address the reader as "you". The organisation behind the app may say "we" ("We could not reach Hardcover", "We
+update the list each week"). The app may also name itself ("Starboard searches again in 6 hours"), but use one of
+the two in a given text, not both.
+
+A passive is allowed when the doer is unknown or does not matter. Aim for about 80 to 90% active. The
 standard is the Plain English Campaign (plainenglish.co.uk); this guide applies it and never copies its text.
 
 2.13 **Rule: lead with the answer.** The first sentence says what this is or what happened.
 
 2.14 **Rule: avoid jargon, and explain a technical word the first time on each page.** Prefer the everyday
-word. When a technical word is the right one, add a short plain meaning: "NZB (Usenet download file)",
-"a daemon (a program that runs in the background)". Common ones need no explanation: ebook, URL, API. In
+word; common technical words need no explanation (ebook, URL, API). Give the right technical word a short plain
+meaning: "NZB (Usenet download file)", "a daemon (a program that runs in the background)". In
 release notes, explain it in every item, because each item is read alone.
 
 2.15 **Rule: never say how difficult something is,** in either direction. Not simple, simply, easy, just,
@@ -138,7 +142,7 @@ label or a term in section 5 (select, enter, delete, request), the label wins.
 2.16 **Rule: the specific word, never a figure of speech.** No metaphors. Write "layout", "order",
 "template" or "type", not "shape". One word per thing, and never the same word for two things (section 5).
 
-2.17 **Rule: say it once, and positively.** No double negatives. Say what someone can do before what they
+2.17 **Rule: say it once, and positively.** No double negatives, and say what someone can do before what they
 cannot. Never describe the reader by what they cannot do. Nothing said twice in one sentence.
 
 2.18 **Rule: "enter" for typing.** "Enter your API key", not "type" or "input".
@@ -155,8 +159,10 @@ feature that is not built yet. Name a limitation as a fact: "Starboard does not 
 2.22 **Rule: no promises about timing.** Do not say when something will arrive, and do not mention plans.
 
 2.23 **Rule: made-up example data, and only that.** Never "Test user", "John Doe", "Lorem ipsum" or real
-data. Use the same made-up people everywhere (Alex, Sam, Priya, Jordan). Emails end `@example.com`; phone
-numbers are `07700 900` then three digits; domains end `.example`. In mock-ups, the gallery and screenshots,
+data; use the same made-up people everywhere (Alex, Sam, Priya, Jordan). Emails end `@example.com`; phone
+numbers are `07700 900` then three digits; domains end `.example`.
+
+In mock-ups, the gallery and screenshots,
 network addresses use the documentation ranges `192.0.2.x`, `198.51.100.x` and `203.0.113.x`. Help that
 teaches home network addresses may show a made-up `192.168.1.x` address, because that is what the reader
 will find on their own network.
@@ -170,11 +176,11 @@ noun adds words and hides who does what.
 
 2.26 **Rule: reading level.** Aim for a Flesch-Kincaid grade of 6 or lower for text people read in the app,
 the help and the README. Developer pages and changelogs may reach grade 8. The grade is a guide that cannot
-detect jargon, so read the text as well as measuring it.
+detect jargon, so read the text, not only measure it.
 
 2.27 **Rule: word targets are warnings.** `tools/verbose-check.py` compares a page with a target length for its
 kind. A page over its target gets a warning, never a failure, because the answer may be to move content, not to
-cut it. A long sentence, or a paragraph of more than four sentences, is the only measure that can fail a
+cut it. Only a long sentence, or a paragraph of more than four sentences, can fail a
 check, and only on a line a change adds. That part is not switched on yet.
 
 ## 3. Punctuation, numbers and dates
@@ -228,9 +234,9 @@ One word per thing, everywhere. If a page needs a new term, add it here first.
 
 ## 6. Status vocabulary (Starboard)
 
-One word and one tone for each state, in every page, chip, row, card and alert. The words come from one map in `common.js` (`STATUS`), plus the words a screen needs for its own kind of state, all listed here. Do not invent a synonym ("Online", "OK", "Offline", "Done" for Installed). A status chip is one to three words. Never a sentence. Never colour alone: every chip has its word and an icon, and the icon differs by tone (a tick, an information mark, a warning triangle, a cross, a dash, a clock).
+One word and one tone for each state, in every page, chip, row, card and alert. The words come from one map in `common.js` (`STATUS`), plus any words a screen needs for its own kind of state; all are listed here. Do not invent a synonym ("Online", "OK", "Offline", "Done" for Installed), and keep a status chip to one to three words, never a sentence. Never colour alone: every chip has its word and an icon that differs by tone (tick, information mark, warning triangle, cross, dash, clock).
 
-Tones: **success** (all is well), **info** (something is happening or is on offer), **warning** (needs checking, nothing is broken), **danger** (broken or at risk), **muted** (off, not used, no state to report), **neutral** (waiting, no judgement).
+Tones: **success** (all is well), **info** (something is happening or is on offer) and **warning** (needs checking, nothing is broken). The others are **danger** (broken or at risk), **muted** (off, not used, no state to report) and **neutral** (waiting, no judgement).
 
 ### Apps and services
 
@@ -313,7 +319,7 @@ The Library (films, TV, music, radio, books and audiobooks) uses these nine word
 | Below quality | Warning | In your library, but under the quality you chose. Reelix searches for a better one | The old label for this state |
 | Not followed | Muted | Reelix has it and does not search for it | Not wanted, Not requested |
 | Not added | Muted | A collection or series lists it, and Reelix does not have it | Not in your library (on a collection row) |
-| Not released | Muted | The release date is in the future | no change |
+| Not released | Muted | The release date has not come yet | no change |
 | File missing | Danger | A file has gone from the disk | no change |
 
 "In your library" and "Not in your library" stay as places, not states: they say where a Search result comes from. The action for a wanted thing is **Find** (Find it, Find wanted episodes, Find all wanted) (the Library patterns say how).
@@ -343,7 +349,8 @@ The Library (films, TV, music, radio, books and audiobooks) uses these nine word
 | Needs Reelix / Jellyfin only / Plex or Emby | Muted (Warning when it is not here) | A plug-in's requirement (a tag, not a state) |
 
 **Rules.**
-- One state, one word: where the table gives a short form, use it only inside a table cell or a card too small for the long one.
+
+- One state, one word. Where the table gives a short form, use it only inside a table cell or a card too small for the long one.
 - A request outcome (Pending, Declined, Withdrawn, Failed) appears only in History. A library file that has gone from the disk is "File missing", never "Missing", so it is not mistaken for something Wanted.
 - A word that is not in this table goes in it first, with its tone, in the same change.
 - Never say "Online", "Offline", "OK", "Good" or "Bad". A status in a line of text, not a chip, still uses the same word.
@@ -356,6 +363,7 @@ Use the pattern, then adapt the words. Do not invent a new layout.
 "Updates", tab "Updates · Starboard". Headings go h1, h2, h3 in order without skipping.
 
 **Empty state.** Heading names what will appear, one sentence says how it gets there, one button starts it.
+
 - Heading: "No followed authors yet"
 - Body: "Add an author and Starboard gets each new book as it comes out."
 - Button: "Find an author"
@@ -366,33 +374,39 @@ screen readers. A percentage only when it is real.
 
 **Error.** What happened, why if it helps, what to do, then what is safe. Never an error code alone, never
 blame.
+
 - "We could not reach Prowlarr. Check that it is running, then select **Try again**. Your requests are
   kept."
 - Details (codes, responses) go in an expandable "Technical details" section.
-- Where the error shows: beside the thing it belongs to (a field, a row, a connection), as a danger notice
-  at the top of the page, or, when nothing on the page belongs to it, as an error toast. An error toast
-  stays until it is closed and can carry one action ("Try again"). Never pass a raw error message to a
-  toast: write what happened and what to do, and put the raw message in "Technical details" or the log.
+- Where the error shows: beside its field, row or connection, or as a danger notice
+  at the top of the page. When nothing on the page owns it, use an error toast, which
+  stays until closed and can carry one action ("Try again"). Never pass a raw error message to a
+  toast. Write what happened and what to do, and put the raw message in "Technical details" or the log.
 
 **Toasts.** Four kinds: success, information, warning and error. A warning says what may go wrong and
 what to do: "Disk 3 is 92% full". An error follows the error pattern.
 
 **Confirmation (toast).** Past tense, specific, short, no full stop: "Follow saved", "3 books added to
 Wanted". An optional line of detail: "New books by Mara Ellison come in by themselves". One optional next
-step: "Undo" or "Open Activity". No celebration for routine actions.
+step ("Undo" or "Open Activity"), and no celebration for routine actions.
 
 **Confirmation on a settings page (saved note).** No toast: the words appear beside the button that saved,
 "Saved at 16:31", and stay until the next change.
 
 **Find all wanted.** A button that asks a download app to search for everything wanted on a list, in four steps (owner, 26 November 2026). The same words on every Library tab, every Wanted page and every show or series.
+
 - Count first, on the button: "Find all wanted (23)". With nothing wanted, the button is inactive and says "Nothing is wanted".
-- Question: the title says how many ("Find 19 wanted episodes?"). The body says what happens in a sentence ("Reelix searches its sites for each wanted episode, a few at a time, and sends the best match it finds to your download app.") and three short lines: how many are wanted and how many were left out because they were searched in the last day; how fast ("Starboard asks for 10 at a time, with one minute between groups. This takes about 12 minutes."); and that you can stop at any time and leave the page. The main button repeats the number ("Find 19 wanted episodes"). Cancel is second.
+- Question: the title says how many ("Find 19 wanted episodes?"). The main button repeats the number ("Find 19 wanted episodes"), and Cancel is second. The body has a sentence and three short lines:
+    - what happens: "Reelix searches its sites for each wanted episode, a few at a time, and sends the best match it finds to your download app."
+    - how many are wanted, and how many were left out because they were searched in the last day
+    - how fast: "Starboard asks for 10 at a time, with one minute between groups. This takes about 12 minutes."
+    - that you can stop at any time and leave the page
 - Progress: a panel under the page heading with words and a progress bar that has its own label ("Searched 8 of 19 wanted episodes. The next group starts in 40 seconds."), and **Stop**. The words change after each group, never more often, so a screen reader hears one update a minute. While Download hours pause downloads it says so and waits.
-- Summary: a notice that stays until it is closed, not a toast ("Searched 19 wanted episodes. Reelix sends what it finds to your download app, and keeps searching while you follow them. 12 are still wanted."), with **Open Downloads**. A stopped run says "Stopped after 8 of 19" and how many were not searched. A failed run says what happened and "Nothing else changed".
-- Limits, so a list cannot flood the sites: 10 searches in a group, one group a minute, at most 100 in a run (the question says how many wait for the next), nothing searched in the last 24 hours, one run at a time, 15 minutes between runs. A show, series or artist page uses the same verb for its own wanted items: "Find wanted episodes (7)".
+- Summary: a notice that stays until it is closed, not a toast ("Searched 19 wanted episodes. Reelix sends what it finds to your download app, and keeps searching while you follow them. 12 are still wanted."), with **Open Downloads**. A stopped run says "Stopped after 8 of 19" and how many were not searched; a failed run says what happened and "Nothing else changed".
+- Limits, so a list cannot flood the sites: 10 searches in a group, one group a minute and at most 100 in a run. The question says how many wait for the next run, and nothing searched in the last 24 hours is searched again. Only one run goes at a time, with 15 minutes between runs. A show, series or artist page uses the same verb for its own wanted items: "Find wanted episodes (7)".
 
 **Destructive dialog.** Title asks the question with the object: "Delete The Glass Harbour?". The body says what
-is removed, what is kept and how to get it back. The button names the action: "Delete book". Entering DELETE to confirm
+is removed, what is kept and how to get it back. The button names the action ("Delete book"), and entering DELETE to confirm
 is only for permanent deletion.
 
 **Setting.** Label in sentence case, then one line saying what changes: "Upgrade automatically. Starboard
@@ -414,14 +428,15 @@ backs up your settings and keeps the defaults for anything new." Defaults are st
 No steps and no emoji inside a callout.
 
 **Time ago.** "Updated 10 seconds ago" on screen, in a `<time>` element whose `datetime` holds the exact
-time, with the exact date and time in words for screen readers.
+time. Screen readers get the exact date and time in words.
 
 **A change from a date.** A muted tag under the title: "From 1 December 2026". Only for a change that has an
 agreed date and has not happened yet. Leave it off once the change is live.
 
 **Release notes and upgrade wizard.** Group as Added, Changed, Deprecated, Removed, Fixed and Security, in
-that order, leaving out any type with nothing in it: the same types as the changelog (`CHANGELOGS.md`). Each
+that order, as the changelog does (`CHANGELOGS.md`). Leave out any type with nothing in it. Each
 item:
+
 - a bold headline that says what the person can now do, in sentence case, with no marketing words
   ("seamlessly", "easily", "enhanced");
 - one or two sentences on what changed and who it helps;
@@ -432,20 +447,23 @@ the new state. Database changes and the way back go in their own section.
 **Security in release notes.** Rule: every release with a security fix has a Security section, after Fixed,
 that lists every security fix. Each fix is one bold title and one sentence, written so a person can judge it:
 what could happen, to whom, and what happens now. No codes alone, no "various security improvements", and
-nothing that helps someone attack an older version they cannot yet update: name the problem, not the exact
+nothing that helps attack older versions not yet updated: name the problem, not the exact
 request.
+
 - "**Sign-in.** The password is never put in the page address, even if Enter is pressed before the page has
   loaded."
 - "**Saved keys.** A saved API key goes only to the server it was saved for, never to a new address or across
-  a redirect."
+  a redirect".
+
 The last item names the checks the release passed and where the results are: "**Checks.** This release passed
 Trivy, OWASP ZAP, Gitleaks, Bandit, ShellCheck and Hadolint. The results are on the security page." The checks
 themselves are in `SECURITY-CHECKS.md`.
 
 **What is new (announcement).** For a release's headline feature, in the release notes slide-out or the
 upgrade guide.
-- A new feature: the benefit as the title (under nine words), one sentence on what it means for the reader,
-  one picture of it working, "What is new" with three gains, "How to start" with up to three steps (what
+
+- A new feature: the benefit as the title (under nine words), and one sentence on what it means for the reader.
+  Then one picture of it working, and "What is new" with three gains. Then "How to start" with up to three steps (what
   you need first is step 1), and one button: "Open the guide: <topic>".
 - An improvement: the same without the steps. "What has changed" with three gains, one line saying where to
   find it, and "Nothing to set up" when that is true.
@@ -482,6 +500,6 @@ The full checklist is in `ACCESSIBILITY.md`. The content half:
 - [ ] Icon-only controls have labels; alt text written; screenshots described in words
 - [ ] Example data is made up and follows rule 2.23
 
-`tools/check_words.py` checks the banned words. `tools/verbose-check.py` checks the sentence length, the
-paragraph length, the passive voice, hidden verbs, filler, jargon, reading level and word targets, and warns only
-(it fails on nothing yet). The rest of this list is checked by reading.
+`tools/check_words.py` checks the banned words. The tool `tools/verbose-check.py` warns only (it fails on nothing yet). It
+checks the sentence length, the paragraph length, the passive voice, hidden verbs, filler, jargon, reading level and
+word targets. The rest of this list is checked by reading.

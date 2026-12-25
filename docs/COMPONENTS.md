@@ -1,7 +1,7 @@
 # Components by area
 
 Updated 10 December 2026 (rewritten for Starboard as it is; the Storyarr inventory this file once held is in git history). Every component in the shared library, by the area it belongs to, as the component pages
-(`components/index.html`) group them. `LIBRARY.md` is the reference, with each component's classes, behaviour and rules. When
+(`components/index.html`) group them. The reference is `LIBRARY.md`, with each component's classes, behaviour and rules. When
 you add a component, add it here and in `LIBRARY.md`.
 
 | Area | Components |
@@ -9,27 +9,27 @@ you add a component, add it here and in `LIBRARY.md`.
 | Foundations | Colour roles and status tones, accent palettes, type, space and size, icons, utilities (`.visually-hidden`, `.stack-*`, `.numeric`) |
 | Shell | Side menu (rail), header and its level 1 and level 2 menus (`.menu-tabs`), phone menu, page and page head, footer, Display button, page banner, popover, alerts centre, command palette |
 | Actions | Button, icon button, split button, menu button and menu, copy button, action row, action list |
-| Inputs | Field, text box, select and text area, search field, input with unit, checkbox and radio, switch, segmented control, option cards, filter chips and applied filters, sortable list, form layout, file picker, folder picker, combobox, tag input, secret field, schedule picker, error summary and field errors, range |
-| Content | Status chip, title with status, status icon, tooltip, count and update dot, tag, avatar and app icon, cover, facts, stat, sparkline and gauge, progress and meter, waiting mark and busy button, rows, table, tables that line up, pagination, uptime strip and storage bar, bar list and task list, data page extras, printable card, status page, notice and callout, empty state, skeleton and loading line, toast, saved note, help, disclosure, releases, steps, command, line chart, log viewer, load more as you scroll, prose, time ago |
+| Inputs | Field, text box, select and text area, search field, input with unit, checkbox and radio, switch and segmented control. Then option cards, filter chips and applied filters, sortable list and form layout. Also file picker, folder picker, combobox, tag input, secret field, schedule picker, error summary and field errors, range |
+| Content | Status chip, title with status, status icon, tooltip, count and update dot, tag, avatar and app icon, cover, facts and stat. Then sparkline and gauge, progress and meter, waiting mark and busy button, rows, table and tables that line up. Then pagination, uptime strip and storage bar, and bar list and task list. Then data page extras, printable card, status page, notice and callout, empty state, skeleton and loading line, toast, saved note and help. Last are disclosure, releases, steps, command, line chart, log viewer, load more as you scroll, prose, time ago |
 | Settings patterns | Origin badge, inheritance row with Reset and undo, level that hides until needed, settings with a live preview, settings workspace (DASH-701) |
 | Broadcast and studio | Preview stage, colour field, schedule grid, break board, workspace side tree, media intake, audio trimmer (for a desktop studio; DASH-699) |
-| Containers | Panel, card and card band, media card and grid, A to Z jump list, section toolbar, save bar, settings rows and section group, timeline, list and detail, item header, series header, shelf, calendar month, selection bar, tabs, slide-out, dialog, picture viewer, panel header, back link and breadcrumbs; rows of cards line up (`.cards`, subgrid) |
-| Patterns | Slide-out, dialog or page; which item to use (`DESIGN-SYSTEM.md` section 10); wizard and its pieces (`WIZARD.md`); signing in to a service; restart where it is needed; terminal (`TERMINAL.md`) |
-| App patterns | Page topics, the update list, places and service logos, the dashboard grid and cards, show once, a wizard in a slide-out, folding sections, error page and Go back, status page (`LIBRARY.md`, App patterns) |
+| Containers | Panel, card and card band, media card and grid, A to Z jump list, section toolbar, save bar, settings rows and section group. Then timeline, list and detail, item header, series header, shelf, calendar month, selection bar, tabs, slide-out, dialog, picture viewer, panel header, back link and breadcrumbs. Rows of cards line up (`.cards`, subgrid) |
+| Patterns | Slide-out, dialog or page. Which item to use (`DESIGN-SYSTEM.md` section 10). Wizard and its pieces (`WIZARD.md`). Signing in to a service. Restart where it is needed. Terminal (`TERMINAL.md`) |
+| App patterns | Page topics, the update list, places and service logos, and the dashboard grid and cards. Then show once, a wizard in a slide-out, folding sections, error page and Go back, status page (`LIBRARY.md`, App patterns) |
 | Help centre | Top links, side tree, journey, flow chart, answer card, feature card, solver card and solver, version badge, plug-in card and band (`HELP-WRITING.md` section 11) |
 
-Some class names differ from the component's name: - `.disclosure` is the accordion, `.side-panel` the slide-out and
-`.segmented` the segmented control. - `.steps` and `.wizard` are the step list and wizard, and `.shelf` is the row
-that scrolls sideways. - `.count`, `.chip` and `.tag` are the number, status and kind labels. - `.range` is the
-slider, `.file-field` the file picker and `.side-tree` the folding side menu. - `.help` is the question button, and
-`.command` is a command to copy (not the command palette).
+Some class names differ from the component's name. The accordion is `.disclosure`, the slide-out `.side-panel`, the
+segmented control `.segmented`, and the step list and wizard `.steps` and `.wizard`. The row that scrolls sideways is
+`.shelf`; the number, status and kind labels are `.count`, `.chip` and `.tag`; and the slider is `.range`. The file
+picker is `.file-field`, the folding side menu `.side-tree`, the question button `.help`, and a command to copy
+`.command` (not the command palette).
 
 
 ---
 
 ## Starboard's screens and the parts each uses
 
-Starboard as it is on 26 November 2026, by main menu item and screen. "Library classes" are the parts of the shared library the screen is drawn with; the board is the design page in `areas/` (a screen without a board is listed in the Boards section of `README.md`). The words of every status chip are in `CONTENT-DESIGN.md` section 6.
+Starboard as it is on 26 November 2026, by main menu item and screen. "Library classes" are the parts of the shared library the screen is drawn with. The board is the design page in `areas/`; a screen without a board is listed in the Boards section of `README.md`. The words of every status chip are in `CONTENT-DESIGN.md` section 6.
 
 | Menu | Screen | Built from | Board |
 |---|---|---|---|

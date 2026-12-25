@@ -1,0 +1,19 @@
+# Genuine exceptions to tools/verbose-check.py: file, tab, regular expression, tab, reason.
+docs/WCAG.md	^robust:	WCAG principle name (Robust), not filler
+docs/HELP-WRITING.md	Find your answer|Start the app again|Cannot reach the app	Example flow block inside a nested code fence, not prose
+gallery.src.html	A\.Very\.Long\.Release\.Name	A made-up release file name in a demo progress bar, not prose
+gallery.src.html	by Various Artists	The artist name Various Artists in a demo card, not filler
+docs/CONTENT-DESIGN.md	never say how difficult|Not simple, simply|Cut other filler words|Prefer the plainer word	Rule 2.15 lists the filler and hard words it bans
+docs/CONTENT-DESIGN.md	"seamlessly", "easily", "enhanced"|various security improvements	Quotes the marketing and vague words the rule bans
+docs/CONTENT-DESIGN.md	Reelix searches its sites for each wanted episode	On-screen text quoted exactly (rule 2.11)
+docs/LIBRARY.md	I want a discord link on starboard footer	The owner's words, quoted exactly
+guides/wcag.html	^robust	WCAG principle name (Robust), not filler
+guides/help-writing.html	Find your answer|Start the app again|Cannot reach the app	Example flow block inside a nested code fence, not prose
+guides/content-design.html	never say how difficult|Not simple, simply|Cut other filler words|Prefer the plainer word	Rule 2.15 lists the filler and hard words it bans
+guides/content-design.html	"seamlessly", "easily", "enhanced"|various security improvements	Quotes the marketing and vague words the rule bans
+guides/content-design.html	Reelix searches its sites for each wanted episode	On-screen text quoted exactly (rule 2.11)
+guides/library.html	I want a discord link on starboard footer	The owner's words, quoted exactly
+components/content.html	A\.Very\.Long\.Release\.Name	A made-up release file name in a demo progress bar, not prose
+components/media.html	by Various Artists	The artist name Various Artists in a demo card, not filler
+gallery.src.html	Very Long (Name|Title)	A made-up title in a demo, made long on purpose to show how the card cuts it
+components/media.html	Very Long (Name|Title)	A made-up title in a demo, made long on purpose to show how the card cuts it

@@ -306,7 +306,7 @@
 
 <p>Version 1, 2 November 2026. One component library for every app, so they share one design and one behaviour.
 It follows <code>DESIGN-SYSTEM.md</code> and the guides in this folder (<code>CONTENT-DESIGN.md</code>, <code>HELP-WRITING.md</code> and <code>ACCESSIBILITY.md</code>).
-File names in the tables in this guide are relative to the root of the repository.</p>
+File names in the tables here are relative to the root of the repository.</p>
 <p><strong>Open <code>components/index.html</code> in a browser</strong>: every component in it works as it does in the apps. The component pages use the same
 header and menus as the apps. The main menu and search are in row 1, and the component groups are in row 2. Display
 opens the Display and accessibility slide-out, with theme, text size, reduced motion, high contrast, underlined links
@@ -351,7 +351,7 @@ and wider spacing.</p>
 </tr>
 <tr>
 <td><code>accent-report.txt</code></td>
-<td>Made by <code>tools/check_accents.py --report accent-report.txt</code>: every token pair the components draw, for every accent colour, in all five themes, including the menu hover fill and its edge; all pass WCAG 2.2 AA</td>
+<td>Made by <code>tools/check_accents.py --report accent-report.txt</code>: every token pair the components draw, for every accent colour, in all five themes, including the menu hover fill and its edge. All pass WCAG 2.2 AA</td>
 </tr>
 <tr>
 <td><code>areas/</code></td>
@@ -367,7 +367,7 @@ and wider spacing.</p>
 </tr>
 <tr>
 <td><code>service-logos.svg</code></td>
-<td>The brand logos for places (Google Drive, OneDrive, Dropbox, Backblaze B2, Amazon S3, WebDAV): artwork from simpleicons.org, CC0; each stays its owner's trademark, shown to identify that service only</td>
+<td>The brand logos for places (Google Drive, OneDrive, Dropbox, Backblaze B2, Amazon S3, WebDAV): artwork from simpleicons.org, CC0. Each stays its owner's trademark, shown to identify that service only</td>
 </tr>
 <tr>
 <td><code>tools/sync.py</code>, <code>tools/paths.py</code></td>
@@ -379,16 +379,20 @@ and wider spacing.</p>
 <ol>
 <li><strong>One design for every app.</strong> Same tokens, same classes, same behaviour. An app may add its own components
    (the charts on Starboard) but builds them from the tokens.</li>
-<li><strong>Accessible is the baseline.</strong> WCAG 2.2 AA in every theme. Controls and targets are 44px, and the focus ring is a
-   visible 3px. Status is always in words plus a shape or icon, never colour alone.</li>
-</ol>
+<li>
+<p><strong>Accessible is the baseline.</strong> WCAG 2.2 AA in every theme. Controls and targets are 44px, and the focus ring is a
+   visible 3px. Status is always in words plus a shape or icon, never colour alone.</p>
 <p>Keyboard comes first. Everything works at 175% text and with wider spacing, and nothing moves when Reduce motion is
-   active.
-3. <strong>Mica, calm and dense enough.</strong> 6px corners, one typeface, card edges and rules in one colour, one accent
+active.</p>
+</li>
+<li>
+<p><strong>Mica, calm and dense enough.</strong> 6px corners, one typeface, card edges and rules in one colour, one accent
    colour, one primary button per view. The dashboard card is the model for panels, settings sections, tables,
-   slide-outs and dialogs: a grey band on top, the body under it.
-4. <strong>Things open where they make sense.</strong> Slide-out for the details or editing of one item in a list; dialog
-   for a decision; page for something people return to. Read "Slide-out, dialog or page" in this guide.</p>
+   slide-outs and dialogs: a grey band on top, the body under it.</p>
+</li>
+<li><strong>Things open where they make sense.</strong> Slide-out for the details or editing of one item in a list; dialog
+   for a decision; page for something people return to. Read the section "Slide-out, dialog or page".</li>
+</ol>
 <h2 id="menu-names">Menu names</h2>
 <p>Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Menu"):</p>
 <ul>
@@ -423,7 +427,7 @@ and wider spacing.</p>
 <tr>
 <td>Accent colours</td>
 <td><code>palettes/teal.css</code>, <code>dusk.css</code>, <code>lime.css</code>, <code>rose.css</code>, <code>amber.css</code>, <code>graphite.css</code> (Blue, the default, is <code>tokens.css</code>; Teal is the colour before Mica)</td>
-<td>An accent over Mica's neutral greys: load <code>tokens.css</code>, one palette, then <code>components.css</code>. Each sets the accent, its soft tint, the chosen item, the count and the logo in Light, Dark, High contrast and High contrast dark (a stronger shade, 7:1). Surfaces, text, focus, status colours and chart series stay the same. Written by <code>tools/palettes.py</code> and checked by <code>tools/check_accents.py</code>. For an app where people choose (Starboard's own style), <code>palettes/app-palettes.css</code> holds all six under <code>:root[data-palette="…"]</code>; <code>tools/sync.py</code> copies it to Starboard's <code>css/palettes.css</code> with <code>palettes.json</code>. An app's own styles still win</td>
+<td>An accent over Mica's neutral greys: load <code>tokens.css</code>, one palette, then <code>components.css</code>. Each sets the accent, its soft tint, the chosen item, the count and the logo, in Light, Dark, High contrast and High contrast dark. The high contrast ones use a stronger shade (7:1). Surfaces, text, focus, status colours and chart series stay the same. Written by <code>tools/palettes.py</code> and checked by <code>tools/check_accents.py</code>. For an app where people choose (Starboard's own style), <code>palettes/app-palettes.css</code> holds all six under <code>:root[data-palette="…"]</code>; <code>tools/sync.py</code> copies it to Starboard's <code>css/palettes.css</code> with <code>palettes.json</code>. An app's own styles still win</td>
 </tr>
 <tr>
 <td>Type</td>
@@ -433,7 +437,7 @@ and wider spacing.</p>
 <tr>
 <td>Space and size</td>
 <td><code>--space-1</code> to <code>--space-12</code>, <code>--control-h</code> (44px), <code>--control-h-compact</code> (32px, dense tables only), <code>--header-h</code> (64px), <code>--tabs-h</code> (48px), <code>--size-scale</code>, <code>--radius</code> (6px), <code>--radius-sm</code> (4px), <code>--radius-md</code> (8px)</td>
-<td>The pixel values are those at 100% text. At 125%, 150% and 175% text every height and space token is multiplied by <code>--size-scale</code>, which is 1 plus 60 percent of the text step (1.15, 1.30, 1.45; DASH-716), so a button, a field, the header and the gaps stay in proportion with their words and 44px stays the least control height. Use the tokens, never a fixed height in px, for anything a person presses or reads. Icons and corner radii do not scale. <code>--radius-sm</code> and <code>--radius-md</code> are for Starboard's own small and large boxes; they do not follow <code>--radius</code></td>
+<td>The pixel values are those at 100% text. At 125%, 150% and 175% text every height and space token is multiplied by <code>--size-scale</code>, which is 1 plus 60 percent of the text step (1.15, 1.30, 1.45; DASH-716). So a button, a field, the header and the gaps stay in proportion with their words, and 44px stays the least control height. Use the tokens, never a fixed height in px, for anything a person presses or reads. Icons and corner radii do not scale. <code>--radius-sm</code> and <code>--radius-md</code> are for Starboard's own small and large boxes; they do not follow <code>--radius</code></td>
 </tr>
 <tr>
 <td>Status words in text</td>
@@ -465,17 +469,17 @@ and wider spacing.</p>
 <tr>
 <td>Side menu (rail)</td>
 <td><code>.rail</code>, <code>.rail__brand</code> and <code>.rail__name</code> (logo with the name underneath), <code>.rail__logo</code> (logo only), <code>.rail__search</code>, <code>.rail__end</code>, <code>.rail__version</code>, <code>.with-rail</code></td>
-<td>Both apps; hidden on phones. <code>.rail__search</code> comes straight after the brand. The app's version, "v0.9.1", sits at the bottom in <code>.rail__end &gt; .rail__version</code>, a link to the app's update page. When a newer release is out, an <code>.update-dot</code> sits directly before the number inside the link and pulses gently (still when Reduce motion is active), and the link's hidden text and title say "update available" with the version</td>
+<td>Both apps; hidden on phones. <code>.rail__search</code> comes straight after the brand. The app's version, "v0.9.1", sits at the bottom in <code>.rail__end &gt; .rail__version</code>, a link to the app's update page. When a newer release is out, an <code>.update-dot</code> sits directly before the number inside the link and pulses gently (still when Reduce motion is active). The link's hidden text and title say "update available" with the version</td>
 </tr>
 <tr>
 <td>Header</td>
 <td><code>.site-header</code>, <code>.site-header--no-rail</code> (pages without a rail: name and logo start row 1), <code>.site-header__bar</code>, <code>.site-header__brand</code>, <code>.site-header__search</code>, <code>.site-header__search-btn</code> (phones), <code>.site-header__server</code> (the server name, start of the level 1 menu), <code>.site-header__actions</code>, <code>.site-header__tabs</code></td>
-<td>Row 1: 1st level, search, Help, Display. Row 2: 2nd level, only when the page has tabs. Nothing else. Help opens the help centre article for the page you are on, not the help centre's front page: the article for what the page does, or the help index's section when no one article covers the page. Its hidden text names the article's subject ("Help with checking your disks' health (opens in a new tab)"). Every page with the header has its own link, kept in one list in the app, and the app's build stops if a page has none or an article is missing</td>
+<td>Row 1: 1st level, search, Help, Display. Row 2: 2nd level, only when the page has tabs. Nothing else. Help opens the help centre article for the page you are on, not the help centre's front page. That is the article for what the page does, or the help index's section when no one article covers the page. Its hidden text names the article's subject ("Help with checking your disks' health (opens in a new tab)"). Every page with the header has its own link, kept in one list in the app. The app's build stops if a page has none or an article is missing</td>
 </tr>
 <tr>
 <td>Menu tabs (level 1 and level 2 menus)</td>
 <td><code>.menu-tabs</code>, <code>.menu-tabs__label</code>, <code>.is-compact</code></td>
-<td>Icons and names. A 2nd level row (<code>.site-header__tabs</code>) that does not fit, measured by <code>fitHeader</code>, shows icons only: every tab 44px wide, the current tab and the tab with focus keep their name, other tabs have a <code>data-tooltip</code>, the arrow keys, Home and End move between tabs, the current tab is scrolled into view, and a fade on the edge with more tabs says the row scrolls. The 1st level row only shows icons only (42px, tooltips by name). Current page bar</td>
+<td>Icons and names. A 2nd level row (<code>.site-header__tabs</code>) that does not fit, measured by <code>fitHeader</code>, shows icons only: every tab 44px wide, the current tab and the tab with focus keep their name, other tabs have a <code>data-tooltip</code>. The arrow keys, Home and End move between tabs, and the current tab is scrolled into view. A fade on the edge with more tabs says the row scrolls. The 1st level row only shows icons only (42px, tooltips by name). Current page bar</td>
 </tr>
 <tr>
 <td>Count and update dot</td>
@@ -495,7 +499,7 @@ and wider spacing.</p>
 <tr>
 <td>Settings: Updates</td>
 <td>the 2nd level menu</td>
-<td>Settings, Updates has three pages: Update settings (the version, how to update, what the app can access, About), Releases (the Releases accordion) and Restore (a Restore your settings accordion with the saved copies and Restore from a file, then Go back to an earlier version)</td>
+<td>Settings, Updates has three pages. Update settings has the version, how to update, what the app can access, and About. Releases has the Releases accordion. Restore has a Restore your settings accordion with the saved copies and Restore from a file, then Go back to an earlier version</td>
 </tr>
 <tr>
 <td>Sign out</td>
@@ -505,7 +509,7 @@ and wider spacing.</p>
 <tr>
 <td>Footer</td>
 <td><code>.site-footer</code>, <code>.site-footer__app</code>, <code>.site-footer__brand</code>, <code>.site-footer__links</code>, <code>.site-footer__maker</code>, <code>.maker-mark</code></td>
-<td>On every page but Sign in and Set up. Left: app icon and name, then Help (only when the app has a help centre), Discord support server (only when the app has one: opens in a new tab, with the external-link icon and the hidden words "(opens in a new tab)"), Release notes (opens the release notes slide-out), the app's GitHub repository, and About and updates, with "Upgrade available" when a newer release is out. The version is not in the footer: it is at the bottom of the side menu and the phone menu. Right: the dinosaur mark and TheMightyTRexUK, one link to the GitHub profile (copy the markup from the gallery)</td>
+<td>On every page but Sign in and Set up. Left: app icon and name, then Help (only when the app has a help centre). Next is Discord support server, only when the app has one. It opens in a new tab, with the external-link icon and the hidden words "(opens in a new tab)". Then come Release notes (opens the release notes slide-out) and the app's GitHub repository. Last is About and updates, with "Upgrade available" when a newer release is out. The version is not in the footer: it is at the bottom of the side menu and the phone menu. Right: the dinosaur mark and TheMightyTRexUK, one link to the GitHub profile (copy the markup from the gallery)</td>
 </tr>
 <tr>
 <td>Display button</td>
@@ -524,13 +528,13 @@ and wider spacing.</p>
 </tr>
 <tr>
 <td>Alerts centre</td>
-<td><code>.popover[data-alerts]</code>, <code>ul.alerts</code>, <code>li.alerts__item[data-unread][data-tone][data-id]</code>, <code>.alerts__unread</code> (hidden "Unread: "), <code>.alerts__title</code> (a link), <code>.alerts__time</code>, <code>.alerts__read</code> (icon button "Mark as read: <alert>"), <code>[data-alerts-read-all]</code>; the button holds <code>.count</code> with hidden " unread"; <code>alerts-read</code> event with <code>{ ids }</code></td>
+<td><code>.popover[data-alerts]</code>, <code>ul.alerts</code>, <code>li.alerts__item[data-unread][data-tone][data-id]</code>, <code>.alerts__unread</code> (hidden "Unread: "), <code>.alerts__title</code> (a link), <code>.alerts__time</code>, <code>.alerts__read</code> (icon button "Mark as read: <alert>"), <code>[data-alerts-read-all]</code>. The button holds <code>.count</code> with hidden " unread"; <code>alerts-read</code> event with <code>{ ids }</code></td>
 <td>Header button "Alerts" (Starboard's word, <code>CONTENT-DESIGN.md</code> section 5) opening the newest alerts, with All alerts in the foot (20 November 2026). Unread: a dot, bold words and hidden text. Opening one or Mark as read marks it; focus stays on the alert; Mark all as read keeps focus and says so</td>
 </tr>
 <tr>
 <td>Command palette</td>
 <td><code>[data-command-palette]</code> on its button (<code>.btn.command-palette-open</code> with <code>kbd</code> Ctrl K), <code>[data-command]</code> on buttons it should list, <code>.command-palette</code>; <code>SharedComponents.commandPalette.items = () =&gt; [{ label, hint, keywords, href \| run }]</code></td>
-<td>Find a page or action by name and go with Enter (20 November 2026). Ctrl+K or Command+K opens it as well as the button; <code>data-no-shortcut</code> on <code>&lt;html&gt;</code> takes the shortcut away (an app's setting, WCAG 2.1.4). A dialog holding the combobox, always open; it lists the side menu, menu tabs and phone menu links unless the app gives its own. Never the only way to anything</td>
+<td>Find a page or action by name and go with Enter (20 November 2026). Ctrl+K or Command+K also opens it, like the button; <code>data-no-shortcut</code> on <code>&lt;html&gt;</code> takes the shortcut away (an app's setting, WCAG 2.1.4). A dialog holding the combobox, always open; it lists the side menu, menu tabs and phone menu links unless the app gives its own. Never the only way to anything</td>
 </tr>
 </tbody>
 </table></div>
@@ -547,7 +551,7 @@ and wider spacing.</p>
 <tr>
 <td>Button</td>
 <td><code>.btn</code>, <code>.btn--primary</code>, <code>.btn--quiet</code>, <code>.btn--danger</code>, <code>.btn--compact</code></td>
-<td>One primary per view; words say what happens. <strong>Where buttons sit</strong> (TheMightyTRexUK, 7 November 2026): in every dialog, slide-out and wizard foot the buttons start on the left, the main action first, then Cancel or Back. A slide-out's danger button (Remove app) and a wizard's Skip this step sit on their own on the right. On phones a dialog's buttons take the full width, the main action on top. Never right-aligned with the main action last</td>
+<td>One primary per view. Words say what happens. <strong>Where buttons sit</strong> (TheMightyTRexUK, 7 November 2026): in every dialog, slide-out and wizard foot the buttons start on the left, the main action first, then Cancel or Back. A slide-out's danger button (Remove app) and a wizard's Skip this step sit on their own on the right. On phones a dialog's buttons take the full width, the main action on top. Never right-aligned with the main action last</td>
 </tr>
 <tr>
 <td>Icon button</td>
@@ -572,7 +576,7 @@ and wider spacing.</p>
 <tr>
 <td>Print (DASH-700)</td>
 <td><code>@media print</code> in <code>components.css</code>, <code>.no-print</code></td>
-<td>Prints black on white: the header, rail, toasts, save bar, selection bar, slide-outs that are closed, phone menu and skip link are hidden, cards, <code>.device-code__card</code> and tables lose their shadows and are not split across pages. Add <code>.no-print</code> to anything else that should not print An open slide-out prints on its own, its text flowing across pages, with each link's address after its text (DASH-716). One print section; add to it, do not add another.</td>
+<td>Prints black on white: the header, rail, toasts, save bar, selection bar, slide-outs that are closed, phone menu and skip link are hidden, cards, <code>.device-code__card</code> and tables lose their shadows and are not split across pages. Add <code>.no-print</code> to anything else that should not print. An open slide-out prints on its own, its text flowing across pages, with each link's address after its text (DASH-716). One print section; add to it, do not add another.</td>
 </tr>
 <tr>
 <td>Reduced transparency (DASH-700)</td>
@@ -587,7 +591,7 @@ and wider spacing.</p>
 <tr>
 <td>Library action row (owner, 26 November 2026)</td>
 <td><code>.series-head__actions</code> (an item page) or <code>#lib-actions</code> in the page head (a tab), with <code>.series-head__follow</code> for Following</td>
-<td>One row, the same on every type. Every control is the <code>--control-h</code> height and wraps on a phone, with the main action first. <strong>Order on an item page:</strong> the main action (Play, Find it, Find wanted episodes (n) or Listen), Follow or Following, Keep, Watched, Choose a download, Quality and folder, Open in Reelix, Change match, Delete (danger, last). <strong>On a tab:</strong> Find all wanted (n) first (primary), then Bring in media, Select several, Save this view as default. One primary button in the row. The words are the Library vocabulary in <code>CONTENT-DESIGN.md</code> section 6 and the Find all wanted pattern in section 7</td>
+<td>One row, the same on every type. Every control is the <code>--control-h</code> height and wraps on a phone, with the main action first. <strong>Order on an item page:</strong> the main action (Play, Find it, Find wanted episodes (n) or Listen), then Follow or Following, Keep and Watched. Then Choose a download, Quality and folder, Open in Reelix, Change match and Delete (danger, last). <strong>On a tab:</strong> Find all wanted (n) first (primary), then Bring in media, Select several, Save this view as default. One primary button in the row. The words are the Library vocabulary in <code>CONTENT-DESIGN.md</code> section 6 and the Find all wanted pattern in section 7</td>
 </tr>
 </tbody>
 </table></div>
@@ -604,22 +608,22 @@ and wider spacing.</p>
 <tr>
 <td>Links that open a new tab</td>
 <td><code>a[target="_blank"]</code> with the <code>external-link</code> icon last</td>
-<td>Every link that opens a new tab shows the <code>external-link</code> icon after its words and says "(opens in a new tab)" for screen readers, such as a provider's site in a list (TheMightyTRexUK, 7 November 2026). Help that opens in a new tab uses <code>help-new-tab</code> in front instead</td>
+<td>Every link that opens a new tab shows the <code>external-link</code> icon after its words and says "(opens in a new tab)" for screen readers. An example is a provider's site in a list (TheMightyTRexUK, 7 November 2026). Help that opens in a new tab uses <code>help-new-tab</code> in front instead</td>
 </tr>
 <tr>
 <td>Play in another app (Starboard, DASH-480)</td>
 <td><code>a.btn</code> (<code>.btn--primary</code> when it is the page's main action) with the <code>play</code> icon first and the <code>external-link</code> icon last</td>
-<td>A link that opens a film or episode in the media server's own player, in a new tab, styled as a button. Visible word "Play"; screen readers hear the item and the app as well: "Play The Lost Valley in Jellyfin (opens in a new tab)". Always the full 44px button, never <code>.btn--compact</code>, as it can be the only way to play. Only where the app has the item and an address a browser can open is known: the app's address for browsers, or, when its only address is local to the server (127.0.0.1), the host the page was opened with and the app's port, as other Open links do; never an address only the server can reach, such as a container's name. Not in the app yet: no link, and words where it would be ("Not in Jellyfin yet"). No address can be made: one info notice that names where to add it, with a link to that setting, in place of links that would fail</td>
+<td>A link that opens a film or episode in the media server's own player, in a new tab, styled as a button. Visible word "Play"; screen readers hear the item and the app as well: "Play The Lost Valley in Jellyfin (opens in a new tab)". Always the full 44px button, never <code>.btn--compact</code>, as it can be the only way to play. Only where the app has the item and an address a browser can open is known. That is the app's address for browsers. When its only address is local to the server (127.0.0.1), it is the page's host and the app's port, as other Open links do. Never an address only the server can reach, such as a container's name. Not in the app yet: no link, and words where it would be ("Not in Jellyfin yet"). No address can be made: one info notice names where to add it, with a link to that setting. It replaces links that would fail</td>
 </tr>
 <tr>
 <td>Field</td>
 <td><code>.field</code>, <code>.field__label</code>, <code>.hint</code>, <code>.field-error</code>, <code>.field__required</code>, <code>.required-key</code></td>
-<td>Label first, then hint, then error that says how to fix it. <strong>Required fields</strong> (TheMightyTRexUK, 7 November 2026): a required field's label ends with <code>&lt;span class="field__required" aria-hidden="true"&gt;*&lt;/span&gt;</code> and its control has <code>required</code> (or <code>aria-required="true"</code> for a group of choices); the key, "* = Required" (<code>.required-key</code>), is not in the form: it goes at the bottom of the help slide-out opened from a form or step that has a required field, because most people know the star and the help is where it is explained (TheMightyTRexUK, 7 November 2026). Optional fields are not marked</td>
+<td>Label first, then hint, then error that says how to fix it. <strong>Required fields</strong> (TheMightyTRexUK, 7 November 2026): a required field's label ends with <code>&lt;span class="field__required" aria-hidden="true"&gt;*&lt;/span&gt;</code> and its control has <code>required</code> (or <code>aria-required="true"</code> for a group of choices). The key, "* = Required" (<code>.required-key</code>), is not in the form. It goes at the bottom of the help slide-out opened from a form or step that has a required field. Most people know the star, and the help is where it is explained (TheMightyTRexUK, 7 November 2026). Optional fields are not marked</td>
 </tr>
 <tr>
 <td>Text, select, text area</td>
 <td><code>.input</code>, <code>.select</code>, <code>.textarea</code></td>
-<td>44px; <code>aria-invalid</code> shows the error border. <code>readonly</code> (TheMightyTRexUK, 10 November 2026): a sunken box with a dashed edge for a value the app filled in and uses itself, such as the setup code from the installer's link; its hint says so</td>
+<td>44px; <code>aria-invalid</code> shows the error border. <code>readonly</code> (TheMightyTRexUK, 10 November 2026): a sunken box with a dashed edge for a value the app filled in and uses itself. An example is the setup code from the installer's link. Its hint says so</td>
 </tr>
 <tr>
 <td>Search field</td>
@@ -674,12 +678,12 @@ and wider spacing.</p>
 <tr>
 <td>Folder picker</td>
 <td><code>.folder-field</code>, <code>.folder-places</code> with <code>.folder-place</code> (<code>__icon</code>, <code>__text</code>, <code>__name</code>, <code>__detail</code>), <code>.folder-pathbar</code>, <code>.folder-crumbs</code>, <code>.folder-list</code> (<code>role="listbox"</code>) with <code>.folder-row</code> (<code>__name</code>, <code>__meta</code>)</td>
-<td>Idea A (TheMightyTRexUK, 16 November 2026): a slide-out that opens on places (This computer, each disk, and each network share and cloud service where the page brings things in from them), then one list of folders with a path bar (Back, then where you are) and each folder's size and what is in it, counted after the list shows ("Counting…" until then). Use this folder (primary) chooses the folder you are in. Back goes up, and from the top of a place to the places. Up and Down move, Enter or Right opens, Left or Backspace goes up, letters jump. Places are buttons, one Tab stop each. Every page that picks a folder uses this one. A terminal draws it as a numbered list with the path at the top (<code>TERMINAL.md</code>)</td>
+<td>Idea A (TheMightyTRexUK, 16 November 2026): a slide-out that opens on places. These are This computer, each disk, and each network share and cloud service the page brings things in from. Then comes one list of folders with a path bar (Back, then where you are). Each folder shows its size and what is in it, counted after the list shows ("Counting…" until then). Use this folder (primary) chooses the folder you are in. Back goes up, and from the top of a place to the places. Up and Down move, Enter or Right opens, Left or Backspace goes up, letters jump. Places are buttons, one Tab stop each. Every page that picks a folder uses this one. A terminal draws it as a numbered list with the path at the top (<code>TERMINAL.md</code>)</td>
 </tr>
 <tr>
 <td>Combobox (searchable select)</td>
 <td><code>.combobox[data-combobox][data-noun][data-noun-one]</code>, <code>.combobox__input</code> (<code>role="combobox"</code>, <code>aria-autocomplete="list"</code>, <code>aria-expanded</code>, <code>aria-controls</code>), <code>__toggle</code> (<code>tabindex="-1"</code>, "Show all <noun>"), <code>__popup</code>, <code>__list</code> (<code>role="listbox"</code>), <code>__option</code> (<code>role="option"</code>, <code>data-value</code>, <code>data-hint</code>, <code>data-keywords</code>), <code>__hint</code>, <code>__none</code>, a hidden input; <code>SharedComponents.combobox(box, { options, onChoose, always })</code>; <code>combobox-change</code> event</td>
-<td>ARIA 1.2 list autocomplete without automatic choice (20 November 2026). Focus stays in the box; <code>aria-activedescendant</code> and the focus ring mark the option the arrows reach. Down opens, Up and Down move, Enter chooses, Escape closes and then clears, Tab leaves; an exact name is kept on leaving, anything else goes back. The match is underlined, "No <noun> match" shows, and the number found is said politely after a pause, from a status inside the box. For more than about 15 options; fewer is a select or radios</td>
+<td>ARIA 1.2 list autocomplete without automatic choice (20 November 2026). Focus stays in the box; <code>aria-activedescendant</code> and the focus ring mark the option the arrows reach. Down opens, Up and Down move, Enter chooses, Escape closes, then clears, Tab leaves. An exact name is kept on leaving, anything else goes back. The match is underlined, "No <noun> match" shows, and the number found is said politely after a pause, from a status inside the box. For more than about 15 options; fewer is a select or radios</td>
 </tr>
 <tr>
 <td>Tag input</td>
@@ -689,12 +693,12 @@ and wider spacing.</p>
 <tr>
 <td>Secret field</td>
 <td><code>.secret-field[data-secret][data-name]</code>, <code>.secret-field__input</code> (<code>type="password"</code>, <code>readonly</code>), <code>[data-secret-show]</code> (<code>aria-pressed</code>), <code>[data-secret-copy]</code>, <code>[data-secret-replace]</code>; <code>secret-change</code> event with <code>{ value }</code></td>
-<td>An API key, token or password the app keeps (20 November 2026). Show and Hide named with the thing ("Show API key"), said politely. Copy confirms in a toast without the value. Replace empties the box with Save and Cancel (Enter and Escape); an empty Save shows the field's error. Set the value with <code>input.value</code>, never in markup; it is never in an attribute, a message, the title or the console. <strong>Kept state</strong> (19 December 2026, DASH-855): for a key the server must not send back, <code>data-saved="set"</code> or <code>"not-set"</code> and <code>.secret-field__state</code> say "Saved, not shown" or "Not set" in words; Replace (Add when not set) opens the empty box with Save and Keep ("Keep the saved API key"), Keep cancels and says the saved one stays, and Remove (<code>[data-secret-clear]</code>, only for a key that is not required) asks first with focus on Cancel, then sends <code>{ value: "", clear: true }</code>. Focus: Replace into the box; Save, Keep and Remove back to Replace. <code>preventDefault()</code> on <code>secret-change</code> keeps the box open when a save fails; <code>event.detail.later()</code> gives <code>done(ok, message)</code> for a save that answers later</td>
+<td>An API key, token or password the app keeps (20 November 2026). Show and Hide named with the thing ("Show API key"), said politely. Copy confirms in a toast without the value. Replace empties the box with Save and Cancel (Enter and Escape); an empty Save shows the field's error. Set the value with <code>input.value</code>, never in markup. It is never in an attribute, a message, the title or the console. <strong>Kept state</strong> (19 December 2026, DASH-855): for a key the server must not send back, <code>data-saved="set"</code> or <code>"not-set"</code> and <code>.secret-field__state</code> say "Saved, not shown" or "Not set" in words. Replace (Add when not set) opens the empty box with Save and Keep ("Keep the saved API key"). Keep cancels and says the saved one stays, and Remove (<code>[data-secret-clear]</code>, only for a key that is not required) asks first with focus on Cancel, then sends <code>{ value: "", clear: true }</code>. Focus: Replace into the box; Save, Keep and Remove back to Replace. <code>preventDefault()</code> on <code>secret-change</code> keeps the box open when a save fails; <code>event.detail.later()</code> gives <code>done(ok, message)</code> for a save that answers later</td>
 </tr>
 <tr>
 <td>Schedule picker</td>
 <td><code>fieldset.schedule[data-schedule]</code>, <code>.schedule__row</code>, <code>.schedule__days</code> (a fieldset named Days), <code>.schedule__day</code> (checkbox valued 0 to 6, short name shown, full name for screen readers), <code>.schedule__words</code> (<code>role="status"</code>); <code>[data-schedule-repeat]</code> (day, week, month, hour), <code>-time</code>, <code>-minute</code>, <code>-days</code>, <code>-date</code> (1 to 28 or <code>last</code>), <code>-words</code>, <code>-next</code>; <code>scheduleWords()</code>, <code>nextRun()</code>, <code>schedule-change</code> event</td>
-<td>How often, which days and what time, read back in words ("Every weekday at 07:00", "Every hour at 15 minutes past") with the next run ("Next: tomorrow at 07:00"), 20 November 2026. 24-hour times. Days show only for On chosen days; the day of the month only for Every month ("Every month on the 1st at 03:00", "On the last day of every month at 03:00"; 19 December 2026); the minute only for Every hour. Chosen days have a tick, not colour alone</td>
+<td>How often, which days and what time, read back in words ("Every weekday at 07:00", "Every hour at 15 minutes past"). The next run shows too ("Next: tomorrow at 07:00"), 20 November 2026. 24-hour times. Days show only for On chosen days. The day of the month only for Every month (19 December 2026). Examples are "Every month on the 1st at 03:00" and "On the last day of every month at 03:00". The minute only for Every hour. Chosen days have a tick, not colour alone</td>
 </tr>
 <tr>
 <td>Time window</td>
@@ -704,7 +708,7 @@ and wider spacing.</p>
 <tr>
 <td>Error summary</td>
 <td><code>.error-summary</code> (<code>role="alert"</code>, <code>tabindex="-1"</code>), <code>.error-summary__title</code>, <code>.error-summary__list</code>; <code>SharedComponents.showErrors(form, [{ field, message }])</code>, <code>clearErrors(form)</code>, <code>setFieldError(control, message)</code></td>
-<td>After GOV.UK (20 November 2026): at the top of a form after a failed submit, titled "There is a problem", focused, with "Error: " at the start of the page title. Each link uses the field's own error words and moves focus to the field with its label (or legend) in view. <code>showErrors()</code> also writes each <code>.field-error</code> (with hidden "Error: "), <code>aria-invalid</code> and <code>aria-describedby</code>. For forms of more than one field; a single inline-save field keeps its own error</td>
+<td>After GOV.UK (20 November 2026): at the top of a form after a failed submit, titled "There is a problem" and focused. The page title starts with "Error: ". Each link uses the field's own error words and moves focus to the field with its label (or legend) in view. <code>showErrors()</code> also writes each <code>.field-error</code> (with hidden "Error: "), <code>aria-invalid</code> and <code>aria-describedby</code>. For forms of more than one field; a single inline-save field keeps its own error</td>
 </tr>
 </tbody>
 </table></div>
@@ -726,22 +730,22 @@ and wider spacing.</p>
 <tr>
 <td>Icon on a phone</td>
 <td><code>.btn--icon-on-phone</code> on a button with an icon</td>
-<td>At 720px wide or less, the icon only, words kept for screen readers; for a repeated action in a list row, such as Watched (19 November 2026)</td>
+<td>At 720px wide or less, the icon only, words kept for screen readers. For a repeated action in a list row, such as Watched (19 November 2026)</td>
 </tr>
 <tr>
 <td>Section group</td>
 <td><code>section.settings-section.settings-section--group</code> holding <code>section.settings-section</code> cards with h3 headings</td>
-<td>One topic with several cards, such as a plug-in's General (State, Versions, Jobs, What it may do, Remove); topic tabs give the group one tab (19 November 2026)</td>
+<td>One topic with several cards, such as a plug-in's General (State, Versions, Jobs, What it may do, Remove). Topic tabs give the group one tab (19 November 2026)</td>
 </tr>
 <tr>
 <td>File picker</td>
 <td><code>.file-field</code> &gt; <code>span.btn.file-field__button</code> (icon, words, <code>input[type=file]</code>) + <code>.file-field__name</code> (<code>.is-chosen</code> once a file is chosen)</td>
-<td>Every file upload: a button in the site's style, "Choose a file", with the file's name and size beside it, then "Choose another file"; the real input lies over the button, so keyboards and screen readers work as usual. The form's button says what happens, such as "Upload and check" (owner, 19 November 2026)</td>
+<td>Every file upload: a button in the site's style, "Choose a file", with the file's name and size beside it, then "Choose another file". The real input lies over the button, so keyboards and screen readers work as usual. The form's button says what happens, such as "Upload and check" (owner, 19 November 2026)</td>
 </tr>
 <tr>
 <td>Status chip</td>
 <td><code>.chip[data-tone]</code></td>
-<td>Word, shape and colour: dot, diamond (warning), square (danger), ring (muted). On a phone, a chip with an icon in a list row (<code>.rows .row</code>) shows its icon only; screen readers still read the words (19 November 2026)</td>
+<td>Word, shape and colour: dot, diamond (warning), square (danger), ring (muted). On a phone, a chip with an icon in a list row (<code>.rows .row</code>) shows its icon only. Screen readers still read the words (19 November 2026)</td>
 </tr>
 <tr>
 <td>Title with status</td>
@@ -751,7 +755,7 @@ and wider spacing.</p>
 <tr>
 <td>Status icon</td>
 <td><code>.status-icon[data-tone]</code> with <code>tabindex="0"</code> and <code>data-tooltip</code></td>
-<td>In a list of things with a state: an icon after the name, the word in hidden text and the library's tooltip (since 20 November 2026, not <code>title</code>, so keyboards reach it)</td>
+<td>In a list of things with a state: an icon after the name, the word in hidden text and the library's tooltip. The tooltip replaced <code>title</code> on 20 November 2026, so keyboards reach it</td>
 </tr>
 <tr>
 <td>Tag</td>
@@ -761,7 +765,7 @@ and wider spacing.</p>
 <tr>
 <td>Media type tag, type group, type cards (12 December 2026, DASH-755; part <code>media-types</code>)</td>
 <td><code>.tag.tag--type</code> (icon first), <code>.type-group</code>, <code>__head</code>, <code>__note</code>, <code>__more</code>; <code>.cards.type-cards</code> with <code>.type-card__title</code>, <code>__count</code>, <code>__facts</code>, <code>__note</code></td>
-<td>Where one list mixes media types (Search, All wanted): every item has its type tag (Film, Series, Music artist, Album, Book, Audiobook, Radio show), each type has a group with its count and where it goes, and a card for each type whose count, facts, note and action line up (five rows, subgrid). Buttons name the type and the place (Add the artist to Music)</td>
+<td>Where one list mixes media types (Search, All wanted), every item has its type tag (Film, Series, Music artist, Album, Book, Audiobook, Radio show). Each type has a group with its count and where it goes. Each type also has a card whose count, facts, note and action line up (five rows, subgrid). Buttons name the type and the place (Add the artist to Music)</td>
 </tr>
 <tr>
 <td>Avatar, app icon</td>
@@ -786,7 +790,7 @@ and wider spacing.</p>
 <tr>
 <td>Progress and meter</td>
 <td><code>.progress[data-tone]</code>, <code>.progress--busy</code>, <code>.progress--running</code>, <code>.meter</code>, <code>.meter__label</code>, <code>creepProgress()</code>; <code>SharedComponents.progress({ label, value, max, tone, busy, valuetext, decorative, img, labelledby, id })</code> and <code>setProgress(bar, value, valuetext)</code></td>
-<td>Value always in words. Waiting standard (DASH-493, TheMightyTRexUK, 20 November 2026): a bar that is working is 14px with rounded ends and moving stripes. <code>.progress--busy</code>: the end is not known, a striped band runs along. <code>.progress--running</code>: a count that is still going (such as 4 of 5); it starts with a visible piece and <code>creepProgress(bar, done, total, eachMs)</code> eases onto each count and creeps towards the next. Taken off when it ends; still with less motion asked for</td>
+<td>Value always in words. Waiting standard (DASH-493, TheMightyTRexUK, 20 November 2026): a bar that is working is 14px with rounded ends and moving stripes. <code>.progress--busy</code>: the end is not known, a striped band runs along. <code>.progress--running</code>: a count that is still going (such as 4 of 5). It starts with a visible piece and <code>creepProgress(bar, done, total, eachMs)</code> eases onto each count and creeps towards the next. Taken off when it ends; still with less motion asked for</td>
 </tr>
 <tr>
 <td>Waiting mark and busy button</td>
@@ -801,7 +805,7 @@ and wider spacing.</p>
 <tr>
 <td>Rows with columns (DASH-793, TheMightyTRexUK, 15 December 2026)</td>
 <td><code>.rows--grid</code>, <code>.rows__head</code>, <code>.row--grid</code>, cells <code>.row__lead</code>, <code>.row__name</code>, <code>.row__bar</code>, <code>.row__done</code>, <code>.row__size</code>, <code>.row__speed</code>, <code>.row__time</code>, <code>.row__state</code>, <code>.row__facts</code></td>
-<td>A list of things that each have a name and a progress bar (the download queue). One grid with every row a subgrid, so bars start and end in the same place; role table, row, columnheader and cell so a screen reader reads the column names. Lead, done, size, speed and time are optional: a column no row fills takes no width (<code>:has</code>). Under 720px wide the heads go and each row stacks (name and state, bar and percentage, facts in one line). Built on <code>.rows</code>, <code>.row</code>, <code>.progress</code> and <code>.chip</code>; replaces the <code>.row .progress { grid-column: 1 / -1 }</code> rule that put the bar under the row. A bar on its own, or a value against a limit, stays <code>.meter</code> with <code>.progress</code></td>
+<td>A list of things that each have a name and a progress bar (the download queue). One grid with every row a subgrid, so bars start and end in the same place. Role table, row, columnheader and cell so a screen reader reads the column names. Lead, done, size, speed and time are optional: a column no row fills takes no width (<code>:has</code>). Under 720px wide the heads go and each row stacks (name and state, bar and percentage, facts in one line). Built on <code>.rows</code>, <code>.row</code>, <code>.progress</code> and <code>.chip</code>; replaces the <code>.row .progress { grid-column: 1 / -1 }</code> rule that put the bar under the row. A bar on its own, or a value against a limit, stays <code>.meter</code> with <code>.progress</code></td>
 </tr>
 <tr>
 <td>Group heading</td>
@@ -811,7 +815,7 @@ and wider spacing.</p>
 <tr>
 <td>Table</td>
 <td><code>.table-wrap[data-stack]</code>, <code>.table</code>, <code>th[aria-sort]</code>, <code>th.numeric</code>, <code>.table--middle</code></td>
-<td>Real tables only; stack into cards on phones. A row's heading (<code>th scope="row"</code>) has the same style as its cells, in bold. <code>.table--middle</code> puts every cell on the row's middle line, for a summary with a button on each row, such as a wizard's Check step with Change (7 November 2026). A table that scrolls sideways and takes focus (<code>tabindex="0"</code>) shows the focus ring. A sort heading (DASH-700) is <code>th[aria-sort] &gt; button</code> with one icon: a 36px target that does not grow the heading row, the words on the cells' edge, a dim arrow always shown (full strength when sorted) so nothing moves, a hover fill. Put <code>class="numeric"</code> on a number column's heading (the words keep the right edge, the arrow goes on their left), and <code>aria-sort="none"</code> on a sortable heading that is not sorted</td>
+<td>Real tables only; stack into cards on phones. A row's heading (<code>th scope="row"</code>) has the same style as its cells, in bold. <code>.table--middle</code> puts every cell on the row's middle line. Use it for a summary with a button on each row, such as a wizard's Check step with Change (7 November 2026). A table that scrolls sideways and takes focus (<code>tabindex="0"</code>) shows the focus ring. A sort heading (DASH-700) is <code>th[aria-sort] &gt; button</code> with one icon. It is a 36px target that does not grow the heading row, with the words on the cells' edge and a hover fill. A dim arrow always shows (full strength when sorted), so nothing moves. Put <code>class="numeric"</code> on a number column's heading (the words keep the right edge, the arrow goes on their left), and <code>aria-sort="none"</code> on a sortable heading that is not sorted</td>
 </tr>
 <tr>
 <td>Tables that line up</td>
@@ -821,7 +825,7 @@ and wider spacing.</p>
 <tr>
 <td>Notice and callout</td>
 <td><code>.notice[data-tone]</code> (<code>success</code>, <code>warning</code>, <code>danger</code>, <code>muted</code>; none is info), <code>.notice__title</code>, <code>.notice__body</code></td>
-<td>Icon and words; <code>role="status"</code> or <code>role="alert"</code>. A page that draws one in script calls <code>SharedComponents.notice(tone, title, text, { actions, after, icon, alert, id, tabindex, heading })</code>: one icon for each tone (<code>circle-check</code>, <code>info</code>, <code>triangle-alert</code>, <code>circle-alert</code>), <code>role="status"</code> unless <code>alert: true</code> (an error that blocks), no <code>data-tone</code> for info, and never a copy of it in the app. As a callout in long text, the title is the lead word: Before you begin (info), Limitation (warning), Warning (danger, cannot be undone), Tip (success), Example (muted)</td>
+<td>Icon and words; <code>role="status"</code> or <code>role="alert"</code>. A page that draws one in script calls <code>SharedComponents.notice(tone, title, text, { actions, after, icon, alert, id, tabindex, heading })</code>: one icon for each tone (<code>circle-check</code>, <code>info</code>, <code>triangle-alert</code>, <code>circle-alert</code>), <code>role="status"</code> unless <code>alert: true</code> (an error that blocks), no <code>data-tone</code> for info, and never a copy of it in the app. As a callout in long text, the title is the lead word. The words are Before you begin (info), Limitation (warning), Warning (danger, cannot be undone), Tip (success) and Example (muted)</td>
 </tr>
 <tr>
 <td>Prose</td>
@@ -886,7 +890,7 @@ and wider spacing.</p>
 <tr>
 <td>Releases</td>
 <td><code>.disclosure.release</code>, <code>.release__date</code>, <code>.release__counts</code>, <code>.release__type[data-type="added|changed|deprecated|removed|fixed|security|settings"]</code>, <code>.releases-head</code></td>
-<td>Each release in its own accordion, newest first, the installed one open, with Open all. Summary: "Version 0.9.1" as a heading, an Installed chip, the date, and a count chip for each type of change (added success, changed info, fixed warning, security danger, deprecated and removed muted). Body: each type with a bar in its colour, every change as a bold title and one sentence, then Your settings and the way back on a sunken background, and a link to the release on GitHub. On the app's Releases page (Settings, Updates); the footer's Release notes slide-out shows the same notes</td>
+<td>Each release in its own accordion, newest first, the installed one open, with Open all. Summary: "Version 0.9.1" as a heading, an Installed chip, the date, and a count chip for each type of change. The chip tones are added success, changed info, fixed warning, security danger, and deprecated and removed muted. Body: each type with a bar in its colour, and every change as a bold title and one sentence. Then Your settings and the way back on a sunken background, and a link to the release on GitHub. On the app's Releases page (Settings, Updates); the footer's Release notes slide-out shows the same notes</td>
 </tr>
 <tr>
 <td>Steps</td>
@@ -906,12 +910,12 @@ and wider spacing.</p>
 <tr>
 <td>Load more as you scroll (UX-52)</td>
 <td><code>.load-more</code>, <code>.load-more__count</code>, <code>.load-more__status</code>; <code>SharedComponents.loadMore(box, { load, items, noun, pageSize, auto, maxAuto, said })</code>, then <code>reset()</code> after a new search, filter or A to Z jump</td>
-<td>A long list ends with a count and a real Show more button. One IntersectionObserver per list loads the next page as the end comes within 600px of the screen; no scroll handlers, no timers. While loading, "Loading the next 40" shows; then a polite status says "40 more shown" and focus stays where it was. After three pages in a row it pauses ("Paused here so you can reach the end of the page") until the button is pressed, so the footer stays in reach. The button alone with Reduce motion, when the app's setting asks for it, without IntersectionObserver or without script; pressing it moves focus to the first new item. <code>DESIGN-SYSTEM.md</code> section 11 says when to use it</td>
+<td>A long list ends with a count and a real Show more button. One IntersectionObserver per list loads the next page as the end comes within 600px of the screen; no scroll handlers, no timers. While loading, "Loading the next 40" shows; then a polite status says "40 more shown" and focus stays where it was. After three pages in a row it pauses ("Paused here so you can reach the end of the page") until the button is pressed. So the footer stays in reach. The button alone is used with Reduce motion, when the app's setting asks for it, or without IntersectionObserver or script. Pressing it moves focus to the first new item. <code>DESIGN-SYSTEM.md</code> section 11 says when to use it</td>
 </tr>
 <tr>
 <td>Log viewer</td>
 <td><code>.log-view[data-log-view][data-file]</code>, <code>__bar</code>, <code>__search</code>, <code>__count</code>, <code>__scroll</code> (<code>role="region"</code>, <code>tabindex="0"</code>, named), <code>__lines</code> (<code>ol</code>), <code>__line[data-level="error\|warning\|info\|debug"]</code>, <code>__time</code>, <code>__level</code>, <code>__text</code>, <code>__match</code>, <code>__earlier</code>, <code>[data-wrap]</code>; <code>.filter-chip</code>s with <code>[data-log-level]</code> and a <code>[data-count]</code>, <code>[data-log-follow]</code>, <code>[data-log-wrap]</code>, <code>[data-log-download]</code>; <code>SharedComponents.logView(box, { lines, maxLines, show, fileName })</code> returns <code>add(lines)</code> and <code>clear()</code></td>
-<td>An app's or job's log (20 November 2026). Lines are strings ("12:01:03 ERROR …") or <code>{ time, level, text }</code>. Keeps the newest 10,000, draws only the newest 1,000 that match with Show earlier lines, and adds new lines on their own (never redrawing the list). Search marks each match and says how many; the level buttons carry their counts. Following keeps the newest line in view; scrolling up pauses it and the count line says so. New lines are never read out; new errors are, politely and only while following, gathered over 1.5 seconds. Download gives every line held, as text</td>
+<td>An app's or job's log (20 November 2026). Lines are strings ("12:01:03 ERROR …") or <code>{ time, level, text }</code>. Keeps the newest 10,000 and draws only the newest 1,000 that match, with Show earlier lines. New lines are added on their own (never redrawing the list). Search marks each match and says how many; the level buttons carry their counts. Following keeps the newest line in view; scrolling up pauses it and the count line says so. New lines are never read out; new errors are, politely and only while following, gathered over 1.5 seconds. Download gives every line held, as text</td>
 </tr>
 <tr>
 <td>Sparkline</td>
@@ -921,37 +925,37 @@ and wider spacing.</p>
 <tr>
 <td>Gauge</td>
 <td><code>.gauge[data-value][data-max][data-unit][data-warn][data-danger]</code>, <code>.gauge__dial</code>, <code>__svg</code> (<code>aria-hidden</code>), <code>__track</code>, <code>__fill</code> (<code>pathLength="100"</code>, <code>stroke-dasharray</code>), <code>__value</code>, <code>__label</code>; <code>SharedComponents.gauge(el, value)</code></td>
-<td>One value against a known most, in a stat tile (20 November 2026). The value is in words in the middle; the arc's colour turns warning or danger at <code>data-warn</code> and <code>data-danger</code>, and the tile then carries a status chip, so the state is never colour alone</td>
+<td>One value against a known most, in a stat tile (20 November 2026). The value is in words in the middle. The arc's colour turns warning or danger at <code>data-warn</code> and <code>data-danger</code>, and the tile then carries a status chip, so the state is never colour alone</td>
 </tr>
 <tr>
 <td>Pagination</td>
 <td><code>nav.pagination</code> (named for what it pages), <code>__summary</code>, <code>__pages</code>, <code>__link</code> (<code>aria-current="page"</code>, <code>rel="prev"</code>, <code>rel="next"</code>), <code>__gap</code> (<code>aria-hidden</code>), <code>__size</code> (Rows per page); <code>SharedComponents.pagination(nav, { page, pageSize, total, noun, sizes, href, onPage, onSize, focus })</code></td>
-<td>Tables people sort, compare or come back to by place (20 November 2026): "Showing 21 to 40 of 312", Previous and Next (with hidden "page"), the first, last and either side of this page, and rows per page. Links are 44px. In place, it says the new place politely and moves focus to the table's heading; from the server, real links. Walls and lists people browse use load more instead</td>
+<td>Tables people sort, compare or come back to by place (20 November 2026). It shows "Showing 21 to 40 of 312", Previous and Next (with hidden "page"), and rows per page. It also links the first, last and either side of this page. Links are 44px. In place, it says the new place politely and moves focus to the table's heading; from the server, real links. Walls and lists people browse use load more instead</td>
 </tr>
 <tr>
 <td>Uptime strip, storage bar, bar list, task list</td>
 <td><code>.uptime-strip</code> (<code>__cell[data-state=warn\|down\|empty]</code>), <code>.stacked-bar</code> (<code>__seg</code>, <code>__legend</code>, <code>__swatch</code>), <code>.bar-list</code> (<code>__row</code>, <code>__head</code>, <code>__name</code>, <code>__value</code>, <code>__track</code>, <code>__fill</code>), <code>.task-list</code> (<code>__item[data-state=running\|done\|failed]</code>, <code>__title</code>, <code>__detail</code>)</td>
-<td>Small drawings for a card on an overview page (taken from the 9 December 2026 kit, decision 12). The strip, the bar and each list bar are <code>role="img"</code> with the figures in the label; a cell that is not fine is shorter as well as another colour. Styles only, parts <code>starboard-patterns</code>. Template: <code>templates/app-shell.html</code></td>
+<td>Small drawings for a card on an overview page (taken from the 9 December 2026 kit, decision 12). The strip, the bar and each list bar are <code>role="img"</code> with the figures in the label. A cell that is not fine is shorter and another colour. Styles only, parts <code>starboard-patterns</code>. Template: <code>templates/app-shell.html</code></td>
 </tr>
 <tr>
 <td>Data page extras</td>
 <td><code>.filter-card</code>, <code>.bulk-bar</code> (<code>__count</code>, a polite status), <code>.pager-bar</code>, <code>.row-pick</code></td>
-<td>The pieces around a table people filter, tick and act on (9 December 2026, decision 8). The list is the standard data list (the kit's <code>.table--even</code> was not taken: the list check rejects it); the calm static table stays a plain <code>.table</code> with the normal row hover (<code>.table--no-hover</code> was not taken). Styles only, part <code>file-browser</code>. Template: <code>templates/data-table-page.html</code></td>
+<td>The pieces around a table people filter, tick and act on (9 December 2026, decision 8). The list is the standard data list (the kit's <code>.table--even</code> was not taken: the list check rejects it). The calm static table stays a plain <code>.table</code> with the normal row hover (<code>.table--no-hover</code> was not taken). Styles only, part <code>file-browser</code>. Template: <code>templates/data-table-page.html</code></td>
 </tr>
 <tr>
 <td>Status page</td>
 <td><code>.status-page</code>, <code>.status-head</code>, <code>.status-summary</code>, <code>.status-when</code>, <code>.status-group</code> (<code>__head</code>), <code>.status-count</code>, <code>.status-note</code>, <code>.status-kind</code>, <code>.status-rows</code>, <code>.status-row</code> (<code>__title</code>, <code>__strip</code>), with <code>.uptime-strip</code></td>
-<td>A read-only page of checks grouped by area, each service with a word chip and a 24-hour uptime strip (the owner's choice of five options, 9 December 2026). The group chip shows its worst state. The strip is <code>role="img"</code> with the hours in its label and keeps 24 cells in one row; at large text or on a phone it goes under the name at full width. No focus stops but the skip link, no motion. <code>tools/check_status_page.py</code> checks the strips. Styles only, part <code>status-page</code>. Template: <code>templates/status-page.html</code></td>
+<td>A read-only page of checks grouped by area, each service with a word chip and a 24-hour uptime strip. The owner chose it from five options (9 December 2026). The group chip shows its worst state. The strip is <code>role="img"</code> with the hours in its label and keeps 24 cells in one row. At large text or on a phone it goes under the name at full width. No focus stops but the skip link, no motion. <code>tools/check_status_page.py</code> checks the strips. Styles only, part <code>status-page</code>. Template: <code>templates/status-page.html</code></td>
 </tr>
 <tr>
 <td>Printable card</td>
 <td><code>.answer-list</code> (<code>__row</code>, <code>dt</code>, <code>dd</code>), <code>.credit-box</code> (<code>__lines</code>), <code>.no-print</code>, with the sign-in code card (<code>.device-code__card</code>)</td>
-<td>A card that reads well on paper (9 December 2026, decision 10): black on white, no shadows, never split over two pages; controls that mean nothing on paper carry <code>.no-print</code>. Needs the sign-in code card and the 44px copy button from adoption part 1 (#67). Styles only, part <code>printable-card</code>. Template: <code>templates/printable-card.html</code></td>
+<td>A card that reads well on paper (9 December 2026, decision 10): black on white, no shadows, never split over two pages. Controls that mean nothing on paper carry <code>.no-print</code>. Needs the sign-in code card and the 44px copy button from adoption part 1 (#67). Styles only, part <code>printable-card</code>. Template: <code>templates/printable-card.html</code></td>
 </tr>
 <tr>
 <td>Tooltip</td>
 <td><code>data-tooltip="…"</code> on the thing; one <code>.tooltip</code> (<code>aria-hidden</code>) for the page</td>
-<td>The name of something that shows only an icon (20 November 2026): an icon button, or a <code>.status-icon</code> with <code>tabindex="0"</code>. On hover after 0.3 seconds and at once on keyboard focus; the pointer can move onto it; Escape closes it without closing a dialog behind it (WCAG 1.4.13). Its words are already the thing's name, so it is hidden from screen readers and never holds anything needed to act. Replaces <code>title</code>. Help that explains stays in help links</td>
+<td>The name of something that shows only an icon (20 November 2026): an icon button, or a <code>.status-icon</code> with <code>tabindex="0"</code>. On hover after 0.3 seconds and at once on keyboard focus. The pointer can move onto it; Escape closes it without closing a dialog behind it (WCAG 1.4.13). Its words are already the thing's name, so it is hidden from screen readers and never holds anything needed to act. Replaces <code>title</code>. Help that explains stays in help links</td>
 </tr>
 </tbody>
 </table></div>
@@ -973,12 +977,12 @@ and wider spacing.</p>
 <tr>
 <td>Card</td>
 <td><code>.cards</code>, <code>.card[data-tone]</code>, <code>.card__top</code>, <code>.card__title</code>, <code>.card__meta</code>, <code>.card__actions</code></td>
-<td>One thing; whole card is the target; opens its slide-out or page; <strong>cards in a row line up</strong> (9 December 2026): <code>.cards</code> and <code>.stats</code> give each card its rows from the grid (subgrid, <code>--card-rows</code>, default 4, stats 5), so bands, titles, descriptions and meta start at the same height and the action (<code>.card__actions</code>, a closing <code>.card__meta</code>, <code>.card-foot</code>) sits on the same line at the foot of every card. Never line cards up with heights or margins; <code>node tools/check_card_align.mjs</code> measures it; <code>.dash-grid</code> cards keep their varied heights by design</td>
+<td>One thing. Whole card is the target. Opens its slide-out or page; <strong>cards in a row line up</strong> (9 December 2026): <code>.cards</code> and <code>.stats</code> give each card its rows from the grid (subgrid, <code>--card-rows</code>, default 4, stats 5), so bands, titles, descriptions and meta start at the same height and the action (<code>.card__actions</code>, a closing <code>.card__meta</code>, <code>.card-foot</code>) sits on the same line at the foot of every card. Never line cards up with heights or margins; <code>node tools/check_card_align.mjs</code> measures it; <code>.dash-grid</code> cards keep their varied heights by design</td>
 </tr>
 <tr>
 <td>Card band (DASH-428)</td>
 <td><code>.has-band</code> on the card, <code>.card-band</code>, <code>.card-band__title</code> (the heading), <code>.card-band__sub</code>, <code>.card-band__side</code>, <code>.card-band__time</code>, <code>.card-foot</code></td>
-<td>A grey band across the top: the logo (<code>.app-icon--compact</code>), the name as the heading, the status chip at the right, and <code>.card-foot</code>, a lighter grey strip at the foot of the card, with when it last updated, so the band stays on one line (16 November 2026); Starboard's plug-in cards (design 2, "band with status", TheMightyTRexUK, 14 November 2026). The chip starts with hidden "Status: " and the time with hidden "Updated ", so each makes sense alone. The heading keeps its own line: when the side does not fit beside it, the side moves under it rather than squeezing it onto two lines (DASH-443)</td>
+<td>A grey band across the top: the logo (<code>.app-icon--compact</code>), the name as the heading, the status chip at the right, and <code>.card-foot</code>, a lighter grey strip at the foot of the card, with when it last updated, so the band stays on one line (16 November 2026). Starboard's plug-in cards show this (design 2, "band with status", TheMightyTRexUK, 14 November 2026). The chip starts with hidden "Status: " and the time with hidden "Updated ", so each makes sense alone. The heading keeps its own line. When the side does not fit beside it, the side moves under it rather than squeezing it onto two lines (DASH-443)</td>
 </tr>
 <tr>
 <td>Media card and grid</td>
@@ -988,7 +992,7 @@ and wider spacing.</p>
 <tr>
 <td>A to Z jump list</td>
 <td><code>nav.az-jump &gt; ol &gt; li &gt; a.az-jump__letter</code>, <code>[aria-disabled="true"]</code>, <code>[aria-current="location"]</code>, <code>.wall-letter</code> headings (<code>#letter-a</code>, <code>#letter-num</code>)</td>
-<td>Over a long wall: # then A to Z from the sort title, accents folded; letters with nothing shown but not choosable ("Q, no books" from the noun given to <code>azJump(nav, letters, noun)</code> or <code>data-noun</code>, or "Q, none"); sticky under the header; 44px targets; one Tab stop with Arrow keys, Home and End; focus moves to the heading after a jump; sideways scrolling on phones. <code>SharedComponents.azLetter</code>, <code>azJump</code>, <code>azGo</code> and the <code>az-jump</code> event</td>
+<td>Over a long wall: # then A to Z from the sort title, accents folded. Letters with nothing shown but not choosable ("Q, no books" from the noun given to <code>azJump(nav, letters, noun)</code> or <code>data-noun</code>, or "Q, none"). Sticky under the header; 44px targets. One Tab stop with Arrow keys, Home and End. Focus moves to the heading after a jump. Sideways scrolling on phones. <code>SharedComponents.azLetter</code>, <code>azJump</code>, <code>azGo</code> and the <code>az-jump</code> event</td>
 </tr>
 <tr>
 <td>Section toolbar (design D)</td>
@@ -1078,7 +1082,7 @@ and wider spacing.</p>
 <tr>
 <td>Help links</td>
 <td><code>.help-links</code>, <code>.help-link</code> (a button), opening a slide-out (<code>.side-panel</code>) titled with the link's question</td>
-<td>"What is…" and "Which one is right for me?" at the end of the part of a page they explain. Every piece of in-page help works this way: never a fold-out (<code>details</code>), never a dialog. Help that is an article in the help centre is shown in the slide-out too, with "Read it in the help centre" in its foot. <strong>Two help icons, both square</strong> (TheMightyTRexUK, 7 November 2026): <code>help</code> (a question mark in a square) for help that opens in the page, in a slide-out; <code>help-new-tab</code> (the square opening at the top right, with the new-tab arrow) for help that opens in a new tab: the header's Help and "Read it in the help centre". Never <code>circle-help</code> for help. A link that opens a new tab also says "(opens in a new tab)" for screen readers</td>
+<td>"What is…" and "Which one is right for me?" at the end of the part of a page they explain. Every piece of in-page help works this way: never a fold-out (<code>details</code>), never a dialog. Help that is an article in the help centre is shown in the slide-out too, with "Read it in the help centre" in its foot. <strong>Two help icons, both square</strong> (TheMightyTRexUK, 7 November 2026): <code>help</code> (a question mark in a square) for help that opens in the page, in a slide-out; <code>help-new-tab</code> (the square opening at the top right, with the new-tab arrow) for help that opens in a new tab. Examples are the header's Help and "Read it in the help centre". Never <code>circle-help</code> for help. A link that opens a new tab also says "(opens in a new tab)" for screen readers</td>
 </tr>
 <tr>
 <td>Address</td>
@@ -1088,12 +1092,12 @@ and wider spacing.</p>
 <tr>
 <td>Signing in to a service (DASH-452)</td>
 <td><code>.signin-card</code>, <code>.signin-steps</code>, <code>.signin-example</code>, <code>.signin-way</code>, <code>.qr-card</code> (<code>__code</code>, <code>__text</code>), <code>.device-code</code> (<code>__value</code>), <code>.signin-wait</code> (<code>__words</code>, with <code>.progress--busy</code>), <code>.test-checks</code> (<code>li[data-state="done|failed|waiting"]</code>, <code>__state</code>), <code>.tested[data-tone]</code></td>
-<td>A wizard step that signs in on a service's own page: on the phone (QR code dark on white, the page and code written out with Copy, waiting by itself in a polite live region) or in this browser (the link, then the address it ends on pasted back); a test's checks; Test connection's result beside a place. Rules: <code>WIZARD.md</code> section 9. <code>.device-code</code> is a bordered sunken panel with the code (<code>__chars</code>, in the mono face) at the start and its Copy button (<code>__actions</code>) at the end; <code>.device-code__card</code> is the roomy card round it, and also what a printed sign-in card uses (DASH-700)</td>
+<td>A wizard step that signs in on a service's own page, on the phone or in this browser. On the phone: a QR code dark on white, and the page and code written out with Copy. It waits by itself in a polite live region. In this browser: the link, then the address it ends on pasted back. A test's checks; Test connection's result beside a place. Rules: <code>WIZARD.md</code> section 9. <code>.device-code</code> is a bordered sunken panel with the code (<code>__chars</code>, in the mono face) at the start and its Copy button (<code>__actions</code>) at the end; <code>.device-code__card</code> is the roomy card round it, and also what a printed sign-in card uses (DASH-700)</td>
 </tr>
 <tr>
 <td>Restart where it is needed (Starboard, DASH-470)</td>
 <td><code>.notice[data-tone="warning"]</code> holding a <code>.btn--primary</code> "Restart <app>", a <code>.small</code> line that says what restarting does (<code>aria-describedby</code>), <code>.progress--busy</code> and a <code>.small[role="status"]</code></td>
-<td>Shown only while the app says Restart needed, in the place that says so, never as a standing button. It asks first (a careful confirm, starting on Cancel), then follows the app until it answers again, in words in the polite status ("Jellyfin is restarting", "Still waiting: 40 seconds so far", "Jellyfin restarted and answers again"); the button keeps focus while it works (<code>aria-disabled</code>, as Show more) and focus moves to the result. A failure is an inline error beside the button, which works again. The notice becomes a success notice, "<app> restarted". It asks one small request every few seconds, only after the button is pressed, for at most 3 minutes</td>
+<td>Shown only while the app says Restart needed, in the place that says so, never as a standing button. It asks first (a careful confirm, starting on Cancel), then follows the app until it answers again. The polite status says so in words ("Jellyfin is restarting", "Still waiting: 40 seconds so far", "Jellyfin restarted and answers again"). The button keeps focus while it works (<code>aria-disabled</code>, as Show more) and focus moves to the result. A failure is an inline error beside the button, which works again. The notice becomes a success notice, "<app> restarted". It asks one small request every few seconds, only after the button is pressed, for at most 3 minutes</td>
 </tr>
 <tr>
 <td>Settings rows</td>
@@ -1108,7 +1112,7 @@ and wider spacing.</p>
 <tr>
 <td>Action list (Starboard, 19 November 2026)</td>
 <td><code>.action-list</code>, <code>.action-list__item</code>, <code>.action-list__hint</code>, <code>.file-kind</code></td>
-<td>Everything that can be done with one thing, in its slide-out, such as a download that needs attention: each action a button (with its icon) and one line under it that says what happens, tied to the button with <code>aria-describedby</code>. The actions that fix it first, under a heading such as Fix it; the ones that take it away or delete files in a second list under their own heading, the deleting ones <code>.btn--danger</code>, each asking first and naming what is deleted and how much space it frees. Only the actions that fit are shown; one primary. A result is said in the live region, and focus stays on the button, or goes back to the item's name when the slide-out closes. A file list is <code>.rows</code> with a <code>.tag.file-kind</code> (Media, Sample, Archive, Program, Other) and the size</td>
+<td>Everything that can be done with one thing, in its slide-out, such as a download that needs attention. Each action is a button (with its icon) and one line under it that says what happens, tied to the button with <code>aria-describedby</code>. The actions that fix it first, under a heading such as Fix it. The ones that take it away or delete files in a second list under their own heading, the deleting ones <code>.btn--danger</code>, each asking first and naming what is deleted and how much space it frees. Only the actions that fit are shown; one primary. A result is said in the live region, and focus stays on the button, or goes back to the item's name when the slide-out closes. A file list is <code>.rows</code> with a <code>.tag.file-kind</code> (Media, Sample, Archive, Program, Other) and the size</td>
 </tr>
 <tr>
 <td>Slide-out</td>
@@ -1123,7 +1127,7 @@ and wider spacing.</p>
 <tr>
 <td>Tabs</td>
 <td><code>.tabs</code> (<code>data-activation="manual"</code>), <code>.tabs__list</code> (<code>role="tablist"</code>, named), <code>.tabs__tab</code> (<code>role="tab"</code>, <code>aria-selected</code>, <code>aria-controls</code>, a <code>.count</code> allowed), <code>.tabs__panel</code> (<code>role="tabpanel"</code>, <code>aria-labelledby</code>, <code>tabindex="0"</code>); <code>SharedComponents.setupTabs(root)</code>; <code>tabs-change</code> event</td>
-<td>Real tabs for the parts of one item's page, as <code>DESIGN-SYSTEM.md</code> section 5 asks (20 November 2026). One Tab stop; Left and Right move round, Home and End go to the ends; a tab is chosen as focus reaches it, or by Enter or Space with the manual setting. A link to a panel's id opens it. Without script every panel shows. Moving between pages is the level 2 menu, never tabs. <code>.logo-tabs</code> can move to these</td>
+<td>Real tabs for the parts of one item's page, as <code>DESIGN-SYSTEM.md</code> section 5 asks (20 November 2026). One Tab stop; Left and Right move round, Home and End go to the ends. A tab is chosen as focus reaches it, or by Enter or Space with the manual setting. A link to a panel's id opens it. Without script every panel shows. Moving between pages is the level 2 menu, never tabs. <code>.logo-tabs</code> can move to these</td>
 </tr>
 </tbody>
 </table></div>
@@ -1151,7 +1155,7 @@ and wider spacing.</p>
 </tr>
 <tr>
 <td><code>setupHeaderFit(root)</code>, <code>fitHeader(header)</code></td>
-<td>Fold the header's search, compact its actions and then crowd its menu, one step at a time, as the window, text size or a name changes. One resize observer, no timers</td>
+<td>Fold the header's search, compact its actions, then crowd its menu. Go one step at a time, as the window, text size or a name changes. One resize observer, no timers</td>
 </tr>
 <tr>
 <td><code>setupSearchIcons(root)</code></td>
@@ -1196,8 +1200,8 @@ and wider spacing.</p>
 </tbody>
 </table></div>
 <h2 id="data-lists-28-november-2026">Data lists (28 November 2026)</h2>
-<p>Owner, 28 November 2026: that the update tables and the catalogue were messy and needed "a general layout that's even and not messy", then "The tables hover background on the plugins are not the same colour as others ... make it standard as possible". Before this, each list was its own CSS (the update list, the plug-in rows, the catalogue rows, the backups, keys and people lists), with three different hovers: tables used the grey <code>--color-hover</code>, rows that open something used the accent tint, and plain rows had none.</p>
-<p><strong>One layout.</strong> A list that is a table is <code>.table-wrap[data-stack] &gt; .table.table--fixed.table--list</code> with a caption, a <code>&lt;colgroup&gt;</code> from the set in Columns, and the first cell a row heading (<code>th scope="row"</code>). The part is <code>data-list</code>.</p>
+<p>Owner, 28 November 2026: the update tables and the catalogue were messy and needed "a general layout that's even and not messy". Then: "The tables hover background on the plugins are not the same colour as others ... make it standard as possible". Before this, each list was its own CSS (the update list, the plug-in rows, the catalogue rows, the backups, keys and people lists). There were three different hovers: tables used the grey <code>--color-hover</code>, rows that open something used the accent tint, and plain rows had none.</p>
+<p><strong>One layout.</strong> A list that is a table is <code>.table-wrap[data-stack] &gt; .table.table--fixed.table--list</code> with a caption. It has a <code>&lt;colgroup&gt;</code> from the set in Columns, and the first cell is a row heading (<code>th scope="row"</code>). The part is <code>data-list</code>.</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 9"><table>
 <thead>
 <tr>
@@ -1249,12 +1253,15 @@ and wider spacing.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Columns</strong> come from one set: <code>col-name</code> (no class on the column that takes the rest), <code>col-tick</code> 3rem, <code>col-state</code> 12rem, <code>col-version</code> 6rem, <code>col-date</code> 11rem, <code>col-number</code> 7rem, <code>col-image</code> 22%, <code>col-add</code> 28%, <code>col-action</code> 9rem (one button), <code>col-actions</code> 13rem, <code>col-actions--wide</code> 19rem, <code>col-label</code> 14rem. Several tables one after another use the same colgroup, so the columns line up down the page.</p>
-<p><strong>Rows.</strong> At least <code>--list-row-min</code> (3.5rem), cells padded <code>--space-3</code>, every cell on the middle line, a rule between rows and no zebra stripes. The name cell is the picture, the name (a link when it opens a page) and one line under it: that line is one line cut with an ellipsis and its whole text in <code>title</code>; text a person needs to decide by (a warning, what a plug-in may do) wraps instead (<code>.list-name__sub--wrap</code>) or goes in the status cell. Status chips never wrap. A version is left-aligned in equal-width numbers with the newer one under it. Actions sit at the right in one row; every <code>.btn</code> is <code>.btn--compact</code> (<code>--control-h-compact</code>, 32px), and 44px (<code>--control-h</code>) when the list stacks.</p>
-<p><strong>Stacking.</strong> When the list's own box is narrower than 50rem (a phone, or a wide screen at large text), each row becomes a card: the heading, then each cell with its <code>data-label</code>, then the actions at the left. It never scrolls sideways at 320px or at 175% text.</p>
-<p><strong>One hover, chosen, focus, rule and header colour for every table and list row.</strong> The tokens (tokens.css): <code>--list-hover-bg</code> (<code>--color-hover</code>), <code>--list-selected-bg</code> (<code>--color-control-active</code>), <code>--list-edge</code> (<code>--color-hover-edge</code>, shown on a chosen row that is hovered), <code>--list-rule</code> (<code>--color-divider</code>), <code>--list-head-bg</code> (<code>--color-surface-sunken</code>) and <code>--list-row-min</code>. <code>.table</code>, <code>.row--opens</code>, <code>.row[aria-current]</code>, the folder list and the menu hover all use them, so a plug-in row, a download row and a log row are the same grey on hover in Light, Dark, High contrast and High contrast dark (forced colours: a 1px Highlight outline, 2px when chosen). A row that does nothing when pressed has no hover only if it is not in a table. A page never sets its own: <code>python3 tools/check_lists.py</code> fails on a row rule that writes a colour out, on a state colour that is not a <code>--list-*</code> token, and on a table class outside <code>table</code>, <code>table--fixed</code>, <code>table--middle</code>, <code>table--list</code>, <code>table--summary</code>, <code>table-wrap</code> and <code>table-wrap--scroll</code>. <code>tools/lists-allowed.txt</code> names any exception with its reason. The pre-commit hook runs it.</p>
+<p><strong>Columns</strong> come from one set; the name column (<code>col-name</code>) has no class and takes the rest. The others are <code>col-tick</code> 3rem, <code>col-state</code> 12rem, <code>col-version</code> 6rem, <code>col-date</code> 11rem, <code>col-number</code> 7rem, <code>col-image</code> 22% and <code>col-add</code> 28%. Action columns are <code>col-action</code> 9rem (one button), <code>col-actions</code> 13rem and <code>col-actions--wide</code> 19rem, and labels <code>col-label</code> 14rem. Several tables one after another use the same colgroup, so the columns line up down the page.</p>
+<p><strong>Rows.</strong> At least <code>--list-row-min</code> (3.5rem), cells padded <code>--space-3</code>, every cell on the middle line, a rule between rows and no zebra stripes. The name cell is the picture, the name (a link when it opens a page) and one line under it. That line is cut to one line with an ellipsis, with its whole text in <code>title</code>.</p>
+<p>Text a person needs to decide by (a warning, what a plug-in may do) wraps instead (<code>.list-name__sub--wrap</code>) or goes in the status cell. Status chips never wrap. A version is left-aligned in equal-width numbers with the newer one under it. Actions sit at the right in one row; every <code>.btn</code> is <code>.btn--compact</code> (<code>--control-h-compact</code>, 32px), and 44px (<code>--control-h</code>) when the list stacks.</p>
+<p><strong>Stacking.</strong> When the list's own box is narrower than 50rem (a phone, or a wide screen at large text), each row becomes a card. The card shows the heading, then each cell with its <code>data-label</code>, then the actions at the left. It never scrolls sideways at 320px or at 175% text.</p>
+<p><strong>One hover, chosen, focus, rule and header colour for every table and list row.</strong> The tokens (tokens.css) are <code>--list-hover-bg</code> (<code>--color-hover</code>), <code>--list-selected-bg</code> (<code>--color-control-active</code>), <code>--list-rule</code> (<code>--color-divider</code>) and <code>--list-head-bg</code> (<code>--color-surface-sunken</code>). With them are <code>--list-row-min</code> and <code>--list-edge</code> (<code>--color-hover-edge</code>), shown on a chosen row that is hovered. The classes <code>.table</code>, <code>.row--opens</code> and <code>.row[aria-current]</code>, the folder list and the menu hover all use them.</p>
+<p>A plug-in row, a download row and a log row are the same grey on hover in Light, Dark, High contrast and High contrast dark. In forced colours they get a 1px Highlight outline, 2px when chosen. A row that does nothing when pressed has no hover only if it is not in a table.</p>
+<p>A page never sets its own. The check <code>python3 tools/check_lists.py</code> fails on a row rule that writes a colour out, or a state colour that is not a <code>--list-*</code> token. It also fails on a table class outside <code>table</code>, <code>table--fixed</code>, <code>table--middle</code>, <code>table--list</code>, <code>table--summary</code>, <code>table-wrap</code> and <code>table-wrap--scroll</code>. Any exception is named, with its reason, in <code>tools/lists-allowed.txt</code>, and the pre-commit hook runs the check.</p>
 <p><strong>Filter, not a second list.</strong> "Needs an update" is a filter (<code>.filter-chips</code>, <code>aria-pressed</code>) on the one list, with the count in each label and the new count said politely. <strong>Last checked</strong> is said once at the head of the page, because Starboard reads the catalogues together.</p>
-<p><strong>Checks.</strong> <code>AXE=axe.min.js node tools/check_data_list.mjs</code> runs the demo through axe (WCAG 2.2 AA, so contrast) in five themes, no sideways scroll at 1440, 1024, 375 and 320 and at 175% text, the Tab order and the expand button, reading order, one button height, the row height, the hover colour, the card layout and 44px buttons on a phone, and reduced motion.</p>
+<p><strong>Checks.</strong> The command <code>AXE=axe.min.js node tools/check_data_list.mjs</code> runs the demo through axe (WCAG 2.2 AA, so contrast) in five themes. It checks for no sideways scroll at 1440, 1024, 375, 320 and 175% text, and the phone card layout with 44px buttons. It also checks the Tab order, the expand button, reading order, one button height, the row height, the hover colour and reduced motion.</p>
 <h2 id="parts-22-november-2026">Parts (22 November 2026)</h2>
 <p>Some components are large and few pages use them. They are marked as parts in the two source files. An app that counts
 every byte can then load them only where they are used (Starboard, lightweight first, DASH-507). The source files
@@ -1499,24 +1506,25 @@ still hold every component: the gallery, the boards and the help centre load the
 the core, as any page can need them.</p>
 <p><strong>For an app.</strong> Make a <code>js/parts</code> folder in the app's web folder, then run <code>tools/sync.py</code>. It writes the core as
 <code>css/components.css</code> and <code>js/components.js</code>, and each part as <code>css/parts/&lt;name&gt;.css</code> and <code>js/parts/&lt;name&gt;.js</code>. Without
-that folder the app gets the whole files, as before. An app that loads only some parts can list them in
-<code>parts-used.json</code> in its web folder (<code>{"use": ["tabs", "log-view"]}</code>): the sync then writes only those, so a part the app
+that folder the app gets the whole files, as before.</p>
+<p>An app that loads only some parts can list them in
+<code>parts-used.json</code> in its web folder (<code>{"use": ["tabs", "log-view"]}</code>). The sync then writes only those. So a part the app
 does not load is not copied back after the app removes it (Starboard, 27 November 2026).</p>
 <p>On a page that uses a part, load its styles after <code>components.css</code>. Load its script after <code>components.js</code> and the
 parts it needs, and before the page's own scripts. <code>SharedComponents.setup()</code> then sets the part up with everything
 else. Its functions are on <code>SharedComponents</code> as before (<code>logView</code>, <code>showErrors</code>, <code>gauge</code> and so on).</p>
-<p><strong>Parts no page loads.</strong> <code>extras</code>, <code>media-extras</code>, <code>logo-picker</code> and <code>wizard-review</code> are styles-only parts for components that no page of Starboard, its plug-ins, Stallboard or Snaglist uses (found by searching each class, 26 November 2026). The gallery and the help centre still load them. An app that wants one later loads <code>css/parts/&lt;name&gt;.css</code>. A part may be marked more than once: the pieces are put together in order.</p>
-<p><strong>Marking a part.</strong> In <code>components.css</code>, inside <code>@layer shared</code>: <code>/* part: name */</code> before the part's rules and
-<code>/* /part */</code> after them, with the part's own Windows Contrast and less motion rules inside. In <code>components.js</code>:
-<code>/* part: name; exports: a, b; setup: setupName; needs: other */</code> before and <code>/* /part */</code> after. <code>exports</code> are the
-functions put on <code>SharedComponents</code>. <code>SharedComponents.setup()</code> runs <code>setup</code>, and you add <code>first</code> when it must run
-before the core's own set-up. <code>needs</code> names parts whose exports this part uses. A part may use only its own names, the
+<p><strong>Parts no page loads.</strong> <code>extras</code>, <code>media-extras</code>, <code>logo-picker</code> and <code>wizard-review</code> are styles-only parts. No page of Starboard, its plug-ins, Stallboard or Snaglist uses their components (found by searching each class, 26 November 2026). The gallery and the help centre still load them, and an app that wants one later loads <code>css/parts/&lt;name&gt;.css</code>. A part may be marked more than once: the pieces are put together in order.</p>
+<p><strong>Marking a part.</strong> In <code>components.css</code>, inside <code>@layer shared</code>, put <code>/* part: name */</code> before the part's rules and
+<code>/* /part */</code> after them. The part's own Windows Contrast and less motion rules go inside. In <code>components.js</code>, put
+<code>/* part: name; exports: a, b; setup: setupName; needs: other */</code> before and <code>/* /part */</code> after.</p>
+<p>The <code>exports</code> are the functions put on <code>SharedComponents</code>. The function <code>SharedComponents.setup()</code> runs <code>setup</code>; add <code>first</code>
+when it must run before the core's own set-up. The <code>needs</code> list names parts whose exports this part uses. A part may use only its own names, the
 helpers in <code>SharedComponents.kit</code> and what it needs.</p>
 <p>A line outside a part that ends <code>// part</code> is left out of the core. <code>python3 tools/parts.py</code> checks all of this and
 lists the sizes. Run it after any change to a part. A component belongs in the core when any page may need it without
 warning. It belongs in a part when it is large and a page knows it will use it.</p>
 <h2 id="broadcast-and-studio-9-december-2026-dash-699">Broadcast and studio (9 December 2026, DASH-699)</h2>
-<p>Eight parts for a desktop studio such as the TV channel plug-in, from the TV channel replacement. The schedule grid, break board, audio trimmer and colour picker are the kit's parts, with the keyboard and voice rules in the table added. The rest are new. All keep the 44px control height, the 3px focus ring, the five themes and 175% text. Put <code>.desktop-notice</code> on a page made for a computer screen.</p>
+<p>Eight parts for a desktop studio such as the TV channel plug-in, from the TV channel replacement. The schedule grid, break board, audio trimmer and colour picker are the kit's parts, with the keyboard and voice rules in the table added. The rest are new, and all keep the 44px control height, the 3px focus ring, the five themes and 175% text. Put <code>.desktop-notice</code> on a page made for a computer screen.</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 11"><table>
 <thead>
 <tr>
@@ -1544,12 +1552,12 @@ warning. It belongs in a part when it is large and a page knows it will use it.<
 <tr>
 <td>Schedule grid</td>
 <td><code>.schedule-grid-wrap</code>, <code>.schedule-grid</code>, <code>.schedule-cell</code>, <code>.schedule-slot</code>, <code>.schedule-tray</code></td>
-<td>Arrow keys move between cells; a programme is picked up (<code>aria-pressed</code>) from the tray or the grid; while one is held, each empty cell is named "Place X on Monday at 19:30"; Escape cancels and returns focus; every step is in a live status line.</td>
+<td>Arrow keys move between cells. A programme is picked up (<code>aria-pressed</code>) from the tray or the grid. While one is held, each empty cell is named "Place X on Monday at 19:30"; Escape cancels and returns focus. Every step is in a live status line.</td>
 </tr>
 <tr>
 <td>Break board</td>
 <td><code>[data-break-board]</code>, <code>.break-item</code>, <code>.break-timeline</code>, <code>.break-timeline__segment</code>, <code>.break-timeline__num</code>, <code>.break-timeline__legend</code></td>
-<td>Move earlier, Move later and Remove, each named for its item; live status; focus to the next item after a removal; a picture-only proportional bar with a numbered legend in words; each piece carries its number and a different edge for each kind, so colour is never the only cue.</td>
+<td>Move earlier, Move later and Remove, each named for its item. Live status. Focus to the next item after a removal. A picture-only proportional bar with a numbered legend in words. Each piece carries its number and a different edge for each kind, so colour is never the only cue.</td>
 </tr>
 <tr>
 <td>Workspace side tree</td>
@@ -1564,12 +1572,12 @@ warning. It belongs in a part when it is large and a page knows it will use it.<
 <tr>
 <td>Audio trimmer</td>
 <td><code>[data-audio-trimmer]</code>, <code>.waveform</code>, <code>.trim-times</code>, <code>.range-input</code></td>
-<td>The "Trim from" and "Trim to" text boxes work alone (enter 0:05); the sliders and the picture follow; a time outside the track is refused in words.</td>
+<td>The "Trim from" and "Trim to" text boxes work alone (enter 0:05). The sliders and the picture follow. A time outside the track is refused in words.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="settings-patterns-9-december-2026-dash-701">Settings patterns (9 December 2026, DASH-701)</h2>
-<p>One pattern, one part. A settings page with levels (a default, a group default, a per-item override) uses these, built on the existing parts and the toast; no page makes its own version. Part <code>settings-patterns</code> (4.3 KB compressed); the TV studio's inheritance row moved into it, so the TV page loads it too. Gallery: <a href="../components/settings-patterns.html">Settings patterns</a>.</p>
+<p>One pattern, one part: no page makes its own version. A settings page with levels (a default, a group default, a per-item override) uses these, built on the existing parts and the toast. Part <code>settings-patterns</code> (4.3 KB compressed); the TV studio's inheritance row moved into it, so the TV page loads it too. Gallery: <a href="../components/settings-patterns.html">Settings patterns</a>.</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 12"><table>
 <thead>
 <tr>
@@ -1587,7 +1595,7 @@ warning. It belongs in a part when it is large and a page knows it will use it.<
 <tr>
 <td>Inheritance row, Reset and undo</td>
 <td><code>.inherit-row</code>, <code>.inherit-controls</code>, <code>.inherit-reset</code>, <code>.inherit-undo</code>, <code>.inherit-status</code></td>
-<td>One Reset for every field that inherits. It shows only on an override, its accessible name holds the field name ("Reset programme title"; the script adds the name if the markup leaves it out), and after it focus returns to the field and a status line says what happened. Works for text boxes, selects and checkboxes. Editing a field turns it into an override when the row has <code>data-override-label</code>.</td>
+<td>One Reset for every field that inherits. It shows only on an override. Its accessible name holds the field name ("Reset programme title"); the script adds it if the markup leaves it out. After it, focus returns to the field and a status line says what happened. Works for text boxes, selects and checkboxes. Editing a field turns it into an override when the row has <code>data-override-label</code>.</td>
 </tr>
 <tr>
 <td>Undo notice</td>
@@ -1602,7 +1610,7 @@ warning. It belongs in a part when it is large and a page knows it will use it.<
 <tr>
 <td>Settings with a live preview</td>
 <td><code>.settings-layout</code>, <code>__form</code>, <code>__aside</code>, <code>.settings-preview</code>, <code>__title</code>, <code>__body</code>, <code>__status</code>, <code>.settings-scroll</code></td>
-<td>The form first, the preview after it in the page (reading order). Two columns and sticky from 52rem stacked and not sticky under 52rem. <code>data-preview-text</code> and <code>data-preview-set</code> bind controls; a polite status line says "Preview updated: Message title is now ...". The preview shows sample content only.</td>
+<td>The form first, the preview after it in the page (reading order). Two columns and sticky from 52rem stacked and not sticky under 52rem. <code>data-preview-text</code> and <code>data-preview-set</code> bind controls. A polite status line says "Preview updated: Message title is now ...". The preview shows sample content only.</td>
 </tr>
 <tr>
 <td>Settings workspace</td>
@@ -1613,7 +1621,10 @@ warning. It belongs in a part when it is large and a page knows it will use it.<
 </table></div>
 <p>Where it applies: Alerts, Downloads, Apps and the Settings home in Starboard (the Settings pattern ideas note of 9 December 2026). It does not apply to a single value, one connection, one-off switches or danger actions.</p>
 <h3 id="settings-form-19-december-2026">Settings form (19 December 2026)</h3>
-<p>Part <code>settings-form</code> (built 19 December 2026, DASH-855; 9.0 KB compressed; needs <code>error-summary</code>, <code>secret-field</code>, <code>schedule</code>, <code>settings-fields</code> and <code>people-grid</code>, and draws More settings itself) draws a settings schema as a page section. <code>settingsForm({ schema, values, save, test, gate, restart, browse, heading, showTitle })</code> returns the section; put it in the page, then it is ready. <code>save(changes, { group })</code> answers <code>{ ok, errors: [{ key, message }], message, restart_needed }</code>; <code>test({ key, group, values })</code> answers <code>{ ok, message, key }</code>; <code>gate(kind, { group, keys })</code> answers true to go on (the app asks for its password; every secret asks); <code>restart()</code> restarts the app from the Restart notice (<code>restartNotice({ app, run })</code>, exported too); <code>browse(key)</code> answers a folder path. A <code>pairs</code> field takes <code>columns</code> and <code>noun</code>; a <code>people</code> field takes <code>rights</code> and <code>people</code>. <code>schedule</code>, <code>order</code> and <code>custom</code> are a slot (<code>[data-custom=key]</code>) the app fills with its own part for now. Not drawn yet: <code>levels</code>, <code>scope</code>, <code>inherits</code>, <code>preview</code>, <code>confirm</code>, <code>unavailable</code> and <code>elsewhere</code> (section 9.2, new fields), and the leave-with-unsaved-changes dialog. It is the only way to draw a group of plain fields. App pages keep their own parts, such as charts and accounts, and use it for their settings. The rules are DESIGN-SYSTEM.md section 9.1; the patterns page is <a href="../patterns/settings.html">Settings</a>. Mapping of each schema field: section 9.2.</p>
+<p>Part <code>settings-form</code> draws a settings schema as a page section. It was built on 19 December 2026 (DASH-855) and is 9.0 KB compressed. It needs <code>error-summary</code>, <code>secret-field</code>, <code>schedule</code>, <code>settings-fields</code> and <code>people-grid</code>, and draws More settings itself.</p>
+<p><code>settingsForm({ schema, values, save, test, gate, restart, browse, heading, showTitle })</code> returns the section; put it in the page, then it is ready. The <code>save(changes, { group })</code> call answers <code>{ ok, errors: [{ key, message }], message, restart_needed }</code>. The <code>test({ key, group, values })</code> call answers <code>{ ok, message, key }</code>. The <code>gate(kind, { group, keys })</code> call answers true to go on (the app asks for its password; every secret asks).</p>
+<p><code>restart()</code> restarts the app from the Restart notice (<code>restartNotice({ app, run })</code>, exported too). The <code>browse(key)</code> call answers a folder path. A <code>pairs</code> field takes <code>columns</code> and <code>noun</code>; a <code>people</code> field takes <code>rights</code> and <code>people</code>. For now, <code>schedule</code>, <code>order</code> and <code>custom</code> are a slot (<code>[data-custom=key]</code>) the app fills with its own part.</p>
+<p>Not drawn yet: <code>levels</code>, <code>scope</code>, <code>inherits</code>, <code>preview</code>, <code>confirm</code>, <code>unavailable</code> and <code>elsewhere</code> (section 9.2, new fields), and the leave-with-unsaved-changes dialog. It is the only way to draw a group of plain fields. App pages keep their own parts, such as charts and accounts, and use it for their settings. The rules are DESIGN-SYSTEM.md section 9.1; the patterns page is <a href="../patterns/settings.html">Settings</a>, and section 9.2 maps each schema field.</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 13"><table>
 <thead>
 <tr>
@@ -1757,7 +1768,7 @@ warning. It belongs in a part when it is large and a page knows it will use it.<
 <tr>
 <td>Key and value list</td>
 <td><code>.pairs[data-pairs][data-noun]</code>, <code>[data-ordered]</code>, <code>__table</code>, <code>__row</code>, <code>__key</code>, <code>__value</code>, <code>__actions</code>, <code>__empty</code>, <code>__foot</code>, <code>[data-pairs-add]</code>; <code>pairsValue(box)</code>, <code>pairsErrors(box)</code>, <code>pairs-change</code></td>
-<td>A table with a caption and column headings. Each box is named by its column and row; Remove, Move up and Move down are named by the row's key. Add moves focus to the new row's first box; Remove to the next row's first box, or to Add after the last; a move keeps focus on its button. Each change is said politely. <code>pairsErrors</code> gives a row with a value and no key, and a key used twice, for <code>showErrors</code>. A box under 34rem shows each row as a card</td>
+<td>A table with a caption and column headings. Each box is named by its column and row; Remove, Move up and Move down are named by the row's key. Add moves focus to the new row's first box; Remove to the next row's first box, or to Add after the last. A move keeps focus on its button. Each change is said politely. <code>pairsErrors</code> gives a row with a value and no key, and a key used twice, for <code>showErrors</code>. A box under 34rem shows each row as a card</td>
 </tr>
 <tr>
 <td>Test connection field</td>
@@ -1767,12 +1778,12 @@ warning. It belongs in a part when it is large and a page knows it will use it.<
 <tr>
 <td>Task runner</td>
 <td><code>taskRunner({ title, url or poll, intro, failedWord, returnTo, onResult, eachMs })</code> gives <code>{ open(), follow(), pageLine, dialog, running() }</code>; <code>.task-runner</code>, <code>__now</code>, <code>__result</code>, <code>__details</code>, <code>__log</code>, <code>__line</code>, with <code>.task-list</code></td>
-<td>Part <code>task-runner</code>, Starboard's <code>taskJob</code> moved into the library. A job is <code>{ tasks: [{ id, label, state, detail }], now, finished, ok, error, notes, log }</code>; a state is waiting, running (or working), done, failed or skipped. The dialog opens with focus on its heading; the bar follows the waiting standard; each step's change is said once; at the end focus moves to the result and a stop opens Show the details. Close does not stop the work: focus goes back to the opener (or <code>returnTo</code>) and <code>pageLine</code> says it is still running, with Show progress. It asks every 2 seconds while open, every 15 seconds while closed, never after it ends</td>
+<td>Part <code>task-runner</code>, Starboard's <code>taskJob</code> moved into the library. A job is <code>{ tasks: [{ id, label, state, detail }], now, finished, ok, error, notes, log }</code>. A state is waiting, running (or working), done, failed or skipped. The dialog opens with focus on its heading. The bar follows the waiting standard. Each step's change is said once. At the end focus moves to the result and a stop opens Show the details. Close does not stop the work: focus goes back to the opener (or <code>returnTo</code>) and <code>pageLine</code> says it is still running, with Show progress. It asks every 2 seconds while open, every 15 seconds while closed, never after it ends</td>
 </tr>
 <tr>
 <td>People and permission grid</td>
 <td><code>peopleGrid({ caption, rights, people, value, id })</code> builds <code>.people-grid[data-people-grid]</code>, <code>__table</code>, <code>__tick</code>, <code>__right</code>, <code>__name</code>; <code>peopleValue(box)</code>, <code>people-change</code></td>
-<td>Part <code>people-grid</code>. A real table: each box named "Can download: Sam"; the box in a column heading ticks the column, the box in a row heading the row, each mixed when some are ticked and said politely. 24px boxes with a 44px target. One Save. A box under 40rem shows each person as a card</td>
+<td>Part <code>people-grid</code>. A real table: each box named "Can download: Sam". The box in a column heading ticks the column, and the box in a row heading the row. Each is mixed when some are ticked, and said politely. 24px boxes with a 44px target. One Save. A box under 40rem shows each person as a card</td>
 </tr>
 <tr>
 <td>Dependent field group</td>
@@ -1782,18 +1793,18 @@ warning. It belongs in a part when it is large and a page knows it will use it.<
 </tbody>
 </table></div>
 <h2 id="text-contrast-71-19-december-2026-issue-86">Text contrast: 7:1 (19 December 2026, issue 86)</h2>
-<p>Text meets the preferred 7:1, not only WCAG 2.2 AA's 4.5:1, in every theme and with every accent: on cards, the page,
+<p>Text meets the preferred 7:1, not only WCAG 2.2 AA's 4.5:1, in every theme and with every accent. That holds on cards, the page,
 glass, hover fills, the page wash, the chosen-item tint, status tints and count badges. Borders of controls, hover
 edges and the focus ring keep 3:1. <code>tools/contrast.py</code> and <code>tools/check_accents.py</code> fail any text pair under 7:1.</p>
 <ul>
 <li>Light: secondary text, links, count badges and status words are darker. Dark and Soft dark: they are lighter, so
   the accents in dark themes are paler than before.</li>
 <li>An accent's soft tint (the chosen item) mixes in more of the page until the accent and both text colours on it
-  keep 7:1 (<code>soft_tint</code> in <code>tools/palettes.py</code>). High contrast accents keep 7:1 on the hover fill too.</li>
+  keep 7:1. This is <code>soft_tint</code> in <code>tools/palettes.py</code>. High contrast accents keep 7:1 on the hover fill too.</li>
 <li>No pair is kept at AA. If one ever has to be, it is written here with the reason.</li>
 </ul>
 <h2 id="page-topics-tabs-not-a-jump-list-owner-decision-28-november-2026">Page topics: tabs, not a jump list (owner decision, 28 November 2026)</h2>
-<p>A page that holds more than one topic uses <strong>page topics</strong> (<code>.topic-tabs</code>, the tabs Settings uses). An "On this page" list of jump links is not used for separate topics. The owner's words, on Backup/Logs: "The on this page should be separate tabs as standard." It applies to every app that uses the library: Starboard, Stallboard, Snaglist and the plug-ins' own pages. The Reelix fork's interface is not restyled.</p>
+<p>A page that holds more than one topic uses <strong>page topics</strong> (<code>.topic-tabs</code>, the tabs Settings uses). An "On this page" list of jump links is not used for separate topics. The owner's words, on Backup/Logs: "The on this page should be separate tabs as standard". This applies to every library app (Starboard, Stallboard, Snaglist and the plug-ins' own pages), but the Reelix fork's interface is not restyled.</p>
 <p><strong>Tabs or a jump list</strong></p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 16"><table>
 <thead>
@@ -1808,7 +1819,7 @@ edges and the focus ring keep 3:1. <code>tools/contrast.py</code> and <code>tool
 <td>Page topics: one tab for each topic</td>
 </tr>
 <tr>
-<td>One long document about one subject, read from the top and searched with the browser's find (a help article, release notes, a guide in this library)</td>
+<td>One long document about one subject, read from the top and searched with the browser's find. Examples are a help article, release notes or a guide in this library</td>
 <td>A contents list is allowed. Call it "On this page" and keep it beside or before the article, never in front of a page of settings or controls</td>
 </tr>
 <tr>
@@ -1826,17 +1837,17 @@ edges and the focus ring keep 3:1. <code>tools/contrast.py</code> and <code>tool
 <ol>
 <li><strong>Labels</strong> are plain nouns or short noun phrases in sentence case ("Where backups go", "Logs"). No verbs, no counts, no icon alone, no "and more". The label is the section's own heading, word for word, so the tab and the heading never disagree.</li>
 <li><strong>Order</strong> follows the order people do things: set up before run, run before review, review before remove. A rare or risky topic comes last. An action that needs a confirmation (such as deleting logs) is a button inside the topic it belongs to, never a tab.</li>
-<li><strong>Address.</strong> Every tab has a stable address: the page's address, <code>#</code> and the section's id (<code>/settings-general-backup.html#bk-sb-h</code>). Choosing a tab sets it without adding a history step, so a copied link, a reload and a help link open the same tab. A link to anything inside a section opens that section's tab. When a page replaces an old in-page anchor, it keeps the old anchor working and opens the right tab.</li>
+<li><strong>Address:</strong> every tab has a stable address, the page's address, <code>#</code> and the section's id (<code>/settings-general-backup.html#bk-sb-h</code>). Choosing a tab sets it without adding a history step, so a copied link, a reload and a help link open the same tab. A link to anything inside a section opens that section's tab. When a page replaces an old in-page anchor, it keeps the old anchor working and opens the right tab.</li>
 <li><strong>Default.</strong> The first tab opens when the address names none. The last tab used is not remembered, in storage or otherwise, unless the page says so and says why.</li>
-<li><strong>Keyboard.</strong> The tablist is one Tab stop (the selected tab). Left and Right move between tabs and wrap, Home and End go to the first and last, and focus follows the arrow. Tab from the tablist goes into the panel, to its first control. The focus ring is visible on every tab.</li>
-<li><strong>Roles.</strong> <code>nav.topic-tabs</code> holds <code>role="tablist"</code> with an accessible name; each tab is <code>role="tab"</code> with <code>aria-selected</code> and <code>aria-controls</code> the panel's id; each panel is <code>role="tabpanel"</code> with <code>aria-labelledby</code> the tab's id. A hidden panel is hidden from everyone (<code>.topic-off</code>, so also from the reading order), and its jobs and polling do not run until it is opened.</li>
+<li><strong>Keyboard:</strong> the tablist is one Tab stop (the selected tab). Left and Right move between tabs and wrap, Home and End go to the first and last, and focus follows the arrow. Tab from the tablist goes into the panel, to its first control. The focus ring is visible on every tab.</li>
+<li><strong>Roles:</strong> <code>nav.topic-tabs</code> holds <code>role="tablist"</code> with an accessible name. Each tab is <code>role="tab"</code> with <code>aria-selected</code>, and <code>aria-controls</code> names the panel's id. Each panel is <code>role="tabpanel"</code>, with <code>aria-labelledby</code> naming the tab's id. A hidden panel is hidden from everyone (<code>.topic-off</code>, so also from the reading order), and its jobs and polling wait until it opens.</li>
 <li><strong>Reading order.</strong> Page heading, its summary, the tablist, then the open panel. Nothing sits between the tabs and their panel.</li>
 <li><strong>Target size.</strong> Each tab is at least 24px by 24px with space around it (the library's tabs are the full control height).</li>
 <li><strong>Phones.</strong> The tabs wrap onto a second line and never scroll sideways or run past the page edge, at 320px wide and 175% text.</li>
 <li><strong>Find.</strong> The browser's find-in-page only reaches the open tab. A page's own search lists each match with its tab's name and opens that tab. A page that must be searched as one whole is a document, not tabs.</li>
-<li><strong>Phone and desktop.</strong> Page topics are for shared pages, so they work on a phone as well as on a desktop.</li>
+<li><strong>Phone and desktop.</strong> Page topics are for shared pages, so they work on both a phone and a desktop.</li>
 </ol>
-<p><strong>The check.</strong> <code>tools/check_on_this_page.py</code> fails a page that has an "On this page" list or navigation, except in the files <code>tools/on-this-page-allowed.txt</code> names, each with its reason (help articles, release notes, this library's guides and reference pages, the plug-in store listing). Starboard has the same check in its tests. The demo is Page topics in the gallery, with the same behaviour a page's script gives.</p>
+<p><strong>The check.</strong> <code>tools/check_on_this_page.py</code> fails a page that has an "On this page" list or navigation. The exceptions are the files <code>tools/on-this-page-allowed.txt</code> names, each with its reason (help articles, release notes, this library's guides and reference pages, the plug-in store listing). Starboard has the same check in its tests. The demo is Page topics in the gallery, with the same behaviour a page's script gives.</p>
 <h2 id="slide-out-dialog-or-page">Slide-out, dialog or page</h2>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 17"><table>
 <thead>
@@ -1850,7 +1861,7 @@ edges and the focus ring keep 3:1. <code>tools/contrast.py</code> and <code>tool
 <tr>
 <td>Slide-out</td>
 <td>Details of one item in a list, or editing it, where keeping the list in view helps; longer reading beside the page</td>
-<td>Book summary; a request; a download client, indexer, reading account or user; a log entry; an app, disk, download or backup run on Starboard; release notes; Display and accessibility; a wizard's "What is…" help</td>
+<td>Book summary. A request. A download client, indexer, reading account or user. A log entry. An app, disk, download or backup run on Starboard. Release notes; Display and accessibility. A wizard's "What is…" help</td>
 </tr>
 <tr>
 <td>Dialog</td>
@@ -1872,25 +1883,31 @@ edges and the focus ring keep 3:1. <code>tools/contrast.py</code> and <code>tool
 <p><strong>Slide-out widths</strong> (TheMightyTRexUK, 7 November 2026): release notes and help take about half the screen
 (<code>.side-panel--wide</code>, at least 640px). Every other slide-out takes about a third (at least 420px, <code>--panel-w</code>). On
 phones both take the whole width.</p>
-<p>Every slide-out, dialog and phone menu must behave in these ways:
-- Focus moves in (to Close), and Tab stays inside.
-- Escape and Close close it.
-- A press outside closes a slide-out or menu.
-- Focus returns to the opener, and the page behind does not scroll.</p>
+<p>Every slide-out, dialog and phone menu must behave in these ways:</p>
+<ul>
+<li>Focus moves in (to Close), and Tab stays inside.</li>
+<li>Escape and Close close it.</li>
+<li>A press outside closes a slide-out or menu.</li>
+<li>Focus returns to the opener, and the page behind does not scroll.</li>
+</ul>
 <p>A slide-out's open item can be in the address, so Back closes it.</p>
 <h2 id="adopting-the-library">Adopting the library</h2>
 <p><strong>Starboard</strong> already uses these names. To adopt them, replace <code>css/tokens.css</code> with <code>tokens.css</code>. It adds panel
 header, status edge, compact control and High contrast chart colours, and the High contrast dark page is now black.
-Then move each page's classes to the library's where they differ:
-- <code>.btn-primary</code> → <code>.btn--primary</code>, <code>.btn-quiet</code> → <code>.btn--quiet</code>, <code>.btn-danger</code> → <code>.btn--danger</code>
-- <code>.filter</code> → <code>.filter-chip</code>, <code>.filters</code> → <code>.filter-chips</code>, <code>.seg</code> → <code>.segmented</code>
-- <code>.design-option</code> → <code>.option-card</code>, <code>.dialog__head</code> and <code>.side-panel-header</code> → <code>.panel-header</code>
-- <code>.app</code> → <code>.card</code>, <code>.app__icon</code> → <code>.app-icon</code>, <code>.status-pill</code> → <code>.chip</code>
-- <code>.meter-row</code> → <code>.meter</code>, <code>.switch-row</code> → <code>.switch</code></p>
+Then move each page's classes to the library's where they differ:</p>
+<ul>
+<li><code>.btn-primary</code> → <code>.btn--primary</code>, <code>.btn-quiet</code> → <code>.btn--quiet</code>, <code>.btn-danger</code> → <code>.btn--danger</code></li>
+<li><code>.filter</code> → <code>.filter-chip</code>, <code>.filters</code> → <code>.filter-chips</code>, <code>.seg</code> → <code>.segmented</code></li>
+<li><code>.design-option</code> → <code>.option-card</code>, <code>.dialog__head</code> and <code>.side-panel-header</code> → <code>.panel-header</code></li>
+<li><code>.app</code> → <code>.card</code>, <code>.app__icon</code> → <code>.app-icon</code>, <code>.status-pill</code> → <code>.chip</code></li>
+<li><code>.meter-row</code> → <code>.meter</code>, <code>.switch-row</code> → <code>.switch</code></li>
+</ul>
 <p>A private audit lists every duplicate to merge.</p>
 <p><strong>Storyarr</strong> (retired on 11 November 2026) adopted the library in steps, with aliases from its old role names. Its boards are archived in <code>areas/archive/storyarr/</code>; none of this applies to a new app.</p>
-<p><strong>Adopted (2 November 2026):</strong>
-- <strong>Starboard</strong>, branch <code>shared-library</code> (commits 175a0c3 and 2129d68, not pushed). It loads <code>components.js</code> with
+<p><strong>Adopted (2 November 2026):</strong></p>
+<ul>
+<li>
+<p><strong>Starboard</strong>, branch <code>shared-library</code> (commits 175a0c3 and 2129d68, not pushed). It loads <code>components.js</code> with
   <code>data-manual</code>, so there is no automatic set-up, because its page scripts wire their own behaviour. It builds
   slide-outs, confirm dialogs and More actions menus with helpers in <code>web/js/common.js</code>. They are <code>sidePanel()</code>,
   <code>confirmDialog()</code>, <code>menuButton()</code> and <code>renderKeyed()</code>. <code>renderKeyed()</code> updates rows in place so focus stays.</p>
@@ -1898,59 +1915,73 @@ Then move each page's classes to the library's where they differ:
 <strong>components.js changes:</strong> <code>openLayer(idOrElement, opener, onClose)</code> now accepts an element, returns its
 close function, cleans up its listeners and can be reopened safely. Loading the file with <code>data-manual</code>
 (or setting <code>window.SharedComponentsManual = true</code> first) skips the automatic <code>setup()</code>.</p>
+</li>
+</ul>
 <p><strong>Keeping them in step</strong> (TheMightyTRexUK, 2 November 2026: the library is shared by every app and kept up to date).
 Change the component here first, never in an app. Follow the steps in
 <a href="https://themightytrex.github.io/design-system/resources/make-a-change.html">Make a change</a>. Add the change to the
 Decisions list in this file, commit it here and push, so every checkout picks it up.</p>
 <p><strong>Decisions:</strong></p>
 <ul>
-<li><strong>Remove drop shadows</strong> (TheMightyTRexUK, 23 November 2026, DASH-536: "add a setting to remove the all drop shadows with a note about it helping with performance").</li>
+<li><strong>Remove drop shadows</strong> (TheMightyTRexUK, 23 November 2026, DASH-536: "add a setting to remove the all drop shadows with a note about it helping with performance").<ul>
 <li><code>data-shadows="off"</code> on <code>&lt;html&gt;</code>, or on any element for its contents, sets <code>--shadow-card</code> and <code>--shadow-raised</code>
-    to none. It does this in one rule at the end of <code>tokens.css</code>, so no component can forget it. The cover shading,
-    cards, menus, slide-outs, dialogs, popovers and toasts all use those two tokens.</li>
+to none. It does this in one rule at the end of <code>tokens.css</code>, so no component can forget it. The cover shading,
+cards, menus, slide-outs, dialogs, popovers and toasts all use those two tokens.</li>
 <li>Borders, the inset accent bars and the hover edges stay, so nothing loses its edge.</li>
 <li>The Display and accessibility slide-out has the switch (<code>data-display="shadows"</code>). <code>SharedComponents.setupDisplay</code> sets and clears the attribute. The note says "Drop shadows cost a little processor on every scroll; turning them off helps small and older computers".</li>
 <li>An app applies the attribute before first paint, as it does the theme. The default follows the install: a small, Lite install starts with shadows off, and any other starts with them on. The default is the app's to set, and the library only provides the switch.</li>
 <li>The one animated ring on the live indicator (<code>@keyframes</code> pulse) is an attention signal, not a shadow, and stays.</li>
 <li>The help centre builder has the same switch in its own Display slide-out. It applies the switch in its head script, from its own choice or the app's <code>starboard.shadows</code>. The gallery shows both states.</li>
-<li><strong>Covers take the card shading</strong> (TheMightyTRexUK, 23 November 2026, DASH-535: "Apply that to all covers").</li>
+</ul>
+</li>
+<li><strong>Covers take the card shading</strong> (TheMightyTRexUK, 23 November 2026, DASH-535: "Apply that to all covers").<ul>
 <li>The shared <code>.cover</code> rule has the card's 1px <code>--color-divider</code> border, the 6px corner and <code>--shadow-card</code>. A cover in a <code>.media-card</code> raises its border to <code>--color-border</code> on hover. So every kind of cover inherits it: library walls and rows, Discover, search results, Wanted, item pages, collections, books, plug-ins and the help centre.</li>
 <li>The round cover keeps its circle, the series fan gets the 6px corner, and the action column sits inside the cover's border and corner.</li>
 <li>Covers of 24px, 48px and a result's 64px keep the border and corner but no shadow, as the tokens have no lighter size.</li>
 <li>High contrast keeps the border (the shadow token is none there), and dark themes keep the divider visible.</li>
 <li>A grid that clips its overflow (a shelf that scrolls sideways) needs padding for the shadow, not a smaller shadow.</li>
-<li><strong>A Discord link in the footer</strong> (TheMightyTRexUK, 22 November 2026, DASH-526: "I want a discord link on starboard footer as well as the help center").</li>
+</ul>
+</li>
+<li><strong>A Discord link in the footer</strong> (TheMightyTRexUK, 22 November 2026, DASH-526: "I want a discord link on starboard footer as well as the help center").<ul>
 <li>An app with a Discord support server links to it after Help. The link reads "Discord support server", with the
-    external-link icon and "(opens in a new tab)" in hidden words.</li>
+external-link icon and "(opens in a new tab)" in hidden words.</li>
 <li>The help centre builder adds it to every page footer and to the front page when <code>help-centre.json</code> has <code>discord</code>.</li>
+</ul>
+</li>
 <li><strong>Which item to use</strong> (Starboard DASH-309, 12 November 2026): <code>DESIGN-SYSTEM.md</code> section 10 says what to use by what
-  the thing is: rows, cards, chips, filters, toolbars, notices, toasts, dialogs or tables.</li>
+  the thing is. The choices are rows, cards, chips, filters, toolbars, notices, toasts, dialogs or tables.<ul>
 <li>Accent teal (UX-02 option B).</li>
 <li>Status chip style B, outline with icon (UX-04).</li>
 <li>Shelves without scroll bars (UX-30 option A): <code>.shelf-scroller</code>, with arrows over an edge fade.</li>
 <li>Covers always line up: <code>.media-card</code> titles take two lines.</li>
 <li>Square radio art in the book shape (FEAT-R decision 2, fill 4): <code>.show-art</code>, with the label in the image's colour, and <code>.logo-tile</code>.</li>
+</ul>
+</li>
 <li><strong>Every slide-out has the same header and body</strong> (TheMightyTRexUK, 2 November 2026). Slide-out and phone menu
   headers use <code>--color-slide-header</code>, the page background, over a raised-surface body. Dialogs keep the plain header.
   Display and accessibility and Release notes are slide-outs.</li>
 <li><strong>App logos without a tile</strong> (TheMightyTRexUK, 2 November 2026). <code>.app-icon.has-image</code> is only the image, with no border or background. Initials keep the tile.</li>
 <li><strong>The logo editor on every way to get a logo</strong> (TheMightyTRexUK, 2 November 2026). From a cover, Find online and Upload your own all use the same box. It has Shape from lightness or transparency, four cleaning levels, and a small eraser and paintbrush on <code>.checker[data-tool]</code>. Found files show as plain pictures in <code>.logo-candidate__art &gt; img</code>.</li>
 <li><strong>Nicer scroll bars</strong> (TheMightyTRexUK, 2 November 2026). They are thin and square in every scrolling area, in <code>--color-scrollbar</code> (the border colour, or the text colour in High contrast) on a clear track. They stay visible, and only shelves hide theirs behind arrows.</li>
-<li><strong>UX notes for testing</strong> (TheMightyTRexUK, 2 November 2026). Retired on 13 November 2026: <code>ux-notes.js</code> is no longer in the library, and each app copies in <a href="https://github.com/TheMightyTRex/snaglist">Snaglist</a> instead. <code>sync.py</code> lists a leftover copy as retired.</li>
-<li><strong>Security checks the same in every app</strong> (TheMightyTRexUK, 3 November 2026).</li>
+<li><strong>UX notes for testing</strong> (TheMightyTRexUK, 2 November 2026). Retired on 13 November 2026: <code>ux-notes.js</code> is no longer in the library, and each app copies in <a href="https://github.com/TheMightyTRex/snaglist">Snaglist</a> instead. The sync script <code>sync.py</code> lists a leftover copy as retired.</li>
+<li><strong>Security checks the same in every app</strong> (TheMightyTRexUK, 3 November 2026).<ul>
 <li><code>docs/SECURITY-CHECKS.md</code> sets the checks. They are tests, live journeys, Trivy, ZAP on a private network,
-    Gitleaks, Bandit and Semgrep, ShellCheck, Hadolint, CodeQL, a separate review and install tests. It also says how
-    to sort findings.</li>
+Gitleaks, Bandit and Semgrep, ShellCheck, Hadolint, CodeQL, a separate review and install tests. It also says how
+to sort findings.</li>
 <li>Each app has a security page with a "Security checks for each release" table, and every release's notes have a Security section (<code>CONTENT-DESIGN.md</code>, release notes).</li>
 <li>Starboard is the worked example.</li>
+</ul>
+</li>
 <li><strong>Focus not obscured</strong> (WCAG 2.2, 4 November 2026). The page keeps the sticky header (and row 2) and an open save
   bar clear when it scrolls, with <code>scroll-padding</code> on <code>:root</code>. We added <code>WCAG.md</code> and <code>ALT-TEXT.md</code> after the GOV.UK
   Service Manual and BBC GEL.</li>
-<li><strong>Search is always one button away</strong> (TheMightyTRexUK, 4 November 2026: "update the design system to ensure there is a search button").</li>
+<li><strong>Search is always one button away</strong> (TheMightyTRexUK, 4 November 2026: "update the design system to ensure there is a search button").<ul>
 <li><code>.rail__search</code> is first in the rail, under the logo, and moves focus to the header's search box.</li>
 <li>On phones, where the box is hidden, <code>.site-header__search-btn</code> in the header opens the same box as a row under the header. Escape or a press outside closes it and returns focus to the button that opened it.</li>
 <li>Both use <code>data-search-open</code> and <code>aria-controls</code> (<code>setupSearch()</code> in <code>components.js</code>). There is no single-key shortcut (WCAG 2.1.4). The <code>radio</code> icon is added.</li>
-<li><strong>Wizard rules</strong> (TheMightyTRexUK, 4 November 2026). <code>docs/WIZARD.md</code> sets one set of rules for every wizard, from the installer mock-up.</li>
+</ul>
+</li>
+<li><strong>Wizard rules</strong> (TheMightyTRexUK, 4 November 2026). <code>docs/WIZARD.md</code> sets one set of rules for every wizard, from the installer mock-up.<ul>
 <li>The first question asks which job, and each job has its own wizard.</li>
 <li>Each step asks one question, and steps that do not apply are left out.</li>
 <li>A step in parts has <code>.steps--sub</code>. It is as wide as the progress bar and has a line between parts. The parts are numbered 1, 2, 3, and each counts in the progress bar's total. On phones only the numbers show, with ticks for done parts.</li>
@@ -1959,27 +1990,35 @@ Decisions list in this file, commit it here and push, so every checkout picks it
 <li>Addresses are links with copy, and a summary says what was set and skipped.</li>
 <li>What happens next and the decision tree are review aids for testing only, never in the finished product.</li>
 <li>Copying falls back to a hidden text box on plain http (<code>copyText()</code> in <code>components.js</code>), and a dialog returns focus to the button that opened it. Step numbers grow with Text size.</li>
-<li><strong>Changelogs</strong> (TheMightyTRexUK, 5 November 2026). <code>docs/CHANGELOGS.md</code> sets one way to keep <code>CHANGELOG.md</code> in every project, after Keep a Changelog 1.1.0.</li>
+</ul>
+</li>
+<li><strong>Changelogs</strong> (TheMightyTRexUK, 5 November 2026). <code>docs/CHANGELOGS.md</code> sets one way to keep <code>CHANGELOG.md</code> in every project, after Keep a Changelog 1.1.0.<ul>
 <li>A changelog is for people, never a commit log, and it has an Unreleased section at the top.</li>
 <li>Every version is listed newest first and linked, as <code>## [x.y.z] (day month year)</code>. Dates are written as in <code>CONTENT-DESIGN.md</code>, not year, month, day.</li>
 <li>Changes go under Added, Changed, Deprecated, Removed, Fixed and Security only. Withdrawn releases are marked <code>[Withdrawn]</code>. In-app release notes use the same six types.</li>
-<li><strong>Terminal wizards and feedback</strong> (TheMightyTRexUK, 5 November 2026). <code>docs/TERMINAL.md</code> sets how a wizard appears in a terminal.</li>
+</ul>
+</li>
+<li><strong>Terminal wizards and feedback</strong> (TheMightyTRexUK, 5 November 2026). <code>docs/TERMINAL.md</code> sets how a wizard appears in a terminal.<ul>
 <li>A wizard is either boxed or plain. The boxed one has a heading box reading "App | step", a progress bar and a menu fixed on the bottom line with b Back, ? Help, f Feedback and q Stop. The plain one has numbered lines for screen readers and is never redrawn.</li>
 <li>Help is a box over the step, and feedback is sent as a QR code sized to the window.</li>
 <li><code>docs/WIZARD.md</code> section 12 puts Snaglist on every wizard step and names the step. It has Show as a QR code for a
-    computer that is not online yet.</li>
+computer that is not online yet.</li>
+</ul>
+</li>
 </ul>
 <h2 id="help-centre-7-november-2026-the-standard-since-14-november-2026">Help centre (7 November 2026; the standard since 14 November 2026)</h2>
 <p>Every app's help is Markdown in its own repository, published as web pages by one builder,
 <code>tools/help_centre/build.py</code>, with this library's tokens, components, fonts and icons. Since 14 November 2026 every
-help centre uses the standard the owner chose (Starboard DASH-436):
-- the seven main items as top links
-- a hub with a side menu that folds (areas, groups, every article)
-- the journey, the newest thing and the problem solver card on the home page
-- the latest version beside the heading
-- articles with the flow chart first, then numbered answer cards
-- a problem solver page
-- plug-in mode for a plug-in collection</p>
+help centre uses the standard the owner chose (Starboard DASH-436):</p>
+<ul>
+<li>the seven main items as top links</li>
+<li>a hub with a side menu that folds (areas, groups, every article)</li>
+<li>the journey, the newest thing and the problem solver card on the home page</li>
+<li>the latest version beside the heading</li>
+<li>articles with the flow chart first, then numbered answer cards</li>
+<li>a problem solver page</li>
+<li>plug-in mode for a plug-in collection</li>
+</ul>
 <p><code>docs/HELP-WRITING.md</code> section 11 is the full standard, with the flow chart format and the shape of
 <code>help-centre.json</code>.</p>
 <p><strong>Components</strong> (in <code>components.css</code> and <code>components.js</code>, shown in the gallery under Help centre):</p>
@@ -2005,7 +2044,7 @@ help centre uses the standard the owner chose (Starboard DASH-436):
 <tr>
 <td>Journey</td>
 <td><code>section.journey</code>, <code>ol.journey__stages</code> (<code>--stages</code>), <code>li.journey__stage[data-tone="start|step|fix"]</code>, <code>.journey__marker</code>, <code>.journey__dot</code>, <code>.journey__n</code>, <code>h3.journey__label</code>, <code>ul.journey__cards</code>, <code>a.stage-card</code>, <code>.is-lead</code></td>
-<td>An ordered list, so a screen reader meets each stage and then its cards. The marker is decoration (<code>aria-hidden</code>); the label carries the number and the name. Stacks on phones with the path down the side</td>
+<td>An ordered list, so a screen reader meets each stage, then its cards. The marker is decoration (<code>aria-hidden</code>); the label carries the number and the name. Stacks on phones with the path down the side</td>
 </tr>
 <tr>
 <td>Flow chart</td>
@@ -2025,7 +2064,7 @@ help centre uses the standard the owner chose (Starboard DASH-436):
 <tr>
 <td>Solver card and solver</td>
 <td><code>section.solver-card</code>, <code>.solver-card__tile</code>; <code>.solver[data-solver]</code>, <code>.solver__node</code>, <code>.solver__question</code>, <code>.solver__answers</code>, <code>.solver__choice</code>, <code>.solver__step</code>, <code>.solver__options</code>, <code>.solver__nav</code>, <code>.solver__progress</code></td>
-<td>With no script the solver is nested lists of links; <code>setupSolvers()</code> asks one question at a time, puts the focus on the new question, says it in a polite status, and offers Back (focus returns to the answer chosen) and Start again</td>
+<td>With no script the solver is nested lists of links; <code>setupSolvers()</code> asks one question at a time, puts the focus on the new question and says it in a polite status. It offers Back (focus returns to the answer chosen) and Start again</td>
 </tr>
 <tr>
 <td>Version badge</td>
@@ -2039,18 +2078,22 @@ help centre uses the standard the owner chose (Starboard DASH-436):
 </tr>
 </tbody>
 </table></div>
-<p><strong>Layout only in the help centre</strong> (<code>tools/help_centre/help.css</code>) covers:
-- the header bar and the hub grid
-- the side menu's place and its phone overlay
-- area and landing pages, the article and On this page
-- the banner, search results and the footer</p>
-<p><strong>Behaviour only in the help centre</strong> (<code>tools/help_centre/help.js</code>) covers these:
-- Menu on tablets and phones, where the page behind is inert while it is open
-- Search moving the focus to the search box
-- Display and accessibility
-- the banner
-- On this page following the article
-- search</p>
+<p><strong>Layout only in the help centre</strong> (<code>tools/help_centre/help.css</code>) covers:</p>
+<ul>
+<li>the header bar and the hub grid</li>
+<li>the side menu's place and its phone overlay</li>
+<li>area and landing pages, the article and On this page</li>
+<li>the banner, search results and the footer</li>
+</ul>
+<p><strong>Behaviour only in the help centre</strong> (<code>tools/help_centre/help.js</code>) covers these:</p>
+<ul>
+<li>Menu on tablets and phones, where the page behind is inert while it is open</li>
+<li>Search moving the focus to the search box</li>
+<li>Display and accessibility</li>
+<li>the banner</li>
+<li>On this page following the article</li>
+<li>search</li>
+</ul>
 <p><strong>Accessibility:</strong> we checked on 14 November 2026 with axe-core 4.14 (WCAG 2.2 AA and best practice). The pages were
 the home page, an article, the problem solver, an area page and plug-in pages of all three help centres. We checked
 them in Light, Dark, High contrast, 175% text and at phone width. We also checked the reading order and a Tab walk
@@ -2075,7 +2118,7 @@ Snaglist and the plug-in collection use it. Build one here with <code>tools/help
 <td>Page topics</td>
 <td><code>.topic-tabs</code>, <code>.topic-tabs__tab</code>, <code>.topic-off</code>, <code>.settings-sections</code>, <code>.page--settings</code></td>
 <td><code>page-topics</code></td>
-<td>A page with more than one topic, cut into tabs, one shown at a time: the standard in place of an "On this page" list (Page topics: tabs, not a jump list). Not <code>.tabs</code> (parts of one thing). The page's script builds the tablist; Starboard's is <code>topicTabs()</code> in <code>settings-core.js</code></td>
+<td>A page with more than one topic, cut into tabs, one shown at a time. It is the standard in place of an "On this page" list (Page topics: tabs, not a jump list). Not <code>.tabs</code> (parts of one thing). The page's script builds the tablist; Starboard's is <code>topicTabs()</code> in <code>settings-core.js</code></td>
 </tr>
 <tr>
 <td>Data lists</td>
@@ -2105,7 +2148,7 @@ Snaglist and the plug-in collection use it. Build one here with <code>tools/help
 <td>Wizard in a slide-out</td>
 <td><code>.panel-wizard*</code>, <code>.wizard-job*</code>, <code>.plain-list</code></td>
 <td><code>slide-out-wizard</code> (<code>.plain-list</code> in core)</td>
-<td>Three steps or fewer; same rules as <code>docs/WIZARD.md</code>; <code>.plain-list</code> is a list reset: one bordered row per item, wrapping, with its words at the start and a chip or button at the end (DASH-700)</td>
+<td>Three steps or fewer. Same rules as <code>docs/WIZARD.md</code>; <code>.plain-list</code> is a list reset: one bordered row per item, wrapping, with its words at the start and a chip or button at the end (DASH-700)</td>
 </tr>
 <tr>
 <td>The media library</td>
@@ -2117,7 +2160,7 @@ Snaglist and the plug-in collection use it. Build one here with <code>tools/help
 <td>Error page and Go back</td>
 <td><code>.error-page</code>, <code>.error-page__code</code>, <code>[data-history-back]</code></td>
 <td>core</td>
-<td>The page for a missing, refused or broken address (401, 403, 404, 500, 503; DASH-697): a small code line, a plain heading, what to try, the way out first, then Go back. Go back goes to the page before this one and is hidden when there is none</td>
+<td>The page for a missing, refused or broken address (401, 403, 404, 500, 503; DASH-697). It has a small code line, a plain heading, what to try, the way out first, then Go back. Go back goes to the page before this one and is hidden when there is none</td>
 </tr>
 <tr>
 <td>Folding sections</td>
@@ -2127,33 +2170,37 @@ Snaglist and the plug-in collection use it. Build one here with <code>tools/help
 </tr>
 </tbody>
 </table></div>
-<p>Still in Starboard only, and why:
-- The four poster cards are in the library as the <code>media-library</code> part, as Starboard has them. Merging them with <code>.media-card</code> is a later change. The unused <code>.cover-card</code>, <code>.cover-actions</code> and <code>.book-row</code> were removed on 26 November 2026.
-- <code>.access-change</code> shows what Starboard can access, with the command to change it. <code>.job-run</code> is a server job with Run now. <code>.release-notes</code> is the release notes slide-out.
-- The storage charts use <code>--media-*</code>, which map to <code>--series-*</code>. Bring in (<code>.bring-*</code>) is the one screen that uses them.
-- Starboard still has its own copy of each block in the table until it loads the part; delete the copy when it does.
-- <strong>Storyarr</strong> (retired on 11 November 2026): the bookshelf and series views, and the library classes only it used (for example <code>.item-header</code>, <code>.list-detail</code> and the logo slide-out).
-- <strong>Plug-ins:</strong> <code>tv-station</code> has its own time grid and drag-and-drop palette. Stallboard builds its own header, filters and tiles over the library, and redefines <code>.shelf</code>.</p>
+<p>Still in Starboard only, and why:</p>
 <ul>
-<li>11 November 2026: <code>--font-heading</code> (headings h1 to h4) and <code>--color-rail</code> (the side menu) are optional, for Starboard's styles. Unset, nothing changes.</li>
-<li>26 November 2026, defined: <code>--radius-sm</code>, <code>--radius-md</code>, <code>--font-mono</code>, <code>--color-success-text</code>, <code>--color-danger-text</code>, <code>.stack-3</code>, <code>.stack-5</code>, <code>.input--narrow</code>, <code>.select--compact</code>, <code>.field__error</code> (the same as <code>.field-error</code>) and <code>.btn--secondary</code> (drawn the same as <code>.btn</code>) are defined. The apps used them with no definition, so each took a fallback or nothing (audit of 26 November 2026).</li>
+<li>The four poster cards are in the library as the <code>media-library</code> part, as Starboard has them. Merging them with <code>.media-card</code> is a later change. The unused <code>.cover-card</code>, <code>.cover-actions</code> and <code>.book-row</code> were removed on 26 November 2026.</li>
+<li>The class <code>.access-change</code> shows what Starboard can access, with the command to change it. The class <code>.job-run</code> is a server job with Run now, and <code>.release-notes</code> is the release notes slide-out.</li>
+<li>The storage charts use <code>--media-*</code>, which map to <code>--series-*</code>. Bring in (<code>.bring-*</code>) is the one screen that uses them.</li>
+<li>Starboard still has its own copy of each block in the table until it loads the part; delete the copy when it does.</li>
+<li><strong>Storyarr</strong> (retired on 11 November 2026): the bookshelf and series views, and the library classes only it used. Examples are <code>.item-header</code>, <code>.list-detail</code> and the logo slide-out.</li>
+<li>
+<p><strong>Plug-ins:</strong> <code>tv-station</code> has its own time grid and drag-and-drop palette. Stallboard builds its own header, filters and tiles over the library, and redefines <code>.shelf</code>.</p>
+</li>
+<li>
+<p>11 November 2026: <code>--font-heading</code> (headings h1 to h4) and <code>--color-rail</code> (the side menu) are optional, for Starboard's styles. Unset, nothing changes.</p>
+</li>
+<li>26 November 2026, defined: <code>--radius-sm</code>, <code>--radius-md</code>, <code>--font-mono</code>, <code>--color-success-text</code>, <code>--color-danger-text</code>, <code>.stack-3</code> and <code>.stack-5</code>. Also <code>.input--narrow</code>, <code>.select--compact</code>, <code>.field__error</code> (the same as <code>.field-error</code>) and <code>.btn--secondary</code> (drawn the same as <code>.btn</code>). The apps used them with no definition, so each took a fallback or nothing (audit of 26 November 2026).</li>
 </ul>
 <h2 id="menu-rows-condensing-and-accessibility">Menu rows: condensing and accessibility</h2>
 <p>Live examples in every case, with a width control (320, 375, 430, 768), are on the gallery page Components, Menus and tabs. The rules, in plain words:</p>
 <ul>
 <li><strong>When it condenses.</strong> A 2nd level row (<code>.site-header__tabs .menu-tabs</code>) is measured with its names showing by <code>SharedComponents.fitHeader</code> (one ResizeObserver). If it is too wide it shows icons only (<code>.is-compact</code>). Large text, wider spacing and translations are handled because nothing is decided from the screen width.</li>
-<li><strong>What stays.</strong> Every tab 44px wide. The current tab and the tab with focus keep their name. The other tabs have <code>data-tooltip</code> (hover and focus). The current tab is scrolled into view when the row changes size. If icons only still does not fit the row scrolls, with a fade (<code>.can-scroll-start</code>, <code>.can-scroll-end</code>) on the edge that has more.</li>
-<li><strong>How many.</strong> 6 or 7 tabs is the guide. 9 tabs always scroll on a phone. Join pages with in-page links before you add tabs. More than about 14: use a labelled <code>.select</code> at phone width.</li>
-<li><strong>Do.</strong> Short noun names in sentence case. A text name on every tab. The same order everywhere. Icons that stand for the thing.</li>
-<li><strong>Do not.</strong> Two tabs with the same icon or name in one row. Hide the name of the current tab. Use colour or an icon alone for the current tab. Use this row for panels inside a page (that is <code>.tabs</code>). Change the 1st level row or the side menu this way: they are not condensed like this.</li>
+<li><strong>What stays.</strong> Every tab stays 44px wide, and the current tab and the tab with focus keep their name. The other tabs have <code>data-tooltip</code> (hover and focus), and the current tab is scrolled into view when the row changes size. If icons only still does not fit the row scrolls, with a fade (<code>.can-scroll-start</code>, <code>.can-scroll-end</code>) on the edge that has more.</li>
+<li><strong>How many.</strong> 6 or 7 tabs is the guide, and 9 tabs always scroll on a phone. Join pages with in-page links before you add tabs. More than about 14: use a labelled <code>.select</code> at phone width.</li>
+<li><strong>Do.</strong> Short noun names in sentence case, and a text name on every tab. The same order everywhere. Icons that stand for the thing.</li>
+<li><strong>Do not.</strong> Two tabs with the same icon or name in one row. Hide the name of the current tab, or use colour or an icon alone for it. Use this row for panels inside a page (that is <code>.tabs</code>), or condense the 1st level row or the side menu.</li>
 </ul>
 <h3 id="accessibility-of-menu-rows">Accessibility of menu rows</h3>
 <ul>
 <li><strong>Semantics.</strong> A <code>nav</code> with an accessible name, links, and <code>aria-current="page"</code> on the current one. Not <code>role="tablist"</code>: each item is a link to a page (WAI-ARIA Authoring Practices, Tabs; WCAG 1.3.1, 4.1.2). The icon is <code>aria-hidden</code>; the name is always text in the page, clipped when only the icon shows (2.5.3).</li>
-<li><strong>Keyboard.</strong> Tab reaches every link (2.1.1, 2.4.3). Left, Right, Home and End move between links. Enter opens. The focus ring is 3px at 3:1 (2.4.7, 1.4.11), the focused tab shows its name, is scrolled clear of the fade, and is not hidden by a sticky header (2.4.11). Focus stays on the link when the row condenses, because only classes change. No trap.</li>
-<li><strong>Touch, zoom, colour, motion.</strong> 44px targets (2.5.8). No hover-only information. 175% text, wider spacing, 400% zoom and 320px: the row scrolls and keeps the current tab in view (1.4.4, 1.4.10, 1.4.12). Forced colours: <code>Highlight</code> bar and outline. The scroll into view is a jump, not an animation.</li>
+<li><strong>Keyboard.</strong> Tab reaches every link (2.1.1, 2.4.3); Left, Right, Home and End move between links, and Enter opens. The focus ring is 3px at 3:1 (2.4.7, 1.4.11), and the focused tab shows its name and is scrolled clear of the fade. No sticky header hides it (2.4.11), and focus stays on the link when the row condenses, because only classes change; there is no trap.</li>
+<li><strong>Touch, zoom, colour, motion.</strong> 44px targets (2.5.8) and no hover-only information. 175% text, wider spacing, 400% zoom and 320px: the row scrolls and keeps the current tab in view (1.4.4, 1.4.10, 1.4.12). Forced colours get a <code>Highlight</code> bar and outline, and the scroll into view is a jump, not an animation.</li>
 <li><strong>Announcements.</strong> Run: the browser accessibility tree (role, name, current page, landmark) in Chromium. Expected, not run: NVDA, JAWS, VoiceOver and TalkBack say the landmark name, then "General, link, current page".</li>
-<li><strong>Tests.</strong> axe in Light, Dark, High contrast and High contrast dark, at 100% and 175% text (clean on the gallery page, 26 November 2026); Tab and arrow walk on a row of 9; minimum tab size at 320, 375, 430 and 768px; first, middle and last current. Not covered: a full pass with each screen reader.</li>
+<li><strong>Tests.</strong> axe in Light, Dark, High contrast and High contrast dark, at 100% and 175% text (clean on the gallery page, 26 November 2026). Tab and arrow walk on a row of 9, and minimum tab size at 320, 375, 430 and 768px. The current tab was tried first, middle and last. Not covered: a full pass with each screen reader.</li>
 </ul>
 </div></div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="design-system.html" rel="prev"><small>Previous</small><span>Design system</span></a><a class="s-next" href="components.html" rel="next"><small>Next</small><span>Components by area</span></a></nav>
 </main>

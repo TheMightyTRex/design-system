@@ -304,14 +304,14 @@
 <main class="s-main" id="main" tabindex="-1">
 <nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">Accessibility</li></ol></nav><div class="s-doc"><div class="page-head"><div class="page-head__text"><h1>Accessibility guide</h1><p class="page-head__summary">Accessibility and security guide. <a href="https://github.com/TheMightyTRex/design-system/blob/main/docs/ACCESSIBILITY.md">Edit this guide on GitHub</a>.</p></div></div><div class="prose">
 
-<p>Version 2.0, 27 November 2026. For Starboard, its plug-ins, Stallboard, Snaglist and the design system itself. This is the one
+<p>Version 2.0, 27 November 2026, for Starboard, its plug-ins, Stallboard, Snaglist and the design system itself. This is the one
 place to read about accessibility. It brings together what the other guides say, so a person or an AI assistant does not
 have to search. The floor is <strong>WCAG 2.2 level AA</strong> on every page, in every theme and every layout.</p>
-<p>The other guides keep the detail, and this guide links to them. <code>WCAG.md</code> says how each WCAG point is met.
-<code>ALT-TEXT.md</code> says how to write text descriptions. <code>AI-CHECKS.md</code> holds the AI-triggered <strong>Accessibility check</strong>.
-<code>CONTENT-DESIGN.md</code> section 8 holds the content rules. <a href="library.html">LIBRARY.md</a> holds each component's own rules.</p>
+<p>The other guides keep the detail, and this guide links to them. How each WCAG point is met is in <code>WCAG.md</code>, and how
+to write text descriptions is in <code>ALT-TEXT.md</code>. The AI-triggered <strong>Accessibility check</strong> is in <code>AI-CHECKS.md</code>, and the
+content rules are in <code>CONTENT-DESIGN.md</code> section 8. Each component's own rules are in <a href="library.html">LIBRARY.md</a>.</p>
 <p><strong>For AI agents:</strong> every rule marked <strong>Check</strong> must pass before a change is finished. Never say a change is done until
-the gate in section 3 passes. Where a check is marked <strong>in progress</strong>, it does not exist yet: run the checks that do
+the gate in section 3 passes. A check marked <strong>in progress</strong> does not exist yet. Run the checks that do
 exist, and say in the pull request which ones you could not run.</p>
 <h2 id="contents">Contents</h2>
 <ol>
@@ -349,7 +349,7 @@ exist, and say in the pull request which ones you could not run.</p>
 <p>Every page of every app that uses this design system:</p>
 <ul>
 <li><strong>Meets WCAG 2.2 level AA.</strong> <code>WCAG.md</code> lists each criterion and how it is met.</li>
-<li><strong>Works in five themes:</strong> Light, Dark, Soft dark, High contrast and High contrast dark. Colour pairs are measured by <code>tools/contrast.py</code> and <code>tools/check_accents.py</code>, with every accent. Soft dark (DASH-716) is a second dark choice for people who find Dark too harsh: text 11.5:1 on the page (Dark 16.3:1), every pair still passing AA. It is Dark with <code>data-dark="soft"</code>, so an app that styles <code>[data-theme="dark"]</code> keeps working.</li>
+<li><strong>Works in five themes:</strong> Light, Dark, Soft dark, High contrast and High contrast dark. Colour pairs are measured by <code>tools/contrast.py</code> and <code>tools/check_accents.py</code>, with every accent. Soft dark (DASH-716) is a second dark choice for people who find Dark too harsh: text 11.5:1 on the page (Dark 16.3:1). It is Dark with <code>data-dark="soft"</code>, so an app that styles <code>[data-theme="dark"]</code> keeps working, and every pair still passes AA.</li>
 <li><strong>Works by keyboard alone.</strong> Every control is reached in a logical order, focus is always visible and nothing traps it.</li>
 <li><strong>Works with screen readers.</strong> Pages have real headings, landmarks, labels, roles and states, and say short things politely.</li>
 <li><strong>Works with voice control.</strong> Every control answers to the words shown on it (Label in Name, 2.5.3).</li>
@@ -492,9 +492,9 @@ It is named here so that nobody claims it exists.</p>
 <p>The full journeys, the security scans and the other heavy checks stay on the owner's computer, run through the heavy-run
 script. GitHub runs only the light job, so a pull request stays quick.</p>
 <h2 id="3-finishing-a-change-the-gate">3. Finishing a change: the gate</h2>
-<p><strong>Standing rule (27 November 2026):</strong> never say a change is done, and never mark a pull request ready, until
-<code>tools/done-check.sh</code> passes on the final tip and its summary is in the pull request.</p>
-<p><code>tools/done-check.sh</code> is <strong>in progress</strong> in Starboard. It runs the checks of section 2 in one go, through the heavy-run script. Known failures
+<p><strong>Standing rule (27 November 2026):</strong> never call a change done or mark a pull request ready until
+<code>tools/done-check.sh</code> passes on the final tip. Its summary must be in the pull request.</p>
+<p><code>tools/done-check.sh</code> is <strong>in progress</strong> in Starboard: it runs the checks of section 2 in one go, through the heavy-run script. Known failures
 on main are kept in a baseline file, and only new failures fail. Until it exists, run the checks of section 26 by hand and put their numbers in the pull request.
 Never write Pass for a check that was not run.</p>
 <p><strong>Before a pull request is marked ready, the agent reviews its own diff against the design system.</strong> The review checks for:</p>
@@ -505,12 +505,12 @@ Never write Pass for a check that was not run.</p>
 <li>a banned word, or <code>See</code> or <code>Look</code>, in interface text or help (<code>tools/check_words.py</code>);</li>
 <li>a control with no visible name, or a name that does not start with its visible words (section 7).</li>
 </ul>
-<p><strong>Each screen or wizard has a short acceptance checklist</strong> for what the checks cannot judge: the labels, plain wording, the empty and
+<p><strong>Each screen or wizard has a short acceptance checklist</strong> for what the checks cannot judge. It covers the labels, plain wording, the empty and
 error states, focus after each action, and what "done" means to a person. This is <strong>in progress</strong>. Until it exists, write
 those five points in the pull request for each screen the change touches.</p>
 <p><strong>Pictures wait until release.</strong> Screenshots and help pictures are made once, before a release, and not for each pull
 request. The rule of <code>HELP-WRITING.md</code> still holds when they are made: every tier one topic has at least 3 marked-up screenshots,
-each described in words (<code>SCREENSHOTS.md</code>). Nothing in this guide asks for a picture to be committed.</p>
+each described in words (<code>SCREENSHOTS.md</code>). This guide never asks for a picture to be committed.</p>
 <h2 id="4-display-and-accessibility-settings">4. Display and accessibility settings</h2>
 <p>Every page of every app, Sign in and Set up included, has the <strong>Display</strong> button as the last item in the header. It opens the
 Display and accessibility slide-out (<a href="../components/shell.html">the Shell page</a>). The choices, in this order:</p>
@@ -565,11 +565,11 @@ Display and accessibility slide-out (<a href="../components/shell.html">the Shel
 </tr>
 </tbody>
 </table></div>
-<p>Choices apply at once. They are saved to the person's account where the app has accounts (the design task UX-29), otherwise in the
-browser. <code>components.js</code> applies them from <code>data-display</code> inputs.</p>
+<p>Choices apply at once. Where the app has accounts (the design task UX-29), they are saved to the person's account; otherwise they are saved in the
+browser. The script <code>components.js</code> applies them from <code>data-display</code> inputs.</p>
 <p>Every page uses Atkinson Hyperlegible Next, a typeface designed for readers with low vision, so there is no separate low-vision font switch.</p>
-<p><strong>Check:</strong> the structure of every page. One h1 per page; headings in order; landmarks (<code>header</code>, <code>nav</code>, <code>main</code>) on every page; a
-"Skip to main content" link is the first focusable element; the browser tab title names the page ("Updates · Starboard") (WCAG 1.3.1, 2.4.1, 2.4.2).</p>
+<p><strong>Check:</strong> the structure of every page. One h1 per page, headings in order and landmarks (<code>header</code>, <code>nav</code>, <code>main</code>) on every page. A
+"Skip to main content" link is the first focusable element. The browser tab title names the page ("Updates · Starboard") (WCAG 1.3.1, 2.4.1, 2.4.2).</p>
 <h2 id="5-keyboard-and-focus">5. Keyboard and focus</h2>
 <p>WCAG 2.1.1, 2.1.2, 2.1.4, 2.4.7, 2.4.11, 2.5.7.</p>
 <ul>
@@ -611,8 +611,8 @@ browser. <code>components.js</code> applies them from <code>data-display</code> 
 <h2 id="6-reading-and-focus-order">6. Reading and focus order</h2>
 <p>WCAG 1.3.2, 2.4.3, 3.2.3.</p>
 <ul>
-<li><strong>Check:</strong> the reading order, which a screen reader follows, matches the visual order and the order of the task; Tab never jumps back up a column;
-  landmarks are in order and named when there is more than one of a kind.</li>
+<li><strong>Check:</strong> the reading order, which a screen reader follows, matches the visual order and the order of the task. Tab never jumps back up a column.
+  Landmarks are in order and named when there is more than one of a kind.</li>
 <li><strong>Check:</strong> after each action, focus lands in a sensible place (section 11 and this list).</li>
 <li>Nothing opens by itself on a page load; a slide-out opens only when the person asks for it.</li>
 <li>A form in a slide-out starts in its first field. A confirm box starts on its first field, or on Cancel when the choice is a danger.</li>
@@ -622,8 +622,8 @@ browser. <code>components.js</code> applies them from <code>data-display</code> 
 <li>After a save, delete or redraw, focus stays where the person was, never the top of the page. A bulk action moves it to the next sensible item.
   The focus keeper in <code>common.js</code> and <code>renderKeyed()</code> do this.</li>
 <li>Navigation is in the same place every time: one header, one main menu and one phone menu in every app (3.2.3).</li>
-<li>No needless repeats: the same link text for different places with no extra name, a button and a link that do the same thing next to each other, a
-  status said twice, the same tip on every row (<code>AI-CHECKS.md</code> section 5.3, step 4).</li>
+<li>No needless repeats (<code>AI-CHECKS.md</code> section 5.3, step 4). Never give different places the same link text with no extra name.
+  Never put a button and a link that do the same thing next to each other. Never say a status twice or repeat the same tip on every row.</li>
 </ul>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 4"><table>
 <thead>
@@ -651,7 +651,7 @@ browser. <code>components.js</code> applies them from <code>data-display</code> 
   they show ("Close summary").</li>
 <li><strong>Label in Name (2.5.3):</strong> the accessible name must contain the visible text, at the start. A person who says <code>click Save</code> must reach a
   control whose visible words are "Save". Hidden text only adds to the end ("Mark as read: the alert's title" is fine for a button that shows "Mark as read").</li>
-<li><strong>Check:</strong> each control says what it is, its state and its changes (4.1.2): menus, switches, filter chips, tabs and dialogs use the right
+<li><strong>Check:</strong> each control says what it is, its state and its changes (4.1.2). Menus, switches, filter chips, tabs and dialogs use the right
   roles and states (<code>aria-expanded</code>, <code>aria-pressed</code>, <code>aria-current</code>). Filter chips put their count in the name ("Waiting, 1").</li>
 <li>Links name the destination and any file type. A link that opens a new tab shows the <code>external-link</code> icon and says "(opens in a new tab)" for screen readers.</li>
 <li>A name never says "button" or "link" in words, and an <code>aria-label</code> never repeats the visible text a second time.</li>
@@ -732,17 +732,17 @@ Label in Name check is <strong>in progress</strong>. Voice control (section 22) 
 <p><strong>Shows it:</strong> <a href="../components/actions.html">Actions</a>, <a href="../foundations/type-space-icons.html">Type, space and icons</a>. <strong>Proved by:</strong> the scan's target size
 rule today; a per-control target size confirmation is <strong>in progress</strong>.</p>
 <h3 id="81-desktop-inspector-trays-9-december-2026">8.1 Desktop inspector trays (9 December 2026)</h3>
-<p>Every control stays at <code>--control-h</code> (44px). In a dense desktop-only inspector tray (a show tray beside a schedule grid, a table of animations), a secondary action may use <code>.btn--compact</code> when it has at least 4px of space around it and the same task can be done with a 44px control or the keyboard. Primary actions, navigation, tabs, fields, corner buttons on a picture, transport bars and delete confirmations stay 44px.</p>
+<p>Every control stays at <code>--control-h</code> (44px). In a dense desktop-only inspector tray (a show tray beside a schedule grid, a table of animations), a secondary action may use <code>.btn--compact</code>. It needs at least 4px of space around it, and the same task must be possible with a 44px control or the keyboard. Primary actions, navigation, tabs, fields, corner buttons on a picture, transport bars and delete confirmations stay 44px.</p>
 <h2 id="9-colour-and-contrast">9. Colour and contrast</h2>
 <p>WCAG 1.4.1, 1.4.3, 1.4.11.</p>
 <ul>
-<li><strong>Check:</strong> text 7:1, the preferred target (WCAG 2.2 AA asks 4.5:1; never design to the minimum), and parts of controls 3:1, in Light, Dark, Soft dark, High contrast and High contrast dark. <code>tools/contrast.py</code> and
-  <code>tools/check_accents.py</code> measure every pair, for every accent, and fail any pair under its ratio. A pair kept at AA is a decision: write it in <code>docs/LIBRARY.md</code> with the reason. None is kept now (19 December 2026).</li>
+<li><strong>Check:</strong> text 7:1, the preferred target, and parts of controls 3:1, in Light, Dark, Soft dark, High contrast and High contrast dark. WCAG 2.2 AA asks 4.5:1, but never design to the minimum. The tools <code>tools/contrast.py</code> and
+  <code>tools/check_accents.py</code> measure every pair, for every accent, and fail any pair under its ratio. A pair kept at AA is a decision; write it in <code>docs/LIBRARY.md</code> with the reason, though none is kept now (19 December 2026).</li>
 <li><strong>Check:</strong> status is never shown by colour alone: every chip has text and its icon or shape.</li>
 <li><strong>Check:</strong> links in body text are distinguishable without colour (underline, or Underline links on).</li>
 <li>No instruction depends on colour, shape, icon or position alone (<code>CONTENT-DESIGN.md</code> section 8).</li>
 <li>Use the colour tokens, never a raw colour. Accent colours change only the accent roles.</li>
-<li>Chosen days, current items and selected rows carry a tick or a bar as well as colour.</li>
+<li>Chosen days, current items and selected rows carry colour and also a tick or a bar.</li>
 </ul>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 8"><table>
 <thead>
@@ -768,8 +768,8 @@ rule today; a per-control target size confirmation is <strong>in progress</stron
 <ul>
 <li><strong>Check:</strong> form fields have visible labels (<code>.field__label</code>), with instructions in <code>.hint</code> before the field, never in the placeholder (3.3.2).</li>
 <li><strong>Check:</strong> errors are tied to their field (<code>aria-describedby</code>, <code>aria-invalid</code>) and say what is wrong and how to fix it (3.3.1, 3.3.3).</li>
-<li><strong>Error summary:</strong> after a failed submit of a form of more than one field, <code>.error-summary</code> is focused and read at once; its links move focus to each field; the page
-  title starts with "Error: " and each field's error has a hidden "Error: " first.</li>
+<li><strong>Error summary:</strong> after a failed submit of a form of more than one field, <code>.error-summary</code> is focused and read at once. Its links move focus to each field. The page
+  title starts with "Error: ", and each field's error has a hidden "Error: " first.</li>
 <li><strong>Check:</strong> name, email, username and password fields have <code>autocomplete</code>; signing in allows pasting and password managers, with no puzzle or CAPTCHA (1.3.5, 3.3.8).</li>
 <li><strong>Check:</strong> nothing asks for the same information twice in one task (3.3.7). A wizard fills in what someone already gave, or lets them choose it.</li>
 <li>A required field's label ends with a star (<code>.field__required</code>, <code>aria-hidden</code>) and the control has <code>required</code>; the key "* = Required" is in the help slide-out.</li>
@@ -799,12 +799,12 @@ rule today; a per-control target size confirmation is <strong>in progress</stron
 <h2 id="11-dialogs-and-slide-outs">11. Dialogs and slide-outs</h2>
 <p>WCAG 2.1.2, 2.4.3, 2.4.11.</p>
 <ul>
-<li><strong>Check:</strong> a slide-out, dialog or phone menu moves focus in (to Close), keeps Tab inside, closes with Escape and Close, returns focus to the opener, and the page behind does not scroll.</li>
+<li><strong>Check:</strong> a slide-out, dialog or phone menu moves focus in (to Close) and keeps Tab inside. It closes with Escape and Close and returns focus to the opener, and the page behind does not scroll.</li>
 <li>A press outside closes a slide-out or menu. A slide-out's open item can be in the address, so Back closes it.</li>
 <li>A dialog is <code>&lt;dialog class="dialog"&gt;</code> with <code>aria-modal="true"</code>, labelled by its title. Danger actions use <code>.btn--danger</code> and Cancel.</li>
 <li>A slide-out or popover is <code>role="dialog"</code> named by its heading; a popover is not modal and closes on a press outside or Tab out.</li>
 <li>A slide-out never opens by itself.</li>
-<li>Choose well: a slide-out for the details or editing of one item, a dialog for a decision that must finish first, a page for something people return to (<a href="../patterns/choosing.html">Choosing</a>).</li>
+<li>Choose well (<a href="../patterns/choosing.html">Choosing</a>). Use a slide-out for the details or editing of one item, and a dialog for a decision that must finish first. Use a page for something people return to.</li>
 </ul>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 10"><table>
 <thead>
@@ -829,7 +829,7 @@ rule today; a per-control target size confirmation is <strong>in progress</stron
 <p>WCAG 1.3.1, 2.1.1, 2.4.3, 2.4.7, 2.4.11, 2.5.8, 4.1.2. The full rules are in <a href="library.html#menu-rows-condensing-and-accessibility">Menu rows: condensing and accessibility</a>.</p>
 <ul>
 <li>A 2nd level menu row is a <code>nav</code> with its own accessible name, links and <code>aria-current="page"</code> on the current one. It is <strong>not</strong> <code>role="tablist"</code>: each item is a link to a page.</li>
-<li>Page topics (<code>.topic-tabs</code>) follow the same roles and keys, have a stable address (<code>#section-id</code>) that opens the right tab, wrap on a phone and never scroll, and keep a hidden panel out of the reading order. A page with more than one topic uses them; an "On this page" jump list is only for one long document (Library, Page topics: tabs, not a jump list).</li>
+<li>Page topics (<code>.topic-tabs</code>) follow the same roles and keys, and have a stable address (<code>#section-id</code>) that opens the right tab. They wrap on a phone and never scroll, and keep a hidden panel out of the reading order. A page with more than one topic uses them. An "On this page" jump list is only for one long document (Library, Page topics: tabs, not a jump list).</li>
 <li>Real tabs (<code>.tabs</code>) use <code>role="tablist"</code>, <code>tab</code> and <code>tabpanel</code>, one Tab stop for the list, arrow keys, Home and End. Never mix links and tabs.</li>
 <li>Left, Right, Home and End move between links in a menu row. Enter opens. The focused tab shows its name and is scrolled clear of the fade.</li>
 <li>When the names do not fit, the row shows icons only. Every tab stays 44px wide. The current tab and the tab with focus keep their name; the others have <code>data-tooltip</code>.</li>
@@ -859,7 +859,7 @@ rule today; a per-control target size confirmation is <strong>in progress</stron
 </tbody>
 </table></div>
 <p><strong>Shows it:</strong> <a href="../components/menus-and-tabs.html">Menus and tabs</a>, <a href="../components/containers.html">Panels, cards and tabs</a>.
-<strong>Proved by:</strong> axe in five themes at 100% and 175% text (clean on the gallery page, 26 November 2026), the Tab and arrow walk, and the menu minimum size at 320, 375, 430 and 768px.
+<strong>Proved by:</strong> axe in five themes at 100% and 175% text (clean on the gallery page, 26 November 2026). Also the Tab and arrow walk, and the menu minimum size at 320, 375, 430 and 768px.
 Not covered: a full pass with each screen reader.</p>
 <h2 id="13-wizards-and-long-jobs">13. Wizards and long jobs</h2>
 <p>WCAG 2.4.3, 3.3.7, 4.1.3. The wizard rules are in <a href="wizard.html">WIZARD.md</a>; the terminal rules are in <a href="terminal.html">TERMINAL.md</a>.</p>
@@ -869,17 +869,17 @@ Not covered: a full pass with each screen reader.</p>
 <li>An error goes under the bar, tied to it by <code>aria-describedby</code>, and focus moves to the error's heading. The choices are Try again, Show the details or Stop.</li>
 <li>The step's result goes into a polite live region. A wizard in a slide-out counts "Step 1 of 3" in one muted line.</li>
 <li>Back returns to the step before and loses nothing. Continue saves the answer. <strong>The browser's Back button goes step to step</strong> (history states) and returns to the step as it was left (3.2.3, 3.3.7).</li>
-<li><strong>Check your answers</strong> has one row for each answer and a Change link named for the question ("Change Style"), which returns to that step and then to the answers. The confirm button names its action (3.3.4, 2.4.6).</li>
+<li><strong>Check your answers</strong> has one row for each answer and a Change link named for the question ("Change Style"). The link returns to that step, then back to the answers. The confirm button names its action (3.3.4, 2.4.6).</li>
 <li>A question that can be skipped says "(optional)" in its heading; there is never an asterisk (3.3.2). A step with errors shows the error summary "There is a problem", with a link to each field, and focus moves to it (3.3.1, 3.3.3).</li>
-<li><strong>A preview pane</strong> shows a picture or styles, never video, has a text caption in a polite status that is said after a change and never when the page opens, and moves nothing when less motion is asked for (2.2.2, 2.3.3, 4.1.3).</li>
-<li><strong>A media card</strong> plays a preview only when its button is pressed ("Play preview of Station title"), never by itself (1.4.2, 2.2.2), one at a time, with the player's own controls and a text message when it will not play.</li>
+<li><strong>A preview pane</strong> shows a picture or styles, never video. Its text caption is in a polite status, said after a change and never when the page opens. It moves nothing when less motion is asked for (2.2.2, 2.3.3, 4.1.3).</li>
+<li><strong>A media card</strong> plays a preview only when its button is pressed ("Play preview of Station title"), never by itself (1.4.2, 2.2.2). It plays one at a time, with the player's own controls, and shows a text message when it will not play.</li>
 <li><strong>A sentence with selects</strong> names each select by its gap, and says the whole sentence once, in a polite status, after a change. <strong>More rows</strong> are shown by a real switch that stays where it is, and the change is said in words.</li>
 <li><strong>A desktop only notice</strong> is plain words in a <code>role="note"</code>: "This page is for a computer screen. It is not made for phones."; use it only for a page that cannot be made to work on a phone.</li>
 <li>A state chip always has words ("Works after the switch"), never colour alone.</li>
-<li>In a terminal, plain mode is for screen readers: numbered choices, no clearing, no box characters, no QR code (the link is printed), and a progress line no more often than every few seconds.</li>
+<li>In a terminal, plain mode is for screen readers. It has numbered choices, no clearing, no box characters and no QR code (the link is printed). It shows a progress line no more often than every few seconds.</li>
 </ul>
-<p><strong>In progress in Starboard:</strong> Playwright keyboard-only and tab order tasks for every wizard path (reach every control in the visible order, visible focus, no trap,
-Escape returns focus to the opener, focus lands on the new step's heading), an axe scan of each wizard step, and a coverage checker that fails when a registered wizard has no keyboard task.</p>
+<p><strong>In progress in Starboard:</strong> Playwright keyboard-only and tab order tasks for every wizard path. They reach every control in the visible order, with visible focus and no trap.
+Escape returns focus to the opener, and focus lands on the new step's heading. Also in progress: an axe scan of each wizard step, and a coverage checker that fails when a registered wizard has no keyboard task.</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 12"><table>
 <thead>
 <tr>
@@ -920,7 +920,7 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 <td>Use a table for layout</td>
 </tr>
 <tr>
-<td>Say a sort in words as well as the arrow</td>
+<td>Say a sort in words, not only with the arrow</td>
 <td>Show a sort by the arrow alone</td>
 </tr>
 </tbody>
@@ -958,7 +958,7 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 <ul>
 <li><strong>Check:</strong> status changes without a page load are announced politely (<code>aria-live="polite"</code>), such as downloads finishing and search results arriving.</li>
 <li>Toasts are read out through hidden regions: errors through <code>role="alert"</code>, the rest through <code>role="status"</code>. Focus never moves to a toast.</li>
-<li>A toast stays at least 5 seconds (10 with an action), a warning 10, an error until closed, and each waits while the pointer or focus is on it. Close is named with the message.</li>
+<li>A toast stays at least 5 seconds (10 with an action), a warning 10 and an error until closed. Each waits while the pointer or focus is on it. Close is named with the message.</li>
 <li><strong>Check:</strong> anything a toast offers, such as Undo, can also be done on the page (2.2.1).</li>
 <li>A saved note is <code>role="status"</code> beside the button that saved. A page banner is said once (danger at once, the rest politely) and is not sticky.</li>
 <li>Short spoken summaries only: counts, saved, errors. A whole list or section is never a live region. A status said in a chip is not said again in a live region.</li>
@@ -986,18 +986,18 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 <p><strong>Shows it:</strong> <a href="../components/content.html">Content</a> (toast, notice). <strong>Proved by:</strong> the keyboard walk (what is said). A real screen reader is <strong>Expected</strong> until a person confirms it.</p>
 <h3 id="161-settings-with-levels-9-december-2026">16.1 Settings with levels (9 December 2026)</h3>
 <ul>
-<li><strong>Reset is named for its field.</strong> "Reset programme title", never a bare "Reset", so voice control and a screen reader's button list never meet two the same. It shows only on an override. After it, focus goes to the field and a polite status line says "Reset programme title to pack default." The inheritance row sets this up and adds the field name when the markup leaves it out.</li>
-<li><strong>Undo is a notice, not a trap.</strong> After a Reset the existing toast (or, with <code>data-undo="status"</code>, a status line with an "Undo reset of programme title" button) offers Undo for at least 10 seconds, and it waits while it has focus or the pointer. Undo returns focus to the field.</li>
+<li><strong>Reset is named for its field</strong> ("Reset programme title"), never a bare "Reset", so voice control and screen reader button lists never show two alike. The inheritance row sets this up and adds the field name when the markup leaves it out. Reset shows only on an override. After it, focus goes to the field and a polite status line says "Reset programme title to pack default."</li>
+<li><strong>Undo is a notice, not a trap.</strong> After a Reset, the existing toast offers Undo for at least 10 seconds, and it waits while it has focus or the pointer. With <code>data-undo="status"</code>, a status line with an "Undo reset of programme title" button does this instead. Undo returns focus to the field.</li>
 <li><strong>The origin is words.</strong> "Pack default", "Group default" and "Override" are text on the badge; the dot, ring and square only repeat them.</li>
 <li><strong>A level that appears or goes is announced.</strong> A status line says "2 in use. The extra level is shown."</li>
-<li><strong>A live preview is a result, not a live region.</strong> The preview is after the form in the reading order and is not itself announced; a separate polite status line, after a short pause, says what changed ("Preview updated: Text size is now Large"). It sticks only in two columns and never covers the form at 175% text or on a narrow page.</li>
+<li><strong>A live preview is a result, not a live region.</strong> The preview is after the form in the reading order and is not itself announced. After a short pause, a separate polite status line says what changed ("Preview updated: Text size is now Large"). It sticks only in two columns and never covers the form at 175% text or on a narrow page.</li>
 <li><strong>A workspace tree has no menu roles.</strong> Leaves are links or buttons with <code>aria-current="page"</code>; choosing one moves focus to the section; on a narrow page the tree sits behind a Sections button.</li>
 </ul>
 <h3 id="162-the-settings-form-19-december-2026">16.2 The settings form (19 December 2026)</h3>
 <p>The shared renderer <code>settings-form</code> applies DESIGN-SYSTEM.md section 9.1, so every settings page gets these at once:</p>
 <ul>
 <li><strong>A group saves one way.</strong> Choices save at once and keep focus. A group with entered text saves with Save changes; a yes or no there is a check box.</li>
-<li><strong>Focus after actions.</strong> A failed Save moves focus to the error summary at the top of that group. A good Save keeps it on Save and says "Saved" politely. Test keeps it on Test. Replace moves it into the secret box, and Keep returns it. Reset and Undo move it to the field.</li>
+<li><strong>Focus after actions.</strong> A failed Save moves focus to the error summary at the top of that group. A good Save keeps it on Save and says "Saved" politely, and Test keeps it on Test. Replace moves it into the secret box and Keep returns it; Reset and Undo move it to the field.</li>
 <li><strong>One polite announcer per page</strong> for saved notes, test results, fields shown or hidden and restart notes. The error summary is the only alert. Nothing secret is said.</li>
 <li><strong>Reading order</strong> follows the schema: label, hint, error, control, then the saved note; a preview comes after the form.</li>
 <li><strong>Groups and fieldsets.</strong> Each group is a <code>section</code> with a heading. Radios and check boxes sit in a <code>fieldset</code> with a <code>legend</code>; a single field never does.</li>
@@ -1034,12 +1034,12 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 <h2 id="18-motion-and-reduced-motion">18. Motion and reduced motion</h2>
 <p>WCAG 2.2.2, 2.3.1.</p>
 <ul>
-<li><strong>Check:</strong> with Reduce motion active (or <code>prefers-reduced-motion</code> with Match device), slide-ins, fades and the loading bar animation stop or become instant (<code>--motion-fast</code> and <code>--motion-panel</code> are 0ms).</li>
+<li><strong>Check:</strong> with Reduce motion active (or <code>prefers-reduced-motion</code> with Match device), slide-ins, fades and the loading bar animation stop or become instant. Then <code>--motion-fast</code> and <code>--motion-panel</code> are 0ms.</li>
 <li><strong>Check:</strong> with Reduce motion inactive, everything moves, even when the device asks for reduced motion. Every <code>prefers-reduced-motion</code> query leaves out <code>:root.pref-motion-off</code>, and scripts ask <code>motionStill()</code>, never the media query alone.</li>
 <li><strong>Check:</strong> nothing flashes more than three times a second; anything moving for over five seconds can be paused.</li>
 <li>A progress bar eases only when motion is allowed (<code>creepProgress</code>). Scrolling a tab into view is a jump, not an animation.</li>
 <li>Motion is controlled part by part, never by one rule for every element (19 December 2026, issue 87). Each part that
-  moves has its own reduced motion rule next to it: it stops, or it changes to a calmer movement that still shows
+  moves has its own reduced motion rule next to it. It stops, or it changes to a calmer movement that still shows
   progress (the loading bar and busy marks fade). Print stills only the parts that move.</li>
 </ul>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 17"><table>
@@ -1066,13 +1066,13 @@ Escape returns focus to the opener, focus lands on the new step's heading), an a
 </table></div>
 <p><strong>Shows it:</strong> <a href="../components/shell.html">Shell</a> (Display). <strong>Proved by:</strong> the scan's reduced motion step.</p>
 <h3 id="181-previews-that-are-about-motion-9-december-2026">18.1 Previews that are about motion (9 December 2026)</h3>
-<p>Where a page exists to design or choose an animation (the preview stage), less motion asked for freezes all automatic and looping motion at once, so the preview rests on a readable still frame. Say so in words beside the stage. Keep a 44px Replay preview that runs one pass on request, and Pause motion (<code>aria-pressed</code>) for a person who has not asked for less motion but wants the stage still while they work.</p>
+<p>On a page that designs or chooses an animation (the preview stage), less motion asked for freezes all automatic and looping motion at once. The preview then rests on a readable still frame, and words beside the stage say so. Keep a 44px Replay preview that runs one pass on request. Keep Pause motion (<code>aria-pressed</code>) for a person who has not asked for less motion but wants the stage still while they work.</p>
 <h2 id="19-zoom-and-reflow">19. Zoom and reflow</h2>
 <p>WCAG 1.3.4, 1.4.4, 1.4.10, 1.4.12.</p>
 <ul>
 <li><strong>Check:</strong> works at 400% zoom and 320px width with no horizontal scrolling of the page (wide tables may scroll inside their own region).</li>
 <li><strong>Check:</strong> text uses relative units (rem), so the Text size setting (up to 175%) and browser zoom both work. Never fix a height that text has to fit in.</li>
-<li><strong>Check:</strong> controls stay in proportion with their words at 125%, 150% and 175% text (DASH-716). Height and space tokens (<code>--control-h</code>, <code>--control-h-compact</code>, <code>--header-h</code>, <code>--tabs-h</code>, <code>--space-1</code> to <code>--space-12</code>) grow by 60 percent of the text step, so at 175% a button is 64px, not 44px, and a 16px gap is 23px. Use the tokens, never a fixed px height or gap. 44px stays the least control height at 100%. Measure a button's height against its text at each size, and check the search placeholder is not cut off.</li>
+<li><strong>Check:</strong> controls stay in proportion with their words at 125%, 150% and 175% text (DASH-716); measure each button's height against its text. Height and space tokens (<code>--control-h</code>, <code>--control-h-compact</code>, <code>--header-h</code>, <code>--tabs-h</code>, <code>--space-1</code> to <code>--space-12</code>) grow by 60 percent of the text step. At 175% a button is 64px, not 44px, and a 16px gap is 23px; at 100% the least control height stays 44px. Use the tokens, never a fixed px height or gap, and check the search placeholder is not cut off.</li>
 <li><strong>Check:</strong> pages work in portrait and landscape (1.3.4). Never lock the orientation.</li>
 <li><strong>Check:</strong> the side menu and header at every text size, with and without wider spacing, and in a window 600 pixels tall. No word breaks in the middle, and nothing runs past an edge, overlaps or is cut off. Use the app's layout check (<code>LAYOUT=1</code>), as axe's reflow check does not find a menu that cuts off its own items.</li>
 <li>Wider text spacing clips nothing: leave room for text to grow (1.4.12).</li>
@@ -1163,10 +1163,10 @@ visible text (section 7).</p>
 <li>Two controls on a page do not share a name unless the extra words tell them apart ("Remove Disk 3", "Remove Disk 4").</li>
 <li>A control reached only by <code>show numbers</code> is a finding, because its name does not match.</li>
 </ul>
-<p><strong>Automatic part.</strong> An automated Label in Name check, which compares each control's accessible name with its visible text and fails new mismatches against a baseline,
-is <strong>in progress</strong>. It cannot hear a person speak, and it cannot judge whether a spoken name is natural. A person must run the manual steps.</p>
-<p><strong>Manual steps.</strong> All of these are <strong>Expected</strong>: they are written from the vendors' guides and have not been run on this page. Use the sample page set of
-<code>AI-CHECKS.md</code> section 5.4 (the heading, the main navigation, one form with a required field and an error, a button that opens a dialog, and a save). Use a test copy with made-up data.</p>
+<p><strong>Automatic part.</strong> An automated Label in Name check is <strong>in progress</strong>. It will compare each control's accessible name with its visible text and fail new mismatches against a baseline.
+It cannot hear a person speak or judge whether a spoken name is natural, so a person must run the manual steps.</p>
+<p><strong>Manual steps.</strong> All of these are <strong>Expected</strong>: they are written from the vendors' guides and have not been run on this page. Use a test copy with made-up data, and the sample page set of
+<code>AI-CHECKS.md</code> section 5.4. It holds the heading, the main navigation, a form with a required field and an error, a button that opens a dialog and a save.</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 21"><table>
 <thead>
 <tr>
@@ -1267,7 +1267,7 @@ The vendors' guides (Microsoft's voice access, Apple's Voice Control and Nuance'
 </tr>
 <tr>
 <td>Toast</td>
-<td>Read out through hidden regions: errors through <code>role="alert"</code>, the rest through <code>role="status"</code>; focus never moves to it. Success and info at least 5 seconds (10 with an action), warning 10, error until closed; each waits while the pointer or keyboard focus is on it; Close is named with the message</td>
+<td>Read out through hidden regions: errors through <code>role="alert"</code>, the rest through <code>role="status"</code>; focus never moves to it. Success and info at least 5 seconds (10 with an action), warning 10, error until closed. Each waits while the pointer or keyboard focus is on it; Close is named with the message</td>
 </tr>
 <tr>
 <td>Saved note</td>
@@ -1275,7 +1275,7 @@ The vendors' guides (Microsoft's voice access, Apple's Voice Control and Nuance'
 </tr>
 <tr>
 <td>Load more as you scroll</td>
-<td>A real Show more button is always there; loading by itself keeps focus where it is, shows "Loading the next 40" and says "40 more shown" through a polite status; it pauses after three pages so the footer stays in reach; the button alone with Reduce motion or when the person's setting asks for it</td>
+<td>A real Show more button is always there. Loading by itself keeps focus where it is, shows "Loading the next 40" and says "40 more shown" through a polite status. It pauses after three pages so the footer stays in reach. The button alone with Reduce motion or when the person's setting asks for it</td>
 </tr>
 <tr>
 <td>Tabs</td>
@@ -1283,11 +1283,11 @@ The vendors' guides (Microsoft's voice access, Apple's Voice Control and Nuance'
 </tr>
 <tr>
 <td>Combobox</td>
-<td>ARIA 1.2 with a listbox; focus stays in the box with <code>aria-activedescendant</code>; the number found and "No … match" said politely from inside the box</td>
+<td>ARIA 1.2 with a listbox. Focus stays in the box with <code>aria-activedescendant</code>. The number found and "No … match" said politely from inside the box</td>
 </tr>
 <tr>
 <td>Error summary</td>
-<td>Focused after a failed submit, read at once; links move focus to each field; "Error: " in the page title and before each field's error</td>
+<td>Focused after a failed submit, read at once. Links move focus to each field; "Error: " in the page title and before each field's error</td>
 </tr>
 <tr>
 <td>Popover</td>
@@ -1295,7 +1295,7 @@ The vendors' guides (Microsoft's voice access, Apple's Voice Control and Nuance'
 </tr>
 <tr>
 <td>Tooltip</td>
-<td>On hover and keyboard focus; the pointer can move onto it; Escape closes it; its words are already the thing's name, so screen readers skip it</td>
+<td>On hover and keyboard focus. The pointer can move onto it; Escape closes it. Its words are already the thing's name, so screen readers skip it</td>
 </tr>
 <tr>
 <td>Log viewer</td>
@@ -1337,13 +1337,13 @@ The vendors' guides (Microsoft's voice access, Apple's Voice Control and Nuance'
 <tr>
 <td>Reading order</td>
 <td><code>ORDER=1 tools/a11y.sh</code></td>
-<td>What a screen reader reads against what is shown, on every page and in each app-card design; Tab never jumps back up a column; landmarks in order; the h1 first</td>
+<td>What a screen reader reads against what is shown, on every page and in each app-card design; Tab never jumps back up a column. Landmarks in order. The h1 first</td>
 <td>Whether the order suits the task</td>
 </tr>
 <tr>
 <td>Keyboard walk</td>
 <td><code>TASKS=1 tools/a11y.sh</code></td>
-<td>The main tasks by keys alone: sign in, skip link, search, open an item, change a setting, edit in a slide-out, make and revoke a key, Show more</td>
+<td>The main tasks by keys alone: sign in, skip link, search, open an item and change a setting. Also edit in a slide-out, make and revoke a key, and Show more</td>
 <td>Comfort and speed</td>
 </tr>
 <tr>
@@ -1372,7 +1372,7 @@ The vendors' guides (Microsoft's voice access, Apple's Voice Control and Nuance'
 </tr>
 </tbody>
 </table></div>
-<p>The five themes: <code>tools/a11y.sh</code> scans Light, Dark and High contrast. Soft dark and High contrast dark are checked on the design system's gallery pages and by <code>tools/contrast.py</code>, and a
+<p>The five themes: <code>tools/a11y.sh</code> scans Light, Dark and High contrast. Soft dark and High contrast dark are checked on the design system's gallery pages and by <code>tools/contrast.py</code>. A
 full scan of Starboard's pages in High contrast dark is <strong>Not tested</strong> until the scan does it.</p>
 <h3 id="262-the-design-systems-own-checks">26.2 The design system's own checks</h3>
 <p>The design system has no <code>a11y.sh</code>. For a change to it, run these on the final tip, through the heavy-run script:</p>
@@ -1452,11 +1452,11 @@ full scan of Starboard's pages in High contrast dark is <strong>Not tested</stro
 </tr>
 <tr>
 <td>Wizard keyboard tasks</td>
-<td>Keyboard-only and tab order tasks for every wizard path, with a coverage checker that fails when a registered wizard has no keyboard task, and an axe scan of each step</td>
+<td>Keyboard-only and tab order tasks for every wizard path, and an axe scan of each step. A coverage checker fails when a registered wizard has no keyboard task</td>
 </tr>
 <tr>
 <td><code>tools/done-check.sh</code></td>
-<td>The gate of section 3: all of the checks in one run, with known failures on main in a baseline file so only new failures fail</td>
+<td>The gate of section 3: all of the checks in one run. Known failures on main are in a baseline file, so only new failures fail</td>
 </tr>
 <tr>
 <td>Light GitHub accessibility job</td>
@@ -1474,15 +1474,15 @@ full scan of Starboard's pages in High contrast dark is <strong>Not tested</stro
 <li>be sure of wording, which changes by reader and version.</li>
 </ul>
 <p>Use three marks: <strong>Verified</strong> (a person or assistant ran it and heard the result), <strong>Expected</strong> (written from the vendors' guides, not run) and <strong>Not tested</strong>.
-<code>AI-CHECKS.md</code> section 4 and section 5 hold the full list, the steps for each technology and the report.</p>
+Sections 4 and 5 of <code>AI-CHECKS.md</code> hold the full list, the steps for each technology and the report.</p>
 <h3 id="265-the-accessibility-check-ai-triggered">26.5 The Accessibility check (AI-triggered)</h3>
-<p>The words "Accessibility check" start the full procedure in <a href="ai-checks.html">AI-CHECKS.md</a> section 5: the standard test, every type of assistive technology, logical
+<p>The words "Accessibility check" start the full procedure in <a href="ai-checks.html">AI-CHECKS.md</a> section 5. It covers the standard test, every type of assistive technology, logical
 order, no needless repeats and a report with a table for each page. It has a prompt to copy and the
 <a href="../resources/accessibility-check-report-template.md">report template</a>.</p>
 <h3 id="266-the-manual-test-plan-the-human-check">26.6 The manual test plan: the human check</h3>
-<p>A person runs the manual test plan before a release. It has 288 tests in 25 categories, and the accessibility category covers a real screen reader pass, voice control and touch. Each test is ticked and
-recorded. <strong>Log an issue</strong> opens a prefilled GitHub issue. Every saved run is kept in <code>test-plan/runs/</code> and listed on the plan. A real screen reader pass by a
-person needs the plan's accessibility category; nothing in this guide replaces it.</p>
+<p>A person runs the manual test plan before a release: 288 tests in 25 categories, each ticked and recorded. Its accessibility
+category covers a real screen reader pass by a person, voice control and touch, and nothing here replaces it. <strong>Log an issue</strong>
+opens a prefilled GitHub issue. Every saved run is kept in <code>test-plan/runs/</code> and listed on the plan.</p>
 <h3 id="267-how-to-test-by-hand">26.7 How to test by hand</h3>
 <ol>
 <li>Keyboard: put the mouse away; Tab through the page; open and close every slide-out and dialog.</li>
@@ -1495,7 +1495,7 @@ person needs the plan's accessibility category; nothing in this guide replaces i
 <h2 id="27-standing-rules">27. Standing rules</h2>
 <ol>
 <li><strong>Never say done until the checks pass.</strong> Not "done", not "ready", until the gate (section 3) passes on the final tip and its summary is in the pull request. Never write Pass for a check that was not run.</li>
-<li><strong>Pictures wait until release.</strong> Screenshots and help pictures are made once, before a release, not for each pull request (the rule of 3 marked-up screenshots a tier one topic still holds).</li>
+<li><strong>Pictures wait until release.</strong> Screenshots and help pictures are made once, before a release, not for each pull request. The rule of 3 marked-up screenshots for a tier one topic still holds.</li>
 <li><strong>Plain English.</strong> <code>CONTENT-DESIGN.md</code>: British English, sentence case, active voice, no em dashes, no contractions.</li>
 <li><strong>No <code>See</code> or <code>Look</code></strong> in interface text or help. Name the thing ("What is new").</li>
 <li><strong>Consistent control heights.</strong> Side-by-side controls share one height token. Measure before you show anyone.</li>

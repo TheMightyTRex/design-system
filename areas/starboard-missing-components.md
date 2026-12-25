@@ -23,4 +23,4 @@ plus minimal inline layout styles; none of them adds CSS to the library.
 
 ## Added to the library (2 November 2026)
 
-Icon sizes (`svg.i`, `.i-lg`, `.i-xl`), `.site-header--no-rail`, the phone menu button fix, `.phone-menu__section > a`, `.stat .chip`, `.section-head`, `.cover--row`, `.clamp-2` and `.clamp-3`, the settings head and list divider fix, `.command`, `.page--narrow` and the line chart (`.chart*`, second series dashed). The bar list stays as `.meter` plus `.progress`. Boards still carry their inline patches until they are next rebuilt.
+Icon sizes (`svg.i`, `.i-lg`, `.i-xl`), `.site-header--no-rail`, the phone menu button fix, `.phone-menu__section > a`, `.stat .chip`, `.section-head`, `.cover--row`, `.clamp-2` and `.clamp-3`. Also the settings head and list divider fix, `.command`, `.page--narrow` and the line chart (`.chart*`, second series dashed). The bar list stays as `.meter` plus `.progress`. Boards still carry their inline patches until they are next rebuilt.

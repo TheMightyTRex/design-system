@@ -361,13 +361,13 @@ section, including test releases people may have installed. Never skip a number 
 versions were never published, say so in one line under the next version.</p>
 <p>2.4 <strong>Rule: the version heading is <code>## [1.2.3] (4 November 2026)</code>.</strong> Put the version in square brackets, so it links
 (rule 2.6), then the release date in brackets. Dates follow <code>CONTENT-DESIGN.md</code>: "4 November 2026", never "2026-11-04"
-or "04/11/26". This is where we differ from Keep a Changelog, which uses year, month, day. Our way matches the dates
+or "04/11/26". Unlike Keep a Changelog, which uses year, month, day, our way matches the dates
 in every app and leaves no doubt about the month.</p>
 <p>2.5 <strong>Rule: a short summary is allowed</strong> under the version heading, in one or two sentences. It can give the theme of
 the release, what to do when upgrading, database changes, and the way back to the version before. Never make it a
 change of its own. Changes go under their types.</p>
 <p>2.6 <strong>Rule: every version links.</strong> Link references go at the end of the file, one per version, in the same order as
-the sections. Each one compares the version with the one before. Unreleased compares the newest tag with <code>HEAD</code>. The
+the sections. Each one compares the version with the one before, and Unreleased compares the newest tag with <code>HEAD</code>. The
 first version links to its tag or release page.</p>
 <pre tabindex="0"><code class="language-markdown">[Unreleased]: https://github.com/TheMightyTRex/starboard/compare/v0.6.0...HEAD
 [0.6.0]: https://github.com/TheMightyTRex/starboard/compare/v0.5.9...v0.6.0
@@ -423,8 +423,8 @@ last entry names the checks the release passed (<code>SECURITY-CHECKS.md</code>)
 <h2 id="4-entries">4. Entries</h2>
 <p>4.1 <strong>Rule: one entry is one change, written as one plain sentence,</strong> as a bullet. The sentence says what the
 person can now do or what works differently, in about 15 to 20 words and never over 25. Add a second short
-sentence only for a real warning or a number people need. The long detail belongs in the task list and the help,
-not in the changelog. Do not quote the owner or a requester, and keep ticket numbers out of the sentence. Add
+sentence only for a real warning or a number people need; long detail goes in the task list and help. Do not
+quote the owner or a requester or put ticket numbers in it, and add
 "Find out more in <strong><help topic></strong>" when a topic exists.</p>
 <p>4.2 <strong>Rule: write each entry so it reads alone.</strong> Expand abbreviations in every entry, name the page with its
 full path ("Settings, then Apps"), and copy on-screen labels exactly.</p>
@@ -439,7 +439,7 @@ the last 3 releases. Older releases may be shortened to one line each, with a li
 <h2 id="5-withdrawn-releases">5. Withdrawn releases</h2>
 <p>5.1 <strong>Rule: mark a withdrawn release.</strong> A release taken back because of a serious bug or a security problem keeps its
 section. Put <code>[Withdrawn]</code> after the date, and a first line saying why and which version to use instead. Keep a
-Changelog calls this "yanked" and writes it in capitals. We use the plain word in sentence case, in square brackets so
+Changelog calls this "yanked", in capitals; we use the plain word in sentence case, in square brackets so
 tools can still find it.</p>
 <pre tabindex="0"><code class="language-markdown">## [2.4.0] (3 March 2027) [Withdrawn]
 

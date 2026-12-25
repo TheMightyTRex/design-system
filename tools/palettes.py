@@ -243,7 +243,7 @@ cards = "\n".join(
     for n, d in data.items())
 section = f'''<!--PALETTES-->
 <section class="g-section" id="palettes" aria-labelledby="palettes-h">
-  <header><h2 id="palettes-h">Accent colours</h2><p class="muted">Six colours. Teal and Graphite are accents over Mica's neutral greys; Dusk, Lime, Rose and Amber also tint the page and cards in Light and Dark, after the Hallmark themes. Load <code>tokens.css</code>, then one palette file, then <code>components.css</code>. The accent changes links, the main button, the chosen item, the count and the logo in every theme. High contrast keeps pure white or black; focus, status colours and chart series never change. Blue, the default, is <code>tokens.css</code> itself; Teal is the colour before Mica.</p></header>
+  <header><h2 id="palettes-h">Accent colours</h2><p class="muted">Six colours. Teal and Graphite are accents over Mica's neutral greys. Dusk, Lime, Rose and Amber also tint the page and cards in Light and Dark, after the Hallmark themes. Load <code>tokens.css</code>, then one palette file, then <code>components.css</code>. The accent changes links, the main button, the chosen item, the count and the logo in every theme. High contrast keeps pure white or black; focus, status colours and chart series never change. Blue, the default, is <code>tokens.css</code> itself; Teal is the colour before Mica.</p></header>
   <div class="g-pals">
 {cards}
   </div>

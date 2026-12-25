@@ -28,13 +28,14 @@ and 2.23).
 ## 1. When a screenshot earns its place
 
 - **An app may set a minimum, and Starboard's is 3 in every topic** (tier one, owner, 7 November 2026). Choose them
-  with the test in this section. Pick the steps a reader could least follow from the words, the page they start on,
+  with this section's test. Pick the steps a reader could least follow from the words, the page they start on,
   and what appears when it has worked. Beyond the minimum, test each picture.
 
-  Does it carry a step the reader could not otherwise follow? If not, leave the step as text.
-- **Worth a picture:** a control with no words on it (a menu of three dots, an icon button), a dialog the reader has
+    Does it carry a step the reader could not otherwise follow? If not, leave the step as text.
+
+- **Worth a picture:** a control with no words on it, such as a menu of three dots or an icon button. Also a dialog the reader has
   not met before, or a page where the control is hard to find.
-- **Rarely worth a picture:** a menu that is the same on every page, a second table repeating the one before it, or a
+- **Rarely worth a picture:** a menu that is the same on every page, or a second table repeating the one before it. Also a
   control the step already names in bold, such as "Select Save".
 - **Split rather than crowd.** An article that needs ten pictures is two articles; split it where the task has a
   natural break, losing no step.
@@ -51,8 +52,8 @@ and 2.23).
 - **Check the mask both ways.** Nothing real is left, and no label of the app was replaced by mistake. Make the
   list of labels to keep from the app's own text files, not by entering it by hand.
 - **Blur is not a mask.** Blur hides pixels, not the words underneath, and can be undone. Replace the text.
-- **Never fake a screenshot.** If a page cannot be reached (not released yet, needs data that does not exist, or is
-  hidden behind a setting), keep the step as text and say which picture is missing. Add the picture once the page
+- **Never fake a screenshot.** A page may not be reachable yet: not released, needing data that does not exist, or
+  hidden behind a setting. Keep the step as text and say which picture is missing, and add the picture once the page
   exists. A clearly labelled mock-up is allowed only when the article says it is one.
 - **Never crop or hide part of a page and present the result as the whole page.**
 
@@ -90,8 +91,8 @@ and 2.23).
 ## 5. Marking up: step numbers
 
 - **Write the step list first, then decide which steps each picture shows.** A step whose control is on the screen is
-  a step the picture shows. If the picture shows a step the list does not have, such as a section to open or a tab to
-  choose, add the step to the list first.
+  a step the picture shows. A picture may show a step the list does not have, such as a section to open or a tab to
+  choose. Add that step to the list first.
 - **Every step the picture shows gets an outline, and every outline gets a number badge carrying that step's
   number in the article.** Steps 2, 3 and 4 are badged 2, 3 and 4, never 1, 2 and 3 by reading order.
 - **An outline that belongs to no numbered step gets no badge.**
@@ -102,7 +103,7 @@ and 2.23).
 
 ## 6. Text descriptions
 
-- **Every screenshot has a text description,** in the article's language. It names the page and what is outlined, and
+- **Every screenshot has a text description,** in the article's language. It names the page and what is outlined. It
   quotes labels exactly as the picture shows them: "The Apps page, with Add an app outlined (step 2)". Never write
   "screenshot", "image1" or "the button in the bottom right". `ALT-TEXT.md` has the full rules.
 - **Everything the picture shows is also said in the steps** (rule 2.20). The picture helps; it never carries

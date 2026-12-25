@@ -305,7 +305,7 @@
 <nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">Components by area</li></ol></nav><div class="s-doc"><div class="page-head"><div class="page-head__text"><h1>Components by area</h1><p class="page-head__summary">Design guide. <a href="https://github.com/TheMightyTRex/design-system/blob/main/docs/COMPONENTS.md">Edit this guide on GitHub</a>.</p></div></div><div class="prose">
 
 <p>Updated 10 December 2026 (rewritten for Starboard as it is; the Storyarr inventory this file once held is in git history). Every component in the shared library, by the area it belongs to, as the component pages
-(<code>components/index.html</code>) group them. <code>LIBRARY.md</code> is the reference, with each component's classes, behaviour and rules. When
+(<code>components/index.html</code>) group them. The reference is <code>LIBRARY.md</code>, with each component's classes, behaviour and rules. When
 you add a component, add it here and in <code>LIBRARY.md</code>.</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 1"><table>
 <thead>
@@ -329,11 +329,11 @@ you add a component, add it here and in <code>LIBRARY.md</code>.</p>
 </tr>
 <tr>
 <td>Inputs</td>
-<td>Field, text box, select and text area, search field, input with unit, checkbox and radio, switch, segmented control, option cards, filter chips and applied filters, sortable list, form layout, file picker, folder picker, combobox, tag input, secret field, schedule picker, error summary and field errors, range</td>
+<td>Field, text box, select and text area, search field, input with unit, checkbox and radio, switch and segmented control. Then option cards, filter chips and applied filters, sortable list and form layout. Also file picker, folder picker, combobox, tag input, secret field, schedule picker, error summary and field errors, range</td>
 </tr>
 <tr>
 <td>Content</td>
-<td>Status chip, title with status, status icon, tooltip, count and update dot, tag, avatar and app icon, cover, facts, stat, sparkline and gauge, progress and meter, waiting mark and busy button, rows, table, tables that line up, pagination, uptime strip and storage bar, bar list and task list, data page extras, printable card, status page, notice and callout, empty state, skeleton and loading line, toast, saved note, help, disclosure, releases, steps, command, line chart, log viewer, load more as you scroll, prose, time ago</td>
+<td>Status chip, title with status, status icon, tooltip, count and update dot, tag, avatar and app icon, cover, facts and stat. Then sparkline and gauge, progress and meter, waiting mark and busy button, rows, table and tables that line up. Then pagination, uptime strip and storage bar, and bar list and task list. Then data page extras, printable card, status page, notice and callout, empty state, skeleton and loading line, toast, saved note and help. Last are disclosure, releases, steps, command, line chart, log viewer, load more as you scroll, prose, time ago</td>
 </tr>
 <tr>
 <td>Settings patterns</td>
@@ -345,15 +345,15 @@ you add a component, add it here and in <code>LIBRARY.md</code>.</p>
 </tr>
 <tr>
 <td>Containers</td>
-<td>Panel, card and card band, media card and grid, A to Z jump list, section toolbar, save bar, settings rows and section group, timeline, list and detail, item header, series header, shelf, calendar month, selection bar, tabs, slide-out, dialog, picture viewer, panel header, back link and breadcrumbs; rows of cards line up (<code>.cards</code>, subgrid)</td>
+<td>Panel, card and card band, media card and grid, A to Z jump list, section toolbar, save bar, settings rows and section group. Then timeline, list and detail, item header, series header, shelf, calendar month, selection bar, tabs, slide-out, dialog, picture viewer, panel header, back link and breadcrumbs. Rows of cards line up (<code>.cards</code>, subgrid)</td>
 </tr>
 <tr>
 <td>Patterns</td>
-<td>Slide-out, dialog or page; which item to use (<code>DESIGN-SYSTEM.md</code> section 10); wizard and its pieces (<code>WIZARD.md</code>); signing in to a service; restart where it is needed; terminal (<code>TERMINAL.md</code>)</td>
+<td>Slide-out, dialog or page. Which item to use (<code>DESIGN-SYSTEM.md</code> section 10). Wizard and its pieces (<code>WIZARD.md</code>). Signing in to a service. Restart where it is needed. Terminal (<code>TERMINAL.md</code>)</td>
 </tr>
 <tr>
 <td>App patterns</td>
-<td>Page topics, the update list, places and service logos, the dashboard grid and cards, show once, a wizard in a slide-out, folding sections, error page and Go back, status page (<code>LIBRARY.md</code>, App patterns)</td>
+<td>Page topics, the update list, places and service logos, and the dashboard grid and cards. Then show once, a wizard in a slide-out, folding sections, error page and Go back, status page (<code>LIBRARY.md</code>, App patterns)</td>
 </tr>
 <tr>
 <td>Help centre</td>
@@ -361,14 +361,14 @@ you add a component, add it here and in <code>LIBRARY.md</code>.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Some class names differ from the component's name: - <code>.disclosure</code> is the accordion, <code>.side-panel</code> the slide-out and
-<code>.segmented</code> the segmented control. - <code>.steps</code> and <code>.wizard</code> are the step list and wizard, and <code>.shelf</code> is the row
-that scrolls sideways. - <code>.count</code>, <code>.chip</code> and <code>.tag</code> are the number, status and kind labels. - <code>.range</code> is the
-slider, <code>.file-field</code> the file picker and <code>.side-tree</code> the folding side menu. - <code>.help</code> is the question button, and
-<code>.command</code> is a command to copy (not the command palette).</p>
+<p>Some class names differ from the component's name. The accordion is <code>.disclosure</code>, the slide-out <code>.side-panel</code>, the
+segmented control <code>.segmented</code>, and the step list and wizard <code>.steps</code> and <code>.wizard</code>. The row that scrolls sideways is
+<code>.shelf</code>; the number, status and kind labels are <code>.count</code>, <code>.chip</code> and <code>.tag</code>; and the slider is <code>.range</code>. The file
+picker is <code>.file-field</code>, the folding side menu <code>.side-tree</code>, the question button <code>.help</code>, and a command to copy
+<code>.command</code> (not the command palette).</p>
 <hr />
 <h2 id="starboards-screens-and-the-parts-each-uses">Starboard's screens and the parts each uses</h2>
-<p>Starboard as it is on 26 November 2026, by main menu item and screen. "Library classes" are the parts of the shared library the screen is drawn with; the board is the design page in <code>areas/</code> (a screen without a board is listed in the Boards section of <code>README.md</code>). The words of every status chip are in <code>CONTENT-DESIGN.md</code> section 6.</p>
+<p>Starboard as it is on 26 November 2026, by main menu item and screen. "Library classes" are the parts of the shared library the screen is drawn with. The board is the design page in <code>areas/</code>; a screen without a board is listed in the Boards section of <code>README.md</code>. The words of every status chip are in <code>CONTENT-DESIGN.md</code> section 6.</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 2"><table>
 <thead>
 <tr>
