@@ -16,6 +16,10 @@ It writes (folders set in tools/paths.py):
                (the TV channel studio and home page, the Uptime and status page; DASH-866). Each plug-in image takes them
                from _shared at build, and serves the font as font.woff2 next to them. outside-services also gets font.woff2.
                A plug-in whose copy changes needs a patch version bump and a changelog line in the plug-ins repository.
+Starboard also gets design-system.pin (DASH-898): the library commit its copies came from. Starboard's copies test
+compares the copies with the library at that commit, not at main, so a merge here never fails an open Starboard pull
+request. Sync from a commit on main; sync.py warns when the commit is not on origin/main or the library has changes
+that are not committed.
 It does not commit. A file the library no longer has (RETIRED) is listed as "retired" while an app still has a
 copy, for the app to remove with git rm; sync.py never deletes anything. Commit in each repo, then rebuild and test each app.
 Storyarr (retired on 11 November 2026) is no longer synced.
@@ -23,6 +27,7 @@ Storyarr (retired on 11 November 2026) is no longer synced.
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 import parts
@@ -115,6 +120,18 @@ if STARBOARD.exists():
         a = text.index("\n", text.index("# terminal-frame: start")) + 1
         b = text.index("# terminal-frame: end")
         write(first, text[:a] + frame + text[b:])
+
+# The pin (DASH-898): the library commit the copies came from, for Starboard's copies test.
+if STARBOARD.exists() and not CHECK:
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True)
+    commit = git("rev-parse", "HEAD").stdout.strip()
+    if commit:
+        if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
+            print("warning: the library has changes that are not committed; the pin names", commit[:12], "without them")
+        if git("merge-base", "--is-ancestor", commit, "origin/main").returncode:
+            print("warning:", commit[:12], "is not on origin/main yet; merge it there before Starboard merges this pin")
+        write(STARBOARD.parent / "design-system.pin", commit + "\n")
 
 # Stallboard, the store (STALLBOARD_DS is its assets/ds folder): byte-for-byte copies, and the font beside them.
 if STALLBOARD.exists():

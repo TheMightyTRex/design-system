@@ -9,6 +9,9 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 
 ## 25 December 2026
 
+### Added
+- **The pin for Starboard (DASH-898).** `tools/sync.py` writes `design-system.pin` in Starboard: the library commit the copies came from. Starboard checks its copies against that commit, so a merge here no longer fails open Starboard pull requests.
+
 ### Changed
 - **Each part has its own page (DASH-600).** A group with more than one part, such as Inputs, now lists its parts as cards, and each part (Fields, Choices, Combobox and the rest) has its own page with the group's menu and Previous and Next. Old addresses still work: `gallery.html#fields` and `components/inputs.html#fields` open the Fields page. `tools/check_pages.py` checks both. The browser checks look at every part page.
 
