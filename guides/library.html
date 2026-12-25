@@ -839,6 +839,16 @@ and wider spacing.</p>
 <td>"Updated 10 seconds ago" on screen, the exact time for screen readers</td>
 </tr>
 <tr>
+<td>Dates and times</td>
+<td><code>SharedComponents.formatWhen(when, style, { seconds })</code>: <code>time</code> (14:05), <code>day</code> (26 Nov), <code>dayTime</code> (Thu 26 Nov, 14:05), <code>date</code> (26 November 2026), <code>weekday</code> (Thursday 26 November), <code>month</code> (November 2026), <code>at</code> (at 14:05, yesterday at 21:04, on 26 Nov at 14:05), <code>ago</code> (under two days, then <code>dayTime</code>)</td>
+<td>One way to write a moment (DASH-601, 25 December 2026). The year shows only when it is not this year. A page script never calls <code>toLocaleString</code> with date options</td>
+</tr>
+<tr>
+<td>Check now and the checked line</td>
+<td><code>SharedComponents.checkNow({ id, className, words })</code> returns the button; <code>SharedComponents.checkedLine(when, { lower })</code> is "Checked at 14:05"</td>
+<td>The button says Check now before and after the first check, in apps and plug-ins. The line uses the <code>at</code> style</td>
+</tr>
+<tr>
 <td>Empty state</td>
 <td><code>.empty</code>, <code>.empty__icon</code></td>
 <td>What, why, one next step</td>
