@@ -2,6 +2,7 @@
 
 Version 0.2, 26 November 2026. The design system of Starboard, its plug-ins and Stallboard (it began in November 2026 as Storyarr's, which was retired on 11 November 2026). The target every page moves towards. `COMPONENTS.md` lists what
 exists today, and the redesign plan behind it is kept privately. Other guides cover other things:
+
 - words are in `CONTENT-DESIGN.md`, and changelogs are in `CHANGELOGS.md`
 - accessibility is in `ACCESSIBILITY.md`, `WCAG.md` and `ALT-TEXT.md`
 - security checks, and how to report them, are in `SECURITY-CHECKS.md`
@@ -21,18 +22,19 @@ need is missing, add it here first (and say so to TheMightyTRexUK) instead of in
    chips, cards, inputs, menus and dialogs. Cards have a light layered lift. There is one accent colour, which is Blue
    unless another is chosen.
 
-   The dashboard card is the model for every container. It has a surface, an edge in `--color-divider` (the same
-   colour as every rule), Mica's corners, a grey band across the top for its name and status, and its body under it.
-   Avatars, spinners and status dots stay round. The design before Mica is the Classic style in Starboard's Styles
-   plug-in.
+    The dashboard card is the model for every container. It has a surface, an edge in `--color-divider` (the same
+    colour as every rule) and Mica's corners. A grey band across the top holds its name and status, and its body sits
+    under it; avatars, spinners and status dots stay round. The design before Mica is the Classic style in Starboard's Styles
+    plug-in.
+
 6. **Accessible is the baseline.** WCAG 2.2 AA in every theme; 44px controls; keyboard first.
 7. **Inspired, not copied.** Audiobookshelf and Radarr are references for ideas only; no copied code or assets.
 
 ## 2. Tokens
 
 One token file (`apps/web/src/tokens.css`, task UX-02) with **role names**, defined once per theme
-(Light, Dark, Soft dark, High contrast and High contrast dark). Components use only these.
-Soft dark is Dark with `data-dark="soft"` on `<html>`. `--size-scale` (1, 1.15, 1.30 and 1.45 at 100%, 125%, 150% and 175% text) grows `--space-*` and the control heights with the text, so controls stay in proportion at large text (`LIBRARY.md`, Foundations).
+(Light, Dark, Soft dark, High contrast and High contrast dark). Components use only these, and
+Soft dark is Dark with `data-dark="soft"` on `<html>`. The token `--size-scale` (1, 1.15, 1.30 and 1.45 at 100%, 125%, 150% and 175% text) grows `--space-*` and control heights with the text. So controls stay in proportion at large text (`LIBRARY.md`, Foundations).
 
 ### Colour roles
 
@@ -92,7 +94,7 @@ Line height 1.5 for body, 1.25 for headings. Weights 400 and 600 only. Low-visio
   is the border colour, or the text colour in High contrast, and is at least 3:1 against the menu behind it. The
   current item keeps `--color-control-active` (the accent's soft tint) and the accent bar.
 - Glass: `--glass-alpha` (92% light, 90% dark) and `--glass-filter` go on the header, side menu, menus, slide-outs and
-  dialogs only. `--page-tint` (3%) is the wash across the page. Glass is solid in High contrast, with Reduce
+  dialogs only. The wash across the page is `--page-tint` (3%). Glass is solid in High contrast, with Reduce
   transparency and without backdrop-filter.
 - Theme: Light by default; Dark only when chosen; Match device follows the device through `SharedComponents.applyTheme`.
 - Shadows: `--shadow-card` on cards, panels, settings sections and tables; `--shadow-raised` on menus, slide-outs, dialogs and toasts. None in High contrast.
@@ -101,15 +103,16 @@ Line height 1.5 for body, 1.25 for headings. Weights 400 and 600 only. Low-visio
   is not there falls back to whatever the app wrote after it, so the design system no longer decides. Use these
   instead:
 
-  | Not a token | Use |
-  |---|---|
-  | `--radius-1`, `--radius-2`, `--radius-3`, `--radius-control` | `--radius` (6px, Mica) |
-  | `--focus-width` | `--focus-w` |
-  | `--weight-normal` | `--weight-regular` |
-  | `--text-base` | `--text-md` |
-  | `--font-mono` | `ui-monospace, monospace`, written out |
+    | Not a token | Use |
+    |---|---|
+    | `--radius-1`, `--radius-2`, `--radius-3`, `--radius-control` | `--radius` (6px, Mica) |
+    | `--focus-width` | `--focus-w` |
+    | `--weight-normal` | `--weight-regular` |
+    | `--text-base` | `--text-md` |
+    | `--font-mono` | `ui-monospace, monospace`, written out |
 
-  `tools/check_tokens.py` lists every name an app's CSS uses that `tokens.css` does not have.
+    `tools/check_tokens.py` lists every name an app's CSS uses that `tokens.css` does not have.
+
 - Shadow `--shadow-raised` for dialogs and side panels only; none in high contrast (use borders).
 - Motion `--motion-fast` 120ms, `--motion-panel` 200ms ease-out; both 0ms with Reduce motion.
 - Cover sizes: `--cover-s` 96px wide (summary panel), `--cover-m` 128px (compact wall), `--cover-l` 176px
@@ -128,42 +131,43 @@ Line height 1.5 for body, 1.25 for headings. Weights 400 and 600 only. Low-visio
 
 - **Main menu (5):** Home, Library, Discover, Activity, Settings. Icon rail on desktop, ☰ menu drawer on phones
   (each section's sub-menu inside it).
-- **Header (one row, 2 November 2026):** the section's sub-menu is on the left, and search and Display are on the
+- **Header (one row, 2 November 2026):** the section's sub-menu is on the left, and search and Display (always last) are on the
   right. Nothing else goes in the header. For now, page actions (the connection warning, the Lists menu on Discover)
-  sit in a `.page-actions` row at the top right of the page body, until the section toolbar takes them. Display is
-  always the last item.
+  sit in a `.page-actions` row. It is at the top right of the page body, until the section toolbar takes them.
 
-  Under 1100px the sub-menu drops to a full-width row under search. On phones it lives in the ☰ drawer. Tabs show
-  icons only (names as tooltips) when they do not fit.
+    Under 1100px the sub-menu drops to a full-width row under search. On phones it lives in the ☰ drawer. Tabs show
+    icons only (names as tooltips) when they do not fit.
+
 - **One control height:** search and every header, toolbar, panel and menu control is `--control-h` (44px;
   an older name was `--control-height-large`). Never type 44px by hand; `--control-h-compact`
   (32px) is the compact size for dense tables only. Split or framed controls give the frame the height.
 - **Page actions in the header are menus, not rows of buttons.** Related actions share one menu button (Lists: Add
   list, Refresh all lists, refresh one service). Menus open with focus on the first item, arrow keys move, and Escape
   closes and returns focus.
-- **Menu names, renamed (TheMightyTRexUK, 4 November 2026):** use *side menu*, *level 1 menu* and *level 2 menu* in
-  place of main menu, 1st level and 2nd level.
+- **Menu names, renamed (TheMightyTRexUK, 4 November 2026):** use *side menu*, *level 1 menu* and *level 2 menu*. They
+  replace main menu, 1st level and 2nd level.
 - **Menu names (TheMightyTRexUK, 2 November 2026):**
-  - *main menu* is the left rail.
-  - *1st level* is header row 1, a section's pages: My library, Following...
-  - *2nd level* is header row 2, a page's own tabs: In my libraries, Authors...
+    - *main menu* is the left rail.
+    - *1st level* is header row 1, a section's pages: My library, Following...
+    - *2nd level* is header row 2, a page's own tabs: In my libraries, Authors...
 
-  The main menu, 1st level and 2nd level all have icons. In the ☰ menu only the main menu and 1st level have icons.
-  All icons live in `apps/web/src/navigation.ts`.
+    The main menu, 1st level and 2nd level all have icons. In the ☰ menu only the main menu and 1st level have icons.
+    All icons live in `apps/web/src/navigation.ts`.
+
 - **Section navigation:** level 2, in the header row, in every section. Never page tabs underneath as well.
 - **Page heading:** one visible h1 on every page (no hidden h1s), with an optional one-line summary
   ("12 of 13 in your library · 3 excluded").
 - **Section header and toolbar (level 3), design D, chosen 1 November 2026** (design D, from a
   private mock-up):
-  1. **Heading row:** the section's h1 and a one-line summary with counts on the left, and the view switch on the
-     right (for example Covers or List, List and detail or List).
-  2. **Filter row:** search within the section comes first. Then come quick-filter chips with counts, which are
+    1. **Heading row:** the section's h1 and a one-line summary with counts on the left, and the view switch on the
+     right. For example, the switch is Covers or List, or List and detail or List.
+    2. **Filter row:** search within the section comes first. Then come quick-filter chips with counts, which are
      buttons that are pressed or not (`aria-pressed`). Then come dropdown filter chips ("Media", "Library", "Genre"),
      which turn accent-coloured and show their value when set ("Media: Audiobooks"). At the far end are Sort ("Sort:
      Title", with Reverse) and Customise.
-  3. **Applied filters row** (only when something is filtered): "Filtered by", one removable chip per active
+    3. **Applied filters row** (only when something is filtered): "Filtered by", one removable chip per active
      filter, Clear all, and "Showing N" at the end.
-  4. Results.
+    4. Results.
   Missing pieces leave no gap. On phones the filter row scrolls sideways with back and forward buttons, and
   Sort and Customise stay visible.
 - **Level 4:** only inside a side panel or an item page's tabs.
@@ -173,7 +177,7 @@ Line height 1.5 for body, 1.25 for headings. Weights 400 and 600 only. Low-visio
 | Template | Used by | Shape |
 |---|---|---|
 | **Collection** | Library Books, Discover shelves, a follow's bookshelf, search results | Toolbar, status filter chips with counts, cover wall or list (view switch), side panel on select |
-| **List and detail** | Library Authors and Series, Following, Activity | Toolbar, list of rows on the left, the selected item's bookshelf or details on the right; on phones the detail opens as its own page |
+| **List and detail** | Library Authors and Series, Following, Activity | Toolbar, list of rows on the left, the selected item's bookshelf or details on the right. On phones the detail opens as its own page |
 | **Item page** | Book, author, series | Header (cover, title, status chip, main actions), then tabs: Book = Overview, Editions and files, History |
 | **Settings group** | Settings (six groups: General, Accounts, Sources, Library, Downloads, System) | Group navigation in the header; sections as cards with a heading, one-line description, fields; save per section |
 | **Home** | Home | Three bands: Needs you (Needs attention items), Happening now (downloads, searches), Coming soon (Not released, calendar); each item links to its page |
@@ -186,7 +190,7 @@ Line height 1.5 for body, 1.25 for headings. Weights 400 and 600 only. Low-visio
 | **StatusChip** | Every status badge in `COMPONENTS.md` section 5 | Props: status (vocabulary), detail. Tone from the status tokens; icon plus text |
 | **CoverCard** | `.book-card`, `.cover-wall-book`, discovery cards | Cover, title, author, StatusChip; whole card selects; no action buttons on the cover |
 | **Row** | Request rows, follow rows, review cards | Cover thumbnail, title and secondary line, StatusChip, one primary action, overflow menu |
-| **SidePanel** | BookSummary, `.book-drawer`, `.release-drawer` | Right side, under the header, 360 to 420px; Escape, or selecting outside it, closes it; focus managed; full screen on phones. **Header (standard, v0.4.8):** `.side-panel-header` from `apps/web/src/side-panel.css`: the panel's name in bold (`.side-panel-title`, 1rem, weight 700) and the close button (X, `aria-label` "Close …"), on a white bar (`--panel-header-bg`; the surface colour in dark) with a grey line under it (`--panel-header-line`), sticky while the panel scrolls, reaching the panel's edges (each panel sets `--panel-pad-top` and `--panel-pad-x`). Used by the My library summary ("Summary"), the bookshelf drawer ("Book") and the calendar day (the date) |
+| **SidePanel** | BookSummary, `.book-drawer`, `.release-drawer` | Right side, under the header, 360 to 420px; Escape, or selecting outside it, closes it. Focus managed. Full screen on phones. **Header (standard, v0.4.8):** `.side-panel-header` from `apps/web/src/side-panel.css`: the panel's name in bold (`.side-panel-title`, 1rem, weight 700) and the close button (X, `aria-label` "Close …"), on a white bar (`--panel-header-bg`; the surface colour in dark) with a grey line under it (`--panel-header-line`), sticky while the panel scrolls, reaching the panel's edges (each panel sets `--panel-pad-top` and `--panel-pad-x`). Used by the My library summary ("Summary"), the bookshelf drawer ("Book") and the calendar day (the date) |
 | **Dialog** | BookDialog and other `<dialog>`s | **Same header as SidePanel (2 November 2026):** `.side-panel-header` with the title in an h2 `.side-panel-title` (bold, 1rem) and the close X, white bar, grey line. Then body, buttons main-first; danger variant (`.btn--danger`). The Display dialog uses the same header |
 | **Toolbar** | All filter bars | Slots in the order of section 3 |
 | **FilterChips** | `.follow-status-filters`, `.activity-filters`, `.review-chips` | Buttons that are pressed or not (`aria-pressed`), with counts; "All" first |
@@ -219,10 +223,10 @@ One rule for every app, so a state is always in the same place relative to the t
 ### Consistency rules (2 November 2026, from the design review)
 
 - **One name for one action.** Re-reading status is **Check now**, everywhere: page heads, slide-outs, Updates and the actions of a plug-in. It is the same label before and after a first check (owner, 26 November 2026; it was Check again).
-  **Run now** only starts a server job. Name a slower job by what it does (Storage: **Sort by type again**).
+  **Run now** only starts a server job, and a slower job is named by what it does (Storage: **Sort by type again**).
 - **One way to save settings.** Choices (option cards, selects, switches, radios) save as soon as they change, with a
   saved note beside the control (section 9). Text fields save with `.inline-save` (one field) or `.save-bar`
-  (several), and their Save button is secondary. Show at most one primary button at a time. A slide-out or dialog that
+  (several); their Save button is secondary, and at most one primary button shows at a time. A slide-out or dialog that
   edits one thing (an app, a connection) keeps one Save as the primary button in its foot.
 - **Buttons start on the left**, with the main action first, in every dialog, slide-out and wizard foot. A danger
   button in a slide-out and Skip this step in a wizard sit apart on the right (LIBRARY.md, Button).
@@ -238,9 +242,10 @@ One rule for every app, so a state is always in the same place relative to the t
   Its body and foot are on the raised surface, which is white in Light and the dark surface in Dark. Dialogs keep the
   plain panel header.
 
-  **Display and accessibility** and **Release notes** are slide-outs, not dialogs.
+    **Display and accessibility** and **Release notes** are slide-outs, not dialogs.
+
 - **Deliberate exception:** Starboard's Health first design fills a card that is not responding with the danger
-  background, as well as the edge and chip. Trouble then stands out from across the room. Other designs
+  background, on top of the edge and chip. Trouble then stands out from across the room. Other designs
   use the plain card.
 
 ## 6. Filters and the address
@@ -248,15 +253,19 @@ One rule for every app, so a state is always in the same place relative to the t
 Every filter, sort, view switch and on-and-off button that changes the page's address must start from
 `currentParams()` (`apps/web/src/currentParams.ts`), the address as it is right now. Never build the next address from
 `useSearchParams()`'s copy or from React Router's `setSearchParams(previous => …)`. Both are the copy from the last
-render, so a quick second change drops the first (found 1 November 2026). Links rendered on the page can use the
-render-time copy, because they redraw with every change. `tests/ui/quick-filter-changes.spec.ts` makes two changes at
+render, so a quick second change drops the first (found 1 November 2026).
+
+Links rendered on the page can use the
+render-time copy, because they redraw with every change. The test `tests/ui/quick-filter-changes.spec.ts` makes two changes at
 once and checks both stick.
 
 ## 7. Layout rules
 
-**Rows of cards line up (owner, 9 December 2026).** In every row or grid of cards, tiles or option lists, the action button is in the same place on every card (the foot, the same height), and pictures, titles, descriptions and meta line up across the row: "everything needs to align as much as possible". Use `.cards` (or `.stats`), which takes the rows from the grid with subgrid, never a fixed card height or margins. Measure with `node tools/check_card_align.mjs` before showing a screen; it fails when a button top, a band, a title or a description sits at a different height on cards in one row, at 100% and 150% text and at 375, 800 and 1280 px.
+**Rows of cards line up (owner, 9 December 2026).** In every row or grid of cards, tiles or option lists, the action button sits in one place on every card (the foot, one height). Pictures, titles, descriptions and meta line up across the row: "everything needs to align as much as possible". Use `.cards` (or `.stats`), which takes the rows from the grid with subgrid, never a fixed card height or margins.
 
-**Exception: the dashboard grid.** The cards in `.dash-grid` keep their different heights on purpose (owner, 9 December 2026): they are sized by what they show (a stat, a chart, a list) and the person arranges them. Their bands, titles and foot strips still follow the card parts, and `tools/check_card_align.mjs` leaves the grid out.
+Measure with `node tools/check_card_align.mjs` before showing a screen. It fails when a button top, a band, a title or a description sits at a different height on cards in one row. It checks at 100% and 150% text and at 375, 800 and 1280 px.
+
+**Exception: the dashboard grid.** The cards in `.dash-grid` keep their different heights on purpose (owner, 9 December 2026). They are sized by what they show (a stat, a chart, a list), and the person arranges them. Their bands, titles and foot strips still follow the card parts, and `tools/check_card_align.mjs` leaves the grid out.
 
 - Content max width 1440px; side panel pushes content on wide screens, overlays it under 1100px.
 - Breakpoints: phone under 640px, tablet 640 to 1099px, desktop 1100px and up.
@@ -267,20 +276,20 @@ once and checks both stick.
   centred on the line. Never put the chip on a line of its own under the title. Section headings, card headings, rows
   (in `row__side`), slide-out titles and sub-headings all follow it.
 
-  In code, put `.title-chip` around the title and the chip. On a narrow screen the chip wraps under the title, still
-  at the right.
+    In code, put `.title-chip` around the title and the chip. On a narrow screen the chip wraps under the title, still
+    at the right.
 
 ## 8. Terminal
 
 Every app also runs in a terminal, in the Run first script, the installer and the terminal set-up. A terminal wizard is
-the same wizard as the browser one, with the same steps, words, answers and help, drawn as text (`WIZARD.md`, One
+the browser wizard as text: same steps, words, answers and help (`WIZARD.md`, One
 wizard, two ways to show it). The full rules are in `TERMINAL.md`, and the code is in `terminal/`.
 
 - **Two ways to draw it.**
-  - Boxed has a heading box ("App | step", "step 3 of 6"), a progress bar that ends where the box does, the step, and
+    - Boxed has a heading box ("App | step", "step 3 of 6") and a progress bar that ends where the box does. Then come the step and
     a menu fixed on the bottom two lines. The menu has b Back, ? Help, f Feedback, q Stop, and on the right what Enter
     does.
-  - Plain is for screen readers, `--plain`, a window under 60 by 20, `TERM=dumb` or no terminal. It has numbered
+    - Plain is for screen readers, `--plain`, a window under 60 by 20, `TERM=dumb` or no terminal. It has numbered
     lines, never redrawn, with no colour, and the first line says which keys work.
 - **Questions:** numbered answers, with the recommended one first, marked with a dot and "(recommended)". When someone
   comes back, it says "(your last answer)" instead. The default is in brackets, and Enter takes it.
@@ -298,21 +307,21 @@ wizard, two ways to show it). The full rules are in `TERMINAL.md`, and the code 
 Approved by TheMightyTRexUK on 12 November 2026 (Starboard DASH-308 and DASH-310), revised on 19 December 2026 for
 the shared renderer `settings-form`. Every Settings page, every plug-in's settings page and every settings slide-out
 is built from these nine patterns and nothing else. Every group of plain fields is drawn by `settings-form` from a
-settings schema (Library, Settings form), so the rules in 9.1 are applied by the renderer, never by a page. The
+settings schema (Library, Settings form), so the renderer, not a page, applies 9.1's rules. The
 patterns page [Settings](../patterns/settings.html) shows each rule with a do and a do not; the gallery's Settings
 patterns section shows each part.
 
 | # | Pattern | Use it for | Code |
 |---|---|---|---|
-| 1 | **Section** | Each topic on a page: heading, one line about it, its state chip on the heading's line. A schema `group` is a section. Topic tabs first when a page has more than one topic (four sections or more by default; a page with fewer separate topics asks for them with `data-topic-min`). An "On this page" jump list is not used for separate topics (Library, Page topics: tabs, not a jump list) | `.settings-section`, `.settings-section__head`, `.title-chip`, `.topic-tabs` |
-| 2 | **Setting rows** | One setting each: label and hint on the left, control on the right. In a group of choices only (switches, selects, folders, schedules), each change saves at once and shows the saved note beside the control (9.1, rule 3). A form that makes something new (an invitation, a library) gives each group `save: "group"`, so nothing is made until Save changes | `.settings-rows > .setting`, `.setting__text`, `.setting__control`, `.saved-note`; a number with a unit uses `.input-unit` |
+| 1 | **Section** | Each topic on a page: heading, one line about it, its state chip on the heading's line. A schema `group` is a section. Topic tabs first when a page has more than one topic (four sections or more by default). A page with fewer separate topics asks for them with `data-topic-min`. An "On this page" jump list is not used for separate topics (Library, Page topics: tabs, not a jump list) | `.settings-section`, `.settings-section__head`, `.title-chip`, `.topic-tabs` |
+| 2 | **Setting rows** | One setting each: label and hint on the left, control on the right. In a group of choices only (switches, selects, folders, schedules), each change saves at once (9.1, rule 3). The saved note shows beside the control. A form that makes something new (an invitation, a library) gives each group `save: "group"`, so nothing is made until Save changes | `.settings-rows > .setting`, `.setting__text`, `.setting__control`, `.saved-note`; a number with a unit uses `.input-unit` |
 | 3 | **Choice cards** | Two to four choices that each need a sentence | `.option-cards > .option-card` (radios) |
-| 4 | **Location** | Every folder: the folder in words with free space, the path small under it, Browse (opens in the right place), Set automatically (the right folder for this setting), and Enter a path under More options | `.location` |
-| 5 | **Form with Save** | A group with any entered text (an address, a name, a number, a key). The whole group saves with one Save changes in the save bar at its foot, with Test beside it when the values can be tested, and the saved note | `.form-stack`, `.save-bar`, `.saved-note`, `.tested` |
+| 4 | **Location** | Every folder: the folder in words with free space, and the path small under it. Then Browse (opens in the right place), Set automatically (the right folder for this setting), and Enter a path under More options | `.location` |
+| 5 | **Form with Save** | A group with any entered text (an address, a name, a number, a key). The whole group saves with one Save changes in the save bar at its foot. The bar also holds Test, when the values can be tested, and the saved note | `.form-stack`, `.save-bar`, `.saved-note`, `.tested` |
 | 6 | **Status line and messages** | What is wrong or worth knowing: one sentence, then what to do, with at most one button | `.notice[data-tone]`, chip on the section's heading |
 | 7 | **Empty and error states** | A list with nothing in it, or a part that could not load: what is missing and the one thing to do | `.empty` with one primary button |
-| 8 | **Lists that open** | Things with several settings each (apps, sites, people): each row has its state chip and Edit, which opens a slide-out editor; Add at the foot of the list. A long list of apps (Manage apps) shows the state as `.status-icon` after the name instead (section 5, Where status goes) | `.rows > .row`, `.row__side`, slide-out |
-| 9 | **Danger zone** | Remove, delete, put back every default, clear: last on the page, its own section with a red edge; each button opens a dialog that says what happens | `.settings-section--danger`, `.btn--danger`, danger dialog |
+| 8 | **Lists that open** | Things with several settings each (apps, sites, people): each row has its state chip and Edit, which opens a slide-out editor. Add is at the foot of the list. A long list of apps (Manage apps) shows the state as `.status-icon` after the name instead (section 5, Where status goes) | `.rows > .row`, `.row__side`, slide-out |
+| 9 | **Danger zone** | Remove, delete, put back every default, clear: last on the page, its own section with a red edge. Each button opens a dialog that says what happens | `.settings-section--danger`, `.btn--danger`, danger dialog |
 
 Rules:
 
@@ -334,102 +343,168 @@ lightweight app. Sources and the disagreements are listed on the [Settings](../p
 1. **One schema is one page; each group is a section.** A page has a heading and one line about it; each group is a
    `section` with an h2 and one line. Up to five pages in an area use topic tabs; more than five, or two levels,
    use the settings workspace side tree. Every page and section has a stable address.
-   *Why:* Apple asks for a stable settings frame that always shows where you are; Android groups 15 or more settings
-   on their own screen. *Do:* "Networking" with the sections "Address" and "Remote access". *Do not:* thirty fields
-   on one page with no headings, or tabs inside a tab.
+
+    *Why:* Apple asks for a stable settings frame that always shows where you are; Android groups 15 or more settings
+    on their own screen. *Do:* "Networking" with the sections "Address" and "Remote access". *Do not:* thirty fields
+    on one page with no headings, or tabs inside a tab.
+
 2. **Find a setting from the Settings home.** One "Find a setting" box searches the labels, hints and section titles
-   of every schema. Each result is a link that opens the page, the right tab and moves focus to the field. The count
+   of every schema. Each result is a link that opens the page, the right tab and moves focus to the field, and the count
    is said politely. The index is made from the schema files when someone searches, and nothing is kept in memory.
-   *Why:* Android advises search for deep settings, and 1.0 brings dozens of app pages. *Do:* "port" finds
-   "Jellyfin, Networking, Port". *Do not:* a filter that hides rows on the page while someone enters letters.
+
+    *Why:* Android advises search for deep settings, and 1.0 brings dozens of app pages. *Do:* "port" finds
+    "Jellyfin, Networking, Port". *Do not:* a filter that hides rows on the page while someone enters letters.
+
 3. **A group saves one way, never two.** A group of choices only (`switch`, `choice`, `choices`, `folder`,
-   `schedule`, `time`, `window`, `order`) saves each change at once, keeps focus on the control and shows the saved
-   note beside it. A group with any entered text (`text`, `number`, `address`, `list`, `pairs`, `people`) saves as a
-   whole with Save changes; a yes or no in that group is a check box, not a switch.
-   *Why:* Microsoft and Nielsen Norman Group say a switch takes effect at once. Nielsen Norman Group says never mix
-   at-once controls with a Save button. GOV.UK checks entered answers when they are sent. *Do:* "Converting video"
-   (two selects) saves at once; "Address" (server, port, Use HTTPS check box) saves with Save changes. *Do not:* a
-   switch beside a text box that waits for Save, or a number that saves when focus leaves it.
+   `schedule`, `time`, `window`, `order`) saves each change at once. It keeps focus on the control and shows the saved
+   note beside it.
+
+    A group with any entered text (`text`, `number`, `address`, `list`, `pairs`, `people`) saves as a
+    whole with Save changes. In that group, a yes or no is a check box, not a switch.
+
+    *Why:* Microsoft and Nielsen Norman Group say a switch takes effect at once; Nielsen Norman Group says never mix
+    at-once controls with a Save button. GOV.UK checks entered answers when they are sent. *Do:* "Converting video"
+    (two selects) saves at once; "Address" (server, port, Use HTTPS check box) saves with Save changes. *Do not:* a
+    switch beside a text box that waits for Save, or a number that saves when focus leaves it.
+
 4. **The save bar is the group's foot.** Save changes, then Test (when the group has one), then Discard changes, the
    count ("2 unsaved changes") and the saved note. It sticks to the foot of the window only while the group has
    unsaved changes and its own foot is out of view. Save is never inactive: with nothing changed it says "Nothing to
-   save". *Why:* GOV.UK avoids inactive buttons because some people cannot tell why they do nothing. *Do:* "Save
-   changes" with the count beside it. *Do not:* a grey Save that ignores Enter.
+   save".
+
+    *Why:* GOV.UK avoids inactive buttons because some people cannot tell why they do nothing. *Do:* "Save
+    changes" with the count beside it. *Do not:* a grey Save that ignores Enter.
+
 5. **Leaving with unsaved changes asks once.** A link, a tab, a tree leaf or Back opens a dialog: "Save your changes
    to Address?" with Save changes, Discard changes and Cancel (stays). Closing the browser tab uses the browser's own
-   warning. Nothing asks when nothing changed. *Why:* Nielsen Norman Group's user control and freedom, and WCAG 3.3.4.
-   *Do:* the dialog names the group. *Do not:* lose entered values without a word.
+   warning. Nothing asks when nothing changed.
+
+    *Why:* Nielsen Norman Group's user control and freedom, and WCAG 3.3.4.
+    *Do:* the dialog names the group. *Do not:* lose entered values without a word.
+
 6. **Say where a value comes from, and Reset to the inherited value.** A page with levels names them in the schema
-   (`levels`, `scope`). Each field that inherits shows an origin badge in words. Reset shows only on a value this page
-   owns. It is named for its field and says what it gives back ("Reset size. Gives Medium, the network default"). After
-   it, focus goes to the field, a status line says what happened and the toast offers Undo. A level with one member
-   hides ("Station default"). A change at this level becomes an override when it is saved. A page without levels
-   shows no badges; the hint may say the default ("Default: 8"), and putting back every default is a danger zone
-   action. *Why:* WCAG 1.4.1 (never colour alone); Nielsen Norman Group: a Reset can be taken for Undo, so name it
-   and offer Undo. *Do:* "Channel override" and "Reset size". *Do not:* a coloured dot alone, a bare "Reset", or a
-   Reset on a value another level owns.
+   (`levels`, `scope`). Each field that inherits shows an origin badge in words.
+
+    Reset shows only on a value this page
+    owns. It is named for its field and says what it gives back ("Reset size. Gives Medium, the network default"). After
+    it, focus goes to the field, a status line says what happened and the toast offers Undo.
+
+    A level with one member
+    hides ("Station default"). A change at this level becomes an override when it is saved. A page without levels
+    shows no badges; the hint may say the default ("Default: 8"), and putting back every default is a danger zone
+    action.
+
+    *Why:* WCAG 1.4.1 (never colour alone); Nielsen Norman Group: a Reset can be taken for Undo, so name it
+    and offer Undo. *Do:* "Channel override" and "Reset size". *Do not:* a coloured dot alone, a bare "Reset", or a
+    Reset on a value another level owns.
+
 7. **More settings: one switch, one level.** Fields or groups marked `advanced` sit behind the page's More settings
    switch (part `more-rows`), never nested. A hidden field with an error or an override shows anyway, and the status
    line says why ("1 more setting shown: it has a problem"). Nothing most people need on first set-up goes there, and
-   no required field without a default. *Why:* Nielsen Norman Group gives two levels as the practical limit; GOV.UK
-   says never hide what most people need. *Do:* "Hardware decoding codecs" under More settings. *Do not:* "Server
-   address" under More settings.
-8. **Dependent fields follow their control.** A field with `show_if` comes straight after the field it depends on;
-   hidden, it leaves the Tab order and keeps its value; the change is said ("2 more settings shown"). A setting that
-   cannot be used for a reason elsewhere stays in view, inactive through `aria-disabled`, with the reason and a link
-   to fix it (`unavailable` in the values). *Why:* Android places a dependent setting after its parent and says why
-   it is unavailable. *Do:* "Most videos converted at once" appears after a graphics card is chosen. *Do not:* a
-   setting that vanishes with no word about why.
+   no required field without a default.
+
+    *Why:* Nielsen Norman Group gives two levels as the practical limit; GOV.UK
+    says never hide what most people need. *Do:* "Hardware decoding codecs" under More settings. *Do not:* "Server
+    address" under More settings.
+
+8. **Dependent fields follow their control.** A field with `show_if` comes straight after the field it depends on,
+   and the change is said ("2 more settings shown"). Hidden, it leaves the Tab order and keeps its value.
+
+    A setting that cannot be used for a reason elsewhere stays in view, inactive through `aria-disabled`. It shows the
+    reason and a link to fix it (`unavailable` in the values).
+
+    *Why:* Android places a dependent setting after its parent and says why
+    it is unavailable. *Do:* "Most videos converted at once" appears after a graphics card is chosen. *Do not:* a
+    setting that vanishes with no word about why.
+
 9. **Risky settings ask; destructive actions live in the danger zone.** A setting that can cut people off (address,
    port, network, sign-in) carries `confirm` words and at least `gate: password`. Save opens a dialog that says what
-   happens, with the outcome on the button ("Change the port"). Focus starts on Cancel. Then it asks for the password. Ordinary settings never ask. Remove, delete, clear and put back every default are buttons in the danger
-   zone, never fields. *Why:* Nielsen Norman Group: too many confirmations teach people to say yes without reading;
-   WCAG 3.3.4. *Do:* "Change the port to 8097? Devices that use 8096 stop connecting until you change them too."
-   *Do not:* "Are you sure?" with Yes and No.
+   happens, with the outcome on the button ("Change the port"). Focus starts on Cancel, then it asks for the password.
+
+    Ordinary settings never ask. Remove, delete, clear and put back every default are buttons in the danger
+    zone, never fields.
+
+    *Why:* Nielsen Norman Group: too many confirmations teach people to say yes without reading;
+    WCAG 3.3.4. *Do:* "Change the port to 8097? Devices that use 8096 stop connecting until you change them too."
+    *Do not:* "Are you sure?" with Yes and No.
+
 10. **Secrets are never sent back.** The server sends `{"set": true}`, never the value. The secret field shows
     "Saved" and "Replace API key"; Replace opens the box with "Save API key" and "Keep the saved key". An empty Save
-    is an error. "Remove API key" is offered only when the key is not required, and asks first. Paste is allowed,
+    is an error.
+
+    "Remove API key" is offered only when the key is not required, and asks first. Paste is allowed,
     Show is named ("Show API key"), spellcheck is off and `autocomplete="new-password"`. A secret saves on its own,
-    behind the password gate. *Why:* GOV.UK password input, and the three different masks Starboard uses today. *Do:*
+    behind the password gate.
+
+    *Why:* GOV.UK password input, and the three different masks Starboard uses today. *Do:*
     Saved, Replace, Keep. *Do not:* a box filled with dots, or "Leave empty to keep it".
+
 11. **Say "needs restart" before and after.** A field with `needs_restart` says it in its hint ("Takes effect when
     Jellyfin restarts"). After a save, the group shows the Restart notice (Library, Restart where it is needed) with
-    "Restart Jellyfin", which asks first. Nothing restarts by itself, and there is no standing Restart button. *Why:*
-    a restart stops what people are watching, so they choose when. *Do:* the notice in the group that needs it.
+    "Restart Jellyfin", which asks first. Nothing restarts by itself, and there is no standing Restart button.
+
+    *Why:* a restart stops what people are watching, so they choose when. *Do:* the notice in the group that needs it.
     *Do not:* a restart the moment a box changes.
+
 12. **Test checks what is on screen, without saving it.** A field or group with `test` has Test in its save bar (or
-    beside a single field). Test checks the fields first (errors go to the error summary), shows the busy state,
-    keeps focus on Test and says the result in `.tested` under it, politely. A failure says which field to fix and
-    links to it. The result clears when a tested field changes. Save never needs a passing test. *Why:* WCAG 4.1.3
+    beside a single field). Test checks the fields first (errors go to the error summary) and shows the busy state.
+    It keeps focus on Test and says the result politely in `.tested` under it.
+
+    A failure says which field to fix and
+    links to it. The result clears when a tested field changes. Save never needs a passing test.
+
+    *Why:* WCAG 4.1.3
     status messages; people want to try a key before they keep it. *Do:* "Connected to Jellyfin 10.11.2". *Do not:*
     a Test that saves, or a result in a toast.
+
 13. **Errors: inline at once, the summary for a Save.** A field that saves at once and fails goes back to its saved
     value, shows its error and keeps focus. A failed Save puts the error summary, "There is a problem", at the top of that group and
     focuses it. The page title starts with "Error: " and the values are kept.
+
     A failure that is not one field's (the app did not answer) is a danger notice in the group, with what to do.
-    Never a toast for a settings error. *Why:* GOV.UK and NHS error summary; our pages save one group at a time, so
+    Never a toast for a settings error.
+
+    *Why:* GOV.UK and NHS error summary; our pages save one group at a time, so
     the summary sits with that group. *Do:* "Enter a port from 1 to 65535". *Do not:* "Invalid input".
+
 14. **Help text: label, hint, error, control.** The hint is one sentence about what the setting does or changes,
     never the label again. Longer help is `help`: a "More about" link that opens the help slide-out. No placeholder
-    text as help and no tooltip help. *Why:* GOV.UK's order, joined by `aria-describedby`; Android: supporting text
+    text as help and no tooltip help.
+
+    *Why:* GOV.UK's order, joined by `aria-describedby`; Android: supporting text
     says the state, longer help goes on its own screen. *Do:* "Small is 6% of the picture's height." *Do not:* a hint
     after the control, or a placeholder that disappears.
+
 15. **A preview shows unsaved values, after the form.** A schema or group with `preview` uses the settings layout:
     the preview after the form in the page, sticky only in two columns. It shows the values on screen before they are
-    saved; a polite status line says what changed after a pause. A control inside the preview only repeats a field in
-    the form, with the same name. Only for settings people judge by eye. *Why:* Microsoft reflects a change as it
+    saved; a polite status line says what changed after a pause.
+
+    A control inside the preview only repeats a field in
+    the form, with the same name. Only for settings people judge by eye.
+
+    *Why:* Microsoft reflects a change as it
     happens; Apple keeps the result in view; WCAG 1.3.2 reading order. *Do:* the corner logo preview beside Branding.
     *Do not:* a preview for a server setting, or a preview that is the only way to set a value.
+
 16. **Settings that live elsewhere are named, not copied.** A setting another app or page owns is listed in words
-    with its value and a link ("Change it in Jellyfin"), never as a second control. *Why:* Apple asks apps not to
+    with its value and a link ("Change it in Jellyfin"). It is never a second control.
+
+    *Why:* Apple asks apps not to
     copy system settings, because two controls for one value confuse people. *Do:* the TV studio's "Kept in
     Starboard". *Do not:* a copy that saves to the same place.
+
 17. **Accessibility for all of it.** A group is a `section` with a heading. Radios and check boxes sit in a
-    `fieldset` with a `legend`; a single field never does. Ids come from the key (`f-<group>-<key>`). One polite
+    `fieldset` with a `legend`; a single field never does. Ids come from the key (`f-<group>-<key>`).
+
+    One polite
     announcer per page says saved notes, test results, shown fields, Reset and restart; the error summary is the only
-    alert. Nothing secret is ever said. Focus stays on a control that saves at once, and on Save after a good Save. A
-    failed Save moves it to the summary. Reset and Undo move it to the field. Replace moves it into the box, and Keep
-    returns it to Replace. A new page moves it to its h1. *Why:* WCAG 1.3.1, 2.4.3, 3.3.1, 4.1.3; GOV.UK fieldset.
+    alert. Nothing secret is ever said.
+
+    Focus stays on a control that saves at once, and on Save after a good Save. A
+    failed Save moves it to the summary, and Reset and Undo move it to the field. Replace moves it into the box, and Keep
+    returns it to Replace. A new page moves it to its h1.
+
+    *Why:* WCAG 1.3.1, 2.4.3, 3.3.1, 4.1.3; GOV.UK fieldset.
 
 ### 9.2 From schema to page
 
@@ -456,7 +531,7 @@ lightweight app. Sources and the disagreements are listed on the [Settings](../p
 | Values: `unavailable` (new) | Inactive control with the reason and a link | 8 |
 | Values: `elsewhere` (new) | Named in words with a link, no control | 16 |
 
-The fields marked new are not yet in the schema in the control plan; `settings-form` needs them before it can draw
+The fields marked new are not yet in the schema in the control plan. The renderer `settings-form` needs them before it can draw
 the TV studio, Alerts or any page with levels.
 
 ## 10. Repeated items: which one to use
@@ -488,7 +563,7 @@ Rules:
 
 - **One kind per list.** A list is all rows, all cards or one table, never a mix. A list that can be rows or covers
   says so with a segmented control in its toolbar.
-- **The state is next to its name.** In a row it is the first thing in `.row__side`. On a card it is in `.card__meta`.
+- **The state is next to its name.** In a row it is the first thing in `.row__side`, and on a card it is in `.card__meta`.
   On a heading it is on the heading's line (section 7). Never put it on a line of its own.
 - **Actions sit after the state.** A row has at most two buttons; more go in its slide-out or a menu button. A card
   has at most one button besides opening it.
@@ -508,7 +583,7 @@ without pressing Show more each time. It is built on the Show more button, never
 
 **Use it for** long walls and lists people browse in order: a library wall, a history, a wanted list.
 
-**Do not use it for** results people compare or come back to by position, a table people sort and scan, or a list with
+**Do not use it for** results people compare or come back to by position, or a table people sort and scan. Also avoid it for a list with
 things after it that people need often. Use Show more alone, or pages, for those.
 
 **How it behaves** (`SharedComponents.loadMore`, classes in `LIBRARY.md`):
@@ -523,8 +598,8 @@ things after it that people need often. Use Show more alone, or pages, for those
 - Pressing the button loads the next page and moves focus to the first new item, so reading carries on there.
 - **The footer stays in reach.** It loads only when the end comes into view. After three pages in a row it pauses with
   "Paused here so you can reach the end of the page". The button starts a new run.
-- **The button alone** is used when Reduce motion is active and when the person's setting asks for the button (an app
-  offers one, saved per account). It is also used in a browser without IntersectionObserver.
+- **The button alone** is used when Reduce motion is active, or in a browser without IntersectionObserver. It is
+  also used when the person's setting asks for it (an app offers one, saved per account).
 - **The A to Z list keeps working.** Jumping to a letter not yet shown loads up to it, moves focus to its heading,
   and starts the count of pages again (`reset()`). Back to top is never covered.
 - A list of thousands may keep only what is near the screen (Show earlier titles at the top), so memory stays low.

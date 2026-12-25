@@ -458,7 +458,7 @@
   <div class="g-notes">
     <div><p class="g-note-h">When to use it</p><ul><li>An uptime strip: whether something was reachable over the last day, one cell an hour. A storage bar: how one disk is shared out. A bar list: a short ranked list of sizes. A task list: the steps of a job that is running.</li></ul></div>
     <div><p class="g-note-h">When not to</p><ul><li>Reading exact values or comparing over time: use the line chart with its table.</li></ul></div>
-    <div><p class="g-note-h">Accessibility</p><ul><li>The strip, the bar and each bar in the list are <code>role="img"</code> with the figures in the label; a cell that is not fine is shorter as well as another colour, so colour is never the only sign.</li><li>The task list is an ordered list; each step has a word chip as well as its coloured edge.</li></ul></div>
+    <div><p class="g-note-h">Accessibility</p><ul><li>The strip, the bar and each bar in the list are <code>role="img"</code> with the figures in the label. A cell that is not fine is shorter and another colour, so colour is never the only sign.</li><li>The task list is an ordered list; each step has a word chip and its coloured edge.</li></ul></div>
     <div><p class="g-note-h">Classes</p><ul><li><code>.uptime-strip</code>, <code>__cell[data-state=warn|down|empty]</code>; <code>.stacked-bar</code>, <code>__seg</code>, <code>__legend</code>, <code>__swatch</code>; <code>.bar-list</code>, <code>__row</code>, <code>__head</code>, <code>__name</code>, <code>__value</code>, <code>__track</code>, <code>__fill</code>; <code>.task-list</code>, <code>__item[data-state]</code>, <code>__title</code>, <code>__detail</code>. Styles only (parts <code>starboard-patterns</code>).</li></ul></div>
   </div>
 </section>
@@ -492,7 +492,7 @@
   <div class="g-notes">
     <div><p class="g-note-h">When to use it</p><ul><li>A page people open to check on a server, a home network or a set of services, that only shows state.</li></ul></div>
     <div><p class="g-note-h">When not to</p><ul><li>A page that can restart or change something: use the dashboard. A single number: use a stat tile.</li></ul></div>
-    <div><p class="g-note-h">Accessibility</p><ul><li>Each service has a word chip (Up, Slow, Down) with a shape and a hidden "Status: ", so colour is never the only sign. The strip is <code>role="img"</code> with the hours in its label, and a cell that is not fine is shorter as well as another colour.</li><li>The page is read only, so nothing takes focus but the skip link. At large text or on a phone each strip goes under its service's name at full width and keeps its 24 cells in one row. It has no motion.</li></ul></div>
+    <div><p class="g-note-h">Accessibility</p><ul><li>Each service has a word chip (Up, Slow, Down) with a shape and a hidden "Status: ", so colour is never the only sign. The strip is <code>role="img"</code> with the hours in its label, and a cell that is not fine is shorter and another colour.</li><li>The page is read only, so nothing takes focus but the skip link. At large text or on a phone each strip goes under its service's name at full width and keeps its 24 cells in one row. It has no motion.</li></ul></div>
     <div><p class="g-note-h">Classes</p><ul><li><code>.status-page</code>, <code>.status-head</code>, <code>.status-summary</code>, <code>.status-when</code>, <code>.status-group</code> (<code>__head</code>), <code>.status-count</code>, <code>.status-note</code>, <code>.status-note</code>, <code>.status-kind</code>, <code>.status-rows</code>, <code>.status-row</code> (<code>__title</code>, <code>__strip</code>), with <code>.uptime-strip</code>. Styles only (part <code>status-page</code>).</li></ul></div>
   </div>
 </section>
@@ -576,8 +576,8 @@
         </div>
     </div>
     <div class="g-notes">
-      <div><p class="g-note-h">When to use it</p><ul><li>For a list of things that each have a name and a bar, and where people compare the bars: a download queue, an update run, a batch of jobs.</li><li>Build it from <code>.rows</code>, <code>.row</code>, <code>.progress</code> and <code>.chip</code>. Add <code>rows--grid</code> to the list and <code>row--grid</code> to each row; give the list <code>role="table"</code>, the head and each row <code>role="row"</code>, the heads <code>role="columnheader"</code> (each with its column's class) and each cell <code>role="cell"</code>.</li><li>The cells are <code>.row__lead</code> (a tick box), <code>.row__name</code>, <code>.row__bar</code>, <code>.row__done</code>, <code>.row__size</code>, <code>.row__speed</code>, <code>.row__time</code> and <code>.row__state</code>. Size, speed and time go in <code>.row__facts</code>, which stacks them on a phone.</li><li>The name, the bar and the state are always there. The lead, done, size, speed and time columns are optional: a column no row fills takes no width, so leave its cell and its heading out.</li><li>The bar says what it is in <code>aria-label</code> (the name and the percentage) and, when the state needs more, in <code>aria-valuetext</code> (Paused at 82%). A warning or failed bar uses <code>data-tone</code>. A row that needs attention says why on a second line under its name.</li><li>A bar that moves is set from script (<code>aria-valuenow</code> and the width), not by building the row again, so focus and the open row stay put.</li></ul></div>
-      <div><p class="g-note-h">Phone</p><ul><li>On a screen under 720px wide the headings are hidden and each row stacks: the name and state, then the bar with its percentage, then size, speed and time in one line. The tick box keeps its 44px target.</li></ul></div>
+      <div><p class="g-note-h">When to use it</p><ul><li>For a list of things that each have a name and a bar, where people compare the bars. For example a download queue, an update run or a batch of jobs.</li><li>Build it from <code>.rows</code>, <code>.row</code>, <code>.progress</code> and <code>.chip</code>. Add <code>rows--grid</code> to the list and <code>row--grid</code> to each row; give the list <code>role="table"</code>, the head and each row <code>role="row"</code>, the heads <code>role="columnheader"</code> (each with its column's class) and each cell <code>role="cell"</code>.</li><li>The cells are <code>.row__lead</code> (a tick box), <code>.row__name</code>, <code>.row__bar</code>, <code>.row__done</code>, <code>.row__size</code>, <code>.row__speed</code>, <code>.row__time</code> and <code>.row__state</code>. Size, speed and time go in <code>.row__facts</code>, which stacks them on a phone.</li><li>The name, the bar and the state are always there. The lead, done, size, speed and time columns are optional. A column no row fills takes no width, so leave its cell and its heading out.</li><li>The bar says what it is in <code>aria-label</code> (the name and the percentage) and, when the state needs more, in <code>aria-valuetext</code> (Paused at 82%). A warning or failed bar uses <code>data-tone</code>. A row that needs attention says why on a second line under its name.</li><li>A bar that moves is set from script (<code>aria-valuenow</code> and the width), not by building the row again, so focus and the open row stay put.</li></ul></div>
+      <div><p class="g-note-h">Phone</p><ul><li>On a screen under 720px wide the headings are hidden and each row stacks. First the name and state, then the bar with its percentage, then size, speed and time in one line. The tick box keeps its 44px target.</li></ul></div>
       <div><p class="g-note-h">When not to</p><ul><li>A bar on its own, or one value against a limit (disk space, a step count): use <code>.meter</code> with <code>.progress</code>.</li><li>Rows with no bar: use <code>.rows</code> or a data list.</li></ul></div>
     </div>
     <h3>Tables that line up</h3>
@@ -592,7 +592,7 @@
 </section>
 
 <section class="g-section" id="pagination" aria-labelledby="pagination-h">
-  <header><h2 id="pagination-h">Pagination</h2><p class="muted">Pages of a long table: where you are in words, Previous and Next, the first and last pages and those either side of this one, and how many rows a page shows.</p></header>
+  <header><h2 id="pagination-h">Pagination</h2><p class="muted">Pages of a long table. It shows where you are in words, Previous and Next, and the first and last pages and those either side of this one. It also sets how many rows a page shows.</p></header>
   <div class="g-demo">
     <h3 id="g-pg-h" tabindex="-1">Download history</h3>
     <div class="table-wrap" data-stack><table class="table" aria-labelledby="g-pg-h"><thead><tr><th scope="col">Name</th><th scope="col">Finished</th><th scope="col" class="numeric">Size</th></tr></thead><tbody id="g-pg-rows"></tbody></table></div>
@@ -639,7 +639,7 @@
 </section>
 
 <section class="g-section" id="printable-card" aria-labelledby="printable-card-h">
-  <header><h2 id="printable-card-h">Printable card</h2><p class="muted">A sign-in or pairing card that reads well on paper: the code, a labelled Copy beside it, a list of terms with their values, and a box for credits. Controls that mean nothing on paper carry <code>.no-print</code>. The template is <code>templates/printable-card.html</code>.</p></header>
+  <header><h2 id="printable-card-h">Printable card</h2><p class="muted">A sign-in or pairing card that reads well on paper. It has the code, a labelled Copy beside it, a list of terms with their values, and a box for credits. Controls that mean nothing on paper carry <code>.no-print</code>. The template is <code>templates/printable-card.html</code>.</p></header>
   <div class="g-demo">
     <section class="device-code__card" aria-labelledby="g-pc-h">
       <h3 id="g-pc-h">Connect your living-room TV</h3>
@@ -685,7 +685,7 @@ Used with permission.</p></div>
 </section>
 
 <section class="g-section" id="toasts" aria-labelledby="toasts-h">
-  <header><h2 id="toasts-h">Toasts and saved notes</h2><p class="muted">A toast is a short message about something that happened: a card in the corner with a coloured edge, a title, an optional line of detail, one optional action and Close. Success, information, warning or error. On settings pages a success is a saved note beside the button instead. An error that belongs to something on the page (a field, a row) also shows there.</p></header>
+  <header><h2 id="toasts-h">Toasts and saved notes</h2><p class="muted">A toast is a short message about an event: a corner card with a coloured edge, title, optional detail line, one optional action and Close. Success, information, warning or error. On settings pages a success is a saved note beside the button instead. An error that belongs to something on the page (a field, a row) also shows there.</p></header>
   <div class="g-demo g-demo--row">
     <button class="btn" type="button" onclick="SharedComponents.toast('Follow saved')">Success</button>
     <button class="btn" type="button" onclick="SharedComponents.toast('Follow saved', { detail: 'New books by Mara Ellison come in by themselves' })">With detail</button>
@@ -741,7 +741,7 @@ Used with permission.</p></div>
 </section>
 
 <section class="g-section" id="log-viewer" aria-labelledby="log-viewer-h">
-  <header><h2 id="log-viewer-h">Log viewer</h2><p class="muted">An app's log as monospace lines: filter by level, search with the matches marked, follow new lines as they come in, wrap long lines and download the whole log. It keeps the newest 10,000 lines and draws only the newest 1,000 that match, so it stays light on a small server. This example holds 10,000 made-up lines.</p></header>
+  <header><h2 id="log-viewer-h">Log viewer</h2><p class="muted">An app's log as monospace lines: filter by level, search with matches marked, follow new lines, wrap long lines and download the whole log. It keeps the newest 10,000 lines and draws only the newest 1,000 that match, so it stays light on a small server. This example holds 10,000 made-up lines.</p></header>
   <div class="g-demo">
     <section class="log-view" data-log-view data-file="jellyfin-example.log" aria-labelledby="g-log-h">
       <h3 id="g-log-h">Jellyfin log</h3>
@@ -767,7 +767,7 @@ Used with permission.</p></div>
   <div class="g-notes">
     <div><p class="g-note-h">When to use it</p><ul><li>An app's or a job's log on its own page or in a wide slide-out, where people find out what went wrong.</li><li>Logs that grow while people read them.</li></ul></div>
     <div><p class="g-note-h">When not to</p><ul><li>A short history of events: use the timeline or event rows.</li><li>Search across many apps' logs: send people to the log file or a log tool.</li></ul></div>
-    <div><p class="g-note-h">Accessibility</p><ul><li>The lines are an ordered list in a scrolling region that the keyboard can reach and scroll; levels are words, with an edge on errors and warnings.</li><li>New lines are never read out; only new errors are, politely, and only while following. Scrolling up pauses following, and the count line says so.</li><li>The level buttons are pressed or not, with their counts in their names; the search says how many lines match.</li></ul></div>
+    <div><p class="g-note-h">Accessibility</p><ul><li>The lines are an ordered list in a scrolling region that the keyboard can reach and scroll. Levels are words, with an edge on errors and warnings.</li><li>New lines are never read out; only new errors are, politely, and only while following. Scrolling up pauses following, and the count line says so.</li><li>The level buttons are pressed or not, with their counts in their names; the search says how many lines match.</li></ul></div>
     <div><p class="g-note-h">Classes and behaviour</p><ul><li><code>.log-view[data-log-view]</code>, <code>__bar</code>, <code>__search</code>, <code>__count</code>, <code>__scroll</code>, <code>__lines</code>, <code>__line[data-level]</code>, <code>__time</code>, <code>__level</code>, <code>__text</code>, <code>__match</code>; <code>[data-log-level]</code>, <code>[data-log-follow]</code>, <code>[data-log-wrap]</code>, <code>[data-log-download]</code>.</li><li><code>SharedComponents.logView(box, {{ lines, maxLines, show, fileName }})</code> returns <code>add(lines)</code> and <code>clear()</code>.</li></ul></div>
   </div>
 </section>

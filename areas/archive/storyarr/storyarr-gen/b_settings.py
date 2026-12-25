@@ -85,7 +85,7 @@ def remove_dialog(did, title, body, button):
 
 
 COMMON_WHAT = ("<strong>Every section uses the settings rows template</strong>: cards with a heading and one line, label and explanation on the left, the control on the right.",
-               "<strong>One save pattern</strong>, modelled on File naming: a save bar that stays in view at the foot of the section, with Save changes, Discard changes and the save state. No more autosave next to explicit saves, or \"Saved\" before the form in one section and after it in another.",
+               "<strong>One save pattern</strong>, modelled on File naming: a save bar that stays in view at the foot of the section. It has Save changes, Discard changes and the save state. No more autosave next to explicit saves, or \"Saved\" before the form in one section and after it in another.",
                "<strong>Things with several fields open a slide-out</strong> with Save, Cancel, Test and Remove in its footer; removing always asks in a dialog.")
 
 
@@ -143,7 +143,7 @@ def general():
 <li class="row row--no-lead"><div><div class="row__title">Lanterns Under Ice needs attention</div><div class="row__meta">30 Oct, 20:42</div></div><div class="row__side"><span class="chip" data-tone="success">Sent</span></div></li></ul></div></details>""",
         edit_foot("Save channel", ("Delete", "dlg-del-channel"), test=True))
     dialogs = remove_dialog("dlg-del-channel", "Delete the Discord: #books channel?", "Storyarr stops sending to this webhook. Its delivery history is deleted. Other channels are not affected.", "Delete channel")
-    return gpage("general", "General", ["<strong>Display is called Display</strong>, not \"General\" like its group. Its three resets and three status lines become one save bar; the card hints say what is saved in this browser and what is saved to your account.",
+    return gpage("general", "General", ["<strong>Display is called Display</strong>, not \"General\" like its group. Its three resets and three status lines become one save bar. The card hints say what is saved in this browser and what is saved to your account.",
                                         "<strong>Notification channels are rows</strong>; add, edit, test and delivery history open in a slide-out next to the list instead of a form at the top of the page. <strong>Deleting a channel now asks first</strong> (today it deletes at once)."],
                  [display, notif], panels, dialogs, [("phone=1", "Display rows stack; the save bar stays at the foot of the window.", 760), ("phone=1&open=panel-channel", "Channel editing in the slide-out, full width.", 760)])
 
@@ -284,7 +284,7 @@ def library():
 <ul class="rows">{folders}</ul><p class="small muted">Only folders Storyarr can write to are shown.</p>""",
               '<button class="btn btn--primary" type="button">Use /data/audiobooks</button><button class="btn btn--quiet" type="button" data-closes>Cancel</button>', wide=True)
     dialogs = remove_dialog("dlg-rm-server", "Remove Audiobookshelf?", "Storyarr stops reading its 2 libraries. Files on the disk are not touched, and you can add the server again.", "Remove server")
-    return gpage("library", "Library", ["<strong>One way to add and edit</strong> in Libraries: today the section has a popover, an inline form and modals. Now an Add server menu in the card header, and every server, library and folder edits in a slide-out (the folder picker in a wide one).",
+    return gpage("library", "Library", ["<strong>One way to add and edit</strong> in Libraries: today the section has a popover, an inline form and modals. Now an Add server menu is in the card header. Every server, library and folder edits in a slide-out (the folder picker in a wide one).",
                                         "<strong>One status per server</strong> instead of two status widgets and a page notice for the test result. File naming keeps its builder; its join select grows from 22px to 44px."],
                  [libs, naming], panels, dialogs, PHONE_DEFAULT + [("phone=1&open=panel-folder", "The folder picker fills the width on phones.", 760)])
 

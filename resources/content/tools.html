@@ -4,7 +4,7 @@
 <div class="notice" role="note">{{i:info}}<div class="notice__body"><span class="notice__title">Before you begin:</span><p>You need Python 3 and a copy of the repository. Run every command from the repository's own folder.</p></div></div>
 
 <h2 id="site">Build the site: site.py</h2>
-<p>Makes one page for each part of the design system: the foundations, each group of components, the patterns and each guide, with the home page, the search and the old <code>gallery.html</code> address. The components come from <code>gallery.src.html</code> and the guides from <code>docs/*.md</code>. It also makes the Tokens page from <code>tokens.css</code> and the Icons page from <code>icons.svg</code>. <code>sitepage.py</code> holds the header, menus and footer every page shares. Change those, never the pages. Run it, then <code>build.py</code> for the boards and resources pages.</p>
+<p>Makes one page for each part of the design system: the foundations, each group of components, the patterns and each guide. It also makes the home page, the search and the old <code>gallery.html</code> address. The components come from <code>gallery.src.html</code> and the guides from <code>docs/*.md</code>. It also makes the Tokens page from <code>tokens.css</code> and the Icons page from <code>icons.svg</code>. <code>sitepage.py</code> holds the header, menus and footer every page shares. Change those, never the pages. Run it, then <code>build.py</code> for the boards and resources pages.</p>
 <code class="code-block">python3 tools/site.py</code>
 
 <h2 id="build">Build the boards and resources pages: build.py</h2>
@@ -45,7 +45,7 @@
 }</code>
 
 <h2 id="parts">Make the light form for an app: parts.py</h2>
-<p>Splits the library into a core and one file for each large component (a part), so an app loads a part only on the pages that use it. <code>sync.py</code> runs it for Starboard. <a href="https://github.com/TheMightyTRex/design-system/blob/main/docs/LIBRARY.md">The library guide</a> lists the parts.</p>
+<p>Splits the library into a core and one file for each large component (a part). An app then loads a part only on the pages that use it. <code>sync.py</code> runs it for Starboard. <a href="https://github.com/TheMightyTRex/design-system/blob/main/docs/LIBRARY.md">The library guide</a> lists the parts.</p>
 <code class="code-block">python3 tools/parts.py</code>
 
 <h2 id="plain">Measure plain English: verbose-check.py</h2>
@@ -61,7 +61,7 @@
 <code class="code-block">python3 tools/check_tokens.py ../starboard/web/css/*.css</code>
 
 <h2 id="demos">Check the demos do not overlap: check_demos.mjs</h2>
-<p>Opens every foundations, components and patterns page at 375, 800 and 1280 px wide in the five themes. It fails when anything in a demo is fixed or sticks to the window, reaches up into the site's header, or overlaps another part of its demo. It needs Playwright. In the apps the topic tabs and the A to Z list stick under the header, so the site's styles keep them still inside a demo.</p>
+<p>Opens every foundations, components and patterns page at 375, 800 and 1280 px wide in the five themes. It fails when anything in a demo is fixed, sticks to the window, reaches into the site's header or overlaps another part of its demo. It needs Playwright. The apps' topic tabs and A to Z list stick under the header, so the site's styles keep them still in a demo.</p>
 <code class="code-block">node tools/check_demos.mjs</code>
 
 <h2 id="private">Keep private details out: check-private.sh and install-hooks.sh</h2>

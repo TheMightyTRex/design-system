@@ -363,7 +363,7 @@ other under that width. The step always comes first in the reading order.</p>
 <h2 id="2-the-first-question">2. The first question</h2>
 <ol>
 <li><strong>Ask which job first, when there is more than one.</strong> For a set-up, the jobs are "New install", "Restore a backup"
-   and "Migrate from other apps". Each answer has its own wizard, with its own steps and count. <code>.wizard-paths</code> shows
+   and "Migrate from other apps". Each answer has its own wizard, with its own steps and count. The class <code>.wizard-paths</code> shows
    each job as a card with its stages and number of steps, and marks the chosen one.</li>
 <li><strong>Ask nothing the app can find out.</strong> A migration checks what is already there and plans from it,
    instead of asking.</li>
@@ -396,30 +396,34 @@ wizard (<code>TERMINAL.md</code>).</p>
    name of a settings section.</li>
 <li><strong>Steps that do not apply are left out</strong>, not shown and skipped. While testing, the decision tree still
    lists them, crossed through, with the reason ("Left out: you follow music only").</li>
-<li><strong>A step with too much in it is split into parts</strong>, each its own page. <code>.steps--sub</code> under the progress bar names
-   the parts, with done ones ticked and the current one outlined. It is as wide as the progress bar, the parts share
-   the width equally, and a line joins each part to the next (in the accent colour after a done part). The parts are
-   numbered 1, 2, 3 within the step.</li>
-</ol>
+<li>
+<p><strong>A step with too much in it is split into parts</strong>, each its own page. Under the progress bar, <code>.steps--sub</code> names
+   the parts, ticks done ones and outlines the current one. It is as wide as the progress bar and the parts share
+   the width equally, numbered 1, 2, 3 within the step. A line joins each part to the next (in the accent colour after
+   a done part).</p>
 <p><strong>Each part is a step in the progress bar's total.</strong> When Download apps is steps 6 to 8 of 18, the progress bar
-   says "step 7 of 18" on its second part. On phones the step bar is only the numbers joined by lines. A done part's
-   number becomes a tick, and the names stay for screen readers.</p>
-<p>The summary at the end shows the parts as one line.
-4. <strong>Choices are option cards</strong> (<code>.option-cards</code>, one <code>.option-card</code> each), with a title and one line on
-   what it means for the person.
-5. <strong>Mark one choice "(recommended)"</strong> where one suits most people, in the title, with the reason in its
-   line ("The one most guides use."). Never "easiest", "simple" or other words about difficulty.
-6. <strong>Every choice offers both ways:</strong> "Install and set it up for me" and "I have it already", where the app
-   can do both.
-7. <strong>An optional step has Skip this step and says "(optional)" in its heading</strong> ("Which clips should play? (optional)"),
-   never an asterisk and never "required". A step with no Skip needs an answer. The summary at the end lists what was
-   skipped, each with where to set it later. (After GOV.UK's question pages, 28 November 2026.)
-9. <strong>Ask once, then carry it forward.</strong> Never ask for something the wizard, the app or an earlier step already knows:
-   fill it in, say where it came from, and let the person change it. A name, a folder or an address is entered once.
-10. <strong>The heading is the question, and each page asks one thing.</strong> A step that asks two things is split into two steps
-    (or into parts, point 3). Audit each wizard against this before it ships.
-8. <strong>Defaults are filled in.</strong> Keep the defaults and finish is offered where every remaining step has a
-   safe default.</p>
+says "step 7 of 18" on its second part. On phones the step bar is only the numbers joined by lines. A done part's
+number becomes a tick, and the names stay for screen readers.</p>
+<p>The summary at the end shows the parts as one line.</p>
+</li>
+<li>
+<p><strong>Choices are option cards</strong> (<code>.option-cards</code>, one <code>.option-card</code> each), with a title and one line on
+   what it means for the person.</p>
+</li>
+<li><strong>Mark one choice "(recommended)"</strong> where one suits most people, in the title, with the reason in its
+   line ("The one most guides use."). Never "easiest", "simple" or other words about difficulty.</li>
+<li><strong>Every choice offers both ways:</strong> "Install and set it up for me" and "I have it already", where the app
+   can do both.</li>
+<li><strong>An optional step has Skip this step and says "(optional)" in its heading</strong> ("Which clips should play? (optional)"),
+   never an asterisk and never "required". A step with no Skip needs an answer, and the summary at the end lists what was
+   skipped, each with where to set it later. (After GOV.UK's question pages, 28 November 2026.)</li>
+<li><strong>Ask once, then carry it forward.</strong> Never ask for something the wizard, the app or an earlier step already knows.
+   Fill it in, say where it came from, and let the person change it. A name, a folder or an address is entered once.</li>
+<li><strong>The heading is the question, and each page asks one thing.</strong> A step that asks two things is split into two steps
+    (or into parts, point 3). Audit each wizard against this before it ships.</li>
+<li><strong>Defaults are filled in.</strong> Keep the defaults and finish is offered where every remaining step has a
+   safe default.</li>
+</ol>
 <h2 id="4-buttons">4. Buttons</h2>
 <ul>
 <li><code>.wizard__foot</code>: Continue (primary) first, then Back, then Skip this step on the right.</li>
@@ -428,11 +432,13 @@ wizard (<code>TERMINAL.md</code>).</p>
 <li>Back returns to the step before, including the part before in a step in parts. Nothing is lost by going
   back.</li>
 <li>Continue saves the answer. Nothing is lost silently.</li>
-<li><strong>The browser's Back button goes step to step</strong> (28 November 2026, after GOV.UK). Each step is a history entry, so Back
+<li><strong>The browser's Back button goes step to step</strong> (28 November 2026, after GOV.UK), as each step is a history entry. Back
   returns to the step before, with the answers as the person left them, and Forward returns to where they were. A wizard
-  in a slide-out does the same while it is open (the slide-out's own Close and Escape still close it). The Back button
-  never leaves the wizard from the second step on, and never discards an answer.
-  On a page opened at an address with #part, focus goes to the step's question, not to the part the address names.</li>
+  in a slide-out does the same while it is open (the slide-out's own Close and Escape still close it).</li>
+</ul>
+<p>The Back button never leaves the wizard from the second step on, and never discards an answer.</p>
+<p>On a page opened at an address with #part, focus goes to the step's question, not to the part the address names.</p>
+<ul>
 <li>A step that cannot be left (a job is running) has no Back button, and says why.</li>
 </ul>
 <h2 id="5-progress-bar">5. Progress bar</h2>
@@ -451,18 +457,22 @@ wizard (<code>TERMINAL.md</code>).</p>
   replaces it; a retry draws the step afresh with one new bar, and the jobs already done listed with a tick.</li>
 <li><strong>Words beside the bar:</strong> what is happening, named ("Downloading and starting the apps…"), and which job of how
   many. Never a vague wait message: the timer and the count say that the job is still going.</li>
-<li><strong>On the right, after the timer, how far it has got</strong> when the job can tell. It reads "3 min 12 s · 5 of 12
-  installed" while the apps download, then "9 of 12 running" while they start (TheMightyTRexUK, 7 November 2026).
+<li>
+<p><strong>On the right, after the timer, how far it has got</strong> when the job can tell. It reads "3 min 12 s · 5 of 12
+  installed" during downloads, then "9 of 12 running" as they start (TheMightyTRexUK, 7 November 2026).
   Count from the thing itself (Docker), not from the job's words, and leave the count out when it cannot be asked. In
-  the browser the count is the bar's <code>aria-valuetext</code>.</li>
-</ul>
-<p>In the terminal it follows the timer on the bar line.
-- <strong>Errors go under the bar.</strong> The bar stays where it stopped, marked "did not finish". The problem is under it in
+  the browser the count is the bar's <code>aria-valuetext</code>.</p>
+<p>In the terminal it follows the timer on the bar line.</p>
+</li>
+<li>
+<p><strong>Errors go under the bar.</strong> The bar stays where it stopped, marked "did not finish". The problem is under it in
   plain words, with the choices Try again (recommended), Show the details, or Stop. Never write over the bar, and
-  never move the error before it.
-- <strong>No wrapping:</strong> a bar line is cut to the width it has, so it never runs onto a second line.
-- In the browser the bar is <code>role="progressbar"</code> with <code>aria-valuetext</code> in words. The error is a notice after it, tied
-  to it with <code>aria-describedby</code>, and focus moves to the error's heading.</p>
+  never move the error before it.</p>
+</li>
+<li><strong>No wrapping:</strong> a bar line is cut to the width it has, so it never runs onto a second line.</li>
+<li>In the browser the bar is <code>role="progressbar"</code> with <code>aria-valuetext</code> in words. The error is a notice after it, tied
+  to it with <code>aria-describedby</code>, and focus moves to the error's heading.</li>
+</ul>
 <h2 id="6-review-aid-what-happens-next">6. Review aid: What happens next</h2>
 <p>Testing only (section 1).</p>
 <ul>
@@ -490,31 +500,35 @@ wizard (<code>TERMINAL.md</code>).</p>
 <li>Every step has help for each thing a newcomer may not know: the app, the term, the folder, the command.
   Check this for every step before a wizard ships.</li>
 <li><strong>The links go at the end of the part they explain</strong>, not under the heading. The API key link goes after the API key
-  fields. <code>.help-links</code> holds them, one <code>.help-link</code> each with the square <code>help</code> icon, written as the question ("What
+  fields. The class <code>.help-links</code> holds them, one <code>.help-link</code> each with the square <code>help</code> icon, written as the question ("What
   is a terminal?").</li>
 <li><strong>A step's own help goes at the end of the step</strong>, before the buttons, in one <code>.help-links</code> row. The step's
   questions come first ("Which one is right for me?"). Then comes "Help with this step", which opens the step's help
   centre article in the slide-out (TheMightyTRexUK, 7 November 2026). Never use a fold-out (<code>details</code>) for help.</li>
-<li>A link opens a slide-out (<code>.side-panel-layer</code> with <code>.side-panel</code>, opened with <code>data-opens</code>), because help is longer
+<li>A link opens a slide-out (<code>.side-panel-layer</code> with <code>.side-panel</code>, opened with <code>data-opens</code>). Help is longer
   reading beside the step ("Slide-out, dialog or page" in <code>LIBRARY.md</code>; 4 November 2026). The step stays in view
   beside it on computers. On phones the slide-out is full width.</li>
-<li>The help slide-out is the wide one, about half the screen (<code>.side-panel--wide</code>). Its header (the question, or "Help:
+<li>
+<p>The help slide-out is the wide one, about half the screen (<code>.side-panel--wide</code>). Its header (the question, or "Help:
   " and the step's question, and Close) and its foot stay in view. Only <code>.side-panel__body</code> scrolls. The foot has
-  "Back to set-up" (a secondary button) first.</li>
+  "Back to set-up" (a secondary button) first.</p>
+<p>When the help is a help centre article, it then has "Read it in the help centre" with the <code>help-new-tab</code> icon.</p>
+</li>
+<li>
+<p>When the step has a required field, the help ends with the key "* = Required" (<code>.required-key</code>); the form
+  itself only has the stars (<code>LIBRARY.md</code>, Field).</p>
+</li>
+<li>It follows every slide-out's behaviour. Focus moves to Close and Tab stays inside. Escape, Close and a press outside
+  close it. Focus returns to the link, and the page behind does not scroll.</li>
+<li>Help follows <code>HELP-WRITING.md</code>: the basics first, then what it means for this step. Pictures are
+  figures made from real text, with a caption that says what they show.</li>
 </ul>
-<p>When the help is a help centre article, it then has "Read it in the help centre" with the <code>help-new-tab</code> icon.
-- When the step has a required field, the help ends with the key "* = Required" (<code>.required-key</code>); the form
-  itself only has the stars (<code>LIBRARY.md</code>, Field).
-- It follows every slide-out's behaviour. Focus moves to Close and Tab stays inside. Escape, Close and a press outside
-  close it. Focus returns to the link, and the page behind does not scroll.
-- Help follows <code>HELP-WRITING.md</code>: the basics first, then what it means for this step. Pictures are
-  figures made from real text, with a caption that says what they show.</p>
 <h2 id="9-addresses-and-commands">9. Addresses and commands</h2>
 <ul>
-<li>A server address is a link that opens in a new tab ("(opens in a new tab)" for screen readers), with a copy button
+<li>A server address is a link that opens in a new tab ("(opens in a new tab)" for screen readers). A copy button sits
   beside it. Use <code>.address</code> with <code>.copy-btn</code>.</li>
 <li>A command to run is a <code>.command</code> with a labelled copy button (<code>.copy-btn.copy-btn--label</code>, the word Copy beside the
-  icon), because newcomers may not know the icon.</li>
+  icon). The word is there because newcomers may not know the icon.</li>
 <li>Copying works on plain http too: when the browser refuses the clipboard, <code>components.js</code> copies from a
   hidden text box. The toast says what was copied (<code>data-copied</code>, such as "Address copied").</li>
 </ul>
@@ -531,27 +545,33 @@ wizard (<code>TERMINAL.md</code>).</p>
 service's own page (OAuth), never ask for the person's password for that service.</p>
 <ul>
 <li><strong>Two ways to finish, the same weight</strong>, as option cards: "Complete on the phone" and "Complete in this browser".
-  Offer the phone only where the service has a device flow, which is a short code entered on its own page while the
-  wizard waits by itself. Elsewhere offer the browser alone, with no empty choice. Remember the last way chosen.</li>
-<li><strong>On the phone:</strong> <code>.qr-card</code> has the QR code of the service's own page, dark on white in every theme. The QR code is
-  never the only way. The page is written out as an <code>.address</code> with Copy, and the code is a <code>.device-code</code> with a
+  Offer the phone only where the service has a device flow: a short code entered on its own page. Meanwhile the
+  wizard waits by itself. Elsewhere offer the browser alone, with no empty choice, and remember the last way chosen.</li>
+<li>
+<p><strong>On the phone:</strong> <code>.qr-card</code> has the QR code of the service's own page, dark on white in every theme, never as
+  the only way. The page is written out as an <code>.address</code> with Copy. The code is a <code>.device-code</code> with a
   labelled Copy button, whose label spells it out a character at a time. Under it, <code>.signin-wait</code> shows the words and
-  the time left in a polite live region, said only when they change, and a busy bar.</li>
-</ul>
-<p>When the approval arrives, the wizard moves on by itself and says so. At the time limit it says so, with Try again.
-- <strong>In this browser:</strong> <code>.signin-card</code> with <code>.signin-steps</code> has three parts. First, open the sign-in page, as a new-tab
-  link styled as a secondary button, because the step's primary button is Continue, after the address is pasted.
-  Second, what the browser shows after (a made-up example of the address in <code>.signin-example</code>). Third, the field for
+  the time left in a polite live region, said only when they change, and a busy bar.</p>
+<p>When the approval arrives, the wizard moves on by itself and says so. At the time limit it says so, with Try again.</p>
+</li>
+<li>
+<p><strong>In this browser:</strong> <code>.signin-card</code> with <code>.signin-steps</code> has three parts. First, open the sign-in page, as a new-tab
+  link styled as a secondary button. The step's primary button is Continue, after the address is pasted.
+  Second, what the browser shows after (a made-up example of the address in <code>.signin-example</code>); third, the field for
   the whole address.</p>
-<p>Say why in one plain sentence. The app checks what is pasted before it uses it.
-- <strong>Keys or a password instead:</strong> a service that signs in with keys asks for them on the step, each field with where
-  to find it.
-- <strong>Then test before saving:</strong> <code>.test-checks</code>, one line for each check (reach, write, read back, remove), each with
+<p>Say why in one plain sentence. The app checks what is pasted before it uses it.</p>
+</li>
+<li>
+<p><strong>Keys or a password instead:</strong> a service that signs in with keys asks for them on the step, each field with where
+  to find it.</p>
+</li>
+<li><strong>Then test before saving:</strong> <code>.test-checks</code>, one line for each check (reach, write, read back, remove), each with
   its state in an icon and in words. A failed check says what to do; a sign-in the service no longer accepts says
-  "Sign in again", which goes back to the sign-in step.
-- <strong>Closing part way</strong> ends the sign-in and keeps nothing; focus goes back to the button that opened the slide-out.
-- Anything set up this way gets <strong>Test connection</strong> beside it afterwards. The result is in <code>.tested</code> (an icon, the
-  word, and when it was tested), and it is kept so it shows when the page is opened again.</p>
+  "Sign in again", which goes back to the sign-in step.</li>
+<li><strong>Closing part way</strong> ends the sign-in and keeps nothing; focus goes back to the button that opened the slide-out.</li>
+<li>Anything set up this way gets <strong>Test connection</strong> beside it afterwards. The result is in <code>.tested</code> (an icon, the
+  word, and when it was tested). It is kept, so it shows when the page is opened again.</li>
+</ul>
 <h3 id="check-before-writing">Check before writing</h3>
 <ul>
 <li>The step before anything is written is a table (<code>.table.table--fixed.table--middle</code> in <code>.table-wrap[data-stack]</code>).
@@ -559,14 +579,14 @@ service's own page (OAuth), never ask for the person's password for that service
   table too, never a list of terms (TheMightyTRexUK, 7 November 2026).</li>
 </ul>
 <h2 id="10-the-end-check-your-answers">10. The end: Check your answers</h2>
-<p>(28 November 2026, after GOV.UK's check answers page.) The end of every wizard that writes something is a page called
+<p>This follows GOV.UK's check answers page (28 November 2026). The end of every wizard that writes something is a page called
 <strong>Check your answers</strong>, before anything is written.</p>
 <ul>
 <li>One row for each answer (<code>.wizard-summary.wizard-summary--check</code>): the question in bold, the answer under it, and a
   <strong>Change</strong> link named for the question ("Change Style"). A skipped step says "(skipped)" and where to set it later.</li>
-<li><strong>Change returns to that step, and then to Check your answers</strong>, not through every step in between. The step's
+<li><strong>Change returns to that step, then to Check your answers</strong>, not through every step in between. The step's
   Continue button then says "Check your answers".</li>
-<li>A Check your answers page that is a table (<code>.table</code>, section 9, Check before writing) keeps its Change button on each row
+<li>A Check your answers page may be a table (<code>.table</code>, section 9, Check before writing). It keeps its Change button on each row
   and works the same way.</li>
 <li>The confirm button names what it does ("Write the files", "Switch to Plex", "Start the breaks"), never "Submit" or
   "Finish". It is the one primary button.</li>
@@ -583,16 +603,15 @@ service's own page (OAuth), never ask for the person's password for that service
 <li>"Select", not "click"; "enter", not "type in".</li>
 <li>Example data is made up: addresses in 192.0.2.x, people called Alex and Sam.</li>
 <li>A link that leaves the app says "(opens in a new tab)".</li>
-<li>An error is beside its field and says what to do. A step with errors also shows the error summary at its top,
-  "There is a problem", with a link to each field, and moves focus to it (<code>SharedComponents.showErrors</code>; GOV.UK's pattern).
-  The page title starts "Error: ". A terminal wizard puts the same words in plain lines under the question.</li>
+<li>An error is beside its field and says what to do. A step with errors also moves focus to the error summary "There is a
+  problem" at its top, with a link to each field. The page title starts "Error: " (<code>SharedComponents.showErrors</code>; GOV.UK's pattern). A terminal wizard puts the same words in plain lines under the question.</li>
 </ul>
 <h2 id="12-feedback-in-a-wizard">12. Feedback in a wizard</h2>
 <p>Every wizard carries <a href="https://github.com/TheMightyTRex/snaglist">Snaglist</a>, so people can say where it went
 wrong while they are in it (5 November 2026):</p>
 <ul>
 <li>The <strong>Send feedback</strong> button is always there. Each report says which step it came from (the step's id as Snaglist's
-  page or part), so you can follow a report back to the exact question.</li>
+  page or part). You can follow a report back to the exact question.</li>
 <li>Reports go to the app's GitHub issues by default. A wizard often runs on a computer that is not online yet, so offer
   Snaglist's <strong>Show as a QR code</strong> too. The phone scans it and opens the same pre-filled issue. When the browser says
   it is offline, that choice comes first, with the reason.</li>
@@ -609,29 +628,29 @@ wrong while they are in it (5 November 2026):</p>
 <li>With the testing setting off, neither review aid shows and the step has the whole width.</li>
 <li>Four themes, 175% text, a phone at 390px wide: nothing wider than the screen.</li>
 <li>Keyboard only: every choice, link, dialog and Back works, and focus moves to each new step's heading. The browser's Back
-   button goes step to step. Change on Check your answers returns to that step and then to the answers.</li>
+   button goes step to step. Change on Check your answers returns to that step, then to the answers.</li>
 <li>A screen reader hears the progress, the step's state and the chosen choice.</li>
 <li>Send feedback opens from every step, the report names the step, and the QR code scans with a phone.</li>
 <li>An app with a browser and a terminal set-up: walk every job in both, step by step side by side. Both ask the same
    questions in the same order with the same defaults (section 2, One wizard, two ways to show it).</li>
 </ol>
 <h2 id="14-a-wizard-in-a-slide-out-26-november-2026">14. A wizard in a slide-out (26 November 2026)</h2>
-<p>Most wizards are pages (section 1). A job of three steps or fewer, started from a screen and finished on it, may be a wizard in a wide slide-out instead: Starboard's media server switch is the model. The rules of this guide still hold, with these changes.</p>
+<p>Most wizards are pages (section 1). A job of three steps or fewer, started from a screen and finished on it, may be a wizard in a wide slide-out instead. Starboard's media server switch is the model. The rules of this guide still hold, with these changes.</p>
 <ul>
 <li><strong>When.</strong> Three steps or fewer, no review aids needed, and the person should come back to the screen they started from. Four steps or more, or a job that needs What happens next or a decision tree, is a page wizard.</li>
 <li><strong>Frame.</strong> A wide slide-out (<code>.side-panel--wide</code>), with <code>.panel-wizard</code> in its body. The foot holds Next (primary), Back and Cancel, in that order. Cancel closes the slide-out and nothing has changed.</li>
 <li><strong>Progress.</strong> One muted line, "Step 1 of 3", at the start of the body (<code>.panel-wizard__count</code>), then the step's heading (an <code>h3</code> with <code>tabindex="-1"</code>). A job that takes time also shows the bar and the count of section 5 (<code>.wizard-progress</code>, <code>.wizard-job</code>).</li>
 <li><strong>Focus and words.</strong> When the step changes, focus moves to the step's heading and the step's result goes into a polite live region. The last step's button names the action ("Switch to Plex"), not "Finish".</li>
 <li><strong>Nothing changes until the last step.</strong> The first step says so, and says what can be undone and for how long ("You can go back for 24 hours afterwards").</li>
-<li><strong>What moves.</strong> A <code>.plain-list</code> where each item has a state chip in words (Works after the switch, Waits after the switch, Needs pointing at the new media server). The chips come from the status table in <code>CONTENT-DESIGN.md</code> section 6, or are added to it.</li>
+<li><strong>What moves.</strong> A <code>.plain-list</code> where each item has a state chip in words. The chips are Works after the switch, Waits after the switch and Needs pointing at the new media server. The chips come from the status table in <code>CONTENT-DESIGN.md</code> section 6, or are added to it.</li>
 <li><strong>History.</strong> Each step is a history entry while the slide-out is open, so the browser's Back goes step to step (section 4). When the slide-out closes, it calls <code>SharedComponents.leaveWizards(panel)</code>. That takes the browser back past the wizard's steps, so the page's own Back works as before.</li>
-<li><strong>Help.</strong> A "What is..." link in the step opens in a new slide-out only when the step is not itself in one; inside a slide-out, give the answer in the step.</li>
+<li><strong>Help.</strong> A "What is..." link in the step opens in a new slide-out only when the step is not itself in one. Inside a slide-out, give the answer in the step.</li>
 <li><strong>Feedback.</strong> The Snaglist link of section 12 sits in the foot of the last step.</li>
 </ul>
 <p>The components page "Wizard in a slide-out" shows it, and <code>LIBRARY.md</code>, App patterns, lists the classes.</p>
 <h2 id="15-variants-28-november-2026">15. Variants (28 November 2026)</h2>
-<p>There is <strong>one wizard</strong>. A variant adds to it, never replaces it: the same steps, words, buttons, progress and behaviour,
-so first-run set-up, upgrades, restores, migrations, Bring in and a plug-in's set-up all feel the same. The components
+<p>There is <strong>one wizard</strong>. A variant adds to it, never replaces it, and keeps the same steps, words, buttons, progress and behaviour.
+So first-run set-up, upgrades, restores, migrations, Bring in and a plug-in's set-up all feel the same. The components
 page, Wizard variants, shows each one working.</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 2"><table>
 <thead>
@@ -660,7 +679,7 @@ page, Wizard variants, shows each one working.</p>
 <tr>
 <td><strong>Preview beside the step</strong></td>
 <td>The effect of a choice is something to show in a picture</td>
-<td><code>.wizard-preview</code> as a second column in <code>.wizard-layout</code>, after the step in the reading order. A picture or a drawing made of styles, never video; a text caption in a polite status, said after a change and never when the page opens; nothing moves with less motion asked for. On a phone it goes under the step</td>
+<td><code>.wizard-preview</code> as a second column in <code>.wizard-layout</code>, after the step in the reading order. A picture or a drawing made of styles, never video. A text caption in a polite status, said after a change and never when the page opens. Nothing moves with less motion asked for. On a phone it goes under the step</td>
 </tr>
 <tr>
 <td><strong>Media card in an option card</strong></td>
@@ -680,7 +699,7 @@ page, Wizard variants, shows each one working.</p>
 <tr>
 <td><strong>In a slide-out</strong></td>
 <td>Three steps or fewer (section 14)</td>
-<td>Same rules, with the step in script markup in the slide-out's body and <code>data-foot</code> naming its foot; the history entries are made while it is open and left with <code>leaveWizards()</code> when it closes</td>
+<td>Same rules, with the step in script markup in the slide-out's body and <code>data-foot</code> naming its foot. The history entries are made while it is open and left with <code>leaveWizards()</code> when it closes</td>
 </tr>
 <tr>
 <td><strong>In a terminal</strong></td>

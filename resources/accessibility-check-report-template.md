@@ -61,8 +61,8 @@ Make one table for each page, slide-out, dialog or wizard step. Result is Pass, 
 
 ## 5. Assistive technology
 
-Status is Verified (an AI or person used it and heard the result) or Expected (the steps and wording are written
-but nobody has run them) or Not tested.
+Status is Verified, Expected or Not tested. Verified means an AI or person used it and heard the result. Expected means the steps and wording are written
+but nobody has run them.
 
 | Technology | Browser | Status | What was announced | Matches the expected wording? | Needs a person? |
 |---|---|---|---|---|---|

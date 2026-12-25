@@ -304,13 +304,13 @@
 <main class="s-main" id="main" tabindex="-1">
 <nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">AI-triggered checks</li></ol></nav><div class="s-doc"><div class="page-head"><div class="page-head__text"><h1>AI-triggered checks</h1><p class="page-head__summary">Accessibility and security guide. <a href="https://github.com/TheMightyTRex/design-system/blob/main/docs/AI-CHECKS.md">Edit this guide on GitHub</a>.</p></div></div><div class="prose">
 
-<p>Version 1.0, 26 November 2026. How the owner asks an AI assistant to run a standard check with a short phrase, what
-the assistant must do, what it must report, and what it cannot do without a person. The first check is the
+<p>Version 1.0, 26 November 2026, on how the owner asks an AI assistant to run a standard check with a short phrase. It also
+says what the assistant must do and report, and what it cannot do without a person. The first check is the
 <strong>Accessibility check</strong> (section 5). Every word follows <code>CONTENT-DESIGN.md</code>.</p>
 <h2 id="about-this-guide">About this guide</h2>
 <h3 id="what-it-is-for">What it is for</h3>
 <p>Some checks are long, and a quick version is tempting. A person who says "do an accessibility check" may mean a quick scan,
-and an assistant may do only a quick scan. An AI-triggered check fixes that. It gives the check a name, a trigger
+and an assistant may do only a quick scan. An AI-triggered check fixes that by giving the check a name, a trigger
 phrase, a fixed list of steps and a fixed report. When the owner uses the phrase, the assistant does all of it.</p>
 <h3 id="who-it-is-for">Who it is for</h3>
 <p>The owner of a project who wants the same full check each time. Developers and reviewers who want to run or read
@@ -360,14 +360,14 @@ and say why. Never write "Pass" for something you did not run.</p>
 </table></div>
 <p>It is not a replacement for people. It is a way to get the same careful work, every time, quickly.</p>
 <h2 id="2-how-the-owner-starts-one">2. How the owner starts one</h2>
-<p>The owner enters the trigger phrase and, if needed, the scope. For example:</p>
+<p>The owner enters the trigger phrase and, where useful, the scope. For example:</p>
 <ul>
 <li>"Accessibility check on the Updates page."</li>
 <li>"Run the accessibility check on the whole design system."</li>
 <li>"A11y check, plug-in tabs only."</li>
 </ul>
-<p>If the owner gives no scope, the assistant asks one short question: "Which pages, plug-in or part?" It does not
-guess a wider or narrower scope.</p>
+<p>If the owner gives no scope, the assistant does not guess a wider or narrower scope. It asks one short
+question: "Which pages, plug-in or part?"</p>
 <p>The skill file that holds the assistant's copy of a check lives in the assistant's skills folder (<code>SKILL.md</code>) on the
 owner's computer. <strong>The skill is the AI's copy of this guide.</strong> This guide is the published version. When they
 differ, the newer one wins, and whoever notices the difference tells the owner so that both are made the same.</p>
@@ -392,19 +392,19 @@ differ, the newer one wins, and whoever notices the difference tells the owner s
 <p>An assistant can run tools, read code and use a browser. It cannot do these, and the report must say so:</p>
 <ul>
 <li><strong>Hear a screen reader on a device it does not have.</strong> JAWS, NVDA, Narrator, VoiceOver, TalkBack and Dragon run
-  on Windows, Apple or Android devices. An assistant on a Linux server may be able to run Orca, and that is all.
+  on Windows, Apple or Android devices. An assistant on a Linux server may run Orca, and that is all.
   Everything else is marked <strong>Expected</strong>: the steps and wording are written, and a person must confirm them.</li>
 <li><strong>Judge comfort.</strong> Whether a page is tiring, confusing or slow to use for a real person.</li>
 <li><strong>Replace people who use assistive technology.</strong> The check reduces the problems that testing with those people
   would find. It does not remove the need for that testing.</li>
 <li><strong>Be sure about wording.</strong> Each screen reader says the same thing in its own way, and versions change. The
-  wording in this guide is a guide, not a promise.</li>
+  wording given here is a guide, not a promise.</li>
 </ul>
 <p>Anything an assistant cannot verify goes in the report under "What needs a person", with exact steps.</p>
 <h2 id="5-the-accessibility-check">5. The Accessibility check</h2>
-<p>Added 26 November 2026 at the owner's request (task DASH-606): "do a full accessibility check for all types of
-assistive technology and check it is in a logical order and is not repeating words and actions where it is not
-needed."</p>
+<p>Added 26 November 2026 at the owner's request (task DASH-606). The owner asked for a full accessibility check for all
+types of assistive technology. It also checks for a logical order, and for words and actions repeated where they are
+not needed.</p>
 <h3 id="51-trigger-phrases">5.1 Trigger phrases</h3>
 <p>Any of these starts the Accessibility check:</p>
 <ul>
@@ -414,7 +414,7 @@ needed."</p>
 <li>"Screen reader check", "keyboard check" or "logical order check" (all of the check still runs, not only the
   part named)</li>
 </ul>
-<p>An accessibility check is never only a scan. The assistant does every step in this section, or says what it did not do.</p>
+<p>An accessibility check is never only a scan. The assistant does every step of this procedure, or says what it did not do.</p>
 <h3 id="52-before-you-start">5.2 Before you start</h3>
 <ul>
 <li>Say the scope: which pages, plug-in or part of the design system.</li>
@@ -460,22 +460,22 @@ needed."</p>
 </tr>
 </tbody>
 </table></div>
-<p>For the design system itself, which has no <code>a11y.sh</code>, run axe-core on each changed page in the five themes (Light,
-Dark, Soft dark, High contrast, High contrast dark) and run <code>node tools/check_demos.mjs</code>. Also try large text (175%), wider
+<p>The design system itself has no <code>a11y.sh</code>. Run axe-core on each changed page in the five themes (Light,
+Dark, Soft dark, High contrast, High contrast dark), and run <code>node tools/check_demos.mjs</code>. Also try large text (175%), wider
 text spacing, a short window, 320 px wide and zoom to 400%. Record the numbers.</p>
 <p><strong>Step 2: every type of assistive technology.</strong> Section 5.4 lists the exact steps for each. Run each one you can.
 Write "Not tested" and give the steps for the rest.</p>
 <p><strong>Step 3: logical reading and focus order.</strong> On every page, slide-out, dialog and wizard:</p>
 <ol>
-<li>Tab through from the top. Focus moves in the same order as the eye: top to bottom, left to right in a language
-   that reads that way, and in the order of the task.</li>
+<li>Tab through from the top. Focus follows the eye and the task: top to bottom, and left to right where
+   the language reads that way.</li>
 <li>Read the page with a screen reader or the accessibility tree. The reading order matches the visual order.</li>
 <li>The headings list reads like a contents page: one h1, no skipped levels.</li>
 <li>The landmarks (header, navigation, main, footer) are in order and each has a distinct name when there is more
    than one of a kind.</li>
-<li>After every action, focus lands in a sensible place: a dialog or slide-out moves it in and returns it to the
-   opener on close; a menu returns it to its button; an error moves it to the error summary or first bad field; a
-   save, delete or update keeps it where the person was; a bulk action moves it to the next sensible item.</li>
+<li>After every action, focus lands in a sensible place. A dialog or slide-out moves it in, and returns it to the
+   opener on close. A menu returns it to its button, and an error moves it to the error summary or first bad field. A
+   save, delete or update keeps it where the person was, and a bulk action moves it to the next sensible item.</li>
 <li>Nothing opens or moves focus by itself when the page loads.</li>
 <li>Each live region says the right short thing, once.</li>
 </ol>
@@ -489,7 +489,7 @@ Write "Not tested" and give the steps for the rest.</p>
 <li>a section intro that repeats its heading;</li>
 <li>landmarks that add nothing, such as a <code>nav</code> around one link;</li>
 <li>tab stops that add nothing, such as a decorative icon that can take focus;</li>
-<li>an icon beside a name that is read as well as the name.</li>
+<li>an icon beside a name that is read out along with the name.</li>
 </ul>
 <p>For each one, write the fix. Where a script can catch the problem (order, duplicate names), add or extend an
 automatic check rather than fixing it by hand only.</p>
@@ -498,8 +498,8 @@ automatic check rather than fixing it by hand only.</p>
 <p>For each technology: how to start it, the steps for one page, what you expect to hear, and whether an assistant
 can verify it. <strong>Verified</strong> means a person or assistant ran it and heard the result. <strong>Expected</strong> means the steps
 and wording come from the vendors' guides and the standards in section 5.5, and nobody has run them on this page.</p>
-<p>Use the same short test page set for every technology: the page's heading, its main navigation, one form with a
-required field and an error, a button that opens a dialog, and a change that is announced (a save).</p>
+<p>Use the same short test page set for every technology. It holds the page's heading, its main navigation and one form with a
+required field and an error. It also holds a button that opens a dialog, and a change that is announced (a save).</p>
 <h4 id="screen-readers">Screen readers</h4>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 3"><table>
 <thead>
@@ -653,7 +653,7 @@ point and check the vendor's guide for the version in use.</p>
 <tr>
 <td><strong>Touch on a phone and target size</strong></td>
 <td>Use a real phone or a 375 px emulation with touch. Measure each control.</td>
-<td>Targets are at least 44 px, apart from dense table rows at 32 px (WCAG 2.5.8 sets 24 px as the floor, and nothing is smaller). No action needs a gesture with more than one finger or a drag with no button. The page works upright and sideways.</td>
+<td>Targets are at least 44 px, apart from dense table rows at 32 px. WCAG 2.5.8 sets 24 px as the floor, and nothing is smaller. No action needs a gesture with more than one finger or a drag with no button. The page works upright and sideways.</td>
 <td>Yes for size and layout: the scan checks target size today, and a per-control confirmation is in progress in Starboard. A person confirms touch comfort.</td>
 </tr>
 <tr>
