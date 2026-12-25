@@ -2,7 +2,9 @@
 """Builds the design system site, one page for each part, from the sources. Run: python3 tools/site.py
 
   Sources                          Pages
-  gallery.src.html (94 sections)   foundations/*.html, components/*.html, patterns/*.html (PARTS below)
+  gallery.src.html                 foundations/*.html, components/*.html, patterns/*.html (PARTS below): a page for each
+                                   group, and when a group has more than one part, a page for each part in a folder named
+                                   for the group (components/inputs/fields.html); the group page then lists its parts
   docs/*.md                        guides/*.html (GUIDES below), with a left menu, contents and Previous and Next
   icons.svg                        foundations/icons.html
   tokens.css                       foundations/tokens.html (every token, by theme)
@@ -183,13 +185,37 @@ def main():
         by_start.setdefault(owner[i], []).append((i, h))
     panel_html, script_chunks = panels(), chunks()
 
+    # Each part has its own page (DASH-600). A page's parts are its sections whose id does not start with g-; a g- section
+    # is a demo of the part before it and stays on that part's page. A page with one part is that part's page. A page
+    # with more lists its parts as cards, and each part is <area>/<page>/<part>.html.
+    site = []  # every page in reading order
+    for part in PARTS:
+        start, area, slug, name, icon, summary = part
+        split = []
+        for i, h in by_start[start]:
+            if i.startswith("g-") and split:
+                split[-1][1].append((i, h))
+            else:
+                split.append((i, [(i, h)]))
+        group_rel = f"{area}/{slug}.html"
+        if len(split) == 1:
+            site.append({"rel": group_rel, "part": part, "name": name, "summary": summary, "secs": by_start[start], "kind": "page"})
+            continue
+        kids = [{"rel": f"{area}/{slug}/{i}.html", "part": part, "name": heading_of(s[0][1]), "summary": blurb_of(s[0][1]) or summary,
+                 "secs": s, "kind": "part"} for i, s in split]
+        site.append({"rel": group_rel, "part": part, "name": name, "summary": summary, "secs": [], "kind": "group", "kids": kids})
+        site.extend(kids)
     # Where every id lives, so a link to #media from another page goes to the page that has it.
     page_of = {}
-    for part in PARTS:
-        for i, h in by_start[part[0]]:
-            page_of[i] = f"{part[1]}/{part[2]}.html"
+    for entry in site:
+        for i, h in entry["secs"]:
+            page_of[i] = entry["rel"]
             for m in re.finditer(r'\sid="([\w-]+)"', h):
-                page_of.setdefault(m.group(1), f"{part[1]}/{part[2]}.html")
+                page_of.setdefault(m.group(1), entry["rel"])
+
+    for entry in site:
+        if entry["kind"] == "group":
+            GROUPS[entry["part"][0]] = entry["kids"]
 
     # The header's second row for each area, and the guides' own pages.
     menu = {}
@@ -200,59 +226,8 @@ def main():
     # Pages in reading order, for Previous and Next within an area.
     order = {a: [(p[3], f"{p[2]}.html") for p in PARTS if p[1] == a] for a in AREAS}
 
-    for k, part in enumerate(PARTS):
-        start, area, slug, name, icon, summary = part
-        rel = f"{area}/{slug}.html"
-        group = [p for p in PARTS if p[1] == area]
-        idx = group.index(part)
-        secs_here = by_start[start]
-        body_secs = "\n\n".join(h for _, h in secs_here)
-        # The labels in the notes under each demo (Behaviour, Classes) are headings in the source; here they are
-        # labels, so no heading is skipped.
-        body_secs = re.sub(r"<div><h[34]>(.*?)</h[34]>", r'<div><p class="g-note-h">\1</p>', body_secs)
-        # Links to sections on other pages.
-        here_ids = set(re.findall(r'\sid="([\w-]+)"', body_secs))
-        def fix(m):
-            target = m.group(1)
-            if target in here_ids or target not in page_of:
-                return m.group(0)
-            dest = page_of[target]
-            dest = dest.split("/", 1)[1] if dest.startswith(area + "/") else "../" + dest
-            return f'href="{dest}#{target}"'
-        body_secs = re.sub(r'href="#([\w-]+)"', fix, body_secs)
-        # The site header already holds the Display slide-out, so a demo that opens it uses that one (one id per page).
-        used_panels = "".join(h for pid, h in panel_html.items() if pid != "g-panel-display" and f'data-opens="{pid}"' in body_secs)
-        used_panels = re.sub(r'href="#([\w-]+)"', fix, used_panels)
-        script = "".join(code for cid, code in script_chunks.items() if f'id="{cid}"' in body_secs)
-        script = script.replace('.g-nav ol a', '.s-nav ol a')
-        script = f"<script>\n{script}\n</script>" if script.strip() else ""
-        links = [(f"#{i}", re.sub(r"<[^>]+>", "", re.search(r"<h2[^>]*>(.*?)</h2>", h, re.S).group(1))) for i, h in secs_here]
-        sibs = [(p[3], f"{p[2]}.html") for p in group]
-        nav = left_nav(AREAS[area][0], sibs, f"{slug}.html", "On this page", links)
-        prev = (group[idx - 1][3], f"{group[idx - 1][2]}.html") if idx else None
-        nxt = (group[idx + 1][3], f"{group[idx + 1][2]}.html") if idx + 1 < len(group) else None
-        # Previous of the first page and next of the last page lead into the neighbouring area.
-        if not prev and k:
-            q = PARTS[k - 1]
-            prev = (q[3], f"../{q[1]}/{q[2]}.html")
-        if not nxt and k + 1 < len(PARTS):
-            q = PARTS[k + 1]
-            nxt = (q[3], f"../{q[1]}/{q[2]}.html")
-        # The icons page follows the type page.
-        body = (crumbs([("Home", "../index.html"), (AREAS[area][0], f"../{area}/index.html"), (name, None)]) +
-                f'<div class="g-main"><div class="page-head"><div class="page-head__text"><h1>{esc(name)}</h1>'
-                f'<p class="page-head__summary">{esc(summary)}</p></div></div>\n{body_secs}\n</div>' +
-                pager(prev, nxt))
-        text = sitepage.page(root="../", main=area, current=rel, title=name, body=body, side=nav, css=SITE_CSS,
-                             note="Made by tools/site.py from gallery.src.html", script=script)
-        text = text.replace("<!--ICONS-->", "<!--ICONS-->", 1)
-        text = text.replace("\n</body>", f"\n{used_panels}\n</body>", 1)
-        text = text.replace('<main class="s-main" id="main" tabindex="-1">', '<main class="s-main" id="main" tabindex="-1">', 1)
-        write(rel, text)
-        text_only = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body_secs))
-        heads = re.findall(r"<h[23][^>]*>(.*?)</h[23]>", body_secs, re.S)
-        pages.append({"title": name, "area": AREAS[area][0], "url": rel, "summary": summary,
-                      "text": html.unescape(" ".join(re.sub(r"<[^>]+>", "", h) for h in heads)) + " " + html.unescape(text_only)[:1200]})
+    for k, entry in enumerate(site):
+        render(entry, site[k - 1] if k else None, site[k + 1] if k + 1 < len(site) else None, page_of, panel_html, script_chunks)
 
     foundations_extras()
     tokens_page()
@@ -260,6 +235,93 @@ def main():
     landings(by_start)
     write_search_and_stub(page_of)
     print(len(pages), "pages")
+
+
+def heading_of(h):
+    return html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h2[^>]*>(.*?)</h2>", h, re.S).group(1))).strip()
+
+
+def blurb_of(h):
+    m = re.search(r"<header>.*?<p[^>]*>(.*?)</p>", h, re.S)
+    return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
+
+
+def render(entry, before, after, page_of, panel_html, script_chunks):
+    """Writes one page of the site: a part, a page of one part, or a page that lists its parts."""
+    rel, (start, area, slug, gname, icon, gsummary) = entry["rel"], entry["part"]
+    name, summary = entry["name"], entry["summary"]
+    root = "../" * rel.count("/")
+    group_rel = f"{area}/{slug}.html"
+    secs_here = entry["secs"]
+    body_secs = "\n\n".join(h for _, h in secs_here)
+    # The labels in the notes under each demo (Behaviour, Classes) are headings in the source; here they are
+    # labels, so no heading is skipped.
+    body_secs = re.sub(r"<div><h[34]>(.*?)</h[34]>", r'<div><p class="g-note-h">\1</p>', body_secs)
+    here_ids = set(re.findall(r'\sid="([\w-]+)"', body_secs))
+    def fix(m):
+        target = m.group(1)
+        if target in here_ids or target not in page_of:
+            return m.group(0)
+        return f'href="{root}{page_of[target]}#{target}"'
+    body_secs = re.sub(r'href="#([\w-]+)"', fix, body_secs)
+    # The site header already holds the Display slide-out, so a demo that opens it uses that one (one id per page).
+    used_panels = "".join(h for pid, h in panel_html.items() if pid != "g-panel-display" and f'data-opens="{pid}"' in body_secs)
+    used_panels = re.sub(r'href="#([\w-]+)"', fix, used_panels)
+    script = "".join(code for cid, code in script_chunks.items() if f'id="{cid}"' in body_secs)
+    script = script.replace('.g-nav ol a', '.s-nav ol a')
+    trail = [("Home", f"{root}index.html"), (AREAS[area][0], f"{root}{area}/index.html")]
+    if entry["kind"] == "part":
+        group = [e for e in pages_of_group(entry)]
+        sibs = [(e["name"], root + e["rel"]) for e in group]
+        nav_head, trail = gname, trail + [(gname, root + group_rel), (name, None)]
+    else:
+        sibs = [(p[3], f"{root}{p[1]}/{p[2]}.html") for p in PARTS if p[1] == area]
+        nav_head, trail = AREAS[area][0], trail + [(name, None)]
+    links = [(f"#{i}", heading_of(h)) for i, h in secs_here] if len(secs_here) > 1 else []
+    nav = left_nav_full(nav_head, sibs, root + rel, "On this page", links)
+    if entry["kind"] == "group":
+        cards = "".join(f'<li class="card"><h2 class="card__title"><a href="{slug}/{e["rel"].rsplit("/", 1)[1]}">{esc(e["name"])}</a></h2>'
+                        f'<p>{esc(e["summary"])}</p></li>' for e in entry["kids"])
+        main_html = (f'<div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>{esc(name)}</h1>'
+                     f'<p class="page-head__summary">{esc(summary)} Each part has its own page.</p></div></div>'
+                     f'<ul class="s-cards cards">{cards}</ul></div>')
+        # The old addresses: inputs.html#fields opens the Fields page.
+        moved = {i: e["rel"].split("/", 1)[1].split("/", 1)[1] for e in entry["kids"] for i, h in e["secs"]
+                 for i in [i] + re.findall(r'\sid="([\w-]+)"', h)}
+        moved = {i: f"{slug}/{f}" for i, f in moved.items()}
+        script += ("\n  // An old address such as " + slug + ".html#part opens that part's own page.\n"
+                   f"  {{ const to = {json.dumps(moved)}[decodeURIComponent(location.hash.slice(1))]; if (to) location.replace(to + location.hash); }}\n")
+    else:
+        main_html = (f'<div class="g-main"><div class="page-head"><div class="page-head__text"><h1>{esc(name)}</h1>'
+                     f'<p class="page-head__summary">{esc(summary)}</p></div></div>\n{body_secs}\n</div>')
+    script = f"<script>\n{script}\n</script>" if script.strip() else ""
+    pg = lambda e: (e["name"], root + e["rel"]) if e else None
+    body = crumbs(trail) + main_html + pager(pg(before), pg(after))
+    text = sitepage.page(root=root, main=area, current=group_rel, title=name, body=body, side=nav, css=SITE_CSS,
+                         note="Made by tools/site.py from gallery.src.html", script=script)
+    text = text.replace("\n</body>", f"\n{used_panels}\n</body>", 1)
+    write(rel, text)
+    text_only = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body_secs))
+    heads = re.findall(r"<h[23][^>]*>(.*?)</h[23]>", body_secs, re.S)
+    pages.append({"title": name, "area": AREAS[area][0], "url": rel, "summary": summary,
+                  "text": html.unescape(" ".join(re.sub(r"<[^>]+>", "", h) for h in heads)) + " " + html.unescape(text_only)[:1200]})
+
+
+GROUPS = {}
+
+
+def pages_of_group(entry):
+    return GROUPS[entry["part"][0]]
+
+
+def left_nav_full(heading, siblings, current, own_title, own_links):
+    """The left menu with paths from the page itself: the pages of this group or area, then this page's own sections."""
+    pages_li = "".join(
+        f'<li><a href="{p}"{" aria-current=\"page\"" if p == current else ""}>{esc(n)}</a></li>' for n, p in siblings)
+    own = "".join(f'<li><a href="{h}">{esc(n)}</a></li>' for h, n in own_links)
+    second = f'<h2 id="s-own-h">{esc(own_title)}</h2><ol>{own}</ol>' if own_links else ""
+    return (f'<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">{esc(heading)} pages</h2>'
+            f'<ol class="s-nav-pages">{pages_li}</ol>{second}</nav>')
 
 
 def importlib_reload():

@@ -301,147 +301,9 @@
   </nav>
 </div>
 <div class="s-shell">
-<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Components pages</h2><ol class="s-nav-pages"><li><a href="shell.html">Shell</a></li><li><a href="menus-and-tabs.html">Menus and tabs</a></li><li><a href="actions.html">Actions</a></li><li><a href="inputs.html">Inputs</a></li><li><a href="content.html">Content</a></li><li><a href="containers.html">Panels, cards and tabs</a></li><li><a href="media.html">Covers, media and shelves</a></li><li><a href="settings-and-tools.html">Settings and toolbars</a></li><li><a href="slide-outs-and-dialogs.html">Slide-outs and dialogs</a></li><li><a href="app-patterns.html">App patterns</a></li><li><a href="broadcast-and-studio.html">Broadcast and studio</a></li><li><a href="settings-patterns.html" aria-current="page">Settings patterns</a></li><li><a href="settings-fields.html">Settings fields</a></li><li><a href="settings-form.html">Settings form</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#origin-badge">Origin badge</a></li><li><a href="#inherit-row">Inheritance row, Reset and undo</a></li><li><a href="#settings-levels">Level that hides until needed</a></li><li><a href="#settings-layout">Settings with a live preview</a></li><li><a href="#settings-workspace">Settings workspace</a></li></ol></nav>
+<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Components pages</h2><ol class="s-nav-pages"><li><a href="../components/shell.html">Shell</a></li><li><a href="../components/menus-and-tabs.html">Menus and tabs</a></li><li><a href="../components/actions.html">Actions</a></li><li><a href="../components/inputs.html">Inputs</a></li><li><a href="../components/content.html">Content</a></li><li><a href="../components/containers.html">Panels, cards and tabs</a></li><li><a href="../components/media.html">Covers, media and shelves</a></li><li><a href="../components/settings-and-tools.html">Settings and toolbars</a></li><li><a href="../components/slide-outs-and-dialogs.html">Slide-outs and dialogs</a></li><li><a href="../components/app-patterns.html">App patterns</a></li><li><a href="../components/broadcast-and-studio.html">Broadcast and studio</a></li><li><a href="../components/settings-patterns.html" aria-current="page">Settings patterns</a></li><li><a href="../components/settings-fields.html">Settings fields</a></li><li><a href="../components/settings-form.html">Settings form</a></li></ol></nav>
 <main class="s-main" id="main" tabindex="-1">
-<nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../components/index.html">Components</a></li><li aria-current="page">Settings patterns</li></ol></nav><div class="g-main"><div class="page-head"><div class="page-head__text"><h1>Settings patterns</h1><p class="page-head__summary">An origin badge, and one Reset named for its field with an undo notice. Also a level that hides until needed, a sticky result preview and a settings workspace.</p></div></div>
-<section class="g-section" id="origin-badge" aria-labelledby="origin-badge-h">
-  <header><h2 id="origin-badge-h">Origin badge</h2><p class="muted">Says where a setting's value comes from, in words, for any page with levels: a default, a group default or an override. The page names the levels.</p></header>
-  <div class="g-demo">
-    <div class="actions">
-      <span class="chip" data-origin="default">Pack default</span>
-      <span class="chip" data-origin="group">Network default</span>
-      <span class="chip" data-origin="override">Channel override</span>
-    </div>
-    <div class="actions">
-      <span class="chip" data-origin="default">Default</span>
-      <span class="chip" data-origin="group">Group default</span>
-      <span class="chip" data-origin="override">Override</span>
-    </div>
-    <div class="actions">
-      <span class="chip" data-origin="default">Server default</span>
-      <span class="chip" data-origin="group">App default</span>
-      <span class="chip" data-origin="override">Set for this person</span>
-    </div>
-  </div>
-  <div class="g-notes">
-    <div><p class="g-note-h">Rules</p><ul><li>It is a <code>.chip</code> with <code>data-origin="default"</code> (filled dot, neutral), <code>"group"</code> (ring, muted) or <code>"override"</code> (square, info). The words carry the level; the shape and colour only repeat it.</li><li>The page chooses the words, so the same badge serves the TV studio, alerts, downloads or people. Use "Default", "Group default" and "Override" when the page has no better names, and keep one set of names on a page.</li><li>An override is the only level the person set; the other two are inherited.</li></ul></div>
-    <div><p class="g-note-h">Classes</p><ul><li><code>.chip[data-origin]</code>. Part <code>settings-patterns</code>.</li></ul></div>
-  </div>
-</section>
-
-<section class="g-section" id="inherit-row" aria-labelledby="inherit-row-h">
-  <header><h2 id="inherit-row-h">Inheritance row, Reset and undo</h2><p class="muted">One row for every field that inherits: its label, an origin badge and a Reset that names the field. After a Reset a notice offers Undo.</p></header>
-  <div class="g-demo">
-    <div class="field">
-      <div class="inherit-row" data-origin="override" data-inherited-label="Pack default" data-override-label="Channel override" data-default-value="Evening news">
-        <label for="g-inh-title">Programme title</label>
-        <div class="inherit-controls"><span class="chip" data-origin="override">Channel override</span><button type="button" class="btn inherit-reset">Reset<span class="visually-hidden"> programme title</span></button></div>
-      </div>
-      <input class="input" id="g-inh-title" value="Late news">
-      <p class="visually-hidden inherit-status" role="status"></p>
-    </div>
-    <div class="field">
-      <div class="inherit-row" data-origin="group" data-inherited-label="Network default" data-inherited-origin="group" data-override-label="Channel override" data-default-value="Hourly" data-undo="status">
-        <label for="g-inh-rate">Bulletin rate</label>
-        <div class="inherit-controls"><span class="chip" data-origin="group">Network default</span><button type="button" class="btn inherit-reset" hidden>Reset</button></div>
-      </div>
-      <select class="select" id="g-inh-rate"><option>Hourly</option><option>Every two hours</option><option>Daily</option></select>
-      <p class="inherit-undo" hidden></p>
-      <p class="visually-hidden inherit-status" role="status"></p>
-    </div>
-  </div>
-  <div class="g-notes">
-    <div><p class="g-note-h">Rules</p><ul><li>The state is words on an origin badge (named in the Origin badge part), never colour alone. Change the second field: it becomes an override and Reset appears.</li><li>Reset shows only on an override. Its accessible name holds the field name ("Reset programme title"), so voice control never meets two "Reset" buttons. The script adds the name if the markup leaves it out. It is 44px like the field beside it, or <code>.btn--compact</code> only inside a table row.</li><li>After a Reset the value returns, focus goes to the field and a status line says so. The undo notice uses the existing toast (<code>toast</code> with an Undo action, the first field) or, with <code>data-undo="status"</code>, a status line with an Undo button (the second field). Undo returns focus to the field. <code>data-undo="off"</code> turns it off.</li><li>It works for text boxes, selects and checkboxes (<code>data-default-value="true"</code>).</li></ul></div>
-    <div><p class="g-note-h">Classes</p><ul><li><code>.inherit-row</code>, <code>.inherit-controls</code>, <code>.inherit-reset</code>, <code>.inherit-undo</code>, <code>.inherit-status</code>, with <code>.chip</code> and <code>.btn</code>. Part <code>settings-patterns</code>.</li></ul></div>
-  </div>
-</section>
-
-<section class="g-section" id="settings-levels" aria-labelledby="settings-levels-h">
-  <header><h2 id="settings-levels-h">Level that hides until needed</h2><p class="muted">A settings level, such as a group default, shows only when more than one group exists. With one, it would only repeat the default.</p></header>
-  <div class="g-demo">
-    <div class="settings-levels" data-level-count="1">
-      <div class="field">
-        <label for="g-lv-count">Networks in use</label>
-        <select class="select" id="g-lv-count" data-level-source><option value="1">One network</option><option value="2">Two networks</option></select>
-      </div>
-      <div class="settings-level" data-level-min="2" hidden>
-        <h3>Network defaults</h3>
-        <p class="muted">Used by every channel in this network unless the channel overrides them.</p>
-      </div>
-      <div class="field">
-        <div class="inherit-row" data-origin="default" data-inherited-label="Default" data-inherited-label-one="Default" data-inherited-label-many="Network default" data-override-label="Channel override" data-default-value="Evening news">
-          <label for="g-lv-title">Programme title</label>
-          <div class="inherit-controls"><span class="chip" data-origin="default" data-label-one="Default" data-label-many="Network default">Default</span><button type="button" class="btn inherit-reset" hidden>Reset</button></div>
-        </div>
-        <input class="input" id="g-lv-title" value="Evening news">
-        <p class="visually-hidden inherit-status" role="status"></p>
-      </div>
-      <p class="visually-hidden settings-levels__status" role="status"></p>
-    </div>
-  </div>
-  <div class="g-notes">
-    <div><p class="g-note-h">Rules</p><ul><li>Show a level only when it has more than one member to tell apart. With one, hide its heading, its badge name and its reset target, and let the badge say "Default".</li><li>Mark the level <code>data-level-min="2"</code> inside a box with <code>data-level-count</code>; words that change carry <code>data-label-one</code> and <code>data-label-many</code>; rows carry <code>data-inherited-label-one</code> and <code>-many</code>. A control with <code>data-level-source</code> sets the count and a status line says what appeared or went.</li><li>Render the right state on the server for the real count; the script only follows a person's change.</li></ul></div>
-    <div><p class="g-note-h">Classes</p><ul><li><code>.settings-levels</code> (any box with <code>data-level-count</code>), <code>.settings-level</code>, <code>.settings-levels__status</code>. Part <code>settings-patterns</code>.</li></ul></div>
-  </div>
-</section>
-
-<section class="g-section" id="settings-layout" aria-labelledby="settings-layout-h">
-  <header><h2 id="settings-layout-h">Settings with a live preview</h2><p class="muted">A form with a result preview that stays in view beside it. Two columns on a wide page, stacked on a narrow one. A status line says what changed.</p></header>
-  <div class="g-demo">
-    <div class="settings-scroll s-scroll" tabindex="0" role="region" aria-label="Settings page example, scrolls">
-      <div class="settings-layout">
-        <div class="settings-layout__form">
-          <div class="field"><label for="g-sl-title">Message title</label><input class="input" id="g-sl-title" value="Download finished" data-preview-text="title"></div>
-          <div class="field"><label for="g-sl-text">Message text</label><input class="input" id="g-sl-text" value="Your show is ready to watch." data-preview-text="text"></div>
-          <div class="field"><label for="g-sl-tone">Message kind</label><select class="select" id="g-sl-tone" data-preview-set="tone"><option value="info">Information</option><option value="warning">Warning</option></select></div>
-          <div class="field"><label for="g-sl-size">Text size</label><select class="select" id="g-sl-size" data-preview-set="size"><option value="normal">Normal</option><option value="large">Large</option></select></div>
-          <div class="field"><label for="g-sl-quiet">Quiet hours</label><input class="input" id="g-sl-quiet" value="22:00 to 07:00"></div>
-          <div class="field"><label for="g-sl-where">Where it goes</label><select class="select" id="g-sl-where"><option>This server</option><option>Email</option></select></div>
-        </div>
-        <div class="settings-layout__aside">
-          <div class="settings-preview">
-            <h3 class="settings-preview__title">What people will receive</h3>
-            <div class="settings-preview__body" data-tone="info" data-size="normal"><strong data-preview-slot="title"></strong><span data-preview-slot="text"></span></div>
-            <p class="visually-hidden settings-preview__status" role="status"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="g-notes">
-    <div><p class="g-note-h">Rules</p><ul><li>The preview follows the form in the page, so a keyboard or screen reader reaches the form first. It sticks to the top only when there are two columns; on a narrow page it follows the form and does not stick.</li><li>A control with <code>data-preview-text="name"</code> fills the matching <code>data-preview-slot</code>; one with <code>data-preview-set="size"</code> sets <code>data-size</code> on the preview body for the page's styles.</li><li>After a short pause the status line says "Preview updated: Message title is now ...". The preview itself is not a live region, so each key press is not read out.</li><li>The preview shows the result with sample content and never real data. It is a picture of the outcome; the saved value is in the form.</li></ul></div>
-    <div><p class="g-note-h">Classes</p><ul><li><code>.settings-layout</code>, <code>__form</code>, <code>__aside</code>, <code>.settings-preview</code>, <code>__title</code>, <code>__body</code>, <code>__status</code>, <code>.settings-scroll</code>. Part <code>settings-patterns</code>.</li></ul></div>
-  </div>
-</section>
-
-<section class="g-section" id="settings-workspace" aria-labelledby="settings-workspace-h">
-  <header><h2 id="settings-workspace-h">Settings workspace</h2><p class="muted">Task-named sections in the workspace side tree, with the chosen section beside it, for a settings area that has outgrown a row of tabs. On a narrow page the tree folds into a Sections button.</p></header>
-  <div class="g-demo">
-    <div class="settings-workspace">
-      <details class="settings-workspace__menu" open>
-        <summary>Sections</summary>
-        <nav class="side-tree side-tree--workspace" aria-label="Alert settings sections">
-          <p class="side-tree__group-heading">Alerts</p>
-          <ul class="side-tree__children">
-            <li><a class="side-tree__leaf" href="#g-ws-when" data-section="g-ws-when" aria-current="page">What to alert on</a></li>
-            <li><a class="side-tree__leaf" href="#g-ws-where" data-section="g-ws-where">Where alerts go</a></li>
-            <li><a class="side-tree__leaf" href="#g-ws-quiet" data-section="g-ws-quiet">When to stay quiet</a></li>
-          </ul>
-        </nav>
-      </details>
-      <div class="settings-workspace__main">
-        <section class="settings-workspace__panel" id="g-ws-when" aria-labelledby="g-ws-when-h"><h3 id="g-ws-when-h">What to alert on</h3><p class="muted">Choose the events that send an alert.</p></section>
-        <section class="settings-workspace__panel" id="g-ws-where" aria-labelledby="g-ws-where-h" hidden><h3 id="g-ws-where-h">Where alerts go</h3><p class="muted">Choose where each alert is sent.</p></section>
-        <section class="settings-workspace__panel" id="g-ws-quiet" aria-labelledby="g-ws-quiet-h" hidden><h3 id="g-ws-quiet-h">When to stay quiet</h3><p class="muted">Set the hours when alerts wait.</p></section>
-      </div>
-    </div>
-  </div>
-  <div class="g-notes">
-    <div><p class="g-note-h">Rules</p><ul><li>Name each section for the task ("Where alerts go"), not the type of setting. It is the Workspace side tree with links, so each leaf can be a real page; with the optional <code>data-section</code> the script switches the section on the same page, marks the leaf <code>aria-current="page"</code> and moves focus to the section.</li><li>Use it when a page has more than five sections or two levels. Fewer sections stay as page topics (tabs).</li><li>At the narrow breakpoint the tree is inside a <code>details</code> labelled Sections, closed by default; the script opens it on a wide page and the Sections button is then hidden.</li></ul></div>
-    <div><p class="g-note-h">Classes</p><ul><li><code>.settings-workspace</code>, <code>__menu</code>, <code>__main</code>, <code>__panel</code>, with <code>.side-tree--workspace</code>. Part <code>settings-patterns</code>.</li></ul></div>
-  </div>
-</section>
-</div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="broadcast-and-studio.html" rel="prev"><small>Previous</small><span>Broadcast and studio</span></a><a class="s-next" href="settings-fields.html" rel="next"><small>Next</small><span>Settings fields</span></a></nav>
+<nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../components/index.html">Components</a></li><li aria-current="page">Settings patterns</li></ol></nav><div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>Settings patterns</h1><p class="page-head__summary">An origin badge, and one Reset named for its field with an undo notice. Also a level that hides until needed, a sticky result preview and a settings workspace. Each part has its own page.</p></div></div><ul class="s-cards cards"><li class="card"><h2 class="card__title"><a href="settings-patterns/origin-badge.html">Origin badge</a></h2><p>Says where a setting&#x27;s value comes from, in words, for any page with levels: a default, a group default or an override. The page names the levels.</p></li><li class="card"><h2 class="card__title"><a href="settings-patterns/inherit-row.html">Inheritance row, Reset and undo</a></h2><p>One row for every field that inherits: its label, an origin badge and a Reset that names the field. After a Reset a notice offers Undo.</p></li><li class="card"><h2 class="card__title"><a href="settings-patterns/settings-levels.html">Level that hides until needed</a></h2><p>A settings level, such as a group default, shows only when more than one group exists. With one, it would only repeat the default.</p></li><li class="card"><h2 class="card__title"><a href="settings-patterns/settings-layout.html">Settings with a live preview</a></h2><p>A form with a result preview that stays in view beside it. Two columns on a wide page, stacked on a narrow one. A status line says what changed.</p></li><li class="card"><h2 class="card__title"><a href="settings-patterns/settings-workspace.html">Settings workspace</a></h2><p>Task-named sections in the workspace side tree, with the chosen section beside it, for a settings area that has outgrown a row of tabs. On a narrow page the tree folds into a Sections button.</p></li></ul></div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="../components/broadcast-and-studio/audio-trimmer.html" rel="prev"><small>Previous</small><span>Audio trimmer</span></a><a class="s-next" href="../components/settings-patterns/origin-badge.html" rel="next"><small>Next</small><span>Origin badge</span></a></nav>
 </main>
 </div>
 <footer class="site-footer"><div class="site-footer__app"><span class="site-footer__brand"><svg class="g-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg>TRex Design System</span><span>Version 1</span><nav aria-label="TRex Design System"><ul class="site-footer__links"><li><a href="../guides/index.html">Help</a></li><li><a href="https://github.com/TheMightyTRex/design-system#readme">About</a></li><li><a href="https://github.com/TheMightyTRex/design-system/commits/main">Updates</a></li></ul></nav></div><a class="site-footer__maker" href="https://github.com/TheMightyTRex" rel="me"><svg class="maker-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg>TheMightyTRexUK<span class="visually-hidden">, on GitHub</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-external-link"/></svg></a></footer>
@@ -476,7 +338,12 @@
   fit();
   document.querySelectorAll("#s-site-menu a").forEach((a) => a.addEventListener("click", () => document.getElementById("s-site-menu").closeLayer?.(false)));
 </script>
+<script>
 
+  // An old address such as settings-patterns.html#part opens that part's own page.
+  { const to = {"origin-badge": "settings-patterns/origin-badge.html", "origin-badge-h": "settings-patterns/origin-badge.html", "inherit-row": "settings-patterns/inherit-row.html", "inherit-row-h": "settings-patterns/inherit-row.html", "g-inh-title": "settings-patterns/inherit-row.html", "g-inh-rate": "settings-patterns/inherit-row.html", "settings-levels": "settings-patterns/settings-levels.html", "settings-levels-h": "settings-patterns/settings-levels.html", "g-lv-count": "settings-patterns/settings-levels.html", "g-lv-title": "settings-patterns/settings-levels.html", "settings-layout": "settings-patterns/settings-layout.html", "settings-layout-h": "settings-patterns/settings-layout.html", "g-sl-title": "settings-patterns/settings-layout.html", "g-sl-text": "settings-patterns/settings-layout.html", "g-sl-tone": "settings-patterns/settings-layout.html", "g-sl-size": "settings-patterns/settings-layout.html", "g-sl-quiet": "settings-patterns/settings-layout.html", "g-sl-where": "settings-patterns/settings-layout.html", "settings-workspace": "settings-patterns/settings-workspace.html", "settings-workspace-h": "settings-patterns/settings-workspace.html", "g-ws-when": "settings-patterns/settings-workspace.html", "g-ws-when-h": "settings-patterns/settings-workspace.html", "g-ws-where": "settings-patterns/settings-workspace.html", "g-ws-where-h": "settings-patterns/settings-workspace.html", "g-ws-quiet": "settings-patterns/settings-workspace.html", "g-ws-quiet-h": "settings-patterns/settings-workspace.html"}[decodeURIComponent(location.hash.slice(1))]; if (to) location.replace(to + location.hash); }
+
+</script>
 
 </body>
 </html>

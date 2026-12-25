@@ -301,53 +301,9 @@
   </nav>
 </div>
 <div class="s-shell">
-<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Components pages</h2><ol class="s-nav-pages"><li><a href="shell.html">Shell</a></li><li><a href="menus-and-tabs.html">Menus and tabs</a></li><li><a href="actions.html">Actions</a></li><li><a href="inputs.html">Inputs</a></li><li><a href="content.html">Content</a></li><li><a href="containers.html">Panels, cards and tabs</a></li><li><a href="media.html">Covers, media and shelves</a></li><li><a href="settings-and-tools.html">Settings and toolbars</a></li><li><a href="slide-outs-and-dialogs.html" aria-current="page">Slide-outs and dialogs</a></li><li><a href="app-patterns.html">App patterns</a></li><li><a href="broadcast-and-studio.html">Broadcast and studio</a></li><li><a href="settings-patterns.html">Settings patterns</a></li><li><a href="settings-fields.html">Settings fields</a></li><li><a href="settings-form.html">Settings form</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#slide-out">Slide-out</a></li><li><a href="#dialog">Dialog</a></li><li><a href="#picture-viewer">Picture viewer</a></li></ol></nav>
+<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Components pages</h2><ol class="s-nav-pages"><li><a href="../components/shell.html">Shell</a></li><li><a href="../components/menus-and-tabs.html">Menus and tabs</a></li><li><a href="../components/actions.html">Actions</a></li><li><a href="../components/inputs.html">Inputs</a></li><li><a href="../components/content.html">Content</a></li><li><a href="../components/containers.html">Panels, cards and tabs</a></li><li><a href="../components/media.html">Covers, media and shelves</a></li><li><a href="../components/settings-and-tools.html">Settings and toolbars</a></li><li><a href="../components/slide-outs-and-dialogs.html" aria-current="page">Slide-outs and dialogs</a></li><li><a href="../components/app-patterns.html">App patterns</a></li><li><a href="../components/broadcast-and-studio.html">Broadcast and studio</a></li><li><a href="../components/settings-patterns.html">Settings patterns</a></li><li><a href="../components/settings-fields.html">Settings fields</a></li><li><a href="../components/settings-form.html">Settings form</a></li></ol></nav>
 <main class="s-main" id="main" tabindex="-1">
-<nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../components/index.html">Components</a></li><li aria-current="page">Slide-outs and dialogs</li></ol></nav><div class="g-main"><div class="page-head"><div class="page-head__text"><h1>Slide-outs and dialogs</h1><p class="page-head__summary">The slide-out and the dialog.</p></div></div>
-<section class="g-section" id="slide-out" aria-labelledby="slide-out-h">
-  <header><h2 id="slide-out-h">Slide-out</h2><p class="muted">From the right, over a dimmed page. For the details of one thing, and for editing it, without losing your place in the list. Its header wears the page background (<code>--color-slide-header</code>) and its body is the raised surface: white in Light, the dark surface in Dark. The phone menu, which slides in from the start edge, has the same design.</p></header>
-  <div class="g-demo g-demo--row">
-    <button class="btn" type="button" data-opens="g-panel-display"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>Display and accessibility</button>
-    <button class="btn" type="button" data-opens="g-panel-book">Book summary</button>
-    <button class="btn" type="button" data-opens="g-panel-edit">Edit a connection</button>
-    <button class="btn" type="button" data-opens="g-panel-app">App or disk details</button>
-    <button class="btn" type="button" data-opens="g-panel-attention">Download that needs attention</button>
-  </div>
-  <div class="g-notes">
-    <div><p class="g-note-h">Behaviour</p><ul><li>Focus moves to Close; Tab stays inside; Escape, Close or a press outside closes it; focus returns to what opened it.</li><li>The page behind does not scroll. Its address can include the open item, so Back closes it.</li><li>Editing: Save and Cancel in a footer that stays put; Remove on the far right, which asks first.</li></ul></div>
-    <div><p class="g-note-h">Sizes</p><ul><li>420px; <code>.side-panel--wide</code> 640px for logs or long forms; full width on phones.</li></ul></div>
-    <div><p class="g-note-h">Colour</p><ul><li>Header: the page background, so it reads as part of the page. Body and footer: the raised surface. Dialogs keep the plain header, so a slide-out and a dialog are told apart at a glance.</li><li>High contrast keeps a solid line under the header.</li></ul></div>
-    <div><p class="g-note-h">Classes</p><ul><li><code>.side-panel-layer</code>, <code>.side-panel-backdrop</code>, <code>.side-panel</code>, <code>.panel-header</code>, <code>.side-panel__body</code>, <code>.side-panel__foot</code>, <code>.side-panel__lead</code></li><li>Action list: <code>.action-list</code>, <code>.action-list__item</code> (a <code>.btn</code> with <code>aria-describedby</code>), <code>.action-list__hint</code>; files as <code>.rows</code> with a <code>.tag.file-kind</code></li></ul></div>
-  </div>
-</section>
-
-<section class="g-section" id="dialog" aria-labelledby="dialog-h">
-  <header><h2 id="dialog-h">Dialog</h2><p class="muted">A modal, only for a decision or a short task that must finish before going on: confirming a removal, adding a list, a password check. Its header is plain (the panel header colour), unlike a slide-out's.</p></header>
-  <div class="g-demo g-demo--row">
-    <button class="btn btn--danger" type="button" data-dialog="g-dialog"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-trash-2"/></svg>Remove qBittorrent</button>
-  </div>
-  <dialog class="dialog" id="g-dialog" aria-labelledby="g-dialog-h">
-    <div class="panel-header"><h2 class="panel-header__title" id="g-dialog-h">Remove qBittorrent?</h2><button class="icon-btn" type="button" data-closes aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
-    <div class="dialog__body"><p>Books already downloaded stay where they are. Downloads in progress stop being tracked.</p></div>
-    <div class="dialog__foot"><button class="btn btn--danger btn--primary" type="button" data-closes>Remove qBittorrent</button><button class="btn btn--quiet" type="button" data-closes>Keep it</button></div>
-  </dialog>
-</section>
-
-<section class="g-section" id="picture-viewer" aria-labelledby="picture-viewer-h">
-  <header><h2 id="picture-viewer-h">Picture viewer</h2><p class="muted">A set of pictures that open larger, one at a time, in one dialog: marked-up screenshots in help, and a plug-in's pictures in the store. Taken from the portfolio site's media viewer (DASH-696). Without script each picture is a plain link to the large picture.</p></header>
-  <div class="g-demo">
-    <ul class="plain-list" data-picture-set="Pictures from the Display help topic" style="display:flex;flex-wrap:wrap;gap:var(--space-4)">
-      <li><figure style="margin:0;max-width:16rem"><a href="../resources/demo-pictures/settings-display.svg" data-picture><img src="../resources/demo-pictures/settings-display.svg" alt="The Display and accessibility screen with the Text size button outlined and marked 1" width="256" height="171"></a><figcaption class="small muted">Choose a text size</figcaption></figure></li>
-      <li><figure style="margin:0;max-width:16rem"><a href="../resources/demo-pictures/queue-list.svg" data-picture><img src="../resources/demo-pictures/queue-list.svg" alt="The Activity Queue screen with the Pause all button outlined and marked 2" width="256" height="171"></a><figcaption class="small muted">Pause every download</figcaption></figure></li>
-      <li><figure style="margin:0;max-width:16rem"><a href="../resources/demo-pictures/backup-run.svg" data-picture><img src="../resources/demo-pictures/backup-run.svg" alt="The Settings Backup screen with the Back up now button outlined and marked 3" width="256" height="171"></a><figcaption class="small muted">Start a backup</figcaption></figure></li>
-    </ul>
-  </div>
-  <div class="g-notes">
-    <div><p class="g-note-h">Rules</p><ul><li>Use it where a picture is too small to read in the page (help screenshots, a plug-in's pictures), not for decoration or for one icon.</li><li>Every small picture keeps its alt text, and a caption says what the picture shows. A marked-up screenshot's alt text names the thing outlined and its number (<code>docs/ALT-TEXT.md</code>).</li><li>The viewer is a dialog: Escape and Close return focus to the picture that opened it. Previous and Next wrap round, Left and Right and Home and End work, and a swipe moves on touch screens. A single picture has no Previous, Next or strip.</li><li>The count is said as "Picture 2 of 3: caption". "Open full size" opens the picture on its own for pinch zoom.</li><li>It adds no files to a page that does not use it: load the <code>picture-viewer</code> part only where a set is.</li></ul></div>
-    <div><p class="g-note-h">Classes</p><ul><li><code>[data-picture-set]</code> (the set; the value names it), <code>a[data-picture]</code> (a picture's link; optional <code>data-caption</code>, <code>data-alt</code>), <code>.picture-viewer</code> and its <code>__body</code>, <code>__figure</code>, <code>__caption</code>, <code>__full</code>, <code>__foot</code>, <code>__nav</code>, <code>__count</code> and <code>__strip</code>, built by <code>SharedComponents.setupPictureViewers</code>.</li></ul></div>
-  </div>
-</section>
-</div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="settings-and-tools.html" rel="prev"><small>Previous</small><span>Settings and toolbars</span></a><a class="s-next" href="app-patterns.html" rel="next"><small>Next</small><span>App patterns</span></a></nav>
+<nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../components/index.html">Components</a></li><li aria-current="page">Slide-outs and dialogs</li></ol></nav><div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>Slide-outs and dialogs</h1><p class="page-head__summary">The slide-out and the dialog. Each part has its own page.</p></div></div><ul class="s-cards cards"><li class="card"><h2 class="card__title"><a href="slide-outs-and-dialogs/slide-out.html">Slide-out</a></h2><p>From the right, over a dimmed page. For the details of one thing, and for editing it, without losing your place in the list. Its header wears the page background (--color-slide-header) and its body is the raised surface: white in Light, the dark surface in Dark. The phone menu, which slides in from the start edge, has the same design.</p></li><li class="card"><h2 class="card__title"><a href="slide-outs-and-dialogs/dialog.html">Dialog</a></h2><p>A modal, only for a decision or a short task that must finish before going on: confirming a removal, adding a list, a password check. Its header is plain (the panel header colour), unlike a slide-out&#x27;s.</p></li><li class="card"><h2 class="card__title"><a href="slide-outs-and-dialogs/picture-viewer.html">Picture viewer</a></h2><p>A set of pictures that open larger, one at a time, in one dialog: marked-up screenshots in help, and a plug-in&#x27;s pictures in the store. Taken from the portfolio site&#x27;s media viewer (DASH-696). Without script each picture is a plain link to the large picture.</p></li></ul></div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="../components/settings-and-tools/selection-bar.html" rel="prev"><small>Previous</small><span>Selection bar</span></a><a class="s-next" href="../components/slide-outs-and-dialogs/slide-out.html" rel="next"><small>Next</small><span>Slide-out</span></a></nav>
 </main>
 </div>
 <footer class="site-footer"><div class="site-footer__app"><span class="site-footer__brand"><svg class="g-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg>TRex Design System</span><span>Version 1</span><nav aria-label="TRex Design System"><ul class="site-footer__links"><li><a href="../guides/index.html">Help</a></li><li><a href="https://github.com/TheMightyTRex/design-system#readme">About</a></li><li><a href="https://github.com/TheMightyTRex/design-system/commits/main">Updates</a></li></ul></nav></div><a class="site-footer__maker" href="https://github.com/TheMightyTRex" rel="me"><svg class="maker-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg>TheMightyTRexUK<span class="visually-hidden">, on GitHub</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-external-link"/></svg></a></footer>
@@ -382,68 +338,12 @@
   fit();
   document.querySelectorAll("#s-site-menu a").forEach((a) => a.addEventListener("click", () => document.getElementById("s-site-menu").closeLayer?.(false)));
 </script>
+<script>
 
-<div class="side-panel-layer" id="g-panel-book" hidden>
-  <div class="side-panel-backdrop"></div>
-  <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="g-pb-h">
-    <div class="panel-header"><h2 class="panel-header__title" id="g-pb-h">Summary</h2><button class="icon-btn" type="button" data-closes aria-label="Close summary"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
-    <div class="side-panel__body">
-      <div class="side-panel__lead"><div class="cover" style="background:linear-gradient(160deg,var(--color-coming-up-start),var(--color-cover-rust));color:var(--color-cover-text)">The Glass Harbour</div><div style="display:grid;gap:8px"><h3 style="font-size:var(--text-lg)">The Glass Harbour</h3><span class="chip" data-tone="success"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>In library</span><span class="small muted">Ebook and audiobook</span></div></div>
-      <dl class="facts"><dt>Author</dt><dd><a href="media.html#media">Mara Ellison</a></dd><dt>Series</dt><dd><a href="media.html#media">The Glass Harbour, book 2</a></dd><dt>Narrated by</dt><dd><a href="media.html#media">Sam Oduya</a></dd><dt>Published</dt><dd>21 Sept 2026</dd><dt>Pages</dt><dd>412</dd></dl>
-      <p>A harbour town keeps its secrets in glass. When the lighthouse keeper vanishes, his niece finds the lamp still lit.</p>
-    </div>
-    <div class="side-panel__foot"><a class="btn btn--primary" href="media.html#media">Open book page</a><button class="btn" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Search for audiobook</button></div>
-  </div>
-</div><div class="side-panel-layer" id="g-panel-edit" hidden>
-  <div class="side-panel-backdrop"></div>
-  <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="g-pe-h">
-    <div class="panel-header"><h2 class="panel-header__title" id="g-pe-h">qBittorrent</h2><button class="icon-btn" type="button" data-closes aria-label="Close qBittorrent"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
-    <div class="side-panel__body">
-      <div class="notice" data-tone="success" role="status"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg><div class="notice__body"><span class="notice__title">Connected</span><p>Tested 2 minutes ago, version 5.0.3.</p></div></div>
-      <div class="field"><label for="g-pe-1">Server address</label><input class="input" id="g-pe-1" value="http://qbittorrent:8080"></div>
-      <div class="field"><label for="g-pe-2">Username</label><input class="input" id="g-pe-2" autocomplete="off" value="admin"></div>
-      <div class="field"><label for="g-pe-3">Password</label><span class="hint" id="g-pe-3h">Leave blank to keep the saved password.</span><input class="input" id="g-pe-3" type="password" aria-describedby="g-pe-3h"></div>
-      <div class="field"><label for="g-pe-4">Download category</label><span class="hint" id="g-pe-4h">Letters, numbers, - and _ only.</span><input class="input" id="g-pe-4" aria-describedby="g-pe-4h" value="starboard"></div>
-      <dl class="facts"><dt>Download folder</dt><dd><code>/data/torrents/starboard</code></dd></dl>
-    </div>
-    <div class="side-panel__foot"><button class="btn btn--primary" type="button">Save and test</button><button class="btn btn--quiet" type="button" data-closes>Cancel</button><button class="btn btn--danger" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-trash-2"/></svg>Remove</button></div>
-  </div>
-</div><div class="side-panel-layer" id="g-panel-app" hidden>
-  <div class="side-panel-backdrop"></div>
-  <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="g-pa-h">
-    <div class="panel-header"><h2 class="panel-header__title" id="g-pa-h">Disk 3</h2><button class="icon-btn" type="button" data-closes aria-label="Close Disk 3"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
-    <div class="side-panel__body">
-      <div class="notice" data-tone="warning"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg><div class="notice__body"><span class="notice__title">Needs attention</span><p>12 sectors were reallocated this week. Back up its data and plan to replace it.</p></div></div>
-      <div class="meter"><div class="meter__label"><span>Used</span><span class="numeric">3.1 of 3.6 TB (86%)</span></div><div class="progress" data-tone="warning"><span style="width:86%"></span></div></div>
-      <dl class="facts"><dt>Model</dt><dd>4 TB, 5400 rpm</dd><dt>Temperature</dt><dd>38°C</dd><dt>Powered on</dt><dd>3 years, 41 days</dd><dt>Last SMART check</dt><dd>Today, 03:00</dd></dl>
-      <details class="disclosure"><summary>SMART report</summary><div class="disclosure__body"><code class="code-block">Reallocated sectors: 12
-Pending sectors: 0</code></div></details>
-    </div>
-    <div class="side-panel__foot"><button class="btn" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-refresh-cw"/></svg>Check now</button></div>
-  </div>
-</div><div class="side-panel-layer" id="g-panel-attention" hidden>
-  <div class="side-panel-backdrop"></div>
-  <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="g-pn-h">
-    <div class="panel-header"><h2 class="panel-header__title" id="g-pn-h">The Lost Valley S01E04 1080p</h2><button class="icon-btn" type="button" data-closes aria-label="Close The Lost Valley S01E04 1080p"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
-    <div class="side-panel__body">
-      <div class="notice" data-tone="warning"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg><div class="notice__body"><span class="notice__title">The episode is inside RAR archives</span><p>Reelix found no video file to import. Unpack the archives, then Reelix imports what is inside.</p></div></div>
-      <section class="stack-2" aria-labelledby="g-pn-files"><h3 id="g-pn-files">In the download folder</h3>
-        <ul class="rows"><li class="row row--no-lead"><div><div class="row__title">lost.valley.s01e04.rar</div><div class="row__meta">Archive</div></div><div class="row__side"><span class="tag file-kind">Archive</span><span class="numeric">48 MB</span></div></li><li class="row row--no-lead"><div><div class="row__title">lost.valley.s01e04.r00 to .r24</div><div class="row__meta">25 parts</div></div><div class="row__side"><span class="tag file-kind">Archive</span><span class="numeric">1.2 GB</span></div></li></ul>
-      </section>
-      <section class="stack-2" aria-labelledby="g-pn-fix"><h3 id="g-pn-fix">Fix it</h3>
-        <ul class="action-list">
-          <li class="action-list__item"><button class="btn btn--primary" type="button" aria-describedby="g-pn-h1"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-archive-restore"/></svg>Unpack the archives, then import</button><p class="action-list__hint" id="g-pn-h1">Unpacks into the same folder and asks Reelix to import the episode.</p></li>
-          <li class="action-list__item"><button class="btn" type="button" aria-describedby="g-pn-h2"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-refresh-cw"/></svg>Try the import again</button><p class="action-list__hint" id="g-pn-h2">Reelix checks the files again and imports them if it can.</p></li>
-        </ul>
-      </section>
-      <section class="stack-2" aria-labelledby="g-pn-rm"><h3 id="g-pn-rm">Take it off the list</h3>
-        <ul class="action-list">
-          <li class="action-list__item"><button class="btn" type="button" aria-describedby="g-pn-h3"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg>Remove from the list and keep the files</button><p class="action-list__hint" id="g-pn-h3">The files stay in the download folder.</p></li>
-          <li class="action-list__item"><button class="btn btn--danger" type="button" aria-describedby="g-pn-h4"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-trash-2"/></svg>Remove and delete the files</button><p class="action-list__hint" id="g-pn-h4">Deletes 1.2 GB. Asks first.</p></li>
-        </ul>
-      </section>
-    </div>
-  </div>
-</div>
+  // An old address such as slide-outs-and-dialogs.html#part opens that part's own page.
+  { const to = {"slide-out": "slide-outs-and-dialogs/slide-out.html", "slide-out-h": "slide-outs-and-dialogs/slide-out.html", "dialog": "slide-outs-and-dialogs/dialog.html", "dialog-h": "slide-outs-and-dialogs/dialog.html", "g-dialog": "slide-outs-and-dialogs/dialog.html", "g-dialog-h": "slide-outs-and-dialogs/dialog.html", "picture-viewer": "slide-outs-and-dialogs/picture-viewer.html", "picture-viewer-h": "slide-outs-and-dialogs/picture-viewer.html"}[decodeURIComponent(location.hash.slice(1))]; if (to) location.replace(to + location.hash); }
+
+</script>
+
 </body>
 </html>

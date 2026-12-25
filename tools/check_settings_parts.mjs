@@ -26,14 +26,14 @@ const themes = { light: ["light", false, false], dark: ["dark", false, false], s
 
 // Each part: the page, the section, and a scenario of keyboard steps with what must follow.
 const PARTS = {
-  "secret-field": { page: "components/inputs.html", run: secretKept },
-  schedule: { page: "components/inputs.html", run: scheduleMonth },
-  "time-window": { page: "components/inputs.html", run: timeWindow },
-  pairs: { page: "components/settings-fields.html", run: pairs },
-  "test-field": { page: "components/settings-fields.html", run: testField },
-  dependent: { page: "components/settings-fields.html", run: dependent },
-  "task-runner": { page: "components/settings-fields.html", run: taskRunner },
-  "people-grid": { page: "components/settings-fields.html", run: peopleGrid },
+  "secret-field": { page: "components/inputs/secret-field.html", run: secretKept },
+  schedule: { page: "components/inputs/schedule.html", run: scheduleMonth },
+  "time-window": { page: "components/inputs/time-window.html", run: timeWindow },
+  pairs: { page: "components/settings-fields/pairs.html", run: pairs },
+  "test-field": { page: "components/settings-fields/test-field.html", run: testField },
+  dependent: { page: "components/settings-fields/dependent.html", run: dependent },
+  "task-runner": { page: "components/settings-fields/task-runner.html", run: taskRunner },
+  "people-grid": { page: "components/settings-fields/people-grid.html", run: peopleGrid },
   "settings-form": { page: "components/settings-form.html", run: settingsFormCheck },
 };
 const chosen = process.env.PARTS ? process.env.PARTS.split(",") : Object.keys(PARTS);
