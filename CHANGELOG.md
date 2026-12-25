@@ -9,6 +9,9 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 
 ## 25 December 2026
 
+### Changed
+- **Each part has its own page (DASH-600).** A group with more than one part, such as Inputs, now lists its parts as cards, and each part (Fields, Choices, Combobox and the rest) has its own page with the group's menu and Previous and Next. Old addresses still work: `gallery.html#fields` and `components/inputs.html#fields` open the Fields page. `tools/check_pages.py` checks both. The browser checks look at every part page.
+
 ### Added
 - **Every library class an app uses has a live demo in the gallery (DASH-600).** New sections: Style swatch, Breadcrumbs and back link, Slider and cut-out check, Group heading and Plug-in screen cards. Also Library wall, Discover rows, Networks and logo tiles, Radio search and pickers, Folder field, Selection bar and A step that shows a page. The break board shows the studio's layout with the palette and More, and the status page a group's maintenance note.
 - **`tools/check_coverage.py` (DASH-600)** finds each class in `components.css` that Starboard, the plug-ins or Stallboard use. It fails when the gallery never shows one. `tools/coverage-allowed.txt` names the utilities that need no section, with the reason.

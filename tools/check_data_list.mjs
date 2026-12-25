@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
   const file = path.join(root, decodeURIComponent(req.url.split("?")[0]));
   fs.readFile(file, (err, data) => { if (err) { res.writeHead(404); res.end(); return; } res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream" }); res.end(data); });
 }).listen(19931);
-const url = "http://127.0.0.1:19931/components/app-patterns.html#data-list";
+const url = "http://127.0.0.1:19931/components/app-patterns/data-list.html#data-list";
 const problems = [];
 const bad = (m) => { problems.push(m); console.log("FAIL", m); };
 const ok = (m) => console.log("ok  ", m);

@@ -27,7 +27,7 @@ if (!base) {
   base = "http://127.0.0.1:18998";
 }
 const pages = process.env.PAGES ? process.env.PAGES.split(",") : ["gallery.html", ...["components", "patterns"].flatMap((d) =>
-  fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => `${d}/${f}`))];
+  fs.readdirSync(path.join(root, d), { recursive: true }).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => `${d}/${f}`))];
 const widths = (process.env.WIDTHS || "375,800,1280").split(",").map(Number);
 const scales = (process.env.SCALES || "1,1.5").split(",").map(Number);
 const tol = Number(process.env.TOL || 1.5);

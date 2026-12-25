@@ -301,169 +301,9 @@
   </nav>
 </div>
 <div class="s-shell">
-<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Components pages</h2><ol class="s-nav-pages"><li><a href="shell.html">Shell</a></li><li><a href="menus-and-tabs.html">Menus and tabs</a></li><li><a href="actions.html">Actions</a></li><li><a href="inputs.html">Inputs</a></li><li><a href="content.html">Content</a></li><li><a href="containers.html">Panels, cards and tabs</a></li><li><a href="media.html">Covers, media and shelves</a></li><li><a href="settings-and-tools.html" aria-current="page">Settings and toolbars</a></li><li><a href="slide-outs-and-dialogs.html">Slide-outs and dialogs</a></li><li><a href="app-patterns.html">App patterns</a></li><li><a href="broadcast-and-studio.html">Broadcast and studio</a></li><li><a href="settings-patterns.html">Settings patterns</a></li><li><a href="settings-fields.html">Settings fields</a></li><li><a href="settings-form.html">Settings form</a></li></ol><h2 id="s-own-h">On this page</h2><ol><li><a href="#toolbar">Section toolbar</a></li><li><a href="#settings">Settings rows and save bar</a></li><li><a href="#settings-patterns">Nine parts of a Settings page</a></li><li><a href="#folder-picker">Folder picker</a></li><li><a href="#folder-field">Folder field</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#calendar-month">Calendar month</a></li><li><a href="#sentence">Sentence</a></li><li><a href="#more-rows">More rows</a></li><li><a href="#selection-bar">Selection bar</a></li></ol></nav>
+<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Components pages</h2><ol class="s-nav-pages"><li><a href="../components/shell.html">Shell</a></li><li><a href="../components/menus-and-tabs.html">Menus and tabs</a></li><li><a href="../components/actions.html">Actions</a></li><li><a href="../components/inputs.html">Inputs</a></li><li><a href="../components/content.html">Content</a></li><li><a href="../components/containers.html">Panels, cards and tabs</a></li><li><a href="../components/media.html">Covers, media and shelves</a></li><li><a href="../components/settings-and-tools.html" aria-current="page">Settings and toolbars</a></li><li><a href="../components/slide-outs-and-dialogs.html">Slide-outs and dialogs</a></li><li><a href="../components/app-patterns.html">App patterns</a></li><li><a href="../components/broadcast-and-studio.html">Broadcast and studio</a></li><li><a href="../components/settings-patterns.html">Settings patterns</a></li><li><a href="../components/settings-fields.html">Settings fields</a></li><li><a href="../components/settings-form.html">Settings form</a></li></ol></nav>
 <main class="s-main" id="main" tabindex="-1">
-<nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../components/index.html">Components</a></li><li aria-current="page">Settings and toolbars</li></ol></nav><div class="g-main"><div class="page-head"><div class="page-head__text"><h1>Settings and toolbars</h1><p class="page-head__summary">The section toolbar, settings rows, the save bar, settings patterns, the folder picker, timeline and calendar.</p></div></div>
-<section class="g-section" id="toolbar" aria-labelledby="toolbar-h">
-  <header><h2 id="toolbar-h">Section toolbar</h2><p class="muted">Design D: everything that changes what the list shows, on one line under the heading. The same on every list in both apps.</p></header>
-  <div class="g-demo">
-    <div class="toolbar">
-      <div class="toolbar__row">
-        <fieldset class="segmented" aria-label="View"><legend class="visually-hidden">View</legend><label><input type="radio" name="g-view" checked><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-layout-grid"/></svg><span class="visually-hidden">Covers</span></span></label><label><input type="radio" name="g-view"><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-list"/></svg><span class="visually-hidden">List</span></span></label></fieldset>
-        <div class="toolbar__search"><input class="input" type="search" aria-label="Search this list" placeholder="Title, author or narrator"></div>
-        <div class="filter-chips" role="group" aria-label="Format"><button class="filter-chip" type="button" aria-pressed="false">Audiobooks</button><button class="filter-chip" type="button" aria-pressed="false">Ebooks</button></div>
-        <div class="toolbar__end"><span class="toolbar__count">2,418 books</span>
-          <div class="menu-wrap"><button class="btn" type="button" aria-haspopup="menu" aria-controls="g-menu-sort2"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-up-down"/></svg>Sort: Title<svg class="i" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></button><div class="menu" id="g-menu-sort2" role="menu" aria-label="Sort"><button type="button" role="menuitemradio" aria-checked="true">Title</button><button type="button" role="menuitemradio" aria-checked="false">Author</button></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="g-section" id="settings" aria-labelledby="settings-h">
-  <header><h2 id="settings-h">Settings rows and save bar</h2><p class="muted">Label and explanation on the left, the control on the right. Things with several fields (a connection, an account) open a slide-out to edit, so the list stays in view.</p></header>
-  <div class="g-demo">
-    <section class="settings-section" aria-labelledby="g-set-h">
-      <div class="settings-section__head"><h3 id="g-set-h">Download clients</h3><p class="small muted">Where requested books are sent to download.</p></div>
-      <ul class="settings-rows">
-        <li class="setting"><div class="setting__text"><span class="setting__label" id="g-s1">Check connections</span><span class="setting__hint">How often to test each client in the background.</span></div><div class="setting__control"><select class="select" aria-labelledby="g-s1" style="max-width:220px"><option>Every 5 minutes</option><option>Every hour</option></select></div></li>
-        <li class="setting"><div class="setting__text"><span class="setting__label">Remove finished downloads</span><span class="setting__hint">After they are imported and have seeded to the ratio set in the client.</span></div><div class="setting__control"><label class="switch"><span class="visually-hidden">Remove finished downloads</span><input type="checkbox" role="switch" checked></label></div></li>
-        <li class="setting setting--opens"><div class="setting__text"><span class="setting__label">qBittorrent</span><span class="setting__hint">Category starboard · <span class="chip" data-tone="success"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Connected</span></span></div><div class="setting__control"><button class="btn" type="button" data-opens="g-panel-edit"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-pencil"/></svg>Edit<span class="visually-hidden"> qBittorrent</span></button></div></li>
-      </ul>
-      <div class="save-bar" role="region" aria-label="Unsaved changes"><span class="save-bar__text">2 unsaved changes</span><button class="btn btn--primary" type="button">Save changes</button><button class="btn btn--quiet" type="button">Discard</button></div>
-    </section>
-  </div>
-</section>
-
-<section class="g-section" id="settings-patterns" aria-labelledby="settings-patterns-h">
-  <header><h2 id="settings-patterns-h">Nine parts of a Settings page</h2><p class="muted">Every Settings page uses only these nine parts (DESIGN-SYSTEM.md, section 9). They are section, setting rows, choice cards, location, form with Save, status line, empty state, lists that open and the danger zone.</p></header>
-  <div class="g-demo">
-    <section class="settings-section" aria-labelledby="g-sp1">
-      <div class="settings-section__head"><div class="title-chip"><h3 id="g-sp1">Download hours</h3><span class="chip" data-tone="success">Active</span></div><p class="small muted">When the download apps may run, so the server stays quick in the evening.</p></div>
-      <ul class="settings-rows">
-        <li class="setting"><div class="setting__text"><span class="setting__label">Only at night</span><span class="setting__hint">Downloads run from midnight to 07:00.</span></div><div class="setting__control"><label class="switch"><span class="visually-hidden">Only at night</span><input type="checkbox" role="switch" checked></label><span class="saved-note"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Saved 16:31</span></div></li>
-        <li class="setting"><div class="setting__text"><span class="setting__label" id="g-sp-limit">Speed limit</span><span class="setting__hint">0 means no limit.</span></div><div class="setting__control"><span class="input-unit"><input class="input" value="20" inputmode="numeric" aria-labelledby="g-sp-limit"><span class="input-unit__unit">MB/s</span></span></div></li>
-      </ul>
-      <div class="option-cards" role="radiogroup" aria-label="Quality">
-        <label class="option-card"><input type="radio" name="g-sp-q" checked><strong>HD</strong><small>1080p. Sharp on a TV; about 4 GB a film.</small></label>
-        <label class="option-card"><input type="radio" name="g-sp-q"><strong>4K</strong><small>Sharper on big screens; about 15 GB a film.</small></label>
-        <label class="option-card"><input type="radio" name="g-sp-q"><strong>Saver</strong><small>720p. Good on phones; about 1.5 GB a film.</small></label>
-      </div>
-      <div class="location"><div class="location__now"><span class="location__label">YouTube and Spotify downloads</span><span class="location__words">Media, Downloads, Direct · 812 GB free</span><span class="location__path">/data/downloads/direct</span></div>
-        <div class="location__actions"><button class="btn" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-folder-open"/></svg>Browse</button><button class="btn btn--quiet" type="button">Set automatically</button></div>
-        <details class="location__type"><summary>More options</summary><label class="field__label" for="g-loc-path">Enter a path</label><input class="input" id="g-loc-path" value="/data/downloads/direct"></details></div>
-      <div class="empty"><p><strong>No sites to search yet</strong></p><p>Add a site, and Reelix searches it for you.</p><button class="btn btn--primary" type="button">Add a site</button></div>
-    </section>
-    <section class="settings-section settings-section--danger" aria-labelledby="g-sp9">
-      <div class="settings-section__head"><h3 id="g-sp9">Remove</h3><p class="small muted">Last on the page, with a dialog that says what happens.</p></div>
-      <div class="actions"><button class="btn btn--danger" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-trash-2"/></svg>Remove Reelix</button></div>
-    </section>
-  </div>
-  <div class="g-notes"><div><p class="g-note-h">Rules</p><ul><li>A saved setting shows the saved note beside its control, never a toast.</li><li>A unit sits beside its number, as part of the control.</li><li>A folder is never a bare text box: Browse, Set automatically, and and Enter a path under More options.</li><li>Things with several settings open a slide-out editor; Add sits at the foot of the list.</li></ul></div></div>
-</section>
-
-<section class="g-section" id="folder-picker" aria-labelledby="folder-picker-h">
-  <header><h2 id="folder-picker-h">Folder picker</h2><p class="muted">Idea A (TheMightyTRexUK, 16 November 2026): places first, then one list of folders with a path bar and Back. Each folder has its size and what is in it, and Use this folder. It works the same on a phone (the slide-out is full width), with a keyboard and with a screen reader. In a terminal it is a numbered list with the path at the top.</p></header>
-  <div class="g-demo g-demo--row" style="align-items:start">
-    <div class="card g-fp" role="group" aria-label="Example: choosing a place">
-      <h3>Choose a place</h3>
-      <div class="stack-3">
-        <p class="small muted">Where is the folder?</p>
-        <ul class="folder-places" aria-label="Places">
-          <li><button type="button" class="folder-place"><span class="folder-place__icon" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-monitor"/></svg></span><span class="folder-place__text"><span class="folder-place__name">This computer</span><span class="folder-place__detail">Folders under /mnt, /media, /srv, /home</span></span></button></li>
-          <li><button type="button" class="folder-place"><span class="folder-place__icon" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hard-drive"/></svg></span><span class="folder-place__text"><span class="folder-place__name">Disk 2</span><span class="folder-place__detail">/mnt/disk2</span></span></button></li>
-          <li><button type="button" class="folder-place"><span class="folder-place__icon" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-network"/></svg></span><span class="folder-place__text"><span class="folder-place__name">//192.0.2.20/media</span><span class="folder-place__detail">Network share, read only</span></span></button></li>
-          <li><button type="button" class="folder-place"><span class="folder-place__icon" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg></span><span class="folder-place__text"><span class="folder-place__name">OneDrive</span><span class="folder-place__detail">Read only. Sign in to choose a folder</span></span></button></li>
-        </ul>
-      </div>
-    </div>
-    <div class="card g-fp" role="group" aria-label="Example: a folder">
-      <h3>Choose a folder</h3>
-      <div class="stack-3">
-        <div class="folder-pathbar"><button type="button" class="btn btn--quiet btn--compact"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg>Back</button><nav class="folder-crumbs" aria-label="Where you are"><button type="button" class="btn btn--quiet btn--compact">//192.0.2.20/media</button><span aria-hidden="true">/</span><button type="button" class="btn btn--quiet btn--compact" aria-current="location">Video</button></nav></div>
-        <p class="small muted">In //192.0.2.20/media / Video · 3 folders</p>
-        <ul class="folder-list" role="listbox" aria-label="Folders" tabindex="0" aria-activedescendant="g-fp-1">
-          <li role="option" id="g-fp-1" aria-selected="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg><span class="folder-row"><span class="folder-row__name">Films</span><span class="folder-row__meta">1.9 TB · 412 films</span></span></li>
-          <li role="option" id="g-fp-2" aria-selected="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg><span class="folder-row"><span class="folder-row__name">Kids</span><span class="folder-row__meta">640 GB · 38 films, 12 series</span></span></li>
-          <li role="option" id="g-fp-3" aria-selected="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg><span class="folder-row"><span class="folder-row__name">TV</span><span class="folder-row__meta">Counting…</span></span></li>
-        </ul>
-      </div>
-      <div class="actions"><button type="button" class="btn btn--primary">Use this folder</button><button type="button" class="btn">Cancel</button></div>
-    </div>
-  </div>
-  <div class="g-notes"><div><p class="g-note-h">Rules</p><ul><li>Places first: This computer, each disk, then each network share and cloud service where the page brings things in from them.</li><li>Back goes up a folder, and from the top of a place back to the places.</li><li>Sizes and what is in each folder are counted after the list shows, so it never waits; Counting… until then.</li><li>Up and Down move, Enter or Right opens, Left or Backspace goes up, letters jump to a folder.</li><li>Use this folder chooses the folder you are in. One picker for every page that picks a folder.</li></ul></div></div>
-</section>
-
-<section class="g-section" id="folder-field" aria-labelledby="folder-field-h">
-  <header><h2 id="folder-field-h">Folder field</h2><p class="muted">The field for a folder, with Browse beside it to open the folder picker, and what Starboard found under it.</p></header>
-  <div class="g-demo">
-    <div class="field" style="max-inline-size:36rem"><label for="g-folder">TV folder</label>
-      <div class="folder-field"><input class="input" id="g-folder" value="/mnt/media/tv" spellcheck="false" autocomplete="off" aria-describedby="g-folder-check"><button type="button" class="btn" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-folder-open"/></svg>Browse<span class="visually-hidden"> for TV folder</span></button></div>
-      <div class="small folder-check" id="g-folder-check" aria-live="polite"><p>Found 86 series in this folder.</p></div>
-      <div class="small folder-check" data-tone="danger"><p>Starboard cannot read /mnt/old. Choose another folder.</p></div>
-    </div>
-  </div>
-  <div class="g-notes">
-    <div><p class="g-note-h">Rules</p><ul><li>The field and Browse share one height (<code>--control-h</code>); Browse is named for its field for screen readers.</li><li>What was found is said in a live region under the field, and the field is described by it.</li><li>A folder that cannot be used shows in the danger colour, with what to do.</li></ul></div>
-    <div><p class="g-note-h">Classes</p><ul><li><code>.folder-field</code>, <code>.folder-check</code> (<code>data-tone="danger"</code>)</li></ul></div>
-  </div>
-</section>
-
-<section class="g-section" id="timeline" aria-labelledby="timeline-h">
-  <header><h2 id="timeline-h">Timeline</h2><p class="muted">What happened to one thing, newest first. Used in a request's slide-out and a backup run's details. Shapes match the status chips.</p></header>
-  <div class="g-demo">
-    <ol class="timeline">
-      <li class="timeline__item" data-tone="success"><span class="timeline__title">Imported to Fiction</span><span class="timeline__meta">Today, 22:48 · 610 MB, audiobook</span></li>
-      <li class="timeline__item"><span class="timeline__title">Downloaded</span><span class="timeline__meta">Today, 22:41 · qBittorrent, category starboard</span></li>
-      <li class="timeline__item" data-tone="warning"><span class="timeline__title">First release stalled; tried the next one</span><span class="timeline__meta">Today, 21:10 · no seeders for 2 hours</span></li>
-      <li class="timeline__item"><span class="timeline__title">Requested</span><span class="timeline__meta">Yesterday, 18:02 · by Alex</span></li>
-    </ol>
-  </div>
-  <div class="g-notes"><div><p class="g-note-h">Rules</p><ul><li>Each entry says what happened and when; the reason goes in the meta line.</li><li>An ordered list, so screen readers say how many steps there were.</li></ul></div></div>
-</section>
-
-<section class="g-section" id="calendar-month" aria-labelledby="calendar-month-h">
-  <header><h2 id="calendar-month-h">Calendar month</h2><p class="muted">A real table, weeks from Monday. A day with releases shows small covers, the first title and a button that opens the day's slide-out. Weekday names shorten on narrow screens; on phones the month becomes an agenda of only the days with releases.</p></header>
-  <div class="g-demo">
-    <table class="calendar"><caption class="visually-hidden">Releases in November 2026 (first two weeks)</caption><thead><tr><th scope="col"><span class="calendar__long">Monday</span><abbr class="calendar__short" title="Monday">Mon</abbr></th><th scope="col"><span class="calendar__long">Tuesday</span><abbr class="calendar__short" title="Tuesday">Tue</abbr></th><th scope="col"><span class="calendar__long">Wednesday</span><abbr class="calendar__short" title="Wednesday">Wed</abbr></th><th scope="col"><span class="calendar__long">Thursday</span><abbr class="calendar__short" title="Thursday">Thu</abbr></th><th scope="col"><span class="calendar__long">Friday</span><abbr class="calendar__short" title="Friday">Fri</abbr></th><th scope="col"><span class="calendar__long">Saturday</span><abbr class="calendar__short" title="Saturday">Sat</abbr></th><th scope="col"><span class="calendar__long">Sunday</span><abbr class="calendar__short" title="Sunday">Sun</abbr></th></tr></thead><tbody><tr><td data-label="Monday 26 October" data-outside data-empty><span class="calendar__day numeric">26</span></td><td data-label="Tuesday 27 October" data-outside data-empty><span class="calendar__day numeric">27</span></td><td data-label="Wednesday 28 October" data-outside data-empty><span class="calendar__day numeric">28</span></td><td data-label="Thursday 29 October" data-outside data-empty><span class="calendar__day numeric">29</span></td><td data-label="Friday 30 October" data-outside data-empty><span class="calendar__day numeric">30</span></td><td data-label="Saturday 31 October" data-outside data-empty><span class="calendar__day numeric">31</span></td><td data-label="Sunday 1 November"><span class="calendar__day numeric">1</span><div class="calendar__covers"><div class="cover cover--mini" aria-hidden="true" style="background:linear-gradient(160deg,var(--color-coming-up-start),var(--color-cover-rust))"></div></div><div class="calendar__titles small clamp-2">The Tidewright</div><button class="btn btn--compact calendar__open" type="button">1 release<span class="visually-hidden"> on Sunday 1 November</span></button></td></tr><tr><td data-label="Monday 2 November" aria-current="date" data-empty><span class="calendar__day numeric">2</span></td><td data-label="Tuesday 3 November"><span class="calendar__day numeric">3</span><div class="calendar__covers"><div class="cover cover--mini" aria-hidden="true" style="background:linear-gradient(160deg,var(--color-tile-teal-start),var(--color-tile-gold-end))"></div><div class="cover cover--mini" aria-hidden="true" style="background:linear-gradient(160deg,var(--color-tile-wine-start),var(--color-tile-amber-end))"></div><div class="cover cover--mini" aria-hidden="true" style="background:linear-gradient(160deg,var(--color-coming-up-start),var(--color-cover-rust))"></div></div><div class="calendar__titles small clamp-2">Night Ferry and 3 more</div><button class="btn btn--compact calendar__open" type="button">4 releases<span class="visually-hidden"> on Tuesday 3 November</span></button></td><td data-label="Wednesday 4 November" data-empty><span class="calendar__day numeric">4</span></td><td data-label="Thursday 5 November"><span class="calendar__day numeric">5</span><div class="calendar__covers"><div class="cover cover--mini" aria-hidden="true" style="background:linear-gradient(160deg,var(--color-tile-wine-start),var(--color-tile-amber-end))"></div></div><div class="calendar__titles small clamp-2">A Small Weather</div><button class="btn btn--compact calendar__open" type="button">1 release<span class="visually-hidden"> on Thursday 5 November</span></button></td><td data-label="Friday 6 November" data-empty><span class="calendar__day numeric">6</span></td><td data-label="Saturday 7 November" data-empty><span class="calendar__day numeric">7</span></td><td data-label="Sunday 8 November" data-empty><span class="calendar__day numeric">8</span></td></tr></tbody></table>
-  </div>
-  <div class="g-notes"><div><p class="g-note-h">Rules</p><ul><li>Each day's button says how many releases and names the date in hidden text.</li><li>Covers are decorative beside the title; the app's icon stands in when there is no cover.</li><li>Days outside the month or the range are greyed out and have no button.</li></ul></div></div>
-</section>
-
-<section class="g-section" id="sentence" aria-labelledby="sentence-h">
-  <header><h2 id="sentence-h">Sentence</h2><p class="muted">A setting read as one sentence, with a select in each gap. After a change the sentence is said again in plain words, in a polite status. Never said when the page opens.</p></header>
-  <div class="g-demo">
-    <div class="sentence" role="group" aria-label="What plays between programmes">
-      <p class="sentence__text">Between programmes, play <select class="select sentence__select" aria-label="Short title clips"><option>a short title clip</option><option>no title clip</option></select>, then <select class="select sentence__select" aria-label="Clips"><option>2 clips</option><option>1 clip</option><option>3 clips</option></select>, with <select class="select sentence__select" aria-label="Music"><option>quiet music</option><option>no music</option></select>, on <select class="select sentence__select" aria-label="Channels"><option>every channel</option><option>the Comedy channel</option></select>.</p>
-      <p class="sentence__readback" role="status" aria-live="polite"><strong>In plain words:</strong> <span data-readback></span></p>
-    </div>
-  </div>
-  <div class="g-notes"><div><p class="g-note-h">Classes</p><ul><li><code>.sentence</code>, <code>.sentence__text</code>, <code>.sentence__select</code>, <code>.sentence__readback</code>. Part <code>sentence</code>.</li></ul></div><div><p class="g-note-h">Rules</p><ul><li>Each select is named by its gap (aria-label), and holds the words that read on in the sentence.</li><li>It wraps on a phone: the selects take their own line when they must.</li></ul></div></div>
-</section>
-
-<section class="g-section" id="more-rows" aria-labelledby="more-rows-h">
-  <header><h2 id="more-rows-h">More rows</h2><p class="muted">A switch, Show more settings, that shows the rows marked as more, so most people meet only the few that matter. Without script every row shows. The choice is kept for the session.</p></header>
-  <div class="g-demo">
-    <div class="more" data-key="gallery">
-      <ul class="settings-rows"><li class="setting"><div class="setting__text"><span class="setting__label">Style</span><span class="setting__hint">Classic TV</span></div></li></ul>
-      <div class="more__switch"><label class="switch"><span>Show more settings</span><input type="checkbox" role="switch" data-more-switch></label></div>
-      <ul class="settings-rows"><li class="setting" data-more id="g-more-1"><div class="setting__text"><span class="setting__label">Fit of the picture</span><span class="setting__hint">How a clip fills the screen</span></div></li><li class="setting" data-more id="g-more-2"><div class="setting__text"><span class="setting__label">Where breaks go inside a programme</span><span class="setting__hint">Only for long programmes</span></div></li></ul>
-    </div>
-  </div>
-  <div class="g-notes"><div><p class="g-note-h">Classes</p><ul><li><code>.more</code>, <code>.more__switch</code>, <code>[data-more]</code>, <code>[data-more-switch]</code>. Part <code>more-rows</code>.</li></ul></div><div><p class="g-note-h">Rules</p><ul><li>The switch is a real switch, named Show more settings. It stays in place, so focus never moves. The change is said in a status: "More settings shown: 2".</li><li>A setting that is required or has a problem is never put under more.</li></ul></div></div>
-</section>
-
-<section class="g-section" id="selection-bar" aria-labelledby="selection-bar-h">
-  <header><h2 id="selection-bar-h">Selection bar</h2><p class="muted">How many are chosen, with the actions for them, in the same place and style as the save bar.</p></header>
-  <div class="g-demo">
-    <div class="selection-bar" role="region" aria-label="Chosen updates" style="position:static"><span class="selection-bar__text" aria-live="polite">3 chosen</span><div class="actions"><button type="button" class="btn btn--primary">Update 3</button><button type="button" class="btn btn--quiet">Clear the choices</button></div></div>
-  </div>
-  <div class="g-notes">
-    <div><p class="g-note-h">Rules</p><ul><li>It shows only while something is chosen, and its count is said in a live region.</li><li>It is a named region, so it can be reached from a screen reader's list of landmarks.</li><li>It sticks to the foot of the page, as the save bar does.</li></ul></div>
-    <div><p class="g-note-h">Classes</p><ul><li><code>.selection-bar</code> (<code>__text</code>)</li></ul></div>
-  </div>
-</section>
-</div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="media.html" rel="prev"><small>Previous</small><span>Covers, media and shelves</span></a><a class="s-next" href="slide-outs-and-dialogs.html" rel="next"><small>Next</small><span>Slide-outs and dialogs</span></a></nav>
+<nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../components/index.html">Components</a></li><li aria-current="page">Settings and toolbars</li></ol></nav><div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>Settings and toolbars</h1><p class="page-head__summary">The section toolbar, settings rows, the save bar, settings patterns, the folder picker, timeline and calendar. Each part has its own page.</p></div></div><ul class="s-cards cards"><li class="card"><h2 class="card__title"><a href="settings-and-tools/toolbar.html">Section toolbar</a></h2><p>Design D: everything that changes what the list shows, on one line under the heading. The same on every list in both apps.</p></li><li class="card"><h2 class="card__title"><a href="settings-and-tools/settings.html">Settings rows and save bar</a></h2><p>Label and explanation on the left, the control on the right. Things with several fields (a connection, an account) open a slide-out to edit, so the list stays in view.</p></li><li class="card"><h2 class="card__title"><a href="settings-and-tools/settings-patterns.html">Nine parts of a Settings page</a></h2><p>Every Settings page uses only these nine parts (DESIGN-SYSTEM.md, section 9). They are section, setting rows, choice cards, location, form with Save, status line, empty state, lists that open and the danger zone.</p></li><li class="card"><h2 class="card__title"><a href="settings-and-tools/folder-picker.html">Folder picker</a></h2><p>Idea A (TheMightyTRexUK, 16 November 2026): places first, then one list of folders with a path bar and Back. Each folder has its size and what is in it, and Use this folder. It works the same on a phone (the slide-out is full width), with a keyboard and with a screen reader. In a terminal it is a numbered list with the path at the top.</p></li><li class="card"><h2 class="card__title"><a href="settings-and-tools/folder-field.html">Folder field</a></h2><p>The field for a folder, with Browse beside it to open the folder picker, and what Starboard found under it.</p></li><li class="card"><h2 class="card__title"><a href="settings-and-tools/timeline.html">Timeline</a></h2><p>What happened to one thing, newest first. Used in a request&#x27;s slide-out and a backup run&#x27;s details. Shapes match the status chips.</p></li><li class="card"><h2 class="card__title"><a href="settings-and-tools/calendar-month.html">Calendar month</a></h2><p>A real table, weeks from Monday. A day with releases shows small covers, the first title and a button that opens the day&#x27;s slide-out. Weekday names shorten on narrow screens; on phones the month becomes an agenda of only the days with releases.</p></li><li class="card"><h2 class="card__title"><a href="settings-and-tools/sentence.html">Sentence</a></h2><p>A setting read as one sentence, with a select in each gap. After a change the sentence is said again in plain words, in a polite status. Never said when the page opens.</p></li><li class="card"><h2 class="card__title"><a href="settings-and-tools/more-rows.html">More rows</a></h2><p>A switch, Show more settings, that shows the rows marked as more, so most people meet only the few that matter. Without script every row shows. The choice is kept for the session.</p></li><li class="card"><h2 class="card__title"><a href="settings-and-tools/selection-bar.html">Selection bar</a></h2><p>How many are chosen, with the actions for them, in the same place and style as the save bar.</p></li></ul></div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="../components/media/radio-discover.html" rel="prev"><small>Previous</small><span>Radio search and pickers</span></a><a class="s-next" href="../components/settings-and-tools/toolbar.html" rel="next"><small>Next</small><span>Section toolbar</span></a></nav>
 </main>
 </div>
 <footer class="site-footer"><div class="site-footer__app"><span class="site-footer__brand"><svg class="g-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg>TRex Design System</span><span>Version 1</span><nav aria-label="TRex Design System"><ul class="site-footer__links"><li><a href="../guides/index.html">Help</a></li><li><a href="https://github.com/TheMightyTRex/design-system#readme">About</a></li><li><a href="https://github.com/TheMightyTRex/design-system/commits/main">Updates</a></li></ul></nav></div><a class="site-footer__maker" href="https://github.com/TheMightyTRex" rel="me"><svg class="maker-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg>TheMightyTRexUK<span class="visually-hidden">, on GitHub</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-external-link"/></svg></a></footer>
@@ -498,21 +338,12 @@
   fit();
   document.querySelectorAll("#s-site-menu a").forEach((a) => a.addEventListener("click", () => document.getElementById("s-site-menu").closeLayer?.(false)));
 </script>
+<script>
 
-<div class="side-panel-layer" id="g-panel-edit" hidden>
-  <div class="side-panel-backdrop"></div>
-  <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="g-pe-h">
-    <div class="panel-header"><h2 class="panel-header__title" id="g-pe-h">qBittorrent</h2><button class="icon-btn" type="button" data-closes aria-label="Close qBittorrent"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
-    <div class="side-panel__body">
-      <div class="notice" data-tone="success" role="status"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg><div class="notice__body"><span class="notice__title">Connected</span><p>Tested 2 minutes ago, version 5.0.3.</p></div></div>
-      <div class="field"><label for="g-pe-1">Server address</label><input class="input" id="g-pe-1" value="http://qbittorrent:8080"></div>
-      <div class="field"><label for="g-pe-2">Username</label><input class="input" id="g-pe-2" autocomplete="off" value="admin"></div>
-      <div class="field"><label for="g-pe-3">Password</label><span class="hint" id="g-pe-3h">Leave blank to keep the saved password.</span><input class="input" id="g-pe-3" type="password" aria-describedby="g-pe-3h"></div>
-      <div class="field"><label for="g-pe-4">Download category</label><span class="hint" id="g-pe-4h">Letters, numbers, - and _ only.</span><input class="input" id="g-pe-4" aria-describedby="g-pe-4h" value="starboard"></div>
-      <dl class="facts"><dt>Download folder</dt><dd><code>/data/torrents/starboard</code></dd></dl>
-    </div>
-    <div class="side-panel__foot"><button class="btn btn--primary" type="button">Save and test</button><button class="btn btn--quiet" type="button" data-closes>Cancel</button><button class="btn btn--danger" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-trash-2"/></svg>Remove</button></div>
-  </div>
-</div>
+  // An old address such as settings-and-tools.html#part opens that part's own page.
+  { const to = {"toolbar": "settings-and-tools/toolbar.html", "toolbar-h": "settings-and-tools/toolbar.html", "g-menu-sort2": "settings-and-tools/toolbar.html", "settings": "settings-and-tools/settings.html", "settings-h": "settings-and-tools/settings.html", "g-set-h": "settings-and-tools/settings.html", "g-s1": "settings-and-tools/settings.html", "settings-patterns": "settings-and-tools/settings-patterns.html", "settings-patterns-h": "settings-and-tools/settings-patterns.html", "g-sp1": "settings-and-tools/settings-patterns.html", "g-sp-limit": "settings-and-tools/settings-patterns.html", "g-loc-path": "settings-and-tools/settings-patterns.html", "g-sp9": "settings-and-tools/settings-patterns.html", "folder-picker": "settings-and-tools/folder-picker.html", "folder-picker-h": "settings-and-tools/folder-picker.html", "g-fp-1": "settings-and-tools/folder-picker.html", "g-fp-2": "settings-and-tools/folder-picker.html", "g-fp-3": "settings-and-tools/folder-picker.html", "folder-field": "settings-and-tools/folder-field.html", "folder-field-h": "settings-and-tools/folder-field.html", "g-folder": "settings-and-tools/folder-field.html", "g-folder-check": "settings-and-tools/folder-field.html", "timeline": "settings-and-tools/timeline.html", "timeline-h": "settings-and-tools/timeline.html", "calendar-month": "settings-and-tools/calendar-month.html", "calendar-month-h": "settings-and-tools/calendar-month.html", "sentence": "settings-and-tools/sentence.html", "sentence-h": "settings-and-tools/sentence.html", "more-rows": "settings-and-tools/more-rows.html", "more-rows-h": "settings-and-tools/more-rows.html", "g-more-1": "settings-and-tools/more-rows.html", "g-more-2": "settings-and-tools/more-rows.html", "selection-bar": "settings-and-tools/selection-bar.html", "selection-bar-h": "settings-and-tools/selection-bar.html"}[decodeURIComponent(location.hash.slice(1))]; if (to) location.replace(to + location.hash); }
+
+</script>
+
 </body>
 </html>

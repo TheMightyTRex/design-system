@@ -25,6 +25,8 @@ Every word, in the components, the gallery, the guides and commit messages, foll
 
 It finds the apps from `STARBOARD_WEB`, `PLUGINS_DIR` and `STALLBOARD_DIR`, given on the command line, in the environment or in `tools/paths.local.json`. It skips a folder that does not exist. Add a gallery section for it. A utility that needs no section, such as `stack-5`, is named in `tools/coverage-allowed.txt` with the reason.
 
+`python3 tools/check_pages.py` checks that each part has its own page (run `tools/site.py` first) and that old addresses, `gallery.html#part` and a group page such as `components/inputs.html#fields`, still open it.
+
 `python3 tools/check_on_this_page.py` fails a page that has an "On this page" list of jump links. A page with more than one topic uses page topics (tabs) instead. Only a long single-topic document may keep the list, and `tools/on-this-page-allowed.txt` names it with the reason.
 
 ## Rows of cards line up

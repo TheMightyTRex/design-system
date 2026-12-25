@@ -23,7 +23,7 @@ if (!base) {
   base = "http://127.0.0.1:18999";
 }
 const every = ["foundations", "components", "patterns"].flatMap((d) =>
-  fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => `${d}/${f}`));
+  fs.readdirSync(path.join(root, d), { recursive: true }).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => `${d}/${f}`));
 const pages = process.env.PAGES ? process.env.PAGES.split(",") : every;  // PAGES=components/media.html checks only those
 const widths = (process.env.WIDTHS || "375,800,1280").split(",").map(Number);
 const themes = { light: ["light", false], dark: ["dark", false], soft: ["dark", false, true], hc: ["light", true], hcd: ["dark", true] };  // soft: Soft dark (DASH-716)
