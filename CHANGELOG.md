@@ -7,6 +7,12 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 25 December 2026
+
+### Fixed
+- **Focus after the browser's Back button on a page opened at #part (DASH-895).** The part `wizard-steps` gives focus back to the step's question when the browser moved it to the part named in the address. An app no longer needs its own work-round.
+- **The terminal frame's choose refusal starts "There is a problem." (DASH-895),** as every other refusal in the installers does.
+
 ## 24 December 2026
 
 ### Changed
