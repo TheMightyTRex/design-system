@@ -54,9 +54,12 @@ def parse_css(text):
             sel = cur.strip().split(";")[-1].strip()
             skip = bool(stack and stack[-1][0] == "skip")
             if sel.startswith("@"):
-                stack.append(["skip" if skip or re.match(r"@(-webkit-)?(keyframes|font-face|property)", sel) else "at"])
+                at = re.sub(r"\s+", " ", sel)
+                stack.append(["skip" if skip or re.match(r"@(-webkit-)?(keyframes|font-face|property)", sel) else "at", at])
             else:
-                stack.append(["skip"] if skip else ["rule", sel, ""])
+                # the @media or @supports a rule sits in is part of its selector here (@layer is not: it only orders)
+                ctx = " ".join(e[1] for e in stack if e[0] == "at" and not e[1].startswith("@layer"))
+                stack.append(["skip"] if skip else ["rule", (ctx + " " + sel).strip() if ctx else sel, ""])
             cur = ""
         elif ch == "}":
             if stack:
