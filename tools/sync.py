@@ -10,7 +10,7 @@ It writes (folders set in tools/paths.py):
                tools/parts.py), icons/sprite.svg (library icons plus Starboard's own), css/palettes.css and
                palettes.json (palettes/, for the own style's colours); and, next to the web folder,
                lib/terminal-frame.sh, the copy in run-first.sh, starboard/qr.py (from terminal/) and
-               tools/verbose-check.py, the Plain English check (warns only)
+               tools/verbose-check.py, the Plain English check (warns only), and tools/check_local_copies.py (DASH-703)
   Stallboard   STALLBOARD_DS/tokens.css, components.css, components.js and fonts/ (the store's assets/ds folder)
   Plug-ins     PLUGINS_DIR/_shared/ds-tokens.css and _shared/ds-components.css: one copy for every plug-in page of its own
                (the TV channel studio and home page, the Uptime and status page; DASH-866). Each plug-in image takes them
@@ -114,6 +114,8 @@ if STARBOARD.exists():
     write(app / "starboard/qr.py", (HERE / "terminal/qr.py").read_text())
     # The Plain English check (26 November 2026): warns about the lines a pull request adds, never fails (tools/verbose-check.py ci).
     write(app / "tools/verbose-check.py", (HERE / "tools/verbose-check.py").read_text(), new=True)
+    # The guard against local copies of parts (DASH-703): the app keeps its own tools/local-copies-baseline.txt.
+    write(app / "tools/check_local_copies.py", (HERE / "tools/check_local_copies.py").read_text(), new=True)
     first = app / "run-first.sh"
     if first.exists():
         text = first.read_text()
