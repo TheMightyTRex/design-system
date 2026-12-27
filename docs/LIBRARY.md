@@ -476,6 +476,14 @@ Only a help article, release notes and the library's own guides are single-topic
 
 **The check.** `tools/check_on_this_page.py` fails a page that has an "On this page" list or navigation. The exceptions are the files `tools/on-this-page-allowed.txt` names, each with its reason (help articles, release notes, this library's guides and reference pages, the plug-in store listing). Starboard has the same check in its tests. The demo is Page topics in the gallery, with the same behaviour a page's script gives.
 
+## One saved notice, one ask dialog and the guard (27 December 2026, DASH-703, 705 and 711)
+
+From the pattern audit of 9 December 2026 (fixes 1, 3 and 10), with the recommended choices taken:
+
+- **Saved notice.** `SharedComponents.savedHere(where, text, options)` is the one way to say a setting saved. `where` is the note or its id (from `savedSlot`), or nothing: then the note goes beside the control used last on a settings page (`.page--settings`, or `options.page`), and with no such control the words go to the polite status region (`options.quiet` returns false instead, for an app's toast). It took in Starboard's `savedBeside` and `settingSaved`. `savedNote` stays as the same function for a note or an id. `SharedComponents.lastUsed()` gives the control used last, for an error beside it.
+- **Ask dialog.** `SharedComponents.askDialog({ title, message, confirm, cancel, danger, careful, alert, fields, onClose })` builds the confirm dialog once and resolves true or false. It took in Starboard's `confirmDialog`; the password and choice dialogs pass their fields to it. `onClose(opener)` runs after focus goes back, for an app that finds a control drawn again.
+- **The guard.** `tools/check_local_copies.py` with a ratchet baseline per app (DESIGN-SYSTEM.md, "Use the part"). Copied into Starboard by `sync.py`; the other repositories run it once their copies are checked (DASH-709).
+
 ## Slide-out, dialog or page
 
 | Use | When | Examples |

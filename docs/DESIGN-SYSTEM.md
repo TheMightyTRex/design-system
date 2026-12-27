@@ -203,6 +203,12 @@ Line height 1.5 for body, 1.25 for headings. Weights 400 and 600 only. Low-visio
 | **ProgressBar** | Download percentages | Text label always |
 | **SummaryHeader** | `.wall-header`, follow headers | Title, kind line, progress bar of released books in library, counts, main actions |
 
+### Use the part (27 December 2026, DASH-703)
+
+A pattern needed in a second place goes into the design system first, as a gallery entry and a part; then each app uses it. An app may add a modifier or a layout to a part's class, never a class named for the same job (chip, badge, notice, banner, callout, toast, empty, crumbs, tab, card, tile, dialog, sheet, bar, saved, reset). Where no part fits, add one here first.
+
+The guard is `tools/check_local_copies.py`, which `sync.py` copies into each app. It lists local copies (a rule equal to a library rule, a rule 90 per cent equal under another name, a class named for a part's job, a function named like a shared helper) against a ratchet baseline, `tools/local-copies-baseline.txt` in the app. Only a new finding fails, and the baseline may only shrink: remove its line with the fix. Every pull request template has the line "Use the part".
+
 ### Where status goes (2 November 2026)
 
 One rule for every app, so a state is always in the same place relative to the thing it describes:

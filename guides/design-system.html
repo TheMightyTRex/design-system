@@ -710,6 +710,9 @@ All icons live in <code>apps/web/src/navigation.ts</code>.</p>
 </tr>
 </tbody>
 </table></div>
+<h3 id="use-the-part-27-december-2026-dash-703">Use the part (27 December 2026, DASH-703)</h3>
+<p>A pattern needed in a second place goes into the design system first, as a gallery entry and a part; then each app uses it. An app may add a modifier or a layout to a part's class, never a class named for the same job (chip, badge, notice, banner, callout, toast, empty, crumbs, tab, card, tile, dialog, sheet, bar, saved, reset). Where no part fits, add one here first.</p>
+<p>The guard is <code>tools/check_local_copies.py</code>, which <code>sync.py</code> copies into each app. It lists local copies (a rule equal to a library rule, a rule 90 per cent equal under another name, a class named for a part's job, a function named like a shared helper) against a ratchet baseline, <code>tools/local-copies-baseline.txt</code> in the app. Only a new finding fails, and the baseline may only shrink: remove its line with the fix. Every pull request template has the line "Use the part".</p>
 <h3 id="where-status-goes-2-november-2026">Where status goes (2 November 2026)</h3>
 <p>One rule for every app, so a state is always in the same place relative to the thing it describes:</p>
 <div class="s-scroll" tabindex="0" role="region" aria-label="Table 6"><table>
