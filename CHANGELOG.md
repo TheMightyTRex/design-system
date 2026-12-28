@@ -13,6 +13,7 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 - **A wall that wraps, and quiet links on a card (DASH-932).** `.discover-shelf--wrap` is now a real wrapping grid (rows, as many columns as fit at about 140px) whose cards use subgrid, so covers, titles, lines, links and buttons line up across a row. `.discover-card__links` holds quiet compact buttons, such as an author that opens a search. The scrolling shelf is unchanged.
 
 ### Fixed
+- **A tick in a toolbar row is as tall as the controls beside it (DASH-932).** `.check` in `.toolbar__row` is `--control-h`.
 - **No bullets on a list of chips (DASH-932).** `ul.filter-chips` has no bullet, margin or padding.
 
 ## 25 December 2026
