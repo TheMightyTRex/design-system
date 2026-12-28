@@ -1231,6 +1231,12 @@
     flex: none;
     accent-color: var(--color-accent);
   }
+  /* A tick beside other controls in a toolbar row is the row's height (--control-h), like the controls it sits with (28 December 2026). */
+  .toolbar__row > .check,
+  .toolbar__row > [role="group"] > .check {
+    align-items: center;
+    padding-block: 0;
+  }
   .check__text {
     display: grid;
     gap: 2px;
