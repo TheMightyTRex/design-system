@@ -5147,6 +5147,73 @@
     display: block;
   }
 
+  /* Site checks (DASH-936, 29 December 2026): the plain-word results of testing a site in a wizard, and a list of sites
+     each with its state and actions. */
+  /* part: site-checks; css-only: yes */
+  .check-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .check-list li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-3);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+  }
+  .check-list small {
+    display: block;
+    color: var(--color-text-muted);
+  }
+  .check-list li[data-state="passed"] > svg {
+    color: var(--status-success-fg);
+  }
+  .check-list li[data-state="failed"] > svg {
+    color: var(--status-danger-fg);
+  }
+  .check-list li[data-state="not-run"] > svg {
+    color: var(--color-text-muted);
+  }
+  .site-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+  }
+  .site-row__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  @media (max-width: 600px) {
+    .site-row {
+      grid-template-columns: 1fr;
+    }
+    .check-list li {
+      grid-template-columns: auto 1fr;
+    }
+    .check-list li .chip {
+      grid-column: 2;
+    }
+  }
+  /* /part */
+
   /* Wizard variants and plug-in page parts (28 November 2026, owner, for plug-in settings such as Create your own TV
      channel). There is one wizard (docs/WIZARD.md, Variants). Its new variants are parts: the steps themselves
      (wizard-steps: Back link, history, Check your answers, Run again), the preview beside a step (wizard-preview) and a
