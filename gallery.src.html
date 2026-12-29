@@ -2014,6 +2014,16 @@ Used with permission.</p></div>
         </details>
       </aside>
     </div>
+    <h3 id="g-site-checks-h">Site checks and the list of sites</h3>
+    <ul class="check-list" aria-label="Test results">
+      <li data-state="passed">{{i:circle-check}}<div><strong>Reached the site</strong><small>The site answered in 120 ms.</small></div><span class="chip" data-tone="success">Passed</span></li>
+      <li data-state="failed">{{i:circle-alert}}<div><strong>Signed in</strong><small>The site sent Reelix to its sign-in page. Copy a new cookie and test again.</small></div><span class="chip" data-tone="danger">Failed</span></li>
+      <li data-state="not-run">{{i:clock}}<div><strong>Searched the site</strong><small>Runs once you are signed in.</small></div><span class="chip" data-tone="muted">Not run</span></li>
+    </ul>
+    <ul class="site-list" aria-label="Sites to search">
+      <li class="site-row"><div class="stack-2"><h4>Example site <span class="chip" data-tone="success">Working</span></h4><p class="muted">Last test passed.</p></div><div class="site-row__actions"><button class="btn" type="button">Test</button><button class="btn" type="button">Set up again</button></div></li>
+      <li class="site-row"><div class="stack-2"><h4>Second site <span class="chip" data-tone="warning">Paused until 10:03</span></h4><p class="muted">Three network errors in a row. It tries again by itself.</p></div><div class="site-row__actions"><button class="btn btn--primary" type="button">Reset and retry</button><button class="btn" type="button">Test</button></div></li>
+    </ul>
     <ul class="wizard-summary">
       <li>{{i:circle-check}}<span><strong>Download apps: qBittorrent and SABnzbd</strong><span class="small muted">Change them in Settings, Download apps.</span></span></li>
       <li data-tone="warning">{{i:triangle-alert}}<span><strong>Requests: skipped</strong><span class="small muted">Set them up later in Settings, Requests.</span></span></li>
@@ -2031,7 +2041,7 @@ Used with permission.</p></div>
     <div><h3>Shape</h3><ul><li>Progress bar, then the step bar for a step in parts, then the step. The step bar is as wide as the progress bar, with a line between parts. Parts are numbered 1, 2, 3 and each is a step in the count (here steps 6 to 8 of 18). On phones only the numbers show, with ticks for done parts.</li><li>Review aids (What happens next, decision tree) only while testing: beside the step from 1100px, under it on narrower screens. Without them the step has the whole width.</li><li>The first question asks which job (new install, restore, migration); each has its own wizard (<code>.wizard-paths</code>).</li></ul></div>
     <div><h3>Steps</h3><ul><li>One question per step; steps that do not apply are left out, and the tree says why.</li><li>Option cards, one marked "(recommended)" with the reason. Never "easiest".</li><li>Continue first, then Back, then Skip this step.</li></ul></div>
     <div><h3>Help</h3><ul><li>"What is…" links at the end of the part they explain, with the square help icon, opening a slide-out about half the screen wide (<code>.side-panel--wide</code>), so the step stays in view beside the help. The step's own help, with Help with this step, sits at the bottom of the step.</li><li>Addresses are links with a copy button; commands have a labelled copy button. Copying works on plain http.</li></ul></div>
-    <div><h3>Classes</h3><ul><li><code>.wizard-layout</code>, <code>.wizard-main</code>, <code>.wizard-aside</code>, <code>.wizard-progress</code>, <code>.steps--sub</code>, <code>.wizard-paths</code>, <code>.wizard-next</code>, <code>.wizard-tree</code>, <code>.help-links</code>, <code>.help-link</code>, <code>.address</code>, <code>.copy-btn--label</code>, <code>.side-panel</code>, <code>.wizard-summary</code></li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.wizard-layout</code>, <code>.wizard-main</code>, <code>.wizard-aside</code>, <code>.wizard-progress</code>, <code>.steps--sub</code>, <code>.wizard-paths</code>, <code>.wizard-next</code>, <code>.wizard-tree</code>, <code>.help-links</code>, <code>.help-link</code>, <code>.check-list</code>, <code>.site-list</code>, <code>.site-row</code>, <code>.address</code>, <code>.copy-btn--label</code>, <code>.side-panel</code>, <code>.wizard-summary</code></li></ul></div>
   </div>
 </section>
 
