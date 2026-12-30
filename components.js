@@ -1677,6 +1677,59 @@
   }
   /* /part */
 
+  /* part: filter-bar; exports: setupFilterBars; setup: setupFilterBars */
+  /* Filter bar: .filter-bar holds .filter-bar__group (selects, chips, view size) and a .filter-bar__toggle that
+     opens the slide-out layer named by its data-opens. At phone width (720px) the group moves into the layer's
+     [data-filter-slot], so it is read once, in one place; wider, it moves back. The toggle's number is the chips
+     pressed plus the selects not on their default (data-default, or the first option). Fires filter-bar-change. */
+  function setupFilterBars(root = document) {
+    root.querySelectorAll(".filter-bar").forEach((bar) => {
+      if (bar.dataset.ready) return;
+      const group = bar.querySelector(".filter-bar__group");
+      const toggle = bar.querySelector(".filter-bar__toggle");
+      if (!group) return;
+      bar.dataset.ready = "1";
+      const layer = toggle && document.getElementById(toggle.getAttribute("data-opens"));
+      const slot = layer?.querySelector("[data-filter-slot]");
+      const home = document.createComment("filter-bar group");
+      group.before(home);
+      const count = () => {
+        let n = group.querySelectorAll('[aria-pressed="true"]').length;
+        group.querySelectorAll("select").forEach((s) => {
+          const base = s.dataset.default ?? s.options[0]?.value;
+          if (s.value !== base) n += 1;
+        });
+        return n;
+      };
+      const update = () => {
+        const n = count();
+        bar.dataset.filters = String(n);
+        bar.querySelectorAll("[data-filter-count]").forEach((el) => { el.textContent = String(n); });
+        bar.dispatchEvent(new CustomEvent("filter-bar-change", { detail: { count: n } }));
+      };
+      group.addEventListener("change", update);
+      group.addEventListener("click", (event) => {
+        if (event.target.closest("[aria-pressed]")) update();
+      });
+      if (slot && window.matchMedia) {
+        const phone = window.matchMedia("(max-width: 720px)");
+        const place = () => {
+          if (phone.matches) {
+            slot.append(group);
+            group.classList.add("filter-bar__panel-group");
+          } else {
+            home.after(group);
+            group.classList.remove("filter-bar__panel-group");
+          }
+        };
+        phone.addEventListener("change", place);
+        place();
+      }
+      update();
+    });
+  }
+  /* /part */
+
   /* part: combobox; exports: combobox; setup: setupComboboxes */
   /* Combobox (ARIA 1.2, a list that filters as you enter text, without choosing by itself): SharedComponents.combobox
      (box, { options, onChoose, always }) or .combobox[data-combobox] with role="option" items in the markup. Focus
@@ -4898,6 +4951,7 @@
     setupSettingsPatterns(root); // part
     setupSettingsFields(root); // part
     setupPeopleGrids(root); // part
+    setupFilterBars(root); // part
 
     partSetups.last.forEach((run) => run(root));
   }
@@ -4935,7 +4989,7 @@
     setupSecrets, scheduleWords, nextRun, setupSchedules, windowWords, setupTimeWindows, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
     setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast, setupSettingsPatterns, // part
     setupPairs, pairsValue, pairsErrors, setupTestFields, setupDependents, taskRunner, peopleGrid, peopleValue, setupPeopleGrids, // part
-    settingsForm, restartNotice }); // part
+    settingsForm, restartNotice, setupFilterBars }); // part
   // An app that wires its own behaviour (Starboard's page scripts) loads this file with data-manual, or
   // sets window.SharedComponentsManual = true first, and calls setup() or openLayer() itself.
   const manual = window.SharedComponentsManual || document.currentScript?.hasAttribute("data-manual");

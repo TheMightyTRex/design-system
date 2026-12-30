@@ -2059,6 +2059,89 @@
     .count-badge { border-color: CanvasText; background: Canvas; color: CanvasText; }
     .count-badge[data-state="attention"] { border-color: Highlight; }
   }
+  /* part: filter-bar */
+  /* Filter bar (DASH-962): search, selects, chips, view size and the count in one toolbar. It wraps onto a second
+     row and never scrolls sideways. At phone width the selects, chips and view size move into one slide-out,
+     opened by a "Filters (2)" button; search and the count stay in view. One height: --control-h. */
+  .filter-bar {
+    display: block;
+    min-width: 0;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .filter-bar__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    min-width: 0;
+  }
+  .filter-bar__search {
+    flex: 1 1 16rem;
+    max-width: 24rem;
+    min-width: 0;
+  }
+  .filter-bar__group {
+    display: contents;
+  }
+  .filter-bar__field {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .filter-bar__field .select {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    height: var(--control-h);
+  }
+  .filter-bar .search-field .input,
+  .filter-bar .filter-chip {
+    min-height: var(--control-h);
+  }
+  .filter-bar .filter-chips {
+    min-width: 0;
+    overflow: visible;  /* chips wrap; the bar never scrolls sideways */
+    flex-wrap: wrap;
+  }
+  .filter-bar__count {
+    margin: 0 0 0 auto;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+  .filter-bar__toggle {
+    display: none;
+    height: var(--control-h);
+  }
+  .filter-bar__panel-group {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .filter-bar__panel-group .filter-bar__field {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .filter-bar__panel-group .filter-bar__field .select {
+    width: 100%;
+  }
+  @media (max-width: 720px) {
+    .filter-bar__toggle {
+      display: inline-flex;
+    }
+    .filter-bar__search {
+      flex: 1 1 100%;
+      max-width: none;
+    }
+    .filter-bar__count {
+      margin-left: 0;
+    }
+  }
+  /* /part */
+
   /* Tag: a neutral label for a format, genre or kind (not a status). */
   .tag {
     display: inline-flex;

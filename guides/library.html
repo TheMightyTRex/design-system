@@ -506,6 +506,11 @@ active.</p>
 <td>How many things wait, at the end of a side menu row (Queue, Wanted, Requests; 30 December 2026, TheMightyTRexUK). The number is the signal, never colour: the visible number is <code>aria-hidden</code> and the link holds a visually hidden ", 3 waiting", so the name reads "Queue, 3 waiting"; no live region. None is hidden, over 99 shows 99+, attention (needs you) has a 2px edge as well as the danger colours. Height is 60 percent of <code>--control-h-compact</code> (it is not a control: nothing presses it). In a folded side menu it is a dot at the icon's corner with the same name. An app shows one only where it has a cheap count</td>
 </tr>
 <tr>
+<td>Filter bar (DASH-962)</td>
+<td><code>.filter-bar</code> (<code>__row</code>, <code>__search</code>, <code>__group</code>, <code>__field</code>, <code>__count</code>, <code>__toggle</code>), a <code>.side-panel-layer</code> holding <code>[data-filter-slot]</code>; <code>SharedComponents.setupFilterBars(root)</code>; event <code>filter-bar-change</code>; part <code>filter-bar</code></td>
+<td>Search, selects, chips, view size and the count in one toolbar (30 December 2026, TheMightyTRexUK). Replaces the Library bar, Discover filters, Finished, Wanted and the Queue sort menu; the plain <code>.toolbar</code> stays for lists with no filters. One height, <code>--control-h</code>; wraps to two rows and never scrolls sideways. At 720px and under the group (selects, chips, view size) moves into the slide-out, opened by "Filters (2)" (chips pressed plus selects off their <code>data-default</code>), so it is read once; search and the count stay. The count is a polite status line</td>
+</tr>
+<tr>
 <td>Phone menu</td>
 <td><code>.phone-menu-button</code>, <code>.phone-menu</code>, <code>.phone-menu__section &gt; a</code> (an item with no 1st level), <code>.phone-menu__search</code>, <code>.phone-menu__section</code>, <code>.phone-menu__foot</code></td>
 <td>Drawer from the left; search, main menu, 1st level; the version and sign out at the foot</td>
