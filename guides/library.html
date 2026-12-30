@@ -501,6 +501,11 @@ active.</p>
 <td>Meaning in hidden text</td>
 </tr>
 <tr>
+<td>Count badge (DASH-961)</td>
+<td><code>.count-badge</code> with <code>data-state</code> (<code>none</code>, <code>count</code>, <code>over</code>, <code>attention</code>); <code>SharedComponents.countBadge(badge, n, { label, attention })</code>; token <code>--radius-full</code></td>
+<td>How many things wait, at the end of a side menu row (Queue, Wanted, Requests; 30 December 2026, TheMightyTRexUK). The number is the signal, never colour: the visible number is <code>aria-hidden</code> and the link holds a visually hidden ", 3 waiting", so the name reads "Queue, 3 waiting"; no live region. None is hidden, over 99 shows 99+, attention (needs you) has a 2px edge as well as the danger colours. Height is 60 percent of <code>--control-h-compact</code> (it is not a control: nothing presses it). In a folded side menu it is a dot at the icon's corner with the same name. An app shows one only where it has a cheap count</td>
+</tr>
+<tr>
 <td>Phone menu</td>
 <td><code>.phone-menu-button</code>, <code>.phone-menu</code>, <code>.phone-menu__section &gt; a</code> (an item with no 1st level), <code>.phone-menu__search</code>, <code>.phone-menu__section</code>, <code>.phone-menu__foot</code></td>
 <td>Drawer from the left; search, main menu, 1st level; the version and sign out at the foot</td>
