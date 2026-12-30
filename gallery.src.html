@@ -1614,6 +1614,38 @@ Used with permission.</p></div>
   </div>
 </section>
 
+<section class="g-section" id="filter-bar" aria-labelledby="filter-bar-h">
+  <header><h2 id="filter-bar-h">Filter bar</h2><p class="muted">Search, selects, chips, the view size and the count in one toolbar, for a list people narrow down: the Library, Discover, Finished, Wanted and the Queue. It wraps onto a second row and never scrolls sideways. On a phone the selects, chips and view size move behind one Filters button into a slide-out.</p></header>
+  <div class="g-demo">
+    <form class="filter-bar" role="search" aria-label="Filter films" onsubmit="return false">
+      <div class="filter-bar__row">
+        <div class="filter-bar__search search-field"><label class="visually-hidden" for="g-fb-q">Search films</label><input class="input" id="g-fb-q" type="search" placeholder="Search films"><button type="submit" class="search-field__btn">{{i-lg:search}}<span class="visually-hidden">Search</span></button></div>
+        <button class="btn filter-bar__toggle" type="button" data-opens="g-fb-layer" aria-haspopup="dialog">{{i:filter}}Filters (<span data-filter-count>0</span>)</button>
+        <div class="filter-bar__group">
+          <label class="filter-bar__field"><span>Sort</span><select class="select" data-default="az"><option value="az">A to Z</option><option value="year">Year</option><option value="added">Recently added</option></select></label>
+          <label class="filter-bar__field"><span>Covers</span><select class="select" data-default="m"><option value="s">Small</option><option value="m" selected>Medium</option><option value="l">Large</option></select></label>
+          <div class="filter-chips" role="group" aria-label="Genre"><button class="filter-chip" type="button" aria-pressed="true">Drama</button><button class="filter-chip" type="button" aria-pressed="false">Comedy</button><button class="filter-chip" type="button" aria-pressed="false">Thriller</button><button class="filter-chip" type="button" aria-pressed="false">Documentary</button><button class="filter-chip" type="button" aria-pressed="false">Animation</button></div>
+        </div>
+        <p class="filter-bar__count" role="status">42 films</p>
+      </div>
+      <div class="side-panel-layer" id="g-fb-layer" hidden>
+        <div class="side-panel-backdrop"></div>
+        <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="g-fb-h">
+          <div class="panel-header"><h2 class="panel-header__title" id="g-fb-h">Filters</h2><button class="icon-btn" type="button" data-closes aria-label="Close filters">{{i:x}}</button></div>
+          <div class="side-panel__body" data-filter-slot></div>
+          <div class="side-panel__foot"><button class="btn btn--primary" type="button" data-closes>Show results</button></div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>Any list with two or more ways to narrow or order it. It replaces a row of loose selects, chips and a sort menu.</li><li>Leave a slot out when the list has no use for it. The order is search, selects, chips, then the count at the end.</li></ul></div>
+    <div><h3>Layout</h3><ul><li>One height for every control: <code>--control-h</code>. The row wraps to a second line and never scrolls sideways.</li><li>At 720px wide and under, search and the count stay, and the rest sit in a slide-out opened by "Filters (2)". The number counts chips pressed and selects not on their default.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>The form is a search landmark with a name. Each select has a visible label. Chips are buttons with <code>aria-pressed</code>.</li><li>The count is a polite status line, so a change is said once. The slide-out traps focus, closes with Escape and returns focus to the Filters button.</li><li>The group moves into the slide-out, so a screen reader reads it once, never twice.</li></ul></div>
+    <div><h3>Classes and behaviour</h3><ul><li><code>.filter-bar</code>, <code>__row</code>, <code>__search</code>, <code>__group</code>, <code>__field</code>, <code>__count</code>, <code>__toggle</code>; a <code>.side-panel-layer</code> with a <code>[data-filter-slot]</code>.</li><li><code>SharedComponents.setupFilterBars(root)</code> and the <code>filter-bar-change</code> event. <code>data-default</code> on a select names its unfiltered value.</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="toolbar" aria-labelledby="toolbar-h">
   <header><h2 id="toolbar-h">Section toolbar</h2><p class="muted">Design D: everything that changes what the list shows, on one line under the heading. The same on every list in both apps.</p></header>
   <div class="g-demo">
