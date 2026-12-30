@@ -4903,7 +4903,7 @@
       fill.style.width = `${pct(done) + (pct(done + 1) - pct(done)) * 0.9}%`;
     }, 320);
   }
-  window.SharedComponents = { setup, applyTheme, creepProgress, setupHeaderFit, fitHeader, motionStill,
+  window.SharedComponents = { setup, applyTheme, creepProgress, setupHeaderFit, fitHeader, setupSideNav, motionStill,
     setupSideTrees, setupSolvers, setupSearch, setupSearchIcons, setupSortables, openLayer, toast, savedNote, savedHere, savedSlot, lastUsed, askDialog,
     copyText, setupHistoryBack, azLetter, azJump, azGo, loadMore, pageBanner, setupTooltips, say, addSetup, 
     kit: { focusable, announcer, toast, copyText, sprite, escapeHtml, num, fold, andList, say, ownStatus, notice } };
