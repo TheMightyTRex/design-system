@@ -511,6 +511,11 @@ active.</p>
 <td>Search, selects, chips, view size and the count in one toolbar (30 December 2026, TheMightyTRexUK). Replaces the Library bar, Discover filters, Finished, Wanted and the Queue sort menu; the plain <code>.toolbar</code> stays for lists with no filters. One height, <code>--control-h</code>; wraps to two rows and never scrolls sideways. At 720px and under the group (selects, chips, view size) moves into the slide-out, opened by "Filters (2)" (chips pressed plus selects off their <code>data-default</code>), so it is read once; search and the count stay. The count is a polite status line</td>
 </tr>
 <tr>
+<td>Tabs that do not fit (DASH-963)</td>
+<td><code>.tabs--overflow</code> on <code>.tabs</code>, <code>.tabs--links</code> (link tabs: <code>nav</code> of <code>a.tabs__tab</code> with <code>aria-current="page"</code>), added by script <code>.tabs__bar</code>, <code>.tabs__more</code>, <code>.tabs__more-btn</code>; <code>SharedComponents.setupTabsOverflow(root)</code>; part <code>tabs-overflow</code>; the menu part's <code>setupMenus</code> is in the kit</td>
+<td>Tabs that do not fit move to a last More tab that opens a menu (30 December 2026, TheMightyTRexUK). Needed by Backup (7 tabs), the Plug-in catalogue (6) and phones. One style for in-page tabs and link tabs: the same <code>.tabs__tab</code> height, current bar and focus ring. In-page tabs keep one Tab stop (the chosen tab, or More when the chosen tab is inside it); arrows, Home and End move across the visible tabs and More; Enter, Space or Down opens the menu (radio items for in-page tabs, links for link tabs). When the current tab is in More, More has the current bar and says so in hidden text. It fits again on resize. Replaces the sideways scroll of <code>.tabs__list</code> where the variant is used; the level 2 header row (<code>.menu-tabs</code>, icons only) is unchanged until the apps move to these tabs (DASH-953)</td>
+</tr>
+<tr>
 <td>Phone menu</td>
 <td><code>.phone-menu-button</code>, <code>.phone-menu</code>, <code>.phone-menu__section &gt; a</code> (an item with no 1st level), <code>.phone-menu__search</code>, <code>.phone-menu__section</code>, <code>.phone-menu__foot</code></td>
 <td>Drawer from the left; search, main menu, 1st level; the version and sign out at the foot</td>

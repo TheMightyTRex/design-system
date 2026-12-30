@@ -1366,6 +1366,47 @@ Used with permission.</p></div>
   </div>
 </section>
 
+<section class="g-section" id="tabs-overflow" aria-labelledby="tabs-overflow-h">
+  <header><h2 id="tabs-overflow-h">Tabs that do not fit</h2><p class="muted">When the tabs are wider than their row, the ones that do not fit move to a last More tab with a menu. It works for in-page tabs and for link tabs, with the same height, current bar and focus ring. Make the window narrower and it fits again.</p></header>
+  <div class="g-demo">
+    <div class="tabs tabs--overflow" style="max-width:34rem">
+      <div class="tabs__list" role="tablist" aria-label="System, in-page tabs">
+        <button class="tabs__tab" type="button" role="tab" id="g-ot-0" aria-controls="g-otp-0" aria-selected="true">Overview</button>
+        <button class="tabs__tab" type="button" role="tab" id="g-ot-1" aria-controls="g-otp-1" aria-selected="false" tabindex="-1">Apps</button>
+        <button class="tabs__tab" type="button" role="tab" id="g-ot-2" aria-controls="g-otp-2" aria-selected="false" tabindex="-1">Storage</button>
+        <button class="tabs__tab" type="button" role="tab" id="g-ot-3" aria-controls="g-otp-3" aria-selected="false" tabindex="-1">Network</button>
+        <button class="tabs__tab" type="button" role="tab" id="g-ot-4" aria-controls="g-otp-4" aria-selected="false" tabindex="-1">Backups</button>
+        <button class="tabs__tab" type="button" role="tab" id="g-ot-5" aria-controls="g-otp-5" aria-selected="false" tabindex="-1">Schedules</button>
+        <button class="tabs__tab" type="button" role="tab" id="g-ot-6" aria-controls="g-otp-6" aria-selected="false" tabindex="-1">Logs</button>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="g-otp-0" aria-labelledby="g-ot-0" tabindex="0"><p>Overview: the part of the page for overview.</p></div>
+      <div class="tabs__panel" role="tabpanel" id="g-otp-1" aria-labelledby="g-ot-1" tabindex="0"><p>Apps: the part of the page for apps.</p></div>
+      <div class="tabs__panel" role="tabpanel" id="g-otp-2" aria-labelledby="g-ot-2" tabindex="0"><p>Storage: the part of the page for storage.</p></div>
+      <div class="tabs__panel" role="tabpanel" id="g-otp-3" aria-labelledby="g-ot-3" tabindex="0"><p>Network: the part of the page for network.</p></div>
+      <div class="tabs__panel" role="tabpanel" id="g-otp-4" aria-labelledby="g-ot-4" tabindex="0"><p>Backups: the part of the page for backups.</p></div>
+      <div class="tabs__panel" role="tabpanel" id="g-otp-5" aria-labelledby="g-ot-5" tabindex="0"><p>Schedules: the part of the page for schedules.</p></div>
+      <div class="tabs__panel" role="tabpanel" id="g-otp-6" aria-labelledby="g-ot-6" tabindex="0"><p>Logs: the part of the page for logs.</p></div>
+    </div>
+    <nav class="tabs tabs--overflow tabs--links" aria-label="Backup pages, link tabs (current tab in More)" style="max-width:30rem;margin-top:var(--space-6)">
+      <div class="tabs__list">
+        <a class="tabs__tab" href="#tabs-overflow">Backup</a>
+        <a class="tabs__tab" href="#tabs-overflow">Restore</a>
+        <a class="tabs__tab" href="#tabs-overflow">Schedule</a>
+        <a class="tabs__tab" href="#tabs-overflow">Destinations</a>
+        <a class="tabs__tab" href="#tabs-overflow">Encryption</a>
+        <a class="tabs__tab" href="#tabs-overflow" aria-current="page">History</a>
+        <a class="tabs__tab" href="#tabs-overflow">Settings</a>
+      </div>
+    </nav>
+  </div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>A row of tabs that can be wider than the page: Backup (7 tabs), the Plug-in catalogue (6), and any tab row on a phone.</li><li>Not to hide tabs that always fit: with room, no More shows.</li></ul></div>
+    <div><h3>States</h3><ul><li>Normal: every tab shows. Overflow: the last tabs sit in More. More open: a menu of those tabs. Current in More: More has the current bar and its hidden text says it holds the current tab.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>One Tab stop for in-page tabs (the chosen tab, or More when the chosen tab is inside it). Left and Right, Home and End move across the visible tabs and More. Enter, Space or Down on More opens its menu; Escape closes it and returns focus to More.</li><li>The menu holds real choices: radio items for in-page tabs, links for link tabs. Hidden tabs are out of the reading order.</li></ul></div>
+    <div><h3>Classes and behaviour</h3><ul><li><code>.tabs--overflow</code> on <code>.tabs</code>; <code>.tabs--links</code> for link tabs (<code>nav</code>, <code>a.tabs__tab</code>, <code>aria-current="page"</code>); added by script: <code>.tabs__bar</code>, <code>.tabs__more</code>, <code>.tabs__more-btn</code>.</li><li><code>SharedComponents.setupTabsOverflow(root)</code>. It fits again when the width or text size changes.</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="plugin-screen-card" aria-labelledby="plugin-screen-card-h">
   <header><h2 id="plugin-screen-card-h">Plug-in screen cards</h2><p class="muted">A plug-in's own screen split into cards. Each group of rows sits on a card with the grey band and its sentence under the band. A row may have a small picture.</p></header>
   <div class="g-demo">
