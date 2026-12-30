@@ -47,19 +47,29 @@ Slide-outs, menus, the phone menu and the dialog all work in the gallery.
 
 ## Menu names
 
-Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Menu"):
+Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Menu"). Changed on 30 December 2026
+(DASH-943, the owner's final choice after mock-ups):
 
-- **Side menu:** the icon rail on the left, in every app: the logo with the app's name underneath, Search,
-  then the sections. Starboard moves to the side menu (TheMightyTRexUK, 4 November 2026), with Library, Discover,
-  Activity, System and Settings; read the Starboard menu board, `areas/starboard-menu.html`.
-- **Level 1 menu:** header row 1, the section's pages (Starboard: TV, Films, Radio, Books, Audiobooks). In
-  Starboard it starts with the server's own name, up to 10 characters, as plain text with no icon.
-- **Level 2 menu:** header row 2, a page's own tabs (Starboard: My library, Series, Authors, Stations), only
-  when the page has them.
-- On phones the header shows only the logo on the left, with no names (TheMightyTRexUK, 4 November 2026). The app's
-  name and the server name stay for screen readers.
-- All three have icons. In the phone menu, only the side menu and the level 1 menu have icons; the level 2
-  menu stays under the header on phones.
+- **Side menu:** the full menu on the left, in every app that has many pages: the logo with the app's name, a button to
+  fold it to icons only, Search, then every page grouped by task as an accordion (`.side-nav`). One group is open at a
+  time and the group of the current page starts open. The group heading is a round dot with the group's page count in it:
+  filled for the open group, a ring for the others, with no group icon while the menu is wide (the icons return when it
+  is folded). The group of the current page has its heading in the accent colour. The current page has a filled dot
+  before its name on the sub-menu line, bold words and `aria-current="page"`. The folded state is kept in the browser
+  (`localStorage`); folded, each name shows on hover and on keyboard focus. Starboard's groups, in one order everywhere
+  (Films, TV, Music, Radio, Books, Audiobooks): Home, Your media, Find more, Downloads, Your server, Settings. The old
+  icon rail (`.rail`) stays in the library for apps that keep it.
+- **Level 1 menu:** header row 1. In an app with a side menu it no longer holds pages: it holds the server's name on the
+  left (plain text, up to 10 characters, no icon) and, on the right, Help, Plug-in store, Feedback, Display as an icon
+  button, and an icon button for the person's own settings (its name says whose: "Your settings, signed in as Sam").
+  Display stays a button beside the person's settings, not inside a menu, so the row stays short and Display is one
+  press away (choice recorded 30 December 2026).
+- **Level 2 menu:** header row 2, a page's own tabs (Starboard: My library, Collections, Series, Authors, Stations, and
+  the six media pages of Discover), only when the page has them.
+- On phones the side menu is a drawer from a menu button in the header, with the same groups and Search at the top. The
+  header shows the menu button, the logo and the icon buttons without their words. The app's name and the server name
+  stay for screen readers. The level 2 menu stays under the header.
+- New icons for the header (30 December 2026): `store`, `message-square-text`, `circle-user-round`.
 
 ## Components
 
