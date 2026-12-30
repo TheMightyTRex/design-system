@@ -740,7 +740,7 @@
     transform: rotate(180deg);
   }
   @media (prefers-reduced-motion: reduce) {
-    .side-nav__chev { transition: none; }
+    :root:not(.pref-motion-off) .side-nav__chev { transition: none; }
   }
   .side-nav__list {
     display: flex;
