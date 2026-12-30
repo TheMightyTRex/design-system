@@ -314,6 +314,78 @@
     });
   }
 
+
+  /* Side menu (DASH-943). Groups are <details name="side-nav">, so the browser keeps one open at a time. Here: fold to icons
+     only (the choice is kept in localStorage under the key in data-fold-key, and the root element carries side-nav-folded;
+     an inline script in the page head can set the class before the first paint), the search button of a folded menu
+     unfolds it first, and on phones the Menu button opens the menu as a drawer (focus moves in and stays in, Escape or a
+     press on the backdrop closes it and focus returns to the button). */
+  function setupSideNav(root = document) {
+    root.querySelectorAll("[data-side-nav]").forEach((nav) => {
+      if (nav.dataset.ready) return;
+      nav.dataset.ready = "1";
+      const html = document.documentElement;
+      const key = nav.dataset.foldKey || "side-nav-folded";
+      const fold = nav.querySelector("[data-side-nav-fold]");
+      const search = nav.querySelector(".side-nav__search");
+      const setFolded = (on, save) => {
+        html.classList.toggle("side-nav-folded", on);
+        if (fold) {
+          fold.setAttribute("aria-expanded", String(!on));
+          fold.setAttribute("title", on ? "Open the menu" : "Fold the menu");
+          const words = fold.querySelector(".visually-hidden");
+          if (words) words.textContent = on ? "Open the menu" : "Fold the menu";
+        }
+        if (save) {
+          try { localStorage.setItem(key, on ? "1" : "0"); } catch (e) { /* private mode: it lasts for this page only */ }
+        }
+      };
+      let saved = null;
+      try { saved = localStorage.getItem(key); } catch (e) { /* ignore */ }
+      setFolded(saved === "1");
+      fold?.addEventListener("click", () => setFolded(!html.classList.contains("side-nav-folded"), true));
+      search?.addEventListener("submit", (event) => {
+        const input = search.querySelector("input");
+        if (html.classList.contains("side-nav-folded") && !input.value.trim()) {
+          event.preventDefault();
+          setFolded(false, true);
+          input.focus();
+        }
+      });
+      const backdrop = document.querySelector("[data-side-nav-backdrop]");
+      const opener = document.querySelector("[data-side-nav-open]");
+      if (!opener) return;
+      const drawer = matchMedia("(max-width: 720px)");
+      const close = (refocus = true) => {
+        if (!html.classList.contains("side-nav-open")) return;
+        html.classList.remove("side-nav-open");
+        opener.setAttribute("aria-expanded", "false");
+        if (backdrop) backdrop.hidden = true;
+        document.removeEventListener("keydown", onKey, true);
+        if (refocus) opener.focus();
+      };
+      const onKey = (event) => {
+        if (event.key === "Escape") { event.stopPropagation(); close(); return; }
+        if (event.key !== "Tab") return;
+        const items = [...nav.querySelectorAll("a[href], button, input, summary")].filter((n) => n.offsetParent !== null);
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      };
+      opener.addEventListener("click", () => {
+        html.classList.add("side-nav-open");
+        opener.setAttribute("aria-expanded", "true");
+        if (backdrop) backdrop.hidden = false;
+        document.addEventListener("keydown", onKey, true);
+        (nav.querySelector(".side-nav__search input") || nav.querySelector("a[href]"))?.focus();
+      });
+      backdrop?.addEventListener("click", () => close());
+      nav.addEventListener("click", (event) => { if (event.target.closest("a[href]")) close(false); });
+      drawer.addEventListener("change", (event) => { if (!event.matches) close(false); });
+    });
+  }
+
   /* Phone menu sections fold open; the section you are in starts open. */
   function setupFolds(root = document) {
     root.querySelectorAll(".phone-menu__section > button[aria-controls]").forEach((button) => {
@@ -2695,7 +2767,7 @@
     if (typeof commandPalette.items === "function") return commandPalette.items();
     const seen = new Set();
     const items = [];
-    document.querySelectorAll(".rail a[href], .menu-tabs a[href], .phone-menu a[href]").forEach((a) => {
+    document.querySelectorAll(".rail a[href], .side-nav a[href], .menu-tabs a[href], .phone-menu a[href]").forEach((a) => {
       const label = (a.querySelector(".menu-tabs__label, .rail__name")?.textContent || a.textContent).trim();
       if (!label || seen.has(a.href)) return;
       seen.add(a.href);
@@ -4772,6 +4844,7 @@
     setupLayers(root);
     setupDialogs(root);
     setupFolds(root);
+    setupSideNav(root);
     setupToggles(root);
     setupCopy(root);
     setupHistoryBack(root);
