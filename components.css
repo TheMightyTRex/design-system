@@ -7375,7 +7375,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     overflow-x: auto;
     border-bottom: 1px solid var(--color-divider);
   }
-  .tabs:not([data-ready]) .tabs__list {
+  .tabs:not([data-ready]):not(.tabs--links) .tabs__list {
     display: none;
   }
   .tabs__tab {
@@ -7427,6 +7427,68 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   @media (forced-colors: active) {
     .tabs__tab[aria-selected="true"]::after { background: Highlight; }
     .tabs__tab[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  }
+  /* /part */
+
+  /* part: tabs-overflow */
+  /* Tabs that do not fit (DASH-963): the tabs that do not fit move to a last "More" tab that opens a menu. It
+     works for in-page tabs (role="tablist") and for link tabs (nav.tabs--links, one page each). Same height, same
+     current bar and same focus ring as .tabs__tab. Without script the row scrolls sideways, as .tabs does. */
+  .tabs--overflow .tabs__bar {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-1);
+    min-width: 0;
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .tabs--overflow .tabs__list {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: visible;
+    border-bottom: 0;
+  }
+  .tabs--links {
+    display: block;
+  }
+  a.tabs__tab {
+    text-decoration: none;
+  }
+  .tabs__tab[hidden],
+  .tabs__more[hidden] {
+    display: none;
+  }
+  .tabs__more {
+    position: relative;
+    flex: none;
+    display: inline-block;
+  }
+  .tabs__more-btn[data-current] {
+    color: var(--color-text);
+  }
+  .tabs__more-btn[data-current]::after,
+  .tabs__tab[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: var(--current-bar-w);
+    background: var(--color-accent);
+  }
+  .tabs__tab[aria-current="page"] {
+    color: var(--color-text);
+  }
+  .tabs__more .menu {
+    right: 0;
+    left: auto;
+  }
+  .tabs__more .menu [aria-current="page"] {
+    background: var(--color-control-active);
+    font-weight: var(--weight-strong);
+  }
+  @media (forced-colors: active) {
+    .tabs__more-btn[data-current]::after,
+    .tabs__tab[aria-current="page"]::after { background: Highlight; }
   }
   /* /part */
 

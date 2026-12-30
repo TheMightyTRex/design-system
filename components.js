@@ -1730,6 +1730,106 @@
   }
   /* /part */
 
+  /* part: tabs-overflow; exports: setupTabsOverflow; setup: setupTabsOverflow */
+  /* Tabs that do not fit: .tabs.tabs--overflow holds a .tabs__list of .tabs__tab (buttons with role="tab" in a
+     tablist, or links in nav.tabs--links). Those that do not fit are hidden and listed in a "More" menu after the
+     last one; the current tab inside it makes More current. Arrow keys, Home and End move across the visible tabs
+     and More; Enter, Space or Down on More opens the menu. It fits again when the width or text size changes. */
+  let tabsMoreCount = 0;
+  function setupTabsOverflow(root = document) {
+    root.querySelectorAll(".tabs--overflow").forEach((box) => {
+      const list = box.querySelector(".tabs__list");
+      if (!list || box.dataset.overflowReady) return;
+      box.dataset.overflowReady = "1";
+      const asTabs = list.getAttribute("role") === "tablist";
+      const bar = document.createElement("div");
+      bar.className = "tabs__bar";
+      list.before(bar);
+      bar.append(list);
+      const id = `tabs-more-${++tabsMoreCount}`;
+      const more = document.createElement("div");
+      more.className = "tabs__more menu-wrap";
+      more.hidden = true;
+      more.innerHTML = `<button class="tabs__tab tabs__more-btn" type="button" aria-haspopup="menu" aria-controls="${id}" tabindex="-1"><span>More</span><span class="visually-hidden"></span>${sprite("chevron-down")}</button><div class="menu" id="${id}" role="menu" aria-label="More tabs" hidden></div>`;
+      bar.append(more);
+      const button = more.querySelector("button");
+      const menu = more.querySelector(".menu");
+      setupMenus(more);
+      const tabs = () => [...list.querySelectorAll(".tabs__tab")];
+      const current = (tab) => tab.getAttribute("aria-selected") === "true" || tab.getAttribute("aria-current") === "page";
+      const visible = () => tabs().filter((tab) => !tab.hidden);
+      function fit() {
+        const all = tabs();
+        all.forEach((tab) => { tab.hidden = false; });
+        more.hidden = true;
+        const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+        const widths = all.map((tab) => tab.getBoundingClientRect().width);
+        const total = widths.reduce((sum, w) => sum + w, 0) + gap * Math.max(0, all.length - 1);
+        let keep = all.length;
+        if (total > bar.clientWidth + 0.5) {
+          more.hidden = false;
+          const room = bar.clientWidth - more.getBoundingClientRect().width - gap;
+          keep = 0;
+          let used = 0;
+          for (const w of widths) {
+            used += (keep ? gap : 0) + w;
+            if (used > room) break;
+            keep += 1;
+          }
+          keep = Math.max(keep, 1);
+          all.forEach((tab, i) => { tab.hidden = i >= keep; });
+        }
+        const hiddenTabs = all.filter((tab) => tab.hidden);
+        menu.replaceChildren(...hiddenTabs.map((tab) => {
+          const item = document.createElement(asTabs ? "button" : "a");
+          item.setAttribute("role", asTabs ? "menuitemradio" : "menuitem");
+          if (asTabs) {
+            item.type = "button";
+            item.setAttribute("aria-checked", String(current(tab)));
+            item.addEventListener("click", () => tab.click());
+          } else {
+            item.href = tab.getAttribute("href");
+            if (current(tab)) item.setAttribute("aria-current", "page");
+          }
+          [...tab.childNodes].forEach((node) => item.append(node.cloneNode(true)));
+          item.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+          return item;
+        }));
+        const inMore = hiddenTabs.some(current);
+        button.toggleAttribute("data-current", inMore);
+        button.querySelector(".visually-hidden").textContent = inMore ? " (holds the current tab)" : "";
+        if (asTabs) {
+          // One Tab stop for the list: the chosen tab, or More when the chosen tab is inside it.
+          button.tabIndex = inMore ? 0 : -1;
+          if (inMore) all.forEach((tab) => { tab.tabIndex = -1; });
+        } else {
+          button.tabIndex = 0;
+        }
+      }
+      const stops = () => (more.hidden ? visible() : [...visible(), button]);
+      box.addEventListener("keydown", (event) => {
+        const row = stops();
+        const at = row.indexOf(document.activeElement);
+        if (at < 0 || !["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+        const inList = document.activeElement !== button;
+        const wraps = (event.key === "ArrowRight" && (at === row.length - 1 || (!more.hidden && document.activeElement === visible().at(-1)))) || (event.key === "ArrowLeft" && at === 0) || event.key === "End";
+        // In a tablist, setupTabs moves between its own tabs; this takes the moves that reach More or wrap.
+        if (asTabs && inList && !wraps) return;
+        const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: row.length - 1 }[event.key];
+        event.preventDefault();
+        event.stopPropagation();
+        const target = row[(to + row.length) % row.length];
+        target.focus();
+        if (asTabs && target !== button && box.dataset.activation !== "manual") target.click();
+      }, true);
+      box.addEventListener("tabs-change", fit);
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(bar);
+      else addEventListener("resize", fit);
+      fit();
+    });
+  }
+  /* /part */
+
   /* part: combobox; exports: combobox; setup: setupComboboxes */
   /* Combobox (ARIA 1.2, a list that filters as you enter text, without choosing by itself): SharedComponents.combobox
      (box, { options, onChoose, always }) or .combobox[data-combobox] with role="option" items in the markup. Focus
@@ -4952,6 +5052,7 @@
     setupSettingsFields(root); // part
     setupPeopleGrids(root); // part
     setupFilterBars(root); // part
+    setupTabsOverflow(root); // part
 
     partSetups.last.forEach((run) => run(root));
   }
@@ -4978,7 +5079,7 @@
   window.SharedComponents = { setup, applyTheme, creepProgress, setupHeaderFit, fitHeader, setupSideNav, motionStill,
     setupSideTrees, setupSolvers, setupSearch, setupSearchIcons, setupSortables, openLayer, toast, savedNote, savedHere, savedSlot, lastUsed, askDialog,
     copyText, setupHistoryBack, azLetter, azJump, azGo, loadMore, pageBanner, setupTooltips, say, addSetup, 
-    kit: { focusable, announcer, toast, copyText, sprite, escapeHtml, num, fold, andList, say, ownStatus, notice } };
+    kit: { focusable, announcer, toast, copyText, sprite, escapeHtml, num, fold, andList, say, ownStatus, notice, setupMenus } };
   Object.assign(window.SharedComponents, { wait }); // the waiting mark builder
   Object.assign(window.SharedComponents, { notice }); // the notice builder
   Object.assign(window.SharedComponents, { plural, clock, num, countBadge }); // counts and clock times in words
@@ -4989,7 +5090,7 @@
     setupSecrets, scheduleWords, nextRun, setupSchedules, windowWords, setupTimeWindows, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
     setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast, setupSettingsPatterns, // part
     setupPairs, pairsValue, pairsErrors, setupTestFields, setupDependents, taskRunner, peopleGrid, peopleValue, setupPeopleGrids, // part
-    settingsForm, restartNotice, setupFilterBars }); // part
+    settingsForm, restartNotice, setupFilterBars, setupTabsOverflow }); // part
   // An app that wires its own behaviour (Starboard's page scripts) loads this file with data-manual, or
   // sets window.SharedComponentsManual = true first, and calls setup() or openLayer() itself.
   const manual = window.SharedComponentsManual || document.currentScript?.hasAttribute("data-manual");
