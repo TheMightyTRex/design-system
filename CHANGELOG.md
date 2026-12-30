@@ -14,8 +14,6 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 
 ### Fixed
 - **Side menu fits a short window (DASH-943).** The groups and the foot no longer shrink into each other when they are taller than the window: the menu scrolls. A name is not split at its hyphen.
-
-### Fixed
 - **A to Z strip shows every letter, and lone links are 24px high (DASH-944).** From 48em wide the A to Z jump list sits in two even rows, so X, Y and Z are no longer hidden; narrower screens still scroll sideways, now with a soft edge on the side that has more. A link on its own in a list item, a card title or a small line is at least 24px high (`--target-min`), as WCAG 2.2 asks (2.5.8).
 
 ## 28 December 2026
