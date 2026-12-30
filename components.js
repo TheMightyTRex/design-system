@@ -7,6 +7,24 @@
   const focusable =
     'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+  /* Count badge: set a .count-badge from a number. 0 or less hides it; over 99 shows "99+". The words ("waiting")
+     go in the link's hidden text, so "Queue, 3 waiting" is one name. { attention: true } marks "needs you". */
+  function countBadge(badge, count, { label = "", attention = false } = {}) {
+    const n = Math.max(0, Math.floor(Number(count) || 0));
+    badge.hidden = n === 0;
+    badge.dataset.state = n === 0 ? "none" : attention ? "attention" : n > 99 ? "over" : "count";
+    const shown = n > 99 ? "99+" : String(n);
+    badge.innerHTML = "";
+    const visible = document.createElement("span");
+    visible.setAttribute("aria-hidden", "true");
+    visible.textContent = shown;
+    const hidden = document.createElement("span");
+    hidden.className = "visually-hidden";
+    hidden.textContent = `, ${n > 99 ? "more than 99" : n}${label ? ` ${label}` : ""}`;
+    badge.append(visible, hidden);
+    return badge;
+  }
+
   /* Menu: a button with aria-haspopup="menu" and aria-controls. Opens with focus on the first item;
      Arrow keys, Home and End move; Escape closes and returns focus to the button; a press outside
      closes it; choosing an item closes it. */
@@ -4909,7 +4927,7 @@
     kit: { focusable, announcer, toast, copyText, sprite, escapeHtml, num, fold, andList, say, ownStatus, notice } };
   Object.assign(window.SharedComponents, { wait }); // the waiting mark builder
   Object.assign(window.SharedComponents, { notice }); // the notice builder
-  Object.assign(window.SharedComponents, { plural, clock, num }); // counts and clock times in words
+  Object.assign(window.SharedComponents, { plural, clock, num, countBadge }); // counts and clock times in words
   Object.assign(window.SharedComponents, { formatWhen, checkNow, checkedLine }); // dates and times, Check now
   Object.assign(window.SharedComponents, { progress, setProgress }); // the progress bar builder
   Object.assign(window.SharedComponents, { logView, setupTabs, combobox, sparkline, gauge, pagination, showErrors, clearErrors, setFieldError, // part

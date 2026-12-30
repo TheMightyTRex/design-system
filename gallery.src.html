@@ -1324,6 +1324,24 @@ Used with permission.</p></div>
   </div>
 </section>
 
+<section class="g-section" id="count-badge" aria-labelledby="count-badge-h">
+  <header><h2 id="count-badge-h">Count badge</h2><p class="muted">How many things wait, at the end of a side menu row: the Queue, Wanted and Requests. The number is the signal, never the colour. Its meaning is in the link's own text, so a screen reader says "Queue, 3 waiting".</p></header>
+  <div class="g-demo">
+    <ul class="stack-2" aria-label="Count badge states" style="list-style:none;padding:0;max-width:22rem">
+      <li><a class="btn" href="#count-badge" style="width:100%;justify-content:flex-start">{{i:download}}Queue<span class="count-badge" data-state="count" style="margin-left:auto"><span aria-hidden="true">3</span><span class="visually-hidden">, 3 waiting</span></span></a></li>
+      <li><a class="btn" href="#count-badge" style="width:100%;justify-content:flex-start">{{i:download}}Wanted<span class="count-badge" data-state="over" style="margin-left:auto"><span aria-hidden="true">99+</span><span class="visually-hidden">, more than 99 wanted</span></span></a></li>
+      <li><a class="btn" href="#count-badge" style="width:100%;justify-content:flex-start">{{i:inbox}}Requests<span class="count-badge" data-state="attention" style="margin-left:auto"><span aria-hidden="true">2</span><span class="visually-hidden">, 2 need you</span></span></a></li>
+      <li><a class="btn" href="#count-badge" style="width:100%;justify-content:flex-start">{{i:download}}Finished<span class="count-badge" data-state="none" hidden></span></a></li>
+    </ul>
+  </div>
+  <div class="g-notes">
+    <div><h3>When to use it</h3><ul><li>A count of things that wait for the person, at the end of a menu row.</li><li>Only where the app has a cheap count. No count, no badge.</li></ul></div>
+    <div><h3>States</h3><ul><li>None: hidden. 1 to 99: the number. Over 99: 99+. Needs you: a heavier edge as well as the danger colours.</li><li>In a folded side menu it is a dot at the icon's corner, with the same name.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>The visible number is <code>aria-hidden</code>; a visually hidden ", 3 waiting" follows it inside the link. It is not a live region.</li><li>State is never colour alone: the number and the edge carry it. High contrast uses system colours.</li></ul></div>
+    <div><h3>Classes and behaviour</h3><ul><li><code>.count-badge</code> with <code>data-state</code> (<code>none</code>, <code>count</code>, <code>over</code>, <code>attention</code>).</li><li><code>SharedComponents.countBadge(badge, n, { label, attention })</code> fills one.</li></ul></div>
+  </div>
+</section>
+
 <section class="g-section" id="tabs" aria-labelledby="tabs-h">
   <header><h2 id="tabs-h">Tabs</h2><p class="muted">Real tabs for the parts of one item's page (DESIGN-SYSTEM.md section 5): one Tab stop for the tabs, then the arrow keys. Choosing a tab shows its part in place; the address does not change.</p></header>
   <div class="g-demo">

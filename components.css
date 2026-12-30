@@ -1996,6 +1996,69 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
   }
+  /* Count badge (DASH-961): how many things wait, at the end of a menu row. The number is the signal, never the
+     colour. The meaning is in the link's own text, so "Queue, 3 waiting" is read as one name; the visible number is
+     aria-hidden. States: none (hidden), 1 to 99, 99+, attention (needs you: a heavy edge as well as the colour).
+     In a folded side menu it becomes a dot with the same name. */
+  .count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: calc(var(--control-h-compact) * 0.6);
+    height: calc(var(--control-h-compact) * 0.6);
+    padding: 0 var(--space-2);
+    border: 1px solid var(--status-neutral-fg);
+    border-radius: var(--radius-full);
+    background: var(--status-neutral-bg);
+    color: var(--status-neutral-fg);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-heading);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .count-badge[hidden],
+  .count-badge[data-state="none"] {
+    display: none;
+  }
+  .count-badge[data-state="attention"] {
+    border: 2px solid var(--status-danger-fg);
+    background: var(--status-danger-bg);
+    color: var(--status-danger-fg);
+  }
+  .side-nav__link .count-badge {
+    margin-left: auto;
+  }
+  :root.side-nav-folded .side-nav__link {
+    position: relative;
+  }
+  :root.side-nav-folded .side-nav__link .count-badge {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    min-width: 0;
+    width: var(--space-3);
+    height: var(--space-3);
+    padding: 0;
+    margin: 0;
+    font-size: 0;
+  }
+  @media (max-width: 720px) {
+    :root.side-nav-folded .side-nav__link .count-badge {
+      position: static;
+      width: auto;
+      min-width: calc(var(--control-h-compact) * 0.6);
+      height: calc(var(--control-h-compact) * 0.6);
+      padding: 0 var(--space-2);
+      margin-left: auto;
+      font-size: var(--text-xs);
+    }
+  }
+  @media (forced-colors: active) {
+    .count-badge { border-color: CanvasText; background: Canvas; color: CanvasText; }
+    .count-badge[data-state="attention"] { border-color: Highlight; }
+  }
   /* Tag: a neutral label for a format, genre or kind (not a status). */
   .tag {
     display: inline-flex;
