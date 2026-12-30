@@ -1830,6 +1830,71 @@
   }
   /* /part */
 
+  /* part: scroll-cue; exports: setupScrollCues; setup: setupScrollCues */
+  /* Scroll cue: an element with data-scroll-cue whose first child strip (.scroll-cue__strip, ol or ul) scrolls
+     sideways gets Scroll left and Scroll right buttons and two aria-hidden fades. Each shows only where there is
+     more to reach, and the whole cue is absent when the strip fits. A button steps by most of the strip's width,
+     smoothly unless the person asked for reduced motion. If a button goes while it has focus, focus moves to the
+     other button, or to the strip's first link or button. Set data-scroll-label to change "Scroll". */
+  function setupScrollCues(root = document) {
+    root.querySelectorAll("[data-scroll-cue]").forEach((box) => {
+      if (box.dataset.cueReady) return;
+      const strip = box.querySelector(":scope > .scroll-cue__strip, :scope > ol, :scope > ul");
+      if (!strip) return;
+      box.dataset.cueReady = "1";
+      const word = box.dataset.scrollLabel || "Scroll";
+      const make = (dir) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "scroll-cue__btn";
+        b.hidden = true;
+        b.innerHTML = `${sprite(dir === "left" ? "chevron-left" : "chevron-right")}<span class="visually-hidden">${word} ${dir}</span>`;
+        return b;
+      };
+      const left = make("left");
+      const right = make("right");
+      const fade = (edge) => {
+        const f = document.createElement("span");
+        f.className = "scroll-cue__fade";
+        f.dataset.edge = edge;
+        f.setAttribute("aria-hidden", "true");
+        return f;
+      };
+      const fadeStart = fade("start");
+      const fadeEnd = fade("end");
+      strip.before(left);
+      strip.after(right);
+      box.append(fadeStart, fadeEnd);
+      const rtl = () => getComputedStyle(strip).direction === "rtl";
+      const update = () => {
+        const max = strip.scrollWidth - strip.clientWidth;
+        const at = Math.abs(strip.scrollLeft);
+        const before = max > 1 && at > 1;
+        const after = max > 1 && at < max - 1;
+        const [moreLeft, moreRight] = rtl() ? [after, before] : [before, after];
+        const lost = [left, right].find((b) => !b.hidden && document.activeElement === b);
+        left.hidden = !moreLeft;
+        right.hidden = !moreRight;
+        box.toggleAttribute("data-more-start", moreLeft);
+        box.toggleAttribute("data-more-end", moreRight);
+        fadeStart.style.insetInlineStart = moreLeft ? `${left.offsetWidth}px` : "0";
+        fadeEnd.style.insetInlineEnd = moreRight ? `${right.offsetWidth}px` : "0";
+        if (lost?.hidden) (lost === left ? right : left).hidden ? strip.querySelector(focusable)?.focus() : (lost === left ? right : left).focus();
+      };
+      const step = (dir) => {
+        const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: calm ? "auto" : "smooth" });
+      };
+      left.addEventListener("click", () => step(-1));
+      right.addEventListener("click", () => step(1));
+      strip.addEventListener("scroll", update, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(update).observe(strip);
+      else addEventListener("resize", update);
+      update();
+    });
+  }
+  /* /part */
+
   /* part: combobox; exports: combobox; setup: setupComboboxes */
   /* Combobox (ARIA 1.2, a list that filters as you enter text, without choosing by itself): SharedComponents.combobox
      (box, { options, onChoose, always }) or .combobox[data-combobox] with role="option" items in the markup. Focus
@@ -5053,6 +5118,7 @@
     setupPeopleGrids(root); // part
     setupFilterBars(root); // part
     setupTabsOverflow(root); // part
+    setupScrollCues(root); // part
 
     partSetups.last.forEach((run) => run(root));
   }
@@ -5090,7 +5156,7 @@
     setupSecrets, scheduleWords, nextRun, setupSchedules, windowWords, setupTimeWindows, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
     setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast, setupSettingsPatterns, // part
     setupPairs, pairsValue, pairsErrors, setupTestFields, setupDependents, taskRunner, peopleGrid, peopleValue, setupPeopleGrids, // part
-    settingsForm, restartNotice, setupFilterBars, setupTabsOverflow }); // part
+    settingsForm, restartNotice, setupFilterBars, setupTabsOverflow, setupScrollCues }); // part
   // An app that wires its own behaviour (Starboard's page scripts) loads this file with data-manual, or
   // sets window.SharedComponentsManual = true first, and calls setup() or openLayer() itself.
   const manual = window.SharedComponentsManual || document.currentScript?.hasAttribute("data-manual");

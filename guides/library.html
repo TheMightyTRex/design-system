@@ -516,6 +516,11 @@ active.</p>
 <td>Tabs that do not fit move to a last More tab that opens a menu (30 December 2026, TheMightyTRexUK). Needed by Backup (7 tabs), the Plug-in catalogue (6) and phones. One style for in-page tabs and link tabs: the same <code>.tabs__tab</code> height, current bar and focus ring. In-page tabs keep one Tab stop (the chosen tab, or More when the chosen tab is inside it); arrows, Home and End move across the visible tabs and More; Enter, Space or Down opens the menu (radio items for in-page tabs, links for link tabs). When the current tab is in More, More has the current bar and says so in hidden text. It fits again on resize. Replaces the sideways scroll of <code>.tabs__list</code> where the variant is used; the level 2 header row (<code>.menu-tabs</code>, icons only) is unchanged until the apps move to these tabs (DASH-953)</td>
 </tr>
 <tr>
+<td>Scroll cue (DASH-964)</td>
+<td><code>[data-scroll-cue]</code> on a wrapper (<code>.scroll-cue</code>), a first child <code>.scroll-cue__strip</code>, <code>ol</code> or <code>ul</code>; added by script <code>.scroll-cue__btn</code>, <code>.scroll-cue__fade</code>; <code>--scroll-cue-bg</code>; <code>SharedComponents.setupScrollCues(root)</code>; part <code>scroll-cue</code></td>
+<td>A strip that scrolls sideways says so (30 December 2026, TheMightyTRexUK): an <code>aria-hidden</code> fade at each cut edge and Scroll left and Scroll right buttons, 44px (<code>--control-h</code>), shown only on the side that has more and never hover only. Used by the A to Z jump on screens narrower than 48em (<code>.az-jump[data-scroll-cue]</code>, replacing its edge shadow) and any chip row that cannot wrap. If a button goes while focused, focus moves to the other or to the strip</td>
+</tr>
+<tr>
 <td>Phone menu</td>
 <td><code>.phone-menu-button</code>, <code>.phone-menu</code>, <code>.phone-menu__section &gt; a</code> (an item with no 1st level), <code>.phone-menu__search</code>, <code>.phone-menu__section</code>, <code>.phone-menu__foot</code></td>
 <td>Drawer from the left; search, main menu, 1st level; the version and sign out at the foot</td>

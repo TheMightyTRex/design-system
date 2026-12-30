@@ -3283,6 +3283,71 @@
     cursor: progress;
   }
 
+  /* part: scroll-cue */
+  /* Scroll cue (DASH-964): a strip that scrolls sideways says so. A fade at each cut edge (aria-hidden) and
+     Scroll left and Scroll right buttons, never hover only, --control-h (44px) tall and wide so they suit touch. Each
+     shows only where there is more to reach. Set --scroll-cue-bg to the surface behind the strip. */
+  .scroll-cue {
+    position: relative;
+  }
+  [data-scroll-cue] {
+    --scroll-cue-bg: var(--color-bg);
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+  }
+  [data-scroll-cue] > :is(.scroll-cue__strip, ol, ul) {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: none;
+  }
+  [data-scroll-cue] > :is(.scroll-cue__strip, ol, ul)::-webkit-scrollbar {
+    display: none;
+  }
+  .scroll-cue__btn {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: var(--control-h);
+    min-height: var(--control-h);
+    padding: 0;
+    border: 0;
+    background: var(--scroll-cue-bg);
+    color: var(--color-text);
+    z-index: 1;
+  }
+  .scroll-cue__btn:hover {
+    background-color: var(--color-hover);
+  }
+  .scroll-cue__btn[hidden] {
+    display: none;
+  }
+  .scroll-cue__fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--space-8);
+    pointer-events: none;
+    z-index: 1;
+    display: none;  /* shown only on the side that has more, so it never covers anything else */
+  }
+  .scroll-cue__fade[data-edge="start"] {
+    background: linear-gradient(to right, var(--scroll-cue-bg), transparent);
+  }
+  .scroll-cue__fade[data-edge="end"] {
+    background: linear-gradient(to left, var(--scroll-cue-bg), transparent);
+  }
+  [data-more-start] .scroll-cue__fade[data-edge="start"],
+  [data-more-end] .scroll-cue__fade[data-edge="end"] {
+    display: block;
+  }
+  @media (forced-colors: active) {
+    .scroll-cue__btn { border: 1px solid ButtonText; background: ButtonFace; }
+  }
+  /* /part */
+
   /* A to Z jump list (8 November 2026): a row of letters over a long wall, # then A to Z. Letters with
      nothing are shown but cannot be chosen (aria-disabled, and "Q, no titles" for screen readers). It
      sticks under the header; the letter in view has aria-current="location" and a bar, so it is not shown
@@ -3330,6 +3395,9 @@
       overflow-x: visible;
       background: none;
     }
+  }
+  .az-jump[data-scroll-cue] ol {
+    background: none;  /* the scroll cue's fades and buttons say it scrolls */
   }
   .az-jump ol::-webkit-scrollbar {
     display: none;
