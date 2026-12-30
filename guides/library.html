@@ -992,7 +992,7 @@ active.</p>
 <tr>
 <td>A to Z jump list</td>
 <td><code>nav.az-jump &gt; ol &gt; li &gt; a.az-jump__letter</code>, <code>[aria-disabled="true"]</code>, <code>[aria-current="location"]</code>, <code>.wall-letter</code> headings (<code>#letter-a</code>, <code>#letter-num</code>)</td>
-<td>Over a long wall: # then A to Z from the sort title, accents folded. Letters with nothing shown but not choosable ("Q, no books" from the noun given to <code>azJump(nav, letters, noun)</code> or <code>data-noun</code>, or "Q, none"). Sticky under the header; 44px targets. One Tab stop with Arrow keys, Home and End. Focus moves to the heading after a jump. Sideways scrolling on phones. <code>SharedComponents.azLetter</code>, <code>azJump</code>, <code>azGo</code> and the <code>az-jump</code> event</td>
+<td>Over a long wall: # then A to Z from the sort title, accents folded. Letters with nothing shown but not choosable ("Q, no books" from the noun given to <code>azJump(nav, letters, noun)</code> or <code>data-noun</code>, or "Q, none"). Sticky under the header; 44px targets. One Tab stop with Arrow keys, Home and End. Focus moves to the heading after a jump. Sits in two even rows from 48em wide (so X, Y and Z are never hidden); on narrower screens it scrolls sideways with a soft edge on the side that has more (DASH-944). A link on its own in a list item, a card title or a small line is at least 24px high (<code>--target-min</code>, WCAG 2.5.8). <code>SharedComponents.azLetter</code>, <code>azJump</code>, <code>azGo</code> and the <code>az-jump</code> event</td>
 </tr>
 <tr>
 <td>Section toolbar (design D)</td>
