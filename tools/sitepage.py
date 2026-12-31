@@ -95,17 +95,10 @@ CSS = """
   svg.i-lg { width: var(--icon-lg); height: var(--icon-lg); }
   .g-logo { flex: none; }
   svg.s-logo { flex: none; width: 20px; height: 20px; }
-  .s-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
-  .s-nav { position: sticky; top: calc(var(--header-h) + var(--tabs-h)); align-self: start; max-height: calc(100vh - var(--header-h) - var(--tabs-h)); overflow-y: auto; padding: var(--space-6) var(--space-4); border-right: 1px solid var(--color-divider); }
-  .s-nav h2 { font-size: var(--text-sm); color: var(--color-text-muted); padding: 0 var(--space-3); margin-bottom: var(--space-2); }
-  .s-nav ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
-  .s-nav a { display: block; padding: var(--space-2) var(--space-3); color: var(--color-text); font-size: var(--text-sm); text-decoration: none; border-left: 3px solid transparent; }
-  .s-nav a:hover { background: var(--color-control-active); }
-  .s-nav .s-group { margin-top: var(--space-4); color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 700; padding: 0 var(--space-3); }
   .s-main { min-width: 0; }
+  .site-header__actions { margin-inline-start: auto; }
+  .site-header__tabs .tabs { flex: 1 1 auto; min-width: 0; }
   .s-main .page h2 { scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
-  .s-nav .s-nav-pages { margin-bottom: var(--space-4); }
-  .s-nav a[aria-current] { border-left-color: var(--color-accent); font-weight: 700; }
   .s-crumbs { padding: var(--space-3) var(--space-8) 0; font-size: var(--text-sm); }
   .s-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding: var(--space-6) var(--space-8); border-top: 1px solid var(--color-divider); margin-top: var(--space-8); }
   .s-pager a { display: grid; gap: 2px; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); color: var(--color-text); text-decoration: none; min-width: 12rem; }
@@ -124,16 +117,28 @@ CSS = """
   .s-doc code { overflow-wrap: anywhere; }
   .s-icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); }
   .s-icons li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2); border: 1px solid var(--color-divider); font-size: var(--text-xs); }
-  .site-header__search { margin-inline-start: auto; }
   @media (max-width: 860px) {
-    .s-shell { grid-template-columns: minmax(0, 1fr); }
-    .s-nav { display: none; }
-    .s-crumbs, .s-pager, .s-landing, .s-doc { padding-inline: var(--space-4); }
+        .s-crumbs, .s-pager, .s-landing, .s-doc { padding-inline: var(--space-4); }
   }
 """
 
 SCRIPT = """<script>
-  document.querySelectorAll("#s-site-menu a").forEach((a) => a.addEventListener("click", () => document.getElementById("s-site-menu").closeLayer?.(false)));
+  // The page's own topics (the tabs part in header row 2): the topic in view, or the one just chosen, is the current tab.
+  (() => {
+    const tabs = [...document.querySelectorAll('.site-header__tabs .tabs__tab[href^="#"]')];
+    if (!tabs.length) return;
+    const mark = (id) => tabs.forEach((a) => (a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+    const spots = tabs.map((a) => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean);
+    const follow = () => {
+      const line = document.querySelector(".site-header").getBoundingClientRect().bottom + 24;
+      let here = null;
+      for (const s of spots) if (s.getBoundingClientRect().top <= line) here = s;
+      if (here) mark(here.id);
+    };
+    addEventListener("scroll", follow, { passive: true });
+    addEventListener("hashchange", follow);
+    follow();
+  })();
 </script>"""
 
 
@@ -150,53 +155,60 @@ def _current(flag):
     return ' aria-current="page"' if flag else ""
 
 
-def side_from_body(body, heading):
-    """The left menu from the body itself: each h2 is a group, and each link in a card or row title under it is
-    an item. So the menu always lists exactly the boards the page shows."""
-    groups = []
-    for part in re.split(r"(?=<h2[ >])", body)[1:]:
-        name = re.sub(r"<[^>]+>", "", re.match(r"<h2[^>]*>(.*?)</h2>", part, re.S).group(1)).strip()
-        links = re.findall(r'class="(?:card__title|row__title)"><a href="([^"]+)">(.*?)</a>', part)
-        if links:
-            groups.append((name, links))
-    items = "".join(
-        f'<li class="s-group">{g}</li>' + "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in links)
-        for g, links in groups)
-    return f'<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">{heading}</h2><ol>{items}</ol></nav>'
+ICON_FOR_LOGO = {"Starboard": "monitor"}  # An app's logo is a picture, not an icon name: its menu item uses a plain icon.
+SEARCH_ID = "site-search"
 
 
-def page(*, root, main, current, title, body, side=None, css="", note="", script=""):
-    """root: the path from the page to the site's root ("../"). main: the main menu item this page is in.
-    current: the page's own path from the root, to mark it in row 2. side: a left menu (side_from_body)."""
-    main_tabs = "".join(
-        f'<a class="tabs__tab" href="{_href(root, path)}"{_current(key == main)}>{name}</a>'
-        for key, path, icon, name in MAIN)
-    sub = SUB.get(main, [])
-    row2 = ""
-    if sub:
-        tabs = "".join(
-            f'<a class="tabs__tab" href="{_href(root, path)}"{_current(path == current)}>{name}</a>'
-            for path, icon, name in sub)
-        label = next(name for key, _, _, name in MAIN if key == main)
-        row2 = f'\n  <div class="site-header__tabs"><nav class="tabs tabs--links tabs--overflow" aria-label="{label}"><div class="tabs__list">{tabs}</div></nav></div>'
-    phone = []
+def _menu_icon(icon, name=""):
+    return ICON_FOR_LOGO.get(name, "monitor") if icon.startswith("<svg") else icon
+
+
+def site_groups(root, main, current, extra=()):
+    """The side menu's groups, one for each part of the site, from MAIN and SUB: the one place that says what is in the menu.
+    extra: groups to add after the one this page is in, as (name, icon, [(href, label, icon)]), such as an app's boards."""
+    out = []
     for key, path, icon, name in MAIN:
-        if SUB.get(key):
-            # A main item with its own pages folds open to list them; the one this page is in starts open.
-            here = key == main
-            pages = [(p, n) for p, _, n in SUB[key]]
-            if path not in [p for p, _ in pages]:
-                pages.insert(0, (path, f"All {name.lower()}"))  # The item's own landing page, such as All boards.
-            items = "".join(f'<li><a href="{_href(root, p)}"{_current(p == current)}>{n}</a></li>' for p, n in pages)
-            phone.append(
-                f'<div class="phone-menu__section"{" data-current" if here else ""}><button type="button" aria-expanded="{str(here).lower()}" aria-controls="s-sm-{key}">'
-                f'{{{{i-lg:{icon}}}}}{name}{{{{i:chevron-right phone-menu__chevron}}}}</button><ul id="s-sm-{key}"{"" if here else " hidden"}>{items}</ul></div>')
-        else:
-            phone.append(f'<div class="phone-menu__section"><a href="{_href(root, path)}"{_current(key == main)}>{{{{i-lg:{icon}}}}}{name}</a></div>')
-    phone.append(f'<div class="phone-menu__section"><a href="{root}search.html">{{{{i-lg:search}}}}Search</a></div>')
+        pages = [(p, _menu_icon(i, n), n) for p, i, n in SUB.get(key, [])]
+        if path not in [p for p, _, _ in pages]:
+            pages.insert(0, (path, icon, f"All {name.lower()}"))  # the part's own page, such as All boards
+        out.append((name, icon, [(_href(root, p), n, i, p == current) for p, i, n in pages], key == main))
+        if key == main:
+            out += [(n, i, [(h, l, ic, False) for h, l, ic in items], False) for n, i, items in extra]
+    return out
+
+
+def side_menu(root, main, current, extra=()):
+    """The site's side menu (the side-nav part): Search first, then the groups by task. The group of this page starts open."""
+    groups = []
+    for name, icon, items, here in site_groups(root, main, current, extra):
+        links = "".join(
+            f'<li><a class="side-nav__link" href="{h}"{_current(cur)}>{{{{i:{ic}}}}}<span class="side-nav__label">{html.escape(l)}</span></a></li>'
+            for h, l, ic, cur in items)
+        groups.append(
+            f'<details class="side-nav__group" name="site-nav"{" data-current open" if here else ""}><summary>'
+            f'<span class="side-nav__count" aria-hidden="true"></span><span class="side-nav__icon">{{{{i-lg:{icon}}}}}</span>'
+            f'<span class="side-nav__label">{html.escape(name)}<span class="visually-hidden">, {len(items)} pages</span></span>'
+            f'<span class="side-nav__chev">{{{{i:chevron-down}}}}</span></summary><ul class="side-nav__list">{links}</ul></details>')
+    brand = LOGO.replace('<svg class="g-logo"', '<svg class="g-logo" width="28" height="28"', 1)
+    return f"""<nav class="side-nav" id="site-nav" aria-label="Site menu" data-side-nav data-fold-key="design-system-side-nav-folded">
+  <div class="side-nav__top"><a class="side-nav__brand" href="{root}index.html">{brand}<span class="side-nav__brand-name">Design system</span></a><button type="button" class="icon-btn side-nav__fold" data-side-nav-fold aria-expanded="true" aria-controls="site-nav" title="Fold the menu"><span class="i-fold">{{{{i-lg:panel-left-close}}}}</span><span class="i-unfold">{{{{i-lg:panel-left-open}}}}</span><span class="visually-hidden">Fold the menu</span></button></div>
+  <form class="side-nav__search search-field" role="search" action="{root}search.html"><label class="visually-hidden" for="{SEARCH_ID}">Search the design system</label><input class="input" id="{SEARCH_ID}" name="q" type="search" placeholder="Search" autocomplete="off"><button type="submit" class="search-field__btn">{{{{i-lg:search}}}}<span class="visually-hidden">Search</span></button></form>
+  {"".join(groups)}
+</nav>
+<div class="side-nav__backdrop" data-side-nav-backdrop hidden></div>"""
+
+
+def page(*, root, main, current, title, body, topics=None, extra=(), css="", note="", script=""):
+    """One page of the site, with the one side menu and header. root: the path from the page to the site's root ("../").
+    main: the part of the site this page is in (its group starts open). current: the page's own path from the root.
+    topics: [(href, name)], the page's own sections, shown as the tabs part in header row 2 (two or more).
+    extra: more side menu groups for this page, as in site_groups."""
+    row2 = ""
+    if topics and len(topics) > 1:
+        tabs = "".join(f'<a class="tabs__tab" href="{h}">{html.escape(n)}</a>' for h, n in topics)
+        row2 = (f'\n  <div class="site-header__tabs"><nav class="tabs tabs--links tabs--overflow" aria-label="Topics on this page">'
+                f'<div class="tabs__list">{tabs}</div></nav></div>')
     content = f'<main class="s-main" id="main" tabindex="-1">\n{body}\n</main>'
-    if side:
-        content = f'<div class="s-shell">\n{side}\n{content}\n</div>'
     return f"""<!doctype html>
 <html lang="en-GB" data-theme="light">
 <head>
@@ -208,27 +220,17 @@ def page(*, root, main, current, title, body, side=None, css="", note="", script
 <link rel="stylesheet" href="{root}components.css">
 <style>{CSS}{css}</style>
 </head>
-<body>
+<body class="with-side-nav">
 <!--ICONS-->
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-header site-header--no-rail">
+{side_menu(root, main, current, extra)}
+<header class="site-header">
   <div class="site-header__bar">
-    <button class="icon-btn phone-menu-button" type="button" data-opens="s-site-menu" aria-controls="s-site-menu" aria-expanded="false">{{{{i-lg:menu}}}}<span class="visually-hidden">Menu</span></button>
-    <a class="site-header__brand" href="{root}index.html">{LOGO.replace('<svg class="g-logo"', '<svg class="g-logo" width="28" height="28"', 1)}<span>TRex Design System</span></a>
-    <nav class="tabs tabs--links tabs--overflow" aria-label="Main"><div class="tabs__list">{main_tabs}</div></nav>
-    <form class="site-header__search search-field" role="search" aria-label="Design system" action="{root}search.html"><label class="visually-hidden" for="s-search">Search the design system</label><input class="input" id="s-search" name="q" type="search" placeholder="Search" autocomplete="off"></form>
+    <button type="button" class="icon-btn phone-menu-button" data-side-nav-open aria-expanded="false" aria-controls="site-nav">{{{{i-lg:menu}}}}<span class="visually-hidden">Menu</span></button>
+    <a class="site-header__brand" href="{root}index.html" aria-label="TRex Design System home">{LOGO.replace('<svg class="g-logo"', '<svg class="g-logo" width="28" height="28"', 1)}<span>Design system</span></a>
     <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false">{{{{i-lg:sun}}}}<span class="label">Display</span></button></div>
   </div>{row2}
 </header>
-<div class="side-panel-layer" id="s-site-menu" hidden>
-  <div class="side-panel-backdrop"></div>
-  <nav class="phone-menu" aria-label="Menu">
-    <div class="panel-header"><span class="panel-header__brand">{LOGO.replace('<svg class="g-logo"', '<svg class="g-logo" width="24" height="24"', 1)}TRex Design System</span><button class="icon-btn" type="button" data-closes aria-label="Close menu">{{{{i:x}}}}</button></div>
-    <div class="phone-menu__sections">
-      {"".join(phone)}
-    </div>
-  </nav>
-</div>
 {content}
 {FOOTER.replace("https://github.com/TheMightyTRex/design-system/tree/main/docs", root + "guides/index.html")}
 {DISPLAY}
@@ -249,7 +251,6 @@ BOARD_CSS = """
   .b-head { display: flex; gap: var(--space-4); align-items: center; }
   .b-head svg.s-logo, .b-card svg.s-logo { width: 56px; height: 56px; }
   .b-facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
-  .s-nav a[aria-current] { border-left-color: var(--color-accent); font-weight: 700; }
   .b-view { display: grid; grid-template-rows: auto minmax(0, 1fr); height: calc(100vh - var(--header-h) - var(--tabs-h)); }
   .b-view[hidden] { display: none; }
   .b-bar { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--color-divider); }
@@ -270,15 +271,18 @@ BOARD_SCRIPT = """<script>
   const frame = view.querySelector("iframe");
   const heading = document.getElementById("b-title");
   const own = document.getElementById("b-own");
-  const navLinks = [...document.querySelectorAll(".s-nav a")];
+  const navLinks = [...document.querySelectorAll("#site-nav a[href^=\\"#\\"]")];
   const baseTitle = document.title;
   const nameOf = (slug) => navLinks.find((a) => a.getAttribute("href") === "#" + slug)?.textContent;
   function show(moveFocus) {
     const slug = decodeURIComponent(location.hash.slice(1));
     const name = slug && nameOf(slug);
     for (const a of navLinks) {
-      if (a.getAttribute("href") === (name ? "#" + slug : "#")) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
+      if (a.getAttribute("href") === (name ? "#" + slug : "#")) {
+        a.setAttribute("aria-current", "page");
+        const group = a.closest("details");  // the group of the board shown opens
+        if (group) { document.querySelectorAll("#site-nav details[data-current]").forEach((d) => d.removeAttribute("data-current")); group.open = true; group.setAttribute("data-current", ""); }
+      } else a.removeAttribute("aria-current");
     }
     overview.hidden = !!name;
     view.hidden = !name;
@@ -334,11 +338,9 @@ def boards_page(app, body, *, date, note, root="../", current=None):
         if links:
             groups.append((name, links))
     count = sum(len(links) for _, links in groups)
-    items = "".join(
-        f'<li class="s-group">{g}</li>' + "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in links)
-        for g, links in groups)
-    side = (f'<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">{a["name"]} boards</h2>'
-            f'<ol><li><a href="#">Overview</a></li>{items}</ol></nav>')
+    # The overview and each category of boards are groups in the side menu (links to #slug show a board in the page).
+    extra = [(f"{a['name']} boards", "monitor", [("#", "Overview", "layout-dashboard")])] + \
+            [(g, "app-window", [(h, n, "app-window") for h, n in links]) for g, links in groups]
     main = f"""<div class="page" id="b-overview">
 <div class="page-head"><div class="b-head">{a["logo"]}<div class="page-head__text"><h1>{a["name"]} boards</h1><p class="page-head__summary">{a["about"]}</p></div></div></div>
 <p class="b-facts"><span>{count} boards</span><span>{date}</span><span>Built only from the shared component library</span><a href="{a["repo"]}">{a["name"]} on GitHub</a></p>
@@ -349,7 +351,7 @@ def boards_page(app, body, *, date, note, root="../", current=None):
   <iframe class="b-frame" title="Board"></iframe>
 </section>"""
     out = page(root=root, main="boards", current=current or f"areas/index-{app}.html", title=f"{a['name']} boards", body=main,
-               side=side, css=BOARD_CSS, note=note, script=BOARD_SCRIPT)
+               extra=extra, css=BOARD_CSS, note=note, script=BOARD_SCRIPT)
     return out.replace("<body>", f'<body data-prefix="{prefix}">', 1)
 
 
