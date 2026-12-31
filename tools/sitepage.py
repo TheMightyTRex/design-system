@@ -133,15 +133,6 @@ CSS = """
 """
 
 SCRIPT = """<script>
-  // Main menu: icons only when the names do not fit (.is-compact), as in the gallery and the apps.
-  const bar = document.querySelector(".site-header__bar");
-  const mainTabs = bar.querySelector(".menu-tabs");
-  function fit() {
-    mainTabs.classList.remove("is-compact");
-    if (bar.scrollWidth > bar.clientWidth || mainTabs.scrollWidth > mainTabs.clientWidth) mainTabs.classList.add("is-compact");
-  }
-  addEventListener("resize", fit);
-  fit();
   document.querySelectorAll("#s-site-menu a").forEach((a) => a.addEventListener("click", () => document.getElementById("s-site-menu").closeLayer?.(false)));
 </script>"""
 
@@ -178,16 +169,16 @@ def page(*, root, main, current, title, body, side=None, css="", note="", script
     """root: the path from the page to the site's root ("../"). main: the main menu item this page is in.
     current: the page's own path from the root, to mark it in row 2. side: a left menu (side_from_body)."""
     main_tabs = "".join(
-        f'<a href="{_href(root, path)}"{_current(key == main)}>{{{{i:{icon}}}}}<span class="menu-tabs__label">{name}</span></a>'
+        f'<a class="tabs__tab" href="{_href(root, path)}"{_current(key == main)}>{name}</a>'
         for key, path, icon, name in MAIN)
     sub = SUB.get(main, [])
     row2 = ""
     if sub:
         tabs = "".join(
-            f'<a href="{_href(root, path)}"{_current(path == current)}>{_icon(icon)}<span class="menu-tabs__label">{name}</span></a>'
+            f'<a class="tabs__tab" href="{_href(root, path)}"{_current(path == current)}>{name}</a>'
             for path, icon, name in sub)
         label = next(name for key, _, _, name in MAIN if key == main)
-        row2 = f'\n  <div class="site-header__tabs"><nav class="menu-tabs" aria-label="{label}">{tabs}</nav></div>'
+        row2 = f'\n  <div class="site-header__tabs"><nav class="tabs tabs--links tabs--overflow" aria-label="{label}"><div class="tabs__list">{tabs}</div></nav></div>'
     phone = []
     for key, path, icon, name in MAIN:
         if SUB.get(key):
@@ -224,7 +215,7 @@ def page(*, root, main, current, title, body, side=None, css="", note="", script
   <div class="site-header__bar">
     <button class="icon-btn phone-menu-button" type="button" data-opens="s-site-menu" aria-controls="s-site-menu" aria-expanded="false">{{{{i-lg:menu}}}}<span class="visually-hidden">Menu</span></button>
     <a class="site-header__brand" href="{root}index.html">{LOGO.replace('<svg class="g-logo"', '<svg class="g-logo" width="28" height="28"', 1)}<span>TRex Design System</span></a>
-    <nav class="menu-tabs" aria-label="Main">{main_tabs}</nav>
+    <nav class="tabs tabs--links tabs--overflow" aria-label="Main"><div class="tabs__list">{main_tabs}</div></nav>
     <form class="site-header__search search-field" role="search" aria-label="Design system" action="{root}search.html"><label class="visually-hidden" for="s-search">Search the design system</label><input class="input" id="s-search" name="q" type="search" placeholder="Search" autocomplete="off"></form>
     <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false">{{{{i-lg:sun}}}}<span class="label">Display</span></button></div>
   </div>{row2}

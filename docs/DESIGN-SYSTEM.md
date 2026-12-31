@@ -136,7 +136,7 @@ Line height 1.5 for body, 1.25 for headings. Weights 400 and 600 only. Low-visio
   sit in a `.page-actions` row. It is at the top right of the page body, until the section toolbar takes them.
 
     Under 1100px the sub-menu drops to a full-width row under search. On phones it lives in the ☰ drawer. Tabs show
-    icons only (names as tooltips) when they do not fit.
+    a More menu when they do not fit.
 
 - **One control height:** search and every header, toolbar, panel and menu control is `--control-h` (44px;
   an older name was `--control-height-large`). Never type 44px by hand; `--control-h-compact`

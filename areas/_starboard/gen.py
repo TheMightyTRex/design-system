@@ -70,11 +70,11 @@ def count(c):
 
 
 def tabs(items, current, label, phone=False):
-    out = [f'<nav class="menu-tabs" aria-label="{label}">']
+    out = [f'<nav class="tabs tabs--links tabs--overflow" aria-label="{label}"><div class="tabs__list">']
     for key, name, icon, href, c in items:
         cur = ' aria-current="page"' if key == current else ""
-        out.append(f'<a href="{href}"{cur}>{{{{i:{icon}}}}}<span class="menu-tabs__label">{name}</span>{count(c)}</a>')
-    out.append("</nav>")
+        out.append(f'<a class="tabs__tab" href="{href}"{cur}>{name}{count(c)}</a>')
+    out.append("</div></nav>")
     return "".join(out)
 
 

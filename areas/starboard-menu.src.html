@@ -30,11 +30,11 @@
     <button class="icon-btn phone-menu-button" type="button" aria-label="Menu">{{i-lg:menu}}</button>
     <a class="site-header__brand" href="#system"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" fill="var(--color-logo-tile)" d="M1.5 6h26v19.5h-26z M3.8 8.3v14.9h21.4V8.3z"/><path fill="var(--color-logo-tile)" d="M9.5 26.6h10v2.2h-10z"/><path fill="var(--color-logo-tile)" d="M6.2 10.6h7.6v5.2H6.2z M15.2 10.6h7.6v5.2h-7.6z M6.2 17.4h7.6v3.9H6.2z M15.2 17.4h7.6v3.9h-7.6z"/><path fill="var(--color-logo-star)" d="M25.2 0.2L26.8 4.9L31.8 5.0L27.8 8.0L29.3 12.8L25.2 10.0L21.1 12.8L22.6 8.0L18.6 5.0L23.6 4.9Z"/></svg><span>Starboard</span></a>
     <span class="site-header__server"><span class="visually-hidden">Server: </span>T-Rex</span>
-    <nav class="menu-tabs" aria-label="Section" id="row1"></nav>
+    <nav class="tabs tabs--links tabs--overflow" aria-label="Section" id="row1"><div class="tabs__list"></div></nav>
     <form class="site-header__search search-field" id="sb-search" role="search" onsubmit="return false"><input class="input" type="search" aria-label="Search films, series, books, music and apps" placeholder="Search films, series, books, music and apps"><button class="visually-hidden">Search</button></form>
     <div class="site-header__actions"><button class="icon-btn site-header__search-btn" type="button" data-search-open aria-controls="sb-search" aria-expanded="false" aria-label="Search">{{i-lg:search}}</button><button class="icon-btn" type="button">{{i-lg:sun}}<span class="label">Display</span></button></div>
   </div>
-  <div class="site-header__tabs" id="row2wrap" hidden><nav class="menu-tabs" aria-label="Page" id="row2"></nav></div>
+  <div class="site-header__tabs" id="row2wrap" hidden><nav class="tabs tabs--links tabs--overflow" aria-label="Page" id="row2"><div class="tabs__list"></div></nav></div>
 </header>
 <main id="main" tabindex="-1">
 <div class="page" style="display:grid;gap:var(--space-6)">
@@ -91,11 +91,13 @@
     const s = data[key]; if (!s) return;
     document.querySelectorAll(".rail a[data-section]:not(.rail__brand)").forEach((a) => { if (a.dataset.section === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     row1.setAttribute("aria-label", s.name);
-    row1.innerHTML = s.tabs.map((t, i) => '<a href="#' + key + '" data-tab="' + i + '"' + (i === tab ? ' aria-current="page"' : '') + '>' + sprite(t[0]) + '<span class="menu-tabs__label">' + t[1] + '</span></a>').join("");
+    row1.querySelector(".tabs__list").innerHTML = s.tabs.map((t, i) => '<a class="tabs__tab" href="#' + key + '" data-tab="' + i + '"' + (i === tab ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join("");
+    row1.dispatchEvent(new CustomEvent("tabs-change"));
     const sub = s.tabs[tab][2];
     wrap.hidden = !sub.length;
     row2.setAttribute("aria-label", s.tabs[tab][1]);
-    row2.innerHTML = sub.map((t, i) => '<a href="#' + key + '"' + (i === 0 ? ' aria-current="page"' : '') + '>' + sprite(t[0]) + '<span class="menu-tabs__label">' + t[1] + '</span></a>').join("");
+    row2.querySelector(".tabs__list").innerHTML = sub.map((t, i) => '<a class="tabs__tab" href="#' + key + '"' + (i === 0 ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join("");
+    row2.dispatchEvent(new CustomEvent("tabs-change"));
     document.getElementById("sec-h").textContent = s.name + (s.tabs.length ? ", " + s.tabs[tab][1] : "");
     document.getElementById("sec-text").textContent = s.text;
   };
