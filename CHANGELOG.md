@@ -7,6 +7,12 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 31 December 2026
+
+### Changed
+- One tabs part (DASH-953): the level 2 menu in the header, page topics and in-page tabs are now the same part, `.tabs__list` of `.tabs__tab`, with the same height, current bar and focus ring. Tabs that do not fit move to a More menu. `.menu-tabs`, `.menu-tabs__label`, `.is-compact` and `.topic-tabs__tab` are gone, with the icons-only form of the level 2 menu and `fitHeader`'s step for it. The level 2 menu is `nav.tabs.tabs--links.tabs--overflow` and page topics are `nav.topic-tabs.tabs--overflow` holding `.tabs__tab` buttons. `setupTabsOverflow` and the tab styles are in the core (a level 2 menu is on most pages); `.tabs__panel` styles stay in the `tabs` part. A tab a page hides stays hidden and is not counted, and the part measures again when a tab is shown, hidden or renamed.
+- The gallery section Menu rows is now Page tabs. The A to Z jump and the Settings home side tree are not tabs and stay their own parts (recorded in `docs/LIBRARY.md`, One tabs part).
+
 ## 30 December 2026
 
 ### Added

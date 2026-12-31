@@ -304,7 +304,7 @@ WCAG 1.3.1, 2.1.1, 2.4.3, 2.4.7, 2.4.11, 2.5.8, 4.1.2. The full rules are in [Me
 - Page topics (`.topic-tabs`) follow the same roles and keys, and have a stable address (`#section-id`) that opens the right tab. They wrap on a phone and never scroll, and keep a hidden panel out of the reading order. A page with more than one topic uses them. An "On this page" jump list is only for one long document (Library, Page topics: tabs, not a jump list).
 - Real tabs (`.tabs`) use `role="tablist"`, `tab` and `tabpanel`, one Tab stop for the list, arrow keys, Home and End. Never mix links and tabs.
 - Left, Right, Home and End move between links in a menu row. Enter opens. The focused tab shows its name and is scrolled clear of the fade.
-- When the names do not fit, the row shows icons only. Every tab stays 44px wide. The current tab and the tab with focus keep their name; the others have `data-tooltip`.
+- When the names do not fit, the last tabs move to a More menu. Every tab stays 44px tall; More says when it holds the current tab.
 - No hover-only information. Forced colours: a `Highlight` bar and outline. The scroll into view is a jump, not an animation.
 - Filter chips are buttons with `aria-pressed`; the count is part of the name.
 

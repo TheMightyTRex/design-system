@@ -1191,72 +1191,24 @@
 
   /* Header fit (DASH-437): the header gives way in steps when its items do not fit, instead of cutting menu items off
      or squeezing the search box to a few letters. Each step is tried only while something still does not fit:
-       1. the level 1 menu shows icons only (.menu-tabs.is-compact; the names stay as tooltips and for screen readers);
-       2. the search box becomes the Search button (.site-header.is-search-folded), opening it as a row under the header;
-       3. Help and Display show their icons only (.is-actions-compact);
-       4. the level 1 menu moves into the Menu button's slide-out (.is-crowded), as on phones.
-     A level 2 menu (.site-header__tabs) shows icons only when its names do not fit. It measures again whenever
+       1. the search box becomes the Search button (.site-header.is-search-folded), opening it as a row under the header;
+       2. Help and Display show their icons only (.is-actions-compact);
+       3. a level 1 menu in the bar moves into the Menu button's slide-out (.is-crowded), as on phones.
+     A level 2 menu (.site-header__tabs) is the tabs part: what does not fit moves to More. It measures again whenever
      anything in the header changes size: the window, the text size or spacing chosen in Display, a name arriving
      after the page loads, the font loading. One ResizeObserver, no timers. */
-  /* A menu row that shows icons only (DASH-437, 26 November 2026): each icon-only tab gets the tooltip (data-tooltip, on hover and
-     keyboard focus) except the current one, which shows its name; the current tab is brought into view when the row changes
-     size; a fade shows which edge has more; the arrow keys, Home and End move between the tabs (Tab still reaches each one).
-     The row's own listeners are added once. */
-  function tabsEdges(nav) {
-    const compact = nav.classList.contains("is-compact");
-    for (const a of nav.querySelectorAll("a")) {
-      if (compact && a.getAttribute("aria-current") !== "page" && a !== document.activeElement) a.dataset.tooltip = a.textContent.trim();
-      else delete a.dataset.tooltip;
-    }
-    if (!nav.dataset.tabsReady) {
-      nav.dataset.tabsReady = "1";
-      nav.addEventListener("keydown", (e) => {
-        const links = [...nav.querySelectorAll("a")], at = links.indexOf(document.activeElement);
-        const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: links.length - 1 }[e.key];
-        if (at < 0 || e.altKey || e.ctrlKey || e.metaKey || !links[to]) return;
-        e.preventDefault();
-        links[to].focus();
-      });
-      nav.addEventListener("focusin", (e) => {
-        delete e.target.dataset.tooltip;
-        requestAnimationFrame(() => {  // keep the tab with focus clear of the fade
-          const r = document.activeElement.getBoundingClientRect(), b = nav.getBoundingClientRect(), pad = nav.matches(".can-scroll-start, .can-scroll-end") ? 28 : 0;
-          if (r.left < b.left + pad) nav.scrollLeft += r.left - b.left - pad;
-          else if (r.right > b.right - pad) nav.scrollLeft += r.right - b.right + pad;
-        });
-      });
-      nav.addEventListener("focusout", () => tabsEdges(nav));
-      nav.addEventListener("scroll", () => tabsFade(nav), { passive: true });
-    }
-    const cur = nav.querySelector('a[aria-current="page"]');
-    if (compact && cur && !nav.contains(document.activeElement)) {  // the current tab comes into view
-      const r = cur.getBoundingClientRect(), b = nav.getBoundingClientRect();
-      if (r.left < b.left || r.right > b.right) nav.scrollLeft += r.left - b.left - (b.width - r.width) / 2;
-    }
-    tabsFade(nav);
-  }
-  function tabsFade(nav) {
-    const max = nav.scrollWidth - nav.clientWidth;
-    nav.classList.toggle("can-scroll-start", max > 1 && nav.scrollLeft > 1);
-    nav.classList.toggle("can-scroll-end", max > 1 && nav.scrollLeft < max - 1);
-  }
   const HEADER_STEPS = ["is-search-folded", "is-actions-compact", "is-crowded"];
   function fitHeader(header) {
     if (!header || header.classList.contains("is-search-open")) return;
     const bar = header.querySelector(".site-header__bar");
-    const main = bar?.querySelector(":scope > .menu-tabs");
+    const main = bar?.querySelector(":scope > .tabs");
     const input = bar?.querySelector(".site-header__search input");
     const shown = (e) => !!e && e.getClientRects().length > 0;
     const overflows = (e) => shown(e) && e.scrollWidth > e.clientWidth + 1;
     const narrow = () => shown(input) && input.clientWidth < Math.max(150, 6 * parseFloat(getComputedStyle(input).fontSize));
     const fits = () => !overflows(main) && !overflows(bar) && !narrow();
     header.classList.remove(...HEADER_STEPS);
-    header.querySelectorAll(".menu-tabs").forEach((nav) => nav.classList.remove("is-compact"));
-    header.querySelectorAll(".site-header__tabs .menu-tabs").forEach((nav) => {
-      nav.classList.toggle("is-compact", overflows(nav));
-      tabsEdges(nav);
-    });
-    const steps = [() => main?.classList.add("is-compact"), ...HEADER_STEPS.map((step) => () => header.classList.add(step))];
+    const steps = HEADER_STEPS.map((step) => () => header.classList.add(step));
     for (const step of steps) {
       if (fits()) break;
       step();
@@ -1275,7 +1227,7 @@
       const watch = new ResizeObserver(fit);
       const bar = header.querySelector(".site-header__bar");
       if (bar) [bar, ...bar.children].forEach((e) => watch.observe(e));
-      header.querySelectorAll(".menu-tabs a, .site-header__actions > *").forEach((e) => watch.observe(e));
+      header.querySelectorAll(".site-header__actions > *").forEach((e) => watch.observe(e));
       document.fonts?.ready.then(fit);
       fitHeader(header);
     });
@@ -1730,7 +1682,6 @@
   }
   /* /part */
 
-  /* part: tabs-overflow; exports: setupTabsOverflow; setup: setupTabsOverflow */
   /* Tabs that do not fit: .tabs.tabs--overflow holds a .tabs__list of .tabs__tab (buttons with role="tab" in a
      tablist, or links in nav.tabs--links). Those that do not fit are hidden and listed in a "More" menu after the
      last one; the current tab inside it makes More current. Arrow keys, Home and End move across the visible tabs
@@ -1758,9 +1709,11 @@
       const tabs = () => [...list.querySelectorAll(".tabs__tab")];
       const current = (tab) => tab.getAttribute("aria-selected") === "true" || tab.getAttribute("aria-current") === "page";
       const visible = () => tabs().filter((tab) => !tab.hidden);
+      // A tab the page itself hides (a plug-in that is not added) stays hidden and is not counted; the tabs this folds into More
+      // are marked data-tabs-folded, so they can be put back before measuring.
       function fit() {
-        const all = tabs();
-        all.forEach((tab) => { tab.hidden = false; });
+        tabs().forEach((tab) => { if (tab.dataset.tabsFolded) { tab.hidden = false; delete tab.dataset.tabsFolded; } });
+        const all = tabs().filter((tab) => !tab.hidden);
         more.hidden = true;
         const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
         const widths = all.map((tab) => tab.getBoundingClientRect().width);
@@ -1777,9 +1730,9 @@
             keep += 1;
           }
           keep = Math.max(keep, 1);
-          all.forEach((tab, i) => { tab.hidden = i >= keep; });
+          all.forEach((tab, i) => { if (i >= keep) { tab.hidden = true; tab.dataset.tabsFolded = "1"; } });
         }
-        const hiddenTabs = all.filter((tab) => tab.hidden);
+        const hiddenTabs = all.filter((tab) => tab.dataset.tabsFolded);
         menu.replaceChildren(...hiddenTabs.map((tab) => {
           const item = document.createElement(asTabs ? "button" : "a");
           item.setAttribute("role", asTabs ? "menuitemradio" : "menuitem");
@@ -1805,6 +1758,7 @@
         } else {
           button.tabIndex = 0;
         }
+        watch.takeRecords();  // what this changed is not a reason to measure again
       }
       const stops = () => (more.hidden ? visible() : [...visible(), button]);
       box.addEventListener("keydown", (event) => {
@@ -1823,12 +1777,14 @@
         if (asTabs && target !== button && box.dataset.activation !== "manual") target.click();
       }, true);
       box.addEventListener("tabs-change", fit);
-      if (window.ResizeObserver) new ResizeObserver(fit).observe(bar);
+      // A page shows or hides a tab, renames one or marks another current: measure again.
+      const watch = new MutationObserver(fit);
+      watch.observe(list, { attributes: true, attributeFilter: ["hidden", "aria-current"], subtree: true, childList: true, characterData: true });
+      if (window.ResizeObserver) { const size = new ResizeObserver(fit); size.observe(bar); size.observe(list); }
       else addEventListener("resize", fit);
       fit();
     });
   }
-  /* /part */
 
   /* part: scroll-cue; exports: setupScrollCues; setup: setupScrollCues */
   /* Scroll cue: an element with data-scroll-cue whose first child strip (.scroll-cue__strip, ol or ul) scrolls
@@ -2994,7 +2950,7 @@
   /* part: command-palette; exports: commandPalette; setup: setupCommandPalette; needs: combobox */
   /* Command palette: a button with data-command-palette opens it, and so do Ctrl+K and Command+K unless the page has
      data-no-shortcut on <html> (WCAG 2.1.4). It is a dialog holding the combobox, always open, listing the page's
-     menus (.rail, .menu-tabs and .phone-menu links) and every [data-command] button, or commandPalette.items when an
+     menus (.rail, the tabs and .phone-menu links) and every [data-command] button, or commandPalette.items when an
      app sets it to a function that returns [{ label, hint, keywords, href | run }]. Only the label and keywords are searched,
      never the hint ("Page", "Action"). Enter goes or runs; Escape
      closes, and focus returns to what had it. Built the first time it opens. */
@@ -3003,8 +2959,8 @@
     if (typeof commandPalette.items === "function") return commandPalette.items();
     const seen = new Set();
     const items = [];
-    document.querySelectorAll(".rail a[href], .side-nav a[href], .menu-tabs a[href], .phone-menu a[href]").forEach((a) => {
-      const label = (a.querySelector(".menu-tabs__label, .rail__name")?.textContent || a.textContent).trim();
+    document.querySelectorAll(".rail a[href], .side-nav a[href], .site-header .tabs__tab[href], .phone-menu a[href]").forEach((a) => {
+      const label = (a.querySelector(".rail__name")?.textContent || a.textContent).trim();
       if (!label || seen.has(a.href)) return;
       seen.add(a.href);
       items.push({ label, value: a.href, hint: "Page", href: a.href });
@@ -5117,7 +5073,7 @@
     setupSettingsFields(root); // part
     setupPeopleGrids(root); // part
     setupFilterBars(root); // part
-    setupTabsOverflow(root); // part
+    setupTabsOverflow(root);
     setupScrollCues(root); // part
 
     partSetups.last.forEach((run) => run(root));
@@ -5156,7 +5112,8 @@
     setupSecrets, scheduleWords, nextRun, setupSchedules, windowWords, setupTimeWindows, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
     setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast, setupSettingsPatterns, // part
     setupPairs, pairsValue, pairsErrors, setupTestFields, setupDependents, taskRunner, peopleGrid, peopleValue, setupPeopleGrids, // part
-    settingsForm, restartNotice, setupFilterBars, setupTabsOverflow, setupScrollCues }); // part
+    settingsForm, restartNotice, setupFilterBars, setupScrollCues }); // part
+  window.SharedComponents.setupTabsOverflow = setupTabsOverflow;  // the tabs part, in the core: the level 2 menu on most pages uses it
   // An app that wires its own behaviour (Starboard's page scripts) loads this file with data-manual, or
   // sets window.SharedComponentsManual = true first, and calls setup() or openLayer() itself.
   const manual = window.SharedComponentsManual || document.currentScript?.hasAttribute("data-manual");

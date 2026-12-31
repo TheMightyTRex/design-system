@@ -68,15 +68,15 @@ SECTION_NAME = {"library": "Library", "discover": "Discover", "activity": "Activ
 
 def menu_tabs(items, current, label, compact=False):
     """items: (id, name, icon, href[, count, meaning])"""
-    out = [f'<nav class="menu-tabs{" is-compact" if compact else ""}" aria-label="{label}">']
+    out = [f'<nav class="tabs tabs--links tabs--overflow" aria-label="{label}"><div class="tabs__list">']
     for it in items:
         iid, name, icon, href = it[:4]
         count = it[4] if len(it) > 4 else None
         meaning = it[5] if len(it) > 5 else ""
         cur = ' aria-current="page"' if iid == current else ""
         c = f' <span class="count">{count}<span class="visually-hidden">{meaning}</span></span>' if count else ""
-        out.append(f'<a href="{href}"{cur}>{ic(icon)}<span class="menu-tabs__label">{name}</span>{c}</a>')
-    out.append("</nav>")
+        out.append(f'<a class="tabs__tab" href="{href}"{cur}>{name}{c}</a>')
+    out.append("</div></nav>")
     return "".join(out)
 
 
