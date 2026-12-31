@@ -52,8 +52,8 @@ Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Me
 
 - **Side menu:** the full menu on the left, in every app that has many pages: the logo with the app's name, a button to
   fold it to icons only, Search, then every page grouped by task as an accordion (`.side-nav`). One group is open at a
-  time and the group of the current page starts open. The group heading is a round dot with the group's page count in it:
-  filled for the open group, a ring for the others, with no group icon while the menu is wide (the icons return when it
+  time and the group of the current page starts open. The group heading is a plain round dot, with no number in it (the page count is a visually hidden ", N pages" in the
+  heading's name, so a screen reader still says it): filled for the open group, a ring for the others, with no group icon while the menu is wide (the icons return when it
   is folded). The group of the current page has its heading in the accent colour. The current page has a filled dot
   before its name on the sub-menu line, bold words and `aria-current="page"`. The folded state is kept in the browser
   (`localStorage`); folded, each name shows on hover and on keyboard focus. Starboard's groups, in one order everywhere
