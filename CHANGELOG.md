@@ -18,6 +18,7 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 
 ### Added
 - **Search finds the boards, resources and templates (DASH-1004).** The boards overview pages, every Starboard board, the resources pages and the templates are in the search index with the other pages.
+- **Report a problem or idea on every page of the site (DASH-1003).** A Feedback button in the header, next to Display, opens Snaglist (`snaglist.js`, copied unchanged from github.com/TheMightyTRex/snaglist). Each report opens a prefilled issue on this repository with the label `from the site`; no token is on the page, so the person posts it from their own GitHub account. Built into every page by `tools/sitepage.py`. A section in Resources, Get feedback, says what is sent. `tools/check_feedback.mjs` checks the button and window.
 
 ### Changed
 - Demo wrappers in the gallery use spacing and text size tokens in place of fixed pixel values (DASH-1004).

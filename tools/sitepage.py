@@ -128,6 +128,31 @@ CSS = """
   }
 """
 
+# Report a problem or idea (DASH-1003): Snaglist, copied unchanged from github.com/TheMightyTRex/snaglist. Its corner button is
+# off: the header button opens it, so nothing covers the side menu, the topics or the page. Each report opens a prefilled
+# GitHub issue on this repository; no token is on the page. The button stays hidden until the script has started.
+FEEDBACK_BUTTON = (' <button class="icon-btn" type="button" data-snag-open hidden>{{i-lg:message-square-text}}'
+                   '<span class="label">Feedback</span></button>')
+
+SNAGLIST = """<script src="{root}snaglist.js" defer></script>
+<script>
+  // Snaglist starts when the page has loaded and follows the Display choice (dark or not).
+  addEventListener("DOMContentLoaded", () => {
+    const html = document.documentElement, open = document.querySelector("[data-snag-open]");
+    if (!window.Snaglist || !open) return;
+    const start = () => Snaglist.start({
+      app: "Design system site", language: "en-GB", userToggle: false, launcher: false, labels: ["from the site"],
+      theme: html.dataset.theme === "dark" || html.dataset.dark ? "dark" : "light",
+      types: ["bug", "confusing", "display", "accessibility", "content", "feature", "idea", "other"],
+      send: { github: { repo: "TheMightyTRex/design-system" }, qr: false },
+    });
+    if (!start()) return;
+    open.hidden = false;
+    open.addEventListener("click", () => Snaglist.open());
+    new MutationObserver(start).observe(html, { attributes: true, attributeFilter: ["data-theme", "data-dark"] });
+  });
+</script>"""
+
 SCRIPT = """<script>
   // The page's own topics (the tabs part in header row 2): the topic in view, or the one just chosen, is the current tab.
   (() => {
@@ -247,7 +272,7 @@ def page(*, root, main, current, title, body, topics=None, extra=(), css="", not
   <div class="site-header__bar">
     <button type="button" class="icon-btn phone-menu-button" data-side-nav-open aria-expanded="false" aria-controls="site-nav">{{{{i-lg:menu}}}}<span class="visually-hidden">Menu</span></button>
     <a class="site-header__brand" href="{root}index.html" aria-label="TRex Design System home">{LOGO.replace('<svg class="g-logo"', '<svg class="g-logo" width="28" height="28"', 1)}<span>Design system</span></a>
-    <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false">{{{{i-lg:sun}}}}<span class="label">Display</span></button></div>
+    <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false">{{{{i-lg:sun}}}}<span class="label">Display</span></button>{FEEDBACK_BUTTON}</div>
   </div>{row2}
 </header>
 {content}
@@ -255,6 +280,7 @@ def page(*, root, main, current, title, body, topics=None, extra=(), css="", not
 {DISPLAY}
 <script src="{root}components.js"></script>
 {SCRIPT}
+{SNAGLIST.replace("{root}", root)}
 {script}
 </body>
 </html>

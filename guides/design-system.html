@@ -290,7 +290,7 @@
   <div class="site-header__bar">
     <button type="button" class="icon-btn phone-menu-button" data-side-nav-open aria-expanded="false" aria-controls="site-nav"><svg class="i i-lg" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="visually-hidden">Menu</span></button>
     <a class="site-header__brand" href="../index.html" aria-label="TRex Design System home"><svg class="g-logo" width="28" height="28" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg><span>Design system</span></a>
-    <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false"><svg class="i i-lg" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span class="label">Display</span></button></div>
+    <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false"><svg class="i i-lg" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span class="label">Display</span></button> <button class="icon-btn" type="button" data-snag-open hidden><svg class="i i-lg" aria-hidden="true" focusable="false"><use href="#i-message-square-text"/></svg><span class="label">Feedback</span></button></div>
   </div>
   <div class="site-header__tabs"><nav class="tabs tabs--links tabs--overflow" aria-label="Topics on this page"><div class="tabs__list"><a class="tabs__tab" href="#1-principles" title="1. Principles">1. Principles</a><a class="tabs__tab" href="#2-tokens" title="2. Tokens">2. Tokens</a><a class="tabs__tab" href="#3-shell" title="3. Shell">3. Shell</a><a class="tabs__tab" href="#4-page-templates" title="4. Page templates">4. Page templates</a><a class="tabs__tab" href="#5-components" title="5. Components">5. Components</a><a class="tabs__tab" href="#6-filters-and-the-address" title="6. Filters and the address">6. Filters and the address</a><a class="tabs__tab" href="#7-layout-rules" title="7. Layout rules">7. Layout rules</a><a class="tabs__tab" href="#8-terminal" title="8. Terminal">8. Terminal</a><a class="tabs__tab" href="#9-settings-patterns" title="9. Settings patterns">9. Settings patterns</a><a class="tabs__tab" href="#10-repeated-items-which-one-to-use" title="10. Repeated items: which one to use">10. Repeated items: which one to use</a><a class="tabs__tab" href="#11-load-more-as-you-scroll" title="11. Load more as you scroll">11. Load more as you scroll</a></div></nav></div>
 </header>
@@ -1389,6 +1389,24 @@ things after it that people need often. Use Show more alone, or pages, for those
     choose();
     follow();
   })();
+</script>
+<script src="../snaglist.js" defer></script>
+<script>
+  // Snaglist starts when the page has loaded and follows the Display choice (dark or not).
+  addEventListener("DOMContentLoaded", () => {
+    const html = document.documentElement, open = document.querySelector("[data-snag-open]");
+    if (!window.Snaglist || !open) return;
+    const start = () => Snaglist.start({
+      app: "Design system site", language: "en-GB", userToggle: false, launcher: false, labels: ["from the site"],
+      theme: html.dataset.theme === "dark" || html.dataset.dark ? "dark" : "light",
+      types: ["bug", "confusing", "display", "accessibility", "content", "feature", "idea", "other"],
+      send: { github: { repo: "TheMightyTRex/design-system" }, qr: false },
+    });
+    if (!start()) return;
+    open.hidden = false;
+    open.addEventListener("click", () => Snaglist.open());
+    new MutationObserver(start).observe(html, { attributes: true, attributeFilter: ["data-theme", "data-dark"] });
+  });
 </script>
 
 </body>
