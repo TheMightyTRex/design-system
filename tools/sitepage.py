@@ -98,6 +98,8 @@ CSS = """
   .s-main { min-width: 0; }
   .site-header__actions { margin-inline-start: auto; }
   .site-header__tabs .tabs { flex: 1 1 auto; min-width: 0; }
+  /* One long topic must not be wider than the row at large text on a phone: it is cut short here (its full name is the tab's title). Asked of the tabs part: DASH-1002. */
+  .site-header__tabs .tabs__tab { max-width: calc(100vw - 8rem); overflow: hidden; text-overflow: ellipsis; }
   .s-main .page h2 { scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
   .s-crumbs { padding: var(--space-3) var(--space-8) 0; font-size: var(--text-sm); }
   .s-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding: var(--space-6) var(--space-8); border-top: 1px solid var(--color-divider); margin-top: var(--space-8); }
@@ -205,7 +207,7 @@ def page(*, root, main, current, title, body, topics=None, extra=(), css="", not
     extra: more side menu groups for this page, as in site_groups."""
     row2 = ""
     if topics and len(topics) > 1:
-        tabs = "".join(f'<a class="tabs__tab" href="{h}">{html.escape(n)}</a>' for h, n in topics)
+        tabs = "".join(f'<a class="tabs__tab" href="{h}" title="{html.escape(n)}">{html.escape(n)}</a>' for h, n in topics)
         row2 = (f'\n  <div class="site-header__tabs"><nav class="tabs tabs--links tabs--overflow" aria-label="Topics on this page">'
                 f'<div class="tabs__list">{tabs}</div></nav></div>')
     content = f'<main class="s-main" id="main" tabindex="-1">\n{body}\n</main>'

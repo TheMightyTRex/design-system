@@ -2,7 +2,7 @@
 // Light and Dark at 1280 and at 375 (and at 175% text), one main and the skip link first, the current page marked in the
 // side menu, the Tab walk, the phone drawer (focus in, trapped, Escape closes and focus returns), the fold choice kept, and
 // every menu link resolving. Run with Playwright and axe-core:  AXE=/path/axe.min.js node tools/check_site_menu.mjs
-// Env: BASE (default: serves this folder), PAGES (comma list, default every page). Exits 1 on any problem.
+// Env: BASE (default: serves this folder on PORT, default 18951), PAGES (comma list, default every page). Exits 1 on any problem.
 import { chromium } from "playwright";
 import fs from "node:fs";
 import http from "node:http";
@@ -16,7 +16,7 @@ if (!base) {
   server = http.createServer((q, s) => {
     const f = path.join(root, decodeURIComponent(q.url.split("?")[0]));
     fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); s.end(); return; } s.writeHead(200, { "Content-Type": types[path.extname(f)] || "application/octet-stream" }); s.end(d); });
-  }).listen(18951); base = "http://127.0.0.1:18951";
+  }).listen(+process.env.PORT || 18951); base = `http://127.0.0.1:${+process.env.PORT || 18951}`;
 }
 const skip = (f) => /\/content\/|demo-pictures/.test(f);
 const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === "archive" || e.name === "content" || e.name === "demo-pictures" ? [] : walk(path.join(d, e.name))) : e.name.endsWith(".html") && !e.name.endsWith(".src.html") && !skip(path.join(d, e.name)) ? [path.join(d, e.name)] : []);

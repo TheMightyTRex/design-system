@@ -16,6 +16,8 @@
   .s-main { min-width: 0; }
   .site-header__actions { margin-inline-start: auto; }
   .site-header__tabs .tabs { flex: 1 1 auto; min-width: 0; }
+  /* One long topic must not be wider than the row at large text on a phone: it is cut short here (its full name is the tab's title). Asked of the tabs part: DASH-1002. */
+  .site-header__tabs .tabs__tab { max-width: calc(100vw - 8rem); overflow: hidden; text-overflow: ellipsis; }
   .s-main .page h2 { scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
   .s-crumbs { padding: var(--space-3) var(--space-8) 0; font-size: var(--text-sm); }
   .s-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding: var(--space-6) var(--space-8); border-top: 1px solid var(--color-divider); margin-top: var(--space-8); }
