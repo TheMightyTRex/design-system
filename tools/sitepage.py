@@ -94,7 +94,7 @@ CSS = """
   svg.i { width: var(--icon-md); height: var(--icon-md); }
   svg.i-lg { width: var(--icon-lg); height: var(--icon-lg); }
   .g-logo { flex: none; }
-  svg.s-logo { flex: none; width: 20px; height: 20px; }
+  svg.s-logo { flex: none; width: var(--icon-lg); height: var(--icon-lg); }
   .s-main { min-width: 0; }
   .site-header__actions { margin-inline-start: auto; }
   .site-header__tabs .tabs { flex: 1 1 auto; min-width: 0; }
@@ -108,7 +108,10 @@ CSS = """
   .s-pager small { color: var(--color-text-muted); }
   .s-pager .s-next { margin-inline-start: auto; text-align: end; }
   .s-landing { display: grid; gap: var(--space-8); padding: var(--space-8); max-width: 1180px; }
-  .s-landing ul.s-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
+  .s-landing { grid-template-columns: minmax(0, 1fr); }
+  .s-cards { overflow-wrap: anywhere; }
+  .s-doc { overflow-wrap: anywhere; }
+  .s-landing ul.s-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: var(--space-4); }
   .s-doc { padding: var(--space-8); max-width: 1000px; }
   .s-doc .prose { max-width: 80ch; }
   .s-doc table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
@@ -117,28 +120,42 @@ CSS = """
   .s-doc .s-scroll { overflow-x: auto; max-width: 100%; }
   .s-doc pre { overflow-x: auto; padding: var(--space-3); background: var(--color-surface-sunken); border: 1px solid var(--color-divider); }
   .s-doc code { overflow-wrap: anywhere; }
-  .s-icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); }
+  .s-icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: var(--space-2); }
   .s-icons li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2); border: 1px solid var(--color-divider); font-size: var(--text-xs); }
   @media (max-width: 860px) {
         .s-crumbs, .s-pager, .s-landing, .s-doc { padding-inline: var(--space-4); }
+        .g-main { padding: var(--space-4); }
   }
 """
 
 SCRIPT = """<script>
   // The page's own topics (the tabs part in header row 2): the topic in view, or the one just chosen, is the current tab.
   (() => {
-    const tabs = [...document.querySelectorAll('.site-header__tabs .tabs__tab[href^="#"]')];
+    const tabs = [...document.querySelectorAll('.site-header__tabs .tabs__tab[href^="#"]')].filter((a) => !a.closest("main"));  // not a header shown as a demo
     if (!tabs.length) return;
     const mark = (id) => tabs.forEach((a) => (a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     const spots = tabs.map((a) => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean);
+    let chosen = null; // A topic chosen by its tab or address stays current until the person scrolls, even when the page cannot bring it to the line.
+    const choose = () => { chosen = spots.find((s) => s.id === decodeURIComponent(location.hash.slice(1))) || null; };
     const follow = () => {
       const line = document.querySelector(".site-header").getBoundingClientRect().bottom + 24;
       let here = null;
       for (const s of spots) if (s.getBoundingClientRect().top <= line) here = s;
+      const at = (s) => (s ? spots.indexOf(s) : -1);
+      if (chosen && at(chosen) >= at(here) && chosen.getBoundingClientRect().top < innerHeight * 0.6) here = chosen;  // chosen, and in view: the page may land it a little below the line
+      else if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2) {
+        // At the bottom a short last topic cannot reach the line: the last topic in view is current.
+        const shown = spots.filter((s) => s.getBoundingClientRect().top < innerHeight - 8);
+        if (at(shown[shown.length - 1]) > at(here)) here = shown[shown.length - 1];
+      }
       if (here) mark(here.id);
     };
+    tabs.forEach((a) => a.addEventListener("click", () => { chosen = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); }));
     addEventListener("scroll", follow, { passive: true });
-    addEventListener("hashchange", follow);
+    addEventListener("resize", follow);
+    addEventListener("hashchange", () => { choose(); follow(); });
+    for (const t of ["wheel", "touchmove", "keydown"]) addEventListener(t, () => { chosen = null; }, { passive: true });
+    choose();
     follow();
   })();
 </script>"""
@@ -259,7 +276,7 @@ BOARD_CSS = """
   .b-bar h2 { font-size: var(--text-lg); }
   .b-bar .actions { gap: var(--space-2); }
   .b-frame { width: 100%; height: 100%; border: 0; background: var(--color-bg); }
-  .b-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-4); }
+  .b-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-4); }
   .b-card { display: grid; gap: var(--space-3); align-content: start; }
   .b-card .b-head h2 { font-size: var(--text-xl); }
   @media (max-width: 860px) { .b-bar { padding: var(--space-3) var(--space-4); } }
@@ -354,7 +371,7 @@ def boards_page(app, body, *, date, note, root="../", current=None):
 </section>"""
     out = page(root=root, main="boards", current=current or f"areas/index-{app}.html", title=f"{a['name']} boards", body=main,
                extra=extra, css=BOARD_CSS, note=note, script=BOARD_SCRIPT)
-    return out.replace("<body>", f'<body data-prefix="{prefix}">', 1)
+    return out.replace('<body class="with-side-nav">', f'<body class="with-side-nav" data-prefix="{prefix}">', 1)
 
 
 def boards_landing(counts):

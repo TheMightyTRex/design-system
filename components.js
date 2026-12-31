@@ -1785,6 +1785,8 @@
       watch.observe(list, { attributes: true, attributeFilter: ["hidden", "aria-current"], subtree: true, childList: true, characterData: true });
       if (window.ResizeObserver) { const size = new ResizeObserver(fit); size.observe(bar); size.observe(list); }
       else addEventListener("resize", fit);
+      // The text size and spacing choices change a tab's width though the bar's stays the same: measure again when they change (DASH-1004).
+      new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       fit();
     });
   }

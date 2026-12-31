@@ -191,7 +191,7 @@
 <symbol id="i-circle-user-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.925 20.056a6 6 0 0 0-11.851.001"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="12" r="10"/></symbol>
 </svg>
 <a class="skip-link" href="#main">Skip to main content</a>
-<aside aria-label="About this board" style="padding:var(--space-4) var(--space-8);background:var(--color-surface-sunken);border-bottom:1px solid var(--color-divider)">
+<aside aria-label="About this board" style="padding:var(--space-4) clamp(var(--space-4), 4vw, var(--space-8));background:var(--color-surface-sunken);border-bottom:1px solid var(--color-divider)">
   <div class="notice" style="max-width:1100px"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><div class="notice__body"><span class="notice__title">What changed and why</span>
 <ul style="margin:0;padding-left:var(--space-5)">
   <li><strong>Needs attention comes first</strong>, because it is the part you act on; each warning opens a slide-out with the full message. Charts follow.</li>
@@ -232,7 +232,7 @@
   <h2>Last 6 hours</h2>
   <fieldset style="display:flex;gap:var(--space-3);align-items:center;grid-auto-flow:column"><legend class="visually-hidden">Time range</legend><span class="small muted" aria-hidden="true">Time range</span><div class="segmented"><label><input type="radio" name="ov-r"><span>Last hour</span></label><label><input type="radio" name="ov-r" checked><span>6 hours</span></label><label><input type="radio" name="ov-r"><span>24 hours</span></label></div><a class="btn btn--quiet" href="starboard-monitor.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chart-line"/></svg>Live</a></fieldset>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:var(--space-4)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(560px,100%),1fr));gap:var(--space-4)">
 <section class="panel" aria-labelledby="c-cpu-h">
   <div class="panel__head"><h3 id="c-cpu-h">Processor</h3><span class="numeric">23% now</span></div>
   <svg viewBox="0 0 600 170" role="img" aria-labelledby="c-cpu-h c-cpu-d" style="display:block;width:100%;height:auto"><line x1="44" x2="592" y1="148.0" y2="148.0" stroke="var(--color-divider)" stroke-width="1"/><text x="38" y="152.0" text-anchor="end" font-size="15" fill="var(--color-text-muted)">0%</text><line x1="44" x2="592" y1="113.0" y2="113.0" stroke="var(--color-divider)" stroke-width="1"/><text x="38" y="117.0" text-anchor="end" font-size="15" fill="var(--color-text-muted)">25%</text><line x1="44" x2="592" y1="78.0" y2="78.0" stroke="var(--color-divider)" stroke-width="1"/><text x="38" y="82.0" text-anchor="end" font-size="15" fill="var(--color-text-muted)">50%</text><line x1="44" x2="592" y1="43.0" y2="43.0" stroke="var(--color-divider)" stroke-width="1"/><text x="38" y="47.0" text-anchor="end" font-size="15" fill="var(--color-text-muted)">75%</text><line x1="44" x2="592" y1="8.0" y2="8.0" stroke="var(--color-divider)" stroke-width="1"/><text x="38" y="12.0" text-anchor="end" font-size="15" fill="var(--color-text-muted)">100%</text><text x="44.0" y="166" text-anchor="start" font-size="15" fill="var(--color-text-muted)">10:00</text><text x="181.0" y="166" text-anchor="middle" font-size="15" fill="var(--color-text-muted)">11:30</text><text x="318.0" y="166" text-anchor="middle" font-size="15" fill="var(--color-text-muted)">13:00</text><text x="455.0" y="166" text-anchor="middle" font-size="15" fill="var(--color-text-muted)">14:30</text><text x="592.0" y="166" text-anchor="end" font-size="15" fill="var(--color-text-muted)">16:00</text><polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="44.0,131.2 89.7,122.8 135.3,127.0 181.0,90.6 226.7,106.0 272.3,117.2 318.0,121.4 363.7,113.0 409.3,108.8 455.0,124.2 500.7,120.0 546.3,111.6 592.0,115.8"/><circle cx="592.0" cy="115.8" r="4" fill="var(--chart-1)"/></svg>
@@ -265,9 +265,9 @@
 </div>
 </main>
 <footer class="site-footer"><span>Starboard v0.2.0</span><a href="starboard-settings-about.html">About and updates</a></footer>
-<section aria-labelledby="board-phone-h" style="display:grid;gap:var(--space-4);padding:var(--space-8);border-top:2px solid var(--color-text);background:var(--color-surface-sunken)">
+<section aria-labelledby="board-phone-h" style="display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:var(--space-8);border-top:2px solid var(--color-text);background:var(--color-surface-sunken)">
   <div style="display:grid;gap:var(--space-1)"><h2 id="board-phone-h">On a phone (390px)</h2><p class="small muted">Stat tiles go two to a row; Needs attention stays first; charts stack one per row.</p></div>
-  <div style="width:390px;border:1px solid var(--color-border);background:var(--color-bg);overflow:hidden">
+  <div style="width:390px;max-width:100%;border:1px solid var(--color-border);background:var(--color-bg);overflow:hidden">
       <header class="site-header" style="position:relative">
         <div class="site-header__bar" style="height:60px;padding-inline:var(--space-4);gap:var(--space-3)">
           <button class="icon-btn" type="button" data-opens="phone-menu" aria-controls="phone-menu" aria-expanded="false"><svg class="i i-lg" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="visually-hidden">Menu</span></button>
