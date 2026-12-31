@@ -2869,7 +2869,7 @@
   /* Loading space (DASH-950): a block that is still loading holds room for its content, and the footer waits until
      nothing in main is busy, so nothing below the content is pushed down as it arrives. */
   :is(div, section, ul, ol, article)[aria-busy="true"]:not(.btn, .skeleton) {
-    min-block-size: var(--loading-space, 12rem);
+    min-block-size: 12rem;
   }
   body:has(main [aria-busy="true"]) .site-footer {
     visibility: hidden;
