@@ -543,7 +543,7 @@
 
   /* Side menu (DASH-943, TheMightyTRexUK, 30 December 2026): every page, grouped by task, as an accordion. One group is
      open at a time (<details name>), the group of the current page starts open. Each group's heading is a round dot with
-     the group's page count inside: filled for the open group, a ring for the others, with no icon in the wide menu.
+     a plain round dot: filled for the open group, a ring for the others, with no icon in the wide menu.
      The current page has a dot before its name, bold words and aria-current="page". Fold it to icons only with
      .side-nav__fold (the page keeps the choice; the folded state is the class side-nav-folded on the root element).
      On phones it is a drawer from the Menu button. Never colour alone: a filled dot against a ring, bold words and
@@ -654,19 +654,16 @@
     outline: var(--focus-w) solid var(--color-focus);
     outline-offset: calc(var(--focus-w) * -1);
   }
-  /* The count dot: the group's page count in a round dot. Filled when the group is open, a ring when it is shut. */
+  /* The group dot: a plain round dot, filled when the group is open, a ring when it is shut. It holds no number: the page
+     count is in the group's name for screen readers (a visually hidden ", N pages"). */
   .side-nav__count {
     flex: none;
-    display: inline-grid;
-    place-items: center;
-    width: calc(26px * var(--size-scale));
-    height: calc(26px * var(--size-scale));
+    display: inline-block;
+    width: calc(14px * var(--size-scale));
+    height: calc(14px * var(--size-scale));
     box-sizing: border-box;
     border: 2px solid currentColor;
     border-radius: var(--radius-round);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-heading);
-    line-height: 1;
     order: -1;
   }
   .side-nav__group[open] > summary .side-nav__count {
@@ -872,7 +869,7 @@
       display: none;
     }
     :root.side-nav-folded .side-nav__top { flex-direction: row; }
-    :root.side-nav-folded .side-nav__count { display: inline-grid; }
+    :root.side-nav-folded .side-nav__count { display: inline-block; }
     :root.side-nav-folded .side-nav__chev { display: inline-flex; }
     :root.side-nav-folded .side-nav__icon { display: none; }
     :root.side-nav-folded .side-nav__search .input,
