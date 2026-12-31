@@ -13,6 +13,7 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 - **Boards open again (DASH-1004).** A board such as Library review, or any other board in the boards pages, gave a 404 because the page lost the board name prefix when the site moved to the side menu (DASH-1002). The prefix is set on the new body tag, in the Starboard boards page and in the Storyarr archive index.
 - **The last page topic can be current (DASH-1004).** At the bottom of a page the topic tab you chose, such as Other tokens on the Tokens page, is current even when its section is too short to scroll up to the top; otherwise the last topic on screen is.
 - **Links from part pages (DASH-1004).** The Picture viewer demo pictures and the link from Wizard in a slide-out to the wizard pattern open; a link up from a part's page gains the level it needs.
+- **A tab wider than the room (DASH-1004).** In the tabs part, a first tab that is wider than the space left shortens with an ellipsis instead of running under More.
 - **Flow chart link (DASH-1004).** Step 3 in the Help centre answer tree now has its answer, so its link goes somewhere.
 
 ### Added

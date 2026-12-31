@@ -1716,6 +1716,7 @@
       // are marked data-tabs-folded, so they can be put back before measuring.
       function fit() {
         tabs().forEach((tab) => { if (tab.dataset.tabsFolded) { tab.hidden = false; delete tab.dataset.tabsFolded; } });
+        tabs().forEach((tab) => { tab.style.maxWidth = ""; tab.style.boxSizing = ""; tab.style.overflow = ""; tab.style.textOverflow = ""; });
         const all = tabs().filter((tab) => !tab.hidden);
         more.hidden = true;
         const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
@@ -1733,6 +1734,10 @@
             keep += 1;
           }
           keep = Math.max(keep, 1);
+          if (keep === 1 && widths[0] > room) {  // one tab wider than the room shortens with an ellipsis rather than running under More (DASH-1004)
+            const first = all[0];
+            first.style.maxWidth = `${Math.max(room, 0)}px`; first.style.boxSizing = "border-box"; first.style.overflow = "hidden"; first.style.textOverflow = "ellipsis";
+          }
           all.forEach((tab, i) => { if (i >= keep) { tab.hidden = true; tab.dataset.tabsFolded = "1"; } });
         }
         const hiddenTabs = all.filter((tab) => tab.dataset.tabsFolded);
