@@ -14,6 +14,16 @@
    "foundations/type-space-icons.html",
    "layout-grid",
    "Type, space and icons"
+  ],
+  [
+   "foundations/tokens.html",
+   "palette",
+   "Tokens"
+  ],
+  [
+   "foundations/icons.html",
+   "image",
+   "Icons"
   ]
  ],
  "components": [
@@ -123,6 +133,78 @@
    "patterns/settings.html",
    "settings",
    "Settings"
+  ]
+ ],
+ "guides": [
+  [
+   "guides/design-system.html",
+   "book-open",
+   "Design system"
+  ],
+  [
+   "guides/library.html",
+   "book-open",
+   "Component library"
+  ],
+  [
+   "guides/components.html",
+   "book-open",
+   "Components by area"
+  ],
+  [
+   "guides/wizard.html",
+   "book-open",
+   "Wizard"
+  ],
+  [
+   "guides/terminal.html",
+   "book-open",
+   "Terminal"
+  ],
+  [
+   "guides/content-design.html",
+   "book-open",
+   "Content design"
+  ],
+  [
+   "guides/help-writing.html",
+   "book-open",
+   "Help writing"
+  ],
+  [
+   "guides/changelogs.html",
+   "book-open",
+   "Changelogs"
+  ],
+  [
+   "guides/alt-text.html",
+   "book-open",
+   "Alt text"
+  ],
+  [
+   "guides/screenshots.html",
+   "book-open",
+   "Screenshots"
+  ],
+  [
+   "guides/accessibility.html",
+   "book-open",
+   "Accessibility"
+  ],
+  [
+   "guides/wcag.html",
+   "book-open",
+   "WCAG 2.2 AA"
+  ],
+  [
+   "guides/security-checks.html",
+   "book-open",
+   "Security checks"
+  ],
+  [
+   "guides/ai-checks.html",
+   "book-open",
+   "AI-triggered checks"
   ]
  ]
 }

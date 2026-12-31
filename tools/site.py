@@ -84,7 +84,8 @@ SITE_CSS = re.sub(r"\n\s*\}\s*$", "\n", SITE_CSS)  # the cut above can leave the
 
 # Nothing in a demo may stick to the window: in the apps the topic tabs, the A to Z list, the save bar and a table head stick
 # under the app's header, but in a demo they would cover the demo's own text and the site's header as the page scrolls.
-SITE_CSS += "\n  .g-demo :is(.topic-tabs, .az-jump, .save-bar, .table th, .table thead th) { position: static; }\n"
+SITE_CSS += "\n  .g-demo :is(.topic-tabs, .save-bar, .table th, .table thead th) { position: static; }\n"
+SITE_CSS += "  .g-demo .az-jump { position: relative; top: auto; }  /* not sticky, but still the box its scroll cue is placed in */\n"
 SITE_CSS += "\n  .g-notes .g-note-h { font-size: var(--text-sm); font-weight: 700; margin-bottom: var(--space-1); }\n"
 
 pages = []  # every page written: dicts for the search index and the stub
@@ -145,16 +146,6 @@ def pager(prev, nxt):
     a = f'<a class="s-prev" href="{prev[1]}" rel="prev"><small>Previous</small><span>{esc(prev[0])}</span></a>' if prev else ""
     b = f'<a class="s-next" href="{nxt[1]}" rel="next"><small>Next</small><span>{esc(nxt[0])}</span></a>' if nxt else ""
     return f'<nav class="s-pager" aria-label="Previous and next">{a}{b}</nav>'
-
-
-def left_nav(heading, siblings, current, own_title, own_links):
-    """The left menu: the pages of this part, then this page's own sections."""
-    pages_li = "".join(
-        f'<li><a href="{p}"{" aria-current=\"page\"" if p == current else ""}>{esc(n)}</a></li>' for n, p in siblings)
-    own = "".join(f'<li><a href="{h}">{esc(n)}</a></li>' for h, n in own_links)
-    second = f'<h2 id="s-own-h">{esc(own_title)}</h2><ol>{own}</ol>' if own_links else ""
-    return (f'<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">{esc(heading)} pages</h2>'
-            f'<ol class="s-nav-pages">{pages_li}</ol>{second}</nav>')
 
 
 def write(rel, text, *, expand=True):
@@ -221,6 +212,9 @@ def main():
     menu = {}
     for area in AREAS:
         menu[area] = [[f"{p[1]}/{p[2]}.html", p[4], p[3]] for p in PARTS if p[1] == area]
+    # Tokens and Icons are foundations pages written by their own functions; the guides are the written rules (GUIDES).
+    menu["foundations"] += [["foundations/tokens.html", "palette", "Tokens"], ["foundations/icons.html", "image", "Icons"]]
+    menu["guides"] = [[f"guides/{n.lower()}.html", "book-open", title] for n, title, _ in GUIDES]
     (HERE / "site-menu.json").write_text(json.dumps(menu, indent=1) + "\n")
     importlib_reload()
     # Pages in reading order, for Previous and Next within an area.
@@ -268,7 +262,7 @@ def render(entry, before, after, page_of, panel_html, script_chunks):
     used_panels = "".join(h for pid, h in panel_html.items() if pid != "g-panel-display" and f'data-opens="{pid}"' in body_secs)
     used_panels = re.sub(r'href="#([\w-]+)"', fix, used_panels)
     script = "".join(code for cid, code in script_chunks.items() if f'id="{cid}"' in body_secs)
-    script = script.replace('.g-nav ol a', '.s-nav ol a')
+    script = script.replace('.g-nav ol a', '.site-header__tabs a')
     trail = [("Home", f"{root}index.html"), (AREAS[area][0], f"{root}{area}/index.html")]
     if entry["kind"] == "part":
         group = [e for e in pages_of_group(entry)]
@@ -278,7 +272,6 @@ def render(entry, before, after, page_of, panel_html, script_chunks):
         sibs = [(p[3], f"{root}{p[1]}/{p[2]}.html") for p in PARTS if p[1] == area]
         nav_head, trail = AREAS[area][0], trail + [(name, None)]
     links = [(f"#{i}", heading_of(h)) for i, h in secs_here] if len(secs_here) > 1 else []
-    nav = left_nav_full(nav_head, sibs, root + rel, "On this page", links)
     if entry["kind"] == "group":
         cards = "".join(f'<li class="card"><h2 class="card__title"><a href="{slug}/{e["rel"].rsplit("/", 1)[1]}">{esc(e["name"])}</a></h2>'
                         f'<p>{esc(e["summary"])}</p></li>' for e in entry["kids"])
@@ -297,7 +290,7 @@ def render(entry, before, after, page_of, panel_html, script_chunks):
     script = f"<script>\n{script}\n</script>" if script.strip() else ""
     pg = lambda e: (e["name"], root + e["rel"]) if e else None
     body = crumbs(trail) + main_html + pager(pg(before), pg(after))
-    text = sitepage.page(root=root, main=area, current=group_rel, title=name, body=body, side=nav, css=SITE_CSS,
+    text = sitepage.page(root=root, main=area, current=group_rel, title=name, body=body, topics=links, css=SITE_CSS,
                          note="Made by tools/site.py from gallery.src.html", script=script)
     text = text.replace("\n</body>", f"\n{used_panels}\n</body>", 1)
     write(rel, text)
@@ -312,16 +305,6 @@ GROUPS = {}
 
 def pages_of_group(entry):
     return GROUPS[entry["part"][0]]
-
-
-def left_nav_full(heading, siblings, current, own_title, own_links):
-    """The left menu with paths from the page itself: the pages of this group or area, then this page's own sections."""
-    pages_li = "".join(
-        f'<li><a href="{p}"{" aria-current=\"page\"" if p == current else ""}>{esc(n)}</a></li>' for n, p in siblings)
-    own = "".join(f'<li><a href="{h}">{esc(n)}</a></li>' for h, n in own_links)
-    second = f'<h2 id="s-own-h">{esc(own_title)}</h2><ol>{own}</ol>' if own_links else ""
-    return (f'<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">{esc(heading)} pages</h2>'
-            f'<ol class="s-nav-pages">{pages_li}</ol>{second}</nav>')
 
 
 def importlib_reload():
@@ -342,11 +325,10 @@ def foundations_extras():
     rel = "foundations/icons.html"
     PARTS_F = [p for p in PARTS if p[1] == "foundations"]
     sibs = [(p[3], f"{p[2]}.html") for p in PARTS_F] + [("Tokens", "tokens.html"), ("Icons", "icons.html")]
-    nav = left_nav("Foundations", sibs, "icons.html", "", [])
     last = PARTS_F[-1]
     body = (crumbs([("Home", "../index.html"), ("Foundations", "../foundations/index.html"), ("Icons", None)]) + body +
             pager(("Tokens", "tokens.html"), ("Shell", "../components/shell.html")))
-    write(rel, sitepage.page(root="../", main="foundations", current=rel, title="Icons", body=body, side=nav, css=SITE_CSS,
+    write(rel, sitepage.page(root="../", main="foundations", current=rel, title="Icons", body=body, css=SITE_CSS,
                              note="Made by tools/site.py from icons.svg"))
     pages.append({"title": "Icons", "area": "Foundations", "url": rel, "summary": "Every icon in the sprite.", "text": " ".join(names)})
 
@@ -411,10 +393,10 @@ def tokens_page():
     rel = "foundations/tokens.html"
     PARTS_F = [p for p in PARTS if p[1] == "foundations"]
     sibs = [(p[3], f"{p[2]}.html") for p in PARTS_F] + [("Tokens", "tokens.html"), ("Icons", "icons.html")]
-    nav = left_nav("Foundations", sibs, "tokens.html", "On this page", [(f"#{i}", t) for i, t, _ in sections])
+    topics = [(f"#{i}", t) for i, t, _ in sections]
     body = (crumbs([("Home", "../index.html"), ("Foundations", "../foundations/index.html"), ("Tokens", None)]) + body +
             pager((PARTS_F[-1][3], f"{PARTS_F[-1][2]}.html"), ("Icons", "icons.html")))
-    write(rel, sitepage.page(root="../", main="foundations", current=rel, title="Tokens", body=body, side=nav, css=css,
+    write(rel, sitepage.page(root="../", main="foundations", current=rel, title="Tokens", body=body, topics=topics, css=css,
                              note="Made by tools/site.py from tokens.css"))
     pages.append({"title": "Tokens", "area": "Foundations", "url": rel, "summary": "Every token, by theme.", "text": " ".join(tokens)})
 
@@ -454,14 +436,7 @@ def guides(page_of):
         tables = iter(range(1, 999))
         out = re.sub(r"<table>.*?</table>", lambda m: f'<div class="s-scroll" tabindex="0" role="region" aria-label="Table {next(tables)}">{m.group(0)}</div>', out, flags=re.S)
         rel = f"guides/{n.lower()}.html"
-        sib_groups = ""
-        for g in dict.fromkeys(g for _, _, g in GUIDES):
-            lis = "".join(f'<li><a href="{p}"{" aria-current=\"page\"" if p == f"{n.lower()}.html" else ""}>{esc(t)}</a></li>'
-                          for t, p, gg in pages_list if gg == g)
-            sib_groups += f'<li class="s-group">{esc(g)}</li>{lis}'
-        own = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
-        nav = (f'<nav class="s-nav" aria-labelledby="s-nav-h"><h2 id="s-nav-h">Guides</h2><ol class="s-nav-pages"><li><a href="index.html">All guides</a></li>{sib_groups}</ol>'
-               f'<h2 id="s-own-h">On this page</h2><ol>{own}</ol></nav>')
+        topics = [(f"#{i}", t) for i, t in toc if t != "Contents"]
         prev = (ordered[k - 1][0], ordered[k - 1][1]) if k else ("All guides", "index.html")
         nxt = (ordered[k + 1][0], ordered[k + 1][1]) if k + 1 < len(ordered) else None
         src = f"https://github.com/TheMightyTRex/design-system/blob/main/docs/{n}.md"
@@ -469,7 +444,7 @@ def guides(page_of):
                 f'<div class="s-doc"><div class="page-head"><div class="page-head__text"><h1>{esc(h1)}</h1>'
                 f'<p class="page-head__summary">{esc(group)} guide. <a href="{src}">Edit this guide on GitHub</a>.</p></div></div>'
                 f'<div class="prose">\n{out}\n</div></div>' + pager(prev, nxt))
-        write(rel, sitepage.page(root="../", main="guides", current=rel, title=title, body=body, side=nav, css=SITE_CSS,
+        write(rel, sitepage.page(root="../", main="guides", current=rel, title=title, body=body, topics=topics, css=SITE_CSS,
                                  note=f"Made by tools/site.py from docs/{n}.md"))
         plain = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", out)))
         pages.append({"title": title, "area": "Guides", "url": rel, "summary": f"{group} guide", "text": plain[:2500]})
@@ -487,7 +462,6 @@ def guides(page_of):
     body = (crumbs([("Home", "../index.html"), ("Guides", None)]) +
             f'<div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>Guides</h1><p class="page-head__summary">The written rules: how to build, write and test. Each guide is one page.</p></div></div>{cards}</div>' +
             pager(None, (ordered[0][0], ordered[0][1])))
-    nav = ""
     write("guides/index.html", sitepage.page(root="../", main="guides", current="guides/index.html", title="Guides", body=body,
                                              css=SITE_CSS, note="Made by tools/site.py"))
     pages.append({"title": "Guides", "area": "Guides", "url": "guides/index.html", "summary": "All the guides.", "text": " ".join(t for t, _, _ in pages_list)})

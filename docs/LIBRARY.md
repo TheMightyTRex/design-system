@@ -729,3 +729,14 @@ A page does not build a fourth form. The A to Z jump (`.az-jump`, letters on a l
 - **Touch, zoom, colour, motion.** 44px targets (2.5.8) and no hover-only information. 175% text, wider spacing, 400% zoom and 320px: the row scrolls and keeps the current tab in view (1.4.4, 1.4.10, 1.4.12). Forced colours get a `Highlight` bar and outline, and the scroll into view is a jump, not an animation.
 - **Announcements.** Run: the browser accessibility tree (role, name, current page, landmark) in Chromium. Expected, not run: NVDA, JAWS, VoiceOver and TalkBack say the landmark name, then "General, link, current page".
 - **Tests.** axe in Light, Dark, High contrast and High contrast dark, at 100% and 175% text (clean on the gallery page, 26 November 2026). Tab and arrow walk on a row of 9, and minimum tab size at 320, 375, 430 and 768px. The current tab was tried first, middle and last. Not covered: a full pass with each screen reader.
+
+## The site uses its own menu (DASH-1002, 31 December 2026)
+
+The design system's own pages (gallery, guides, resources, boards) are built from the library's parts, the same ones the apps use. One function, `side_menu` in `tools/sitepage.py`, makes the menu for every page, and `page` makes the header, so the generators (`tools/site.py`, `resources/make.py`, `areas/make_index.py`) never write a menu of their own.
+
+- **Sections of the site.** Foundations, Components, Patterns, Guides, Boards and Resources are groups of the side menu (`.side-nav`), with Search first. The group of the current page starts open and its page has `aria-current="page"`. The list of pages comes from `tools/site-menu.json`, which `tools/site.py` writes from its own list, so the menu always matches the pages.
+- **A page's own sections.** Two or more sections are page topics: the tabs part (`nav.tabs.tabs--links.tabs--overflow`) in header row 2, named "Topics on this page". The topic in view is the current tab. There is no "On this page" list beside the page and no second menu in the page.
+- **Boards.** An app's boards page adds its categories and boards as groups of the same side menu. A board opens in the page, and its group opens with it.
+- **Phones.** The Menu button opens the side menu as a drawer. The site has no phone menu of its own.
+- **Demos.** A live demo of the side menu inside a page (`.g-demo`) keeps its own fold button but does not take the page's Menu button and does not set the page's fold choice on load.
+- **Check.** `AXE=/path/axe.min.js node tools/check_site_menu.mjs` runs axe on every page, then the landmarks, skip link, Tab walk, fold, drawer, topic tabs and menu links.
