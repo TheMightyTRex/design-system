@@ -63,7 +63,7 @@
   <div class="site-header__bar">
     <button type="button" class="icon-btn phone-menu-button" data-side-nav-open aria-expanded="false" aria-controls="site-nav">{{i-lg:menu}}<span class="visually-hidden">Menu</span></button>
     <a class="site-header__brand" href="../index.html" aria-label="TRex Design System home"><svg class="g-logo" width="28" height="28" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg><span>Design system</span></a>
-    <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false">{{i-lg:sun}}<span class="label">Display</span></button></div>
+    <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false">{{i-lg:sun}}<span class="label">Display</span></button> <button class="icon-btn" type="button" data-snag-open hidden>{{i-lg:message-square-text}}<span class="label">Feedback</span></button></div>
   </div>
 </header>
 <main class="s-main" id="main" tabindex="-1">
@@ -136,6 +136,26 @@
 <li><a href="https://github.com/TheMightyTRex/snaglist/blob/main/docs/guides/find-and-fix-accessibility-problems.md">Find and fix accessibility problems</a></li>
 </ul>
 
+<h2 id="report">Report a problem or idea on this site</h2>
+<p>Every page of this site has a <strong>Feedback</strong> button at the top, next to Display. It uses <a href="https://github.com/TheMightyTRex/snaglist">Snaglist</a>, the same tool this page describes. Use it when something is broken, unclear or missing, or when you have an idea.</p>
+<ol>
+<li>Select <strong>Feedback</strong>, then choose the kind of report, such as Something is broken or Make something better.</li>
+<li>Answer the questions. You can point at one part of the page.</li>
+<li>Check the report. You can take parts out before it goes.</li>
+<li>Select <strong>Open in GitHub</strong>. GitHub opens a new issue with the report filled in, and you post it from your own GitHub account.</li>
+</ol>
+<h3 id="report-sent">What is sent</h3>
+<ul>
+<li>The page address, without any query or anything after the #, and the page title.</li>
+<li>What you wrote, after emails, phone numbers, addresses and keys are replaced.</li>
+<li>For some kinds of report: the part of the page you chose and its text, your window size, browser and system family, language, theme, text size and reduced motion setting.</li>
+<li>Nothing is sent until you select <strong>Open in GitHub</strong> and post the issue. The site keeps no cookies and no copy of your report, and no key or token is on the page.</li>
+</ul>
+<h3 id="report-where">Where reports go</h3>
+<p>Each report becomes an issue on the <a href="https://github.com/TheMightyTRex/design-system/issues">design system repository</a>, with the label <strong>from the site</strong>, so you can tell them from issues written by hand. The issues are public. Do not include anything you want to keep private.</p>
+<p>You need a GitHub account to post. Without one, use <strong>Copy as Markdown</strong> in the report and send it another way.</p>
+<p>The button hides itself if the script cannot load, and the site works in the same way without it. To add Snaglist to your own site, use the links in the Snaglist section of this page.</p>
+
 <h2 id="act">Act on what you find</h2>
 <ol>
 <li>Sort the reports: what stops someone finishing a task comes first. For reports on GitHub, read <a href="https://github.com/TheMightyTRex/snaglist/blob/main/docs/topics/triage-reports-on-github.md">Triage reports on GitHub</a>.</li>
@@ -184,6 +204,24 @@
     addEventListener("hashchange", follow);
     follow();
   })();
+</script>
+<script src="../snaglist.js" defer></script>
+<script>
+  // Snaglist starts when the page has loaded and follows the Display choice (dark or not).
+  addEventListener("DOMContentLoaded", () => {
+    const html = document.documentElement, open = document.querySelector("[data-snag-open]");
+    if (!window.Snaglist || !open) return;
+    const start = () => Snaglist.start({
+      app: "Design system site", language: "en-GB", userToggle: false, launcher: false, labels: ["from the site"],
+      theme: html.dataset.theme === "dark" || html.dataset.dark ? "dark" : "light",
+      types: ["bug", "confusing", "display", "accessibility", "content", "feature", "idea", "other"],
+      send: { github: { repo: "TheMightyTRex/design-system" }, qr: false },
+    });
+    if (!start()) return;
+    open.hidden = false;
+    open.addEventListener("click", () => Snaglist.open());
+    new MutationObserver(start).observe(html, { attributes: true, attributeFilter: ["data-theme", "data-dark"] });
+  });
 </script>
 
 </body>
