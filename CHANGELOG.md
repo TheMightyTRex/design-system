@@ -9,7 +9,18 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 
 ## 31 December 2026
 
+### Fixed
+- **Boards open again (DASH-1004).** A board such as Library review, or any other board in the boards pages, gave a 404 because the page lost the board name prefix when the site moved to the side menu (DASH-1002). The prefix is set on the new body tag, in the Starboard boards page and in the Storyarr archive index.
+- **The last page topic can be current (DASH-1004).** At the bottom of a page the topic tab you chose, such as Other tokens on the Tokens page, is current even when its section is too short to scroll up to the top; otherwise the last topic on screen is.
+- **Links from part pages (DASH-1004).** The Picture viewer demo pictures and the link from Wizard in a slide-out to the wizard pattern open; a link up from a part's page gains the level it needs.
+- **A tab wider than the room (DASH-1004).** In the tabs part, a first tab that is wider than the space left shortens with an ellipsis instead of running under More.
+- **Flow chart link (DASH-1004).** Step 3 in the Help centre answer tree now has its answer, so its link goes somewhere.
+
+### Added
+- **Search finds the boards, resources and templates (DASH-1004).** The boards overview pages, every Starboard board, the resources pages and the templates are in the search index with the other pages.
+
 ### Changed
+- Demo wrappers in the gallery use spacing and text size tokens in place of fixed pixel values (DASH-1004).
 - **The design system site uses its own menu parts (DASH-1002).** Every page of the site has the side menu (`.side-nav`, Search first, groups by task, folds to icons, a drawer on phones) in place of the old header row 1, left list and phone menu. A page's own sections are the tabs part (`tabs--links`, with More) in header row 2. One function writes it all (`tools/sitepage.py`, `side_menu` and `page`), so no page has its own copy. The Boards pages list an app's categories and boards as more groups in the same menu. `tools/check_site_menu.mjs` checks it. A live demo of the side menu inside a page no longer takes the page's Menu button or its fold choice. The phone drawer's Tab trap now skips the links of closed groups, which are not focusable, so Tab no longer escapes to the page behind it.
 - **Side menu dot has no number (DASH-1001).** The round dot before a group's name is plain: filled for the open group, a ring for the others. The page count stays in the group's name for screen readers as a visually hidden ", N pages".
 - One tabs part (DASH-953): the level 2 menu in the header, page topics and in-page tabs are now the same part, `.tabs__list` of `.tabs__tab`, with the same height, current bar and focus ring. Tabs that do not fit move to a More menu. `.menu-tabs`, `.menu-tabs__label`, `.is-compact` and `.topic-tabs__tab` are gone, with the icons-only form of the level 2 menu and `fitHeader`'s step for it. The level 2 menu is `nav.tabs.tabs--links.tabs--overflow` and page topics are `nav.topic-tabs.tabs--overflow` holding `.tabs__tab` buttons. `setupTabsOverflow` and the tab styles are in the core (a level 2 menu is on most pages); `.tabs__panel` styles stay in the `tabs` part. A tab a page hides stays hidden and is not counted, and the part measures again when a tab is shown, hidden or renamed.

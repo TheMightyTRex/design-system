@@ -16,7 +16,7 @@
 <body>
 <!--ICONS-->
 <a class="skip-link" href="#main">Skip to main content</a>
-<aside aria-label="About this board" style="padding:var(--space-4) var(--space-8);background:var(--color-surface-sunken);border-bottom:1px solid var(--color-divider)">
+<aside aria-label="About this board" style="padding:var(--space-4) clamp(var(--space-4), 4vw, var(--space-8));background:var(--color-surface-sunken);border-bottom:1px solid var(--color-divider)">
   <div class="notice" style="max-width:1100px">{{i:info}}<div class="notice__body"><span class="notice__title">What changed and why</span>
 <ul style="margin:0;padding-left:var(--space-5)">
   <li>Monitor is kept as a page but <strong>uses the same line chart as Overview</strong>, with a table view and keyboard reading, instead of its own sparklines. Overview's time range links here as "Live".</li>
@@ -40,7 +40,7 @@
   <div class="page-head__text"><h1>Monitor</h1><p class="page-head__summary">Live while this page is open · every 2 seconds · last 3 minutes</p></div>
   <div class="actions"><button class="btn" type="button" aria-pressed="false">{{i:pause}}Pause</button></div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:var(--space-4)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(560px,100%),1fr));gap:var(--space-4)">
 <section class="panel" aria-labelledby="m-cpu-h">
   <div class="panel__head"><h2 id="m-cpu-h" style="font-size:var(--text-md)">Processor</h2><span class="numeric">27% now</span></div>
   <svg viewBox="0 0 600 170" role="img" aria-labelledby="m-cpu-h m-cpu-d" style="display:block;width:100%;height:auto"><line x1="44" x2="592" y1="148.0" y2="148.0" stroke="var(--color-divider)" stroke-width="1"/><text x="38" y="152.0" text-anchor="end" font-size="15" fill="var(--color-text-muted)">0%</text><line x1="44" x2="592" y1="113.0" y2="113.0" stroke="var(--color-divider)" stroke-width="1"/><text x="38" y="117.0" text-anchor="end" font-size="15" fill="var(--color-text-muted)">25%</text><line x1="44" x2="592" y1="78.0" y2="78.0" stroke="var(--color-divider)" stroke-width="1"/><text x="38" y="82.0" text-anchor="end" font-size="15" fill="var(--color-text-muted)">50%</text><line x1="44" x2="592" y1="43.0" y2="43.0" stroke="var(--color-divider)" stroke-width="1"/><text x="38" y="47.0" text-anchor="end" font-size="15" fill="var(--color-text-muted)">75%</text><line x1="44" x2="592" y1="8.0" y2="8.0" stroke="var(--color-divider)" stroke-width="1"/><text x="38" y="12.0" text-anchor="end" font-size="15" fill="var(--color-text-muted)">100%</text><text x="44.0" y="166" text-anchor="start" font-size="15" fill="var(--color-text-muted)">3 min</text><text x="135.3" y="166" text-anchor="middle" font-size="15" fill="var(--color-text-muted)">2.5</text><text x="226.7" y="166" text-anchor="middle" font-size="15" fill="var(--color-text-muted)">2</text><text x="318.0" y="166" text-anchor="middle" font-size="15" fill="var(--color-text-muted)">1.5</text><text x="409.3" y="166" text-anchor="middle" font-size="15" fill="var(--color-text-muted)">1</text><text x="500.7" y="166" text-anchor="middle" font-size="15" fill="var(--color-text-muted)">0.5</text><text x="592.0" y="166" text-anchor="end" font-size="15" fill="var(--color-text-muted)">now</text><polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="44.0,122.8 135.3,117.2 226.7,99.0 318.0,76.6 409.3,106.0 500.7,114.4 592.0,110.2"/><circle cx="592.0" cy="110.2" r="4" fill="var(--chart-1)"/></svg>
@@ -72,7 +72,7 @@
 </div>
 <section class="panel" aria-labelledby="m-cores-h">
   <div class="panel__head"><h2 id="m-cores-h">Processor threads</h2><span class="small muted">8 threads, now</span></div>
-  <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-3) var(--space-6)">
+  <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:var(--space-3) var(--space-6)">
     <li class="meter"><div class="meter__label"><span>Thread 1</span><span class="numeric">42%</span></div><div class="progress" aria-hidden="true"><span style="width:42%"></span></div></li>
     <li class="meter"><div class="meter__label"><span>Thread 2</span><span class="numeric">18%</span></div><div class="progress" aria-hidden="true"><span style="width:18%"></span></div></li>
     <li class="meter"><div class="meter__label"><span>Thread 3</span><span class="numeric">91%</span></div><div class="progress" data-tone="warning" aria-hidden="true"><span style="width:91%"></span></div></li>
@@ -86,9 +86,9 @@
 </div>
 </main>
 <footer class="site-footer"><span>Starboard v0.2.0</span><a href="starboard-settings-about.html">About and updates</a></footer>
-<section aria-labelledby="board-phone-h" style="display:grid;gap:var(--space-4);padding:var(--space-8);border-top:2px solid var(--color-text);background:var(--color-surface-sunken)">
+<section aria-labelledby="board-phone-h" style="display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:var(--space-8);border-top:2px solid var(--color-text);background:var(--color-surface-sunken)">
   <div style="display:grid;gap:var(--space-1)"><h2 id="board-phone-h">On a phone (390px)</h2><p class="small muted">Charts stack one per row; Pause stays in the page head.</p></div>
-  <div style="width:390px;border:1px solid var(--color-border);background:var(--color-bg);overflow:hidden">
+  <div style="width:390px;max-width:100%;border:1px solid var(--color-border);background:var(--color-bg);overflow:hidden">
       <header class="site-header" style="position:relative">
         <div class="site-header__bar" style="height:60px;padding-inline:var(--space-4);gap:var(--space-3)">
           <button class="icon-btn" type="button" data-opens="phone-menu" aria-controls="phone-menu" aria-expanded="false">{{i-lg:menu}}<span class="visually-hidden">Menu</span></button>

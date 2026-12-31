@@ -56,7 +56,7 @@
   @media (max-width: 860px) { .b-bar { padding: var(--space-3) var(--space-4); } }
 </style>
 </head>
-<body class="with-side-nav">
+<body class="with-side-nav" data-prefix="starboard-">
 <!--ICONS-->
 <a class="skip-link" href="#main">Skip to main content</a>
 <nav class="side-nav" id="site-nav" aria-label="Site menu" data-side-nav data-fold-key="design-system-side-nav-folded">
@@ -179,14 +179,27 @@
     if (!tabs.length) return;
     const mark = (id) => tabs.forEach((a) => (a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     const spots = tabs.map((a) => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean);
+    let chosen = null; // A topic chosen by its tab or address: kept while the page is at the bottom and cannot scroll it up to the line.
+    const choose = () => { chosen = spots.find((s) => s.id === decodeURIComponent(location.hash.slice(1))) || null; };
     const follow = () => {
       const line = document.querySelector(".site-header").getBoundingClientRect().bottom + 24;
       let here = null;
       for (const s of spots) if (s.getBoundingClientRect().top <= line) here = s;
+      const bottom = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
+      if (bottom) {
+        // At the bottom a short last topic cannot reach the line: the chosen topic, or else the last one in view, is current.
+        const shown = spots.filter((s) => s.getBoundingClientRect().top < innerHeight - 8);
+        const last = shown[shown.length - 1];
+        if (chosen && shown.includes(chosen) && spots.indexOf(chosen) >= spots.indexOf(here || spots[0])) here = chosen;
+        else if (last && spots.indexOf(last) > spots.indexOf(here || spots[0])) here = last;
+      }
       if (here) mark(here.id);
     };
     addEventListener("scroll", follow, { passive: true });
-    addEventListener("hashchange", follow);
+    addEventListener("resize", follow);
+    addEventListener("hashchange", () => { choose(); follow(); });
+    for (const t of ["wheel", "touchmove", "keydown"]) addEventListener(t, () => { chosen = null; }, { passive: true });
+    choose();
     follow();
   })();
 </script>

@@ -12,7 +12,7 @@
   svg.i { width: var(--icon-md); height: var(--icon-md); }
   svg.i-lg { width: var(--icon-lg); height: var(--icon-lg); }
   .g-logo { flex: none; }
-  svg.s-logo { flex: none; width: 20px; height: 20px; }
+  svg.s-logo { flex: none; width: var(--icon-lg); height: var(--icon-lg); }
   .s-main { min-width: 0; }
   .site-header__actions { margin-inline-start: auto; }
   .site-header__tabs .tabs { flex: 1 1 auto; min-width: 0; }
@@ -26,7 +26,10 @@
   .s-pager small { color: var(--color-text-muted); }
   .s-pager .s-next { margin-inline-start: auto; text-align: end; }
   .s-landing { display: grid; gap: var(--space-8); padding: var(--space-8); max-width: 1180px; }
-  .s-landing ul.s-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
+  .s-landing { grid-template-columns: minmax(0, 1fr); }
+  .s-cards { overflow-wrap: anywhere; }
+  .s-doc { overflow-wrap: anywhere; }
+  .s-landing ul.s-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: var(--space-4); }
   .s-doc { padding: var(--space-8); max-width: 1000px; }
   .s-doc .prose { max-width: 80ch; }
   .s-doc table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
@@ -35,17 +38,18 @@
   .s-doc .s-scroll { overflow-x: auto; max-width: 100%; }
   .s-doc pre { overflow-x: auto; padding: var(--space-3); background: var(--color-surface-sunken); border: 1px solid var(--color-divider); }
   .s-doc code { overflow-wrap: anywhere; }
-  .s-icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); }
+  .s-icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: var(--space-2); }
   .s-icons li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2); border: 1px solid var(--color-divider); font-size: var(--text-xs); }
   @media (max-width: 860px) {
         .s-crumbs, .s-pager, .s-landing, .s-doc { padding-inline: var(--space-4); }
+        .g-main { padding: var(--space-4); }
   }
 
   /* Gallery layout only; not part of the library. */
-  .g-main { padding: var(--space-8); display: grid; gap: var(--space-12); max-width: 1180px; }
+  .g-main { padding: var(--space-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); max-width: 1180px; }
   .g-main > .page-head { margin-bottom: calc(var(--space-12) * -1 + var(--space-4)); }
   .g-logo { flex: none; }
-  .g-section { display: grid; gap: var(--space-6); scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
+  .g-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
   .g-section > header { display: grid; gap: var(--space-2); padding-bottom: var(--space-3); border-bottom: 2px solid var(--color-text); }
   .g-item { display: grid; gap: var(--space-3); scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
   .g-item > h3 { font-size: var(--text-lg); }
@@ -85,7 +89,7 @@
   .g-frame .rail, .g-frame .side-nav { position: absolute; }
   .g-frame .side-nav .i-unfold { display: none; } :root.side-nav-folded .g-frame .side-nav .i-unfold { display: inline; } :root.side-nav-folded .g-frame .side-nav .i-fold { display: none; }
   .g-phone { width: 390px; max-width: 100%; }
-  .g-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .g-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); overflow-wrap: anywhere; }
   .g-table th, .g-table td { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--color-divider); }
   .g-table th { background: var(--color-surface-sunken); }
   svg.i { width: var(--icon-md); height: var(--icon-md); }
@@ -288,7 +292,7 @@
     <a class="site-header__brand" href="../index.html" aria-label="TRex Design System home"><svg class="g-logo" width="28" height="28" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg><span>Design system</span></a>
     <div class="site-header__actions"><button class="icon-btn" type="button" data-opens="g-panel-display" aria-haspopup="dialog" aria-expanded="false"><svg class="i i-lg" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span class="label">Display</span></button></div>
   </div>
-  <div class="site-header__tabs"><nav class="tabs tabs--links tabs--overflow" aria-label="Topics on this page"><div class="tabs__list"><a class="tabs__tab" href="#files" title="Files">Files</a><a class="tabs__tab" href="#principles" title="Principles">Principles</a><a class="tabs__tab" href="#menu-names" title="Menu names">Menu names</a><a class="tabs__tab" href="#components" title="Components">Components</a><a class="tabs__tab" href="#javascript-sharedcomponents-26-november-2026" title="JavaScript: SharedComponents (26 November 2026)">JavaScript: SharedComponents (26 November 2026)</a><a class="tabs__tab" href="#data-lists-28-november-2026" title="Data lists (28 November 2026)">Data lists (28 November 2026)</a><a class="tabs__tab" href="#parts-22-november-2026" title="Parts (22 November 2026)">Parts (22 November 2026)</a><a class="tabs__tab" href="#broadcast-and-studio-9-december-2026-dash-699" title="Broadcast and studio (9 December 2026, DASH-699)">Broadcast and studio (9 December 2026, DASH-699)</a><a class="tabs__tab" href="#settings-patterns-9-december-2026-dash-701" title="Settings patterns (9 December 2026, DASH-701)">Settings patterns (9 December 2026, DASH-701)</a><a class="tabs__tab" href="#settings-fields-task-runner-and-people-grid-19-december-2026-dash-855" title="Settings fields, task runner and people grid (19 December 2026, DASH-855)">Settings fields, task runner and people grid (19 December 2026, DASH-855)</a><a class="tabs__tab" href="#text-contrast-71-19-december-2026-issue-86" title="Text contrast: 7:1 (19 December 2026, issue 86)">Text contrast: 7:1 (19 December 2026, issue 86)</a><a class="tabs__tab" href="#page-topics-tabs-not-a-jump-list-owner-decision-28-november-2026" title="Page topics: tabs, not a jump list (owner decision, 28 November 2026)">Page topics: tabs, not a jump list (owner decision, 28 November 2026)</a><a class="tabs__tab" href="#one-saved-notice-one-ask-dialog-and-the-guard-27-december-2026-dash-703-705-and-711" title="One saved notice, one ask dialog and the guard (27 December 2026, DASH-703, 705 and 711)">One saved notice, one ask dialog and the guard (27 December 2026, DASH-703, 705 and 711)</a><a class="tabs__tab" href="#slide-out-dialog-or-page" title="Slide-out, dialog or page">Slide-out, dialog or page</a><a class="tabs__tab" href="#adopting-the-library" title="Adopting the library">Adopting the library</a><a class="tabs__tab" href="#help-centre-7-november-2026-the-standard-since-14-november-2026" title="Help centre (7 November 2026; the standard since 14 November 2026)">Help centre (7 November 2026; the standard since 14 November 2026)</a><a class="tabs__tab" href="#app-patterns-moved-into-the-library-on-26-november-2026" title="App patterns (moved into the library on 26 November 2026)">App patterns (moved into the library on 26 November 2026)</a><a class="tabs__tab" href="#one-tabs-part-dash-953-31-december-2026" title="One tabs part (DASH-953, 31 December 2026)">One tabs part (DASH-953, 31 December 2026)</a><a class="tabs__tab" href="#the-site-uses-its-own-menu-dash-1002-31-december-2026" title="The site uses its own menu (DASH-1002, 31 December 2026)">The site uses its own menu (DASH-1002, 31 December 2026)</a></div></nav></div>
+  <div class="site-header__tabs"><nav class="tabs tabs--links tabs--overflow" aria-label="Topics on this page"><div class="tabs__list"><a class="tabs__tab" href="#files" title="Files">Files</a><a class="tabs__tab" href="#principles" title="Principles">Principles</a><a class="tabs__tab" href="#menu-names" title="Menu names">Menu names</a><a class="tabs__tab" href="#components" title="Components">Components</a><a class="tabs__tab" href="#javascript-sharedcomponents-26-november-2026" title="JavaScript: SharedComponents (26 November 2026)">JavaScript: SharedComponents (26 November 2026)</a><a class="tabs__tab" href="#data-lists-28-november-2026" title="Data lists (28 November 2026)">Data lists (28 November 2026)</a><a class="tabs__tab" href="#parts-22-november-2026" title="Parts (22 November 2026)">Parts (22 November 2026)</a><a class="tabs__tab" href="#broadcast-and-studio-9-december-2026-dash-699" title="Broadcast and studio (9 December 2026, DASH-699)">Broadcast and studio (9 December 2026, DASH-699)</a><a class="tabs__tab" href="#settings-patterns-9-december-2026-dash-701" title="Settings patterns (9 December 2026, DASH-701)">Settings patterns (9 December 2026, DASH-701)</a><a class="tabs__tab" href="#settings-fields-task-runner-and-people-grid-19-december-2026-dash-855" title="Settings fields, task runner and people grid (19 December 2026, DASH-855)">Settings fields, task runner and people grid (19 December 2026, DASH-855)</a><a class="tabs__tab" href="#text-contrast-71-19-december-2026-issue-86" title="Text contrast: 7:1 (19 December 2026, issue 86)">Text contrast: 7:1 (19 December 2026, issue 86)</a><a class="tabs__tab" href="#page-topics-tabs-not-a-jump-list-owner-decision-28-november-2026" title="Page topics: tabs, not a jump list (owner decision, 28 November 2026)">Page topics: tabs, not a jump list (owner decision, 28 November 2026)</a><a class="tabs__tab" href="#one-saved-notice-one-ask-dialog-and-the-guard-27-december-2026-dash-703-705-and-711" title="One saved notice, one ask dialog and the guard (27 December 2026, DASH-703, 705 and 711)">One saved notice, one ask dialog and the guard (27 December 2026, DASH-703, 705 and 711)</a><a class="tabs__tab" href="#slide-out-dialog-or-page" title="Slide-out, dialog or page">Slide-out, dialog or page</a><a class="tabs__tab" href="#adopting-the-library" title="Adopting the library">Adopting the library</a><a class="tabs__tab" href="#help-centre-7-november-2026-the-standard-since-14-november-2026" title="Help centre (7 November 2026; the standard since 14 November 2026)">Help centre (7 November 2026; the standard since 14 November 2026)</a><a class="tabs__tab" href="#app-patterns-moved-into-the-library-on-26-november-2026" title="App patterns (moved into the library on 26 November 2026)">App patterns (moved into the library on 26 November 2026)</a><a class="tabs__tab" href="#one-tabs-part-dash-953-31-december-2026" title="One tabs part (DASH-953, 31 December 2026)">One tabs part (DASH-953, 31 December 2026)</a><a class="tabs__tab" href="#the-site-uses-its-own-menu-dash-1002-31-december-2026" title="The site uses its own menu (DASH-1002, 31 December 2026)">The site uses its own menu (DASH-1002, 31 December 2026)</a><a class="tabs__tab" href="#deep-check-of-the-site-dash-1004-31-december-2026" title="Deep check of the site (DASH-1004, 31 December 2026)">Deep check of the site (DASH-1004, 31 December 2026)</a></div></nav></div>
 </header>
 <main class="s-main" id="main" tabindex="-1">
 <nav class="breadcrumbs s-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">Component library</li></ol></nav><div class="s-doc"><div class="page-head"><div class="page-head__text"><h1>TRex Design System: the component library</h1><p class="page-head__summary">Design guide. <a href="https://github.com/TheMightyTRex/design-system/blob/main/docs/LIBRARY.md">Edit this guide on GitHub</a>.</p></div></div><div class="prose">
@@ -2247,6 +2251,17 @@ Snaglist and the plug-in collection use it. Build one here with <code>tools/help
 <li><strong>Demos.</strong> A live demo of the side menu inside a page (<code>.g-demo</code>) keeps its own fold button but does not take the page's Menu button and does not set the page's fold choice on load.</li>
 <li><strong>Check.</strong> <code>AXE=/path/axe.min.js node tools/check_site_menu.mjs</code> runs axe on every page, then the landmarks, skip link, Tab walk, fold, drawer, topic tabs and menu links.</li>
 </ul>
+<h2 id="deep-check-of-the-site-dash-1004-31-december-2026">Deep check of the site (DASH-1004, 31 December 2026)</h2>
+<ul>
+<li><strong>Boards page prefix.</strong> A boards page (<code>index-starboard.html</code>, the Storyarr archive index) names its boards by <code>data-prefix</code> on the body. <code>sitepage.boards_page</code> now sets it on <code>&lt;body class="with-side-nav"&gt;</code>; before, it matched a bare <code>&lt;body&gt;</code> only, so every board loaded <code>undefinedlibrary-review.html</code> and gave a 404.</li>
+<li><strong>Topic tabs at the bottom.</strong> When the page cannot scroll further, the topic tab chosen (by its tab or the address) is current if it is on screen, and otherwise the last topic on screen is. Scrolling, the keyboard or a touch gives control back to the position on the page.</li>
+<li><strong>Links up from a part's page.</strong> A link in a gallery section that goes up to <code>resources/</code>, <code>patterns/</code>, <code>foundations/</code>, <code>guides/</code>, <code>areas/</code>, <code>templates/</code> or <code>components/</code> gains one level on a part's own page, so it is written once for the gallery and works on every page.</li>
+<li><strong>Search finds every page.</strong> <code>tools/site.py</code> adds the boards overview pages, every board, the resources pages and the templates to <code>search-index.js</code>, as well as the pages made from the gallery.</li>
+<li><strong>Nothing makes a page wider than its window.</strong> At 375 px and 175% text no page scrolls sideways. <code>.field</code>, <code>fieldset</code>, <code>.stack-1</code> to <code>.stack-5</code>, <code>.card</code> and <code>.settings-section</code> set <code>grid-template-columns: minmax(0, 1fr)</code>, so a wide control or a long word cannot widen a grid column; <code>.page-head__summary</code> and <code>.hint</code> break a long word at the edge (<code>overflow-wrap: anywhere</code>); a grid of cards uses <code>minmax(min(Npx, 100%), 1fr)</code>. A fixed width in a demo (the 390 px phone frame) has <code>max-width: 100%</code>.</li>
+<li><strong>A strip or table that scrolls can take focus.</strong> A <code>.table-wrap</code> or a strip such as <code>.group-complete__strip</code> that can scroll sideways has <code>tabindex="0"</code>, a role of region (for a table) and a name, so a keyboard can scroll it (axe rule scrollable-region-focusable).</li>
+<li><strong>Tabs measure again when the text size changes.</strong> The level 2 menu and page topics (<code>.tabs--overflow</code>) fit their tabs again when the <code>class</code> of the page changes, as the Display slide-out does for text size, because a larger text size widens each tab but not the bar.</li>
+<li><strong>The <code>.g-main</code> page body takes less padding on a phone,</strong> so a demo has room at large text (<code>tools/sitepage.py</code>).</li>
+</ul>
 </div></div><nav class="s-pager" aria-label="Previous and next"><a class="s-prev" href="design-system.html" rel="prev"><small>Previous</small><span>Design system</span></a><a class="s-next" href="components.html" rel="next"><small>Next</small><span>Components by area</span></a></nav>
 </main>
 <footer class="site-footer"><div class="site-footer__app"><span class="site-footer__brand"><svg class="g-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg>TRex Design System</span><span>Version 1</span><nav aria-label="TRex Design System"><ul class="site-footer__links"><li><a href="../guides/index.html">Help</a></li><li><a href="https://github.com/TheMightyTRex/design-system#readme">About</a></li><li><a href="https://github.com/TheMightyTRex/design-system/commits/main">Updates</a></li></ul></nav></div><a class="site-footer__maker" href="https://github.com/TheMightyTRex" rel="me"><svg class="maker-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="var(--color-logo-tile)"/><path fill="var(--color-bg)" d="M17 6.5h7.5q2.5 0 2.5 2.2V11h-4v.8h2.6v1.6H21v2.2l2.6 1.5-.6 1-2-1.1V20q0 2.2-2.4 2.9l.9 3.8h1.6V28h-4.3l-.9-4.4h-1.6l-.8 3.1h1.4V28h-4.1l1-4.9q-3.6-1-8.7.3 3.4-3.6 8.2-5.2 3.3-1.3 3.9-4.6V8.4q0-1.9 1.4-1.9Z"/><circle cx="20" cy="8.6" r="1" fill="var(--color-logo-star)"/></svg>TheMightyTRexUK<span class="visually-hidden">, on GitHub</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-external-link"/></svg></a></footer>
@@ -2272,18 +2287,31 @@ Snaglist and the plug-in collection use it. Build one here with <code>tools/help
 <script>
   // The page's own topics (the tabs part in header row 2): the topic in view, or the one just chosen, is the current tab.
   (() => {
-    const tabs = [...document.querySelectorAll('.site-header__tabs .tabs__tab[href^="#"]')];
+    const tabs = [...document.querySelectorAll('.site-header__tabs .tabs__tab[href^="#"]')].filter((a) => !a.closest("main"));  // not a header shown as a demo
     if (!tabs.length) return;
     const mark = (id) => tabs.forEach((a) => (a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     const spots = tabs.map((a) => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean);
+    let chosen = null; // A topic chosen by its tab or address stays current until the person scrolls, even when the page cannot bring it to the line.
+    const choose = () => { chosen = spots.find((s) => s.id === decodeURIComponent(location.hash.slice(1))) || null; };
     const follow = () => {
       const line = document.querySelector(".site-header").getBoundingClientRect().bottom + 24;
       let here = null;
       for (const s of spots) if (s.getBoundingClientRect().top <= line) here = s;
+      const at = (s) => (s ? spots.indexOf(s) : -1);
+      if (chosen && at(chosen) >= at(here) && chosen.getBoundingClientRect().top < innerHeight * 0.6) here = chosen;  // chosen, and in view: the page may land it a little below the line
+      else if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2) {
+        // At the bottom a short last topic cannot reach the line: the last topic in view is current.
+        const shown = spots.filter((s) => s.getBoundingClientRect().top < innerHeight - 8);
+        if (at(shown[shown.length - 1]) > at(here)) here = shown[shown.length - 1];
+      }
       if (here) mark(here.id);
     };
+    tabs.forEach((a) => a.addEventListener("click", () => { chosen = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); }));
     addEventListener("scroll", follow, { passive: true });
-    addEventListener("hashchange", follow);
+    addEventListener("resize", follow);
+    addEventListener("hashchange", () => { choose(); follow(); });
+    for (const t of ["wheel", "touchmove", "keydown"]) addEventListener(t, () => { chosen = null; }, { passive: true });
+    choose();
     follow();
   })();
 </script>

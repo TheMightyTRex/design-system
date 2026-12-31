@@ -12,7 +12,7 @@
   svg.i { width: var(--icon-md); height: var(--icon-md); }
   svg.i-lg { width: var(--icon-lg); height: var(--icon-lg); }
   .g-logo { flex: none; }
-  svg.s-logo { flex: none; width: 20px; height: 20px; }
+  svg.s-logo { flex: none; width: var(--icon-lg); height: var(--icon-lg); }
   .s-main { min-width: 0; }
   .site-header__actions { margin-inline-start: auto; }
   .site-header__tabs .tabs { flex: 1 1 auto; min-width: 0; }
@@ -26,7 +26,10 @@
   .s-pager small { color: var(--color-text-muted); }
   .s-pager .s-next { margin-inline-start: auto; text-align: end; }
   .s-landing { display: grid; gap: var(--space-8); padding: var(--space-8); max-width: 1180px; }
-  .s-landing ul.s-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
+  .s-landing { grid-template-columns: minmax(0, 1fr); }
+  .s-cards { overflow-wrap: anywhere; }
+  .s-doc { overflow-wrap: anywhere; }
+  .s-landing ul.s-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: var(--space-4); }
   .s-doc { padding: var(--space-8); max-width: 1000px; }
   .s-doc .prose { max-width: 80ch; }
   .s-doc table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
@@ -35,17 +38,18 @@
   .s-doc .s-scroll { overflow-x: auto; max-width: 100%; }
   .s-doc pre { overflow-x: auto; padding: var(--space-3); background: var(--color-surface-sunken); border: 1px solid var(--color-divider); }
   .s-doc code { overflow-wrap: anywhere; }
-  .s-icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); }
+  .s-icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: var(--space-2); }
   .s-icons li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2); border: 1px solid var(--color-divider); font-size: var(--text-xs); }
   @media (max-width: 860px) {
         .s-crumbs, .s-pager, .s-landing, .s-doc { padding-inline: var(--space-4); }
+        .g-main { padding: var(--space-4); }
   }
 
   /* Gallery layout only; not part of the library. */
-  .g-main { padding: var(--space-8); display: grid; gap: var(--space-12); max-width: 1180px; }
+  .g-main { padding: var(--space-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); max-width: 1180px; }
   .g-main > .page-head { margin-bottom: calc(var(--space-12) * -1 + var(--space-4)); }
   .g-logo { flex: none; }
-  .g-section { display: grid; gap: var(--space-6); scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
+  .g-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
   .g-section > header { display: grid; gap: var(--space-2); padding-bottom: var(--space-3); border-bottom: 2px solid var(--color-text); }
   .g-item { display: grid; gap: var(--space-3); scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
   .g-item > h3 { font-size: var(--text-lg); }
@@ -85,7 +89,7 @@
   .g-frame .rail, .g-frame .side-nav { position: absolute; }
   .g-frame .side-nav .i-unfold { display: none; } :root.side-nav-folded .g-frame .side-nav .i-unfold { display: inline; } :root.side-nav-folded .g-frame .side-nav .i-fold { display: none; }
   .g-phone { width: 390px; max-width: 100%; }
-  .g-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .g-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); overflow-wrap: anywhere; }
   .g-table th, .g-table td { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--color-divider); }
   .g-table th { background: var(--color-surface-sunken); }
   svg.i { width: var(--icon-md); height: var(--icon-md); }
@@ -324,6 +328,7 @@
     <figure class="flow-chart" id="g-flow"><figcaption class="flow-chart__caption">Find your answer</figcaption><div class="flow-chart__scroll" role="region" tabindex="0" aria-label="Flow chart, scrolls sideways on a narrow screen"><svg class="flow-chart__svg" viewBox="0 0 560 353" style="--flow-w: 560px" role="img" aria-labelledby="g-flow-t" focusable="false"><title id="g-flow-t">Flow chart: An app&#x27;s card says Not responding. The same chart is written out in words after it.</title><path class="flow-chart__line" d="M280 66 V80 H280 V94"/><path class="flow-chart__head" d="M275 91 L285 91 L280 99z"/><path class="flow-chart__line" d="M280 160 V174 H168 V203"/><path class="flow-chart__head" d="M163 200 L173 200 L168 208z"/><path class="flow-chart__line" d="M280 160 V174 H392 V203"/><path class="flow-chart__head" d="M387 200 L397 200 L392 208z"/><path class="flow-chart__line" d="M168 244 V258 H168 V287"/><path class="flow-chart__head" d="M163 284 L173 284 L168 292z"/><rect class="flow-chart__label-bg" x="99" y="182" width="138" height="17"/><text class="flow-chart__label" x="168" y="194" text-anchor="middle"><tspan x="168" dy="0">Cannot reach the app</tspan></text><rect class="flow-chart__label-bg" x="326" y="182" width="132" height="17"/><text class="flow-chart__label" x="392" y="194" text-anchor="middle"><tspan x="392" dy="0">Refused the API key</tspan></text><rect class="flow-chart__label-bg" x="99" y="266" width="138" height="17"/><text class="flow-chart__label" x="168" y="278" text-anchor="middle"><tspan x="168" dy="0">Still not responding</tspan></text><rect class="flow-chart__start" x="180" y="14" width="200" height="52"/><text class="flow-chart__text flow-chart__text--on-accent" x="280" y="36" text-anchor="middle"><tspan x="280" dy="0">An app&#x27;s card says Not</tspan><tspan x="280" dy="17">responding</tspan></text><path class="flow-chart__question" d="M180 130 L196 100 H364 L380 130 L364 160 H196z"/><text class="flow-chart__text" x="280" y="122" text-anchor="middle"><tspan x="280" dy="0">What do the details</tspan><tspan x="280" dy="17">say?</tspan></text><rect class="flow-chart__answer" x="68" y="209" width="200" height="35"/><text class="flow-chart__text" x="168" y="231" text-anchor="middle"><tspan x="168" dy="0">Start the app again</tspan></text><rect class="flow-chart__pill" x="58" y="199" width="22" height="22"/><text class="flow-chart__n" x="69" y="215" text-anchor="middle">1</text><rect class="flow-chart__answer" x="292" y="209" width="200" height="35"/><text class="flow-chart__text" x="392" y="231" text-anchor="middle"><tspan x="392" dy="0">Copy the API key again</tspan></text><rect class="flow-chart__pill" x="282" y="199" width="22" height="22"/><text class="flow-chart__n" x="293" y="215" text-anchor="middle">2</text><rect class="flow-chart__next" x="68" y="293" width="200" height="52"/><text class="flow-chart__text" x="168" y="315" text-anchor="middle"><tspan x="168" dy="0">Read the app&#x27;s own</tspan><tspan x="168" dy="17">messages</tspan></text><rect class="flow-chart__pill" x="58" y="283" width="22" height="22"/><text class="flow-chart__n" x="69" y="299" text-anchor="middle">3</text></svg></div><details class="disclosure flow-chart__words"><summary>The chart in words</summary><div class="disclosure__body"><p><strong>Start:</strong> An app&#x27;s card says Not responding</p><ul><li>Then: <strong>What do the details say?</strong><ul><li>Cannot reach the app: <a href="#g-answer-1">1. Start the app again</a><ul><li>Still not responding: <a href="#g-answer-3">3. Read the app&#x27;s own messages</a></li></ul></li><li>Refused the API key: <a href="#g-answer-2">2. Copy the API key again</a></li></ul></li></ul></div></details></figure>
     <section class="answer-card" aria-labelledby="g-answer-1"><div class="answer-card__band"><h4 id="g-answer-1"><span class="answer-card__n">1</span> Start the app again</h4></div><div class="answer-card__body"><p>Open the app itself in your browser. If it does not open, start it again, then select <b>Check now</b>.</p></div></section>
     <section class="answer-card" aria-labelledby="g-answer-2"><div class="answer-card__band"><h4 id="g-answer-2"><span class="answer-card__n">2</span> Copy the API key again</h4></div><div class="answer-card__body"><p>Copy the key from the app and paste it into <b>API key</b>, then select <b>Test connection</b>.</p></div></section>
+    <section class="answer-card" aria-labelledby="g-answer-3"><div class="answer-card__band"><h4 id="g-answer-3"><span class="answer-card__n">3</span> Read the app's own messages</h4></div><div class="answer-card__body"><p>Open the app's log, find the last message before it stopped, then select <b>Check now</b> once you have fixed what it names.</p></div></section>
   </div>
   <div class="g-item" id="g-feature"><h3>Feature card, solver card and version badge</h3>
     <div class="help-landing__head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4)"><p style="margin:0;font-size:var(--text-xl);font-weight:var(--weight-heading)">Welcome to Starboard help</p><a class="version-badge" href="#g-feature"><span class="chip" data-tone="success">Latest version</span><b>0.18.0</b><span class="visually-hidden"> (release notes)</span></a></div>
@@ -367,18 +372,31 @@
 <script>
   // The page's own topics (the tabs part in header row 2): the topic in view, or the one just chosen, is the current tab.
   (() => {
-    const tabs = [...document.querySelectorAll('.site-header__tabs .tabs__tab[href^="#"]')];
+    const tabs = [...document.querySelectorAll('.site-header__tabs .tabs__tab[href^="#"]')].filter((a) => !a.closest("main"));  // not a header shown as a demo
     if (!tabs.length) return;
     const mark = (id) => tabs.forEach((a) => (a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     const spots = tabs.map((a) => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean);
+    let chosen = null; // A topic chosen by its tab or address stays current until the person scrolls, even when the page cannot bring it to the line.
+    const choose = () => { chosen = spots.find((s) => s.id === decodeURIComponent(location.hash.slice(1))) || null; };
     const follow = () => {
       const line = document.querySelector(".site-header").getBoundingClientRect().bottom + 24;
       let here = null;
       for (const s of spots) if (s.getBoundingClientRect().top <= line) here = s;
+      const at = (s) => (s ? spots.indexOf(s) : -1);
+      if (chosen && at(chosen) >= at(here) && chosen.getBoundingClientRect().top < innerHeight * 0.6) here = chosen;  // chosen, and in view: the page may land it a little below the line
+      else if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2) {
+        // At the bottom a short last topic cannot reach the line: the last topic in view is current.
+        const shown = spots.filter((s) => s.getBoundingClientRect().top < innerHeight - 8);
+        if (at(shown[shown.length - 1]) > at(here)) here = shown[shown.length - 1];
+      }
       if (here) mark(here.id);
     };
+    tabs.forEach((a) => a.addEventListener("click", () => { chosen = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); }));
     addEventListener("scroll", follow, { passive: true });
-    addEventListener("hashchange", follow);
+    addEventListener("resize", follow);
+    addEventListener("hashchange", () => { choose(); follow(); });
+    for (const t of ["wheel", "touchmove", "keydown"]) addEventListener(t, () => { chosen = null; }, { passive: true });
+    choose();
     follow();
   })();
 </script>

@@ -1065,6 +1065,7 @@
   }
   .page-head__summary {
     color: var(--color-text-muted);
+    overflow-wrap: anywhere;  /* a class name or a path in the summary never pushes the page sideways (DASH-1004) */
   }
   .page-head .actions {
     margin-left: auto;
@@ -1333,6 +1334,7 @@
   }
   .field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);  /* a wide control or a long word never makes the field wider than its column (DASH-1004) */
     gap: var(--space-1);
     min-width: 0;
   }
@@ -1345,6 +1347,7 @@
   .hint {
     color: var(--color-text-muted);
     font-size: var(--text-sm);
+    overflow-wrap: anywhere;  /* a file name in a hint breaks at the edge at large text (DASH-1004) */
   }
   /* A link that opens a new tab: its words, then the external-link icon (LIBRARY.md, Links). */
   a[target="_blank"] > .i:last-child {
@@ -1835,6 +1838,7 @@
   .stack-4,
   .stack-5 {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);  /* a long word or a wide control never makes a stack wider than its column (DASH-1004) */
     align-content: start;
   }
   .stack-1 {
@@ -3513,6 +3517,7 @@
   .card {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
     align-content: start;
     padding: var(--space-4);
@@ -3973,6 +3978,7 @@
      every other page does (TheMightyTRexUK, 12 November 2026); only its text keeps a readable length. */
   .settings-section {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);  /* a fields grid inside never makes the section wider than its page (DASH-1004) */
     gap: var(--space-4);
     padding: var(--space-4) var(--space-5);
     border: 1px solid var(--color-divider);
@@ -4067,6 +4073,7 @@
   }
   fieldset {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
     min-width: 0;
     margin: 0;

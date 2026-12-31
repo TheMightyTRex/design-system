@@ -191,7 +191,7 @@
 <symbol id="i-circle-user-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.925 20.056a6 6 0 0 0-11.851.001"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="12" r="10"/></symbol>
 </svg>
 <a class="skip-link" href="#main">Skip to main content</a>
-<aside aria-label="About this board" style="padding:var(--space-4) var(--space-8);background:var(--color-surface-sunken);border-bottom:1px solid var(--color-divider)">
+<aside aria-label="About this board" style="padding:var(--space-4) clamp(var(--space-4), 4vw, var(--space-8));background:var(--color-surface-sunken);border-bottom:1px solid var(--color-divider)">
   <div class="notice" style="max-width:1100px"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><div class="notice__body"><span class="notice__title">What changed and why</span>
 <ul style="margin:0;padding-left:var(--space-5)">
   <li>"Who can open Starboard" was a setting shown as a stat. It is now a one-line link to Settings, Security.</li>
@@ -250,9 +250,9 @@
 </div>
 </main>
 <footer class="site-footer"><span>Starboard v0.2.0</span><a href="starboard-settings-about.html">About and updates</a></footer>
-<section aria-labelledby="board-phone-h" style="display:grid;gap:var(--space-4);padding:var(--space-8);border-top:2px solid var(--color-text);background:var(--color-surface-sunken)">
+<section aria-labelledby="board-phone-h" style="display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:var(--space-8);border-top:2px solid var(--color-text);background:var(--color-surface-sunken)">
   <div style="display:grid;gap:var(--space-1)"><h2 id="board-phone-h">On a phone (390px)</h2><p class="small muted">Outside access rows keep the app name and its reachability chip; the address moves to the slide-out.</p></div>
-  <div style="width:390px;border:1px solid var(--color-border);background:var(--color-bg);overflow:hidden">
+  <div style="width:390px;max-width:100%;border:1px solid var(--color-border);background:var(--color-bg);overflow:hidden">
       <header class="site-header" style="position:relative">
         <div class="site-header__bar" style="height:60px;padding-inline:var(--space-4);gap:var(--space-3)">
           <button class="icon-btn" type="button" data-opens="phone-menu" aria-controls="phone-menu" aria-expanded="false"><svg class="i i-lg" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span class="visually-hidden">Menu</span></button>

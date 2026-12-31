@@ -740,3 +740,14 @@ The design system's own pages (gallery, guides, resources, boards) are built fro
 - **Phones.** The Menu button opens the side menu as a drawer. The site has no phone menu of its own.
 - **Demos.** A live demo of the side menu inside a page (`.g-demo`) keeps its own fold button but does not take the page's Menu button and does not set the page's fold choice on load.
 - **Check.** `AXE=/path/axe.min.js node tools/check_site_menu.mjs` runs axe on every page, then the landmarks, skip link, Tab walk, fold, drawer, topic tabs and menu links.
+
+## Deep check of the site (DASH-1004, 31 December 2026)
+
+- **Boards page prefix.** A boards page (`index-starboard.html`, the Storyarr archive index) names its boards by `data-prefix` on the body. `sitepage.boards_page` now sets it on `<body class="with-side-nav">`; before, it matched a bare `<body>` only, so every board loaded `undefinedlibrary-review.html` and gave a 404.
+- **Topic tabs at the bottom.** When the page cannot scroll further, the topic tab chosen (by its tab or the address) is current if it is on screen, and otherwise the last topic on screen is. Scrolling, the keyboard or a touch gives control back to the position on the page.
+- **Links up from a part's page.** A link in a gallery section that goes up to `resources/`, `patterns/`, `foundations/`, `guides/`, `areas/`, `templates/` or `components/` gains one level on a part's own page, so it is written once for the gallery and works on every page.
+- **Search finds every page.** `tools/site.py` adds the boards overview pages, every board, the resources pages and the templates to `search-index.js`, as well as the pages made from the gallery.
+- **Nothing makes a page wider than its window.** At 375 px and 175% text no page scrolls sideways. `.field`, `fieldset`, `.stack-1` to `.stack-5`, `.card` and `.settings-section` set `grid-template-columns: minmax(0, 1fr)`, so a wide control or a long word cannot widen a grid column; `.page-head__summary` and `.hint` break a long word at the edge (`overflow-wrap: anywhere`); a grid of cards uses `minmax(min(Npx, 100%), 1fr)`. A fixed width in a demo (the 390 px phone frame) has `max-width: 100%`.
+- **A strip or table that scrolls can take focus.** A `.table-wrap` or a strip such as `.group-complete__strip` that can scroll sideways has `tabindex="0"`, a role of region (for a table) and a name, so a keyboard can scroll it (axe rule scrollable-region-focusable).
+- **Tabs measure again when the text size changes.** The level 2 menu and page topics (`.tabs--overflow`) fit their tabs again when the `class` of the page changes, as the Display slide-out does for text size, because a larger text size widens each tab but not the bar.
+- **The `.g-main` page body takes less padding on a phone,** so a demo has room at large text (`tools/sitepage.py`).

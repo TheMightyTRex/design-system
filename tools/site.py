@@ -251,6 +251,10 @@ def render(entry, before, after, page_of, panel_html, script_chunks):
     # The labels in the notes under each demo (Behaviour, Classes) are headings in the source; here they are
     # labels, so no heading is skipped.
     body_secs = re.sub(r"<div><h[34]>(.*?)</h[34]>", r'<div><p class="g-note-h">\1</p>', body_secs)
+    # A part's page is one folder deeper than the gallery it was written for: a link up to another part of the site gains a level.
+    if entry["kind"] == "part":
+        up = lambda t: re.sub(r'((?:href|src)=")\.\./(?=(?:resources|patterns|foundations|guides|areas|templates|components)/)', r"\1../../", t)
+        body_secs = up(body_secs)
     here_ids = set(re.findall(r'\sid="([\w-]+)"', body_secs))
     def fix(m):
         target = m.group(1)
@@ -536,8 +540,33 @@ SEARCH_SCRIPT = """<script src="search-index.js"></script>
 </script>"""
 
 
+def hand_built_entries():
+    """Search entries for the pages nobody generates from the gallery: the boards, the resources and the templates."""
+    def read(rel):
+        raw = (ROOT / rel).read_text()
+        title = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S).group(1)).strip()
+        summary = re.search(r'class="page-head__summary">(.*?)</p>', raw, re.S)
+        main = re.search(r"<main[^>]*>(.*?)</main>", raw, re.S)
+        text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", main.group(1) if main else raw))).strip()
+        return html.unescape(title), html.unescape(re.sub(r"<[^>]+>", "", summary.group(1))).strip() if summary else "", text
+    out = []
+    for rel, area, url in [("areas/index.html", "Boards", None), ("areas/index-starboard.html", "Boards", None),
+                           ("areas/archive/storyarr/index-storyarr.html", "Boards", None)] + \
+                          [(f"resources/{n}.html", "Resources", None) for n in ("index", "tools", "outside-tools", "make-a-change", "get-feedback")] + \
+                          [(f"templates/{n}.html", "Resources", None) for n in ("app-shell", "data-table-page", "printable-card", "status-page")]:
+        title, summary, text = read(rel)
+        out.append({"title": title, "area": area, "url": rel, "summary": summary, "text": text[:1200]})
+    for board in sorted((ROOT / "areas").glob("starboard-*.html")):  # A board opens in the boards page, inside the site's menu.
+        raw = board.read_text()
+        name = re.search(r"<title>([^<]*?) · Starboard board", raw)
+        if name and not board.name.endswith(".src.html"):
+            out.append({"title": html.unescape(name.group(1)) + " board", "area": "Boards", "url": f"areas/index-starboard.html#{board.stem[len('starboard-'):]}",
+                        "summary": "A Starboard screen built only from the shared parts.", "text": ""})
+    return out
+
+
 def write_search_and_stub(page_of):
-    index = [p for p in pages if p["url"] != "search.html"]
+    index = [p for p in pages if p["url"] != "search.html"] + hand_built_entries()
     (ROOT / "search-index.js").write_text("// Made by tools/site.py: the pages searched by search.html.\nconst SITE_INDEX = " + json.dumps(index, ensure_ascii=False) + ";\n")
     body = (crumbs([("Home", "index.html"), ("Search", None)]) +
             '<div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>Search</h1><p class="page-head__summary">Search every page of the design system.</p></div></div>'
