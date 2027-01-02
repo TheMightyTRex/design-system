@@ -7,6 +7,11 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 [Semantic Versioning](https://semver.org/).
 
 
+## 2 January 2027
+
+### Added
+- **A slide-out or dialog can ask before it closes (DASH-1050).** `openLayer` takes an optional `canClose()`; Escape, Close and the backdrop ask it, and a false answer keeps the layer open. Used by Starboard's Search all results, which asks before it stops a running search.
+
 ## 31 December 2026
 
 ### Fixed

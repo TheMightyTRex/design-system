@@ -247,7 +247,7 @@ Names (TheMightyTRexUK, 4 November 2026: "Side menu, Level 1 menu and Level 2 Me
 | `setupTooltips()` | Shows `data-tooltip` text on hover and focus; Escape closes it, and it never covers what has focus |
 | `setupSideTrees(root)`, `setupSolvers(root)`, `setupSearch(root)` | The help centre side tree, the problem solver and the search box |
 | `creepProgress(bar, done, total, eachMs)` | Eases a progress bar onto the count and creeps towards the next one, never past 90%; only steps with less motion |
-| `openLayer(idOrElement, opener, onClose)` | Opens a slide-out or dialog and returns its close function |
+| `openLayer(idOrElement, opener, onClose, canClose)` | Opens a slide-out or dialog and returns its close function. `canClose()` is asked when Escape, Close or the backdrop shut it: return false to keep it open (for example to ask first). Closing by code with `close(false)` never asks |
 | `savedNote`, `copyText`, `say(text, urgent)` | The saved note, copy to the clipboard, and a message in the shared polite region (the alert region when urgent). Never put a secret in it |
 | `azLetter`, `azJump`, `azGo`, `loadMore` | The A to Z list and load more |
 | `addSetup(run, first)` | A part adds its own set-up here; `setup()` runs it with the rest |
