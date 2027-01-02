@@ -754,3 +754,16 @@ The design system's own pages (gallery, guides, resources, boards) are built fro
 ## Report a problem or idea on the site (DASH-1003, 31 December 2026)
 
 Every site page built by `tools/sitepage.py` loads Snaglist (`snaglist.js` at the site's root, a copy kept unchanged) and shows a **Feedback** button in the header, the `.icon-btn` part beside Display, so it shares the control height. Snaglist's own corner button is off (`launcher: false`), so nothing covers the side menu, the page topics or the page. The button stays hidden until Snaglist has started. Reports go to GitHub only: `send.github.repo` is `TheMightyTRex/design-system`, the label is `from the site`, and the person posts the prefilled issue from their own account, so no token or key is ever on a page. The window is Snaglist's native modal dialog, in its dark theme when Display is dark. The retired Storyarr archive pages and the example boards do not load it. Checked by `tools/check_feedback.mjs`.
+
+## Accordion motion (DASH-1003, 2 January 2027)
+
+One pattern, one part: every `<details>` accordion (`.disclosure`, `.side-nav__group`, `.side-tree details`) opens and closes with a short height and fade (`--motion-panel`, 200ms). It is CSS only (`::details-content` with `interpolate-size`), so there is no script and no weight. The browser still sets `[open]` at once, so Enter, Space, focus and screen readers are unchanged, and closed content stays out of the Tab order (`content-visibility`). Browsers without `::details-content` open and close at once. The token is 0ms for the device's reduced-motion setting and for Reduce motion On, so nothing needs a second switch. Check: `node tools/check_accordion_motion.mjs`.
+
+## Starboard patterns added since 1.0.0 (DASH-1058 to DASH-1062, 2 January 2027)
+
+Starboard's UX changes of 31 December 2026 to 2 January 2027 are recorded as gallery sections, each made of existing parts (one pattern, one part):
+
+- **Wanted and waiting items** (`wanted-states`): `.cover.is-wanted` with a chip that names the reason and no Add button. A greyed cover means wanted only. Slow lookups never hold the page: a polite line, "Still searching for <kinds>", changes only when a kind finishes.
+- **A long search with results** (`search-all`): warning dialog, then a slide-out with `.wait`, `.progress`, one polite status line and Stop, closed through `openLayer`'s `canClose()`. Results are listed by outcome and are not kept.
+- **A switch with a size limit** (`keep-setting`): a switch row and a list of sizes in one settings section.
+- **Already covered:** the one tabs part, the side menu with group dots, the Update dot, the release notes slide-out, the plug-in set-up wizard (`WIZARD.md`, Step in script), the Feedback button and the loading space.
