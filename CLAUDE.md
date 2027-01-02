@@ -19,7 +19,7 @@ The one public source of the shared components, tokens, icons, content design an
 
 - Install the privacy hook once: `tools/install-hooks.sh`.
 - After editing a `*.src.html`: `python3 tools/build.py`, then `python3 tools/site.py`.
-- Checks (run the ones your change touches, all before merging): `python3 tools/check_words.py`, `check_coverage.py`, `check_pages.py`, `check_on_this_page.py`, `check_tokens.py`, `python3 tools/contrast.py`, `node tools/check_card_align.mjs`, `node tools/check_demos.mjs`.
+- Checks (run the ones your change touches, all before merging): `python3 tools/check_words.py`, `check_coverage.py`, `check_pages.py`, `check_on_this_page.py`, `check_tokens.py`, `python3 tools/contrast.py`, `node tools/check_card_align.mjs`, `node tools/check_demos.mjs`, `node tools/check_accordion_motion.mjs`, and `PAGES=... node tools/check_reflow.mjs` (375 px, 175% text, axe). Node checks need Playwright on Node 20 or higher: run them in the Playwright Docker image.
 - Preview a change in five themes and at 175% text before you push.
 - Sync into the apps: set `STARBOARD_WEB`, `PLUGINS_DIR` and `STALLBOARD_DS` to the app worktrees, then run `python3 tools/sync.py --check`, then `python3 tools/sync.py`. `sync.py` has no `--help`: never pass it. Without the variables it writes into the shared checkouts.
 

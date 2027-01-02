@@ -10,6 +10,8 @@ commit on 2 November 2026 is under Unreleased. Once versions are tagged, they wi
 ## 2 January 2027
 
 ### Added
+- **Wanted and waiting items, slow lookups, a long search and a capped setting (DASH-1058 to DASH-1062).** Four gallery sections bring the design system up to date with Starboard since 1.0.0. *Wanted and waiting items* (Covers, media and shelves): a faded dashed cover, a chip that says why (Waiting for Reelix) and no Add button, and the polite "Still searching for" line for slow lookups. *A long search with results* (Slide-outs and dialogs): the warning dialog, the results slide-out with waiting mark, bar, count, Stop and one polite live region, closed through `canClose()`. *A switch with a size limit* (Settings patterns): Keep pictures on this server and Most space the pictures may use. No new CSS or script: all four are made of existing parts.
+- **Accordions open and close with a short height and fade (DASH-1003).** The disclosure (`.disclosure`), the side menu groups (`.side-nav__group`) and the help tree (`.side-tree`) share one CSS rule: about 200ms, no script. It is off for the device's reduced-motion setting and for Reduce motion On in Display, and keyboard and screen reader behaviour is unchanged. Browsers without `::details-content` open and close at once. `tools/check_accordion_motion.mjs` checks it.
 - **A slide-out or dialog can ask before it closes (DASH-1050).** `openLayer` takes an optional `canClose()`; Escape, Close and the backdrop ask it, and a false answer keeps the layer open. Used by Starboard's Search all results, which asks before it stops a running search.
 
 ## 31 December 2026

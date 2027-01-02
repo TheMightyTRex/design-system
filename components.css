@@ -3098,6 +3098,27 @@
     gap: var(--space-3);
     padding: 0 var(--space-4) var(--space-4);
   }
+  /* Accordion motion (DASH-1003): every <details> accordion (.disclosure, .side-nav__group, .side-tree details) opens and
+     closes with a short height and fade. Pure CSS, no script: the browser still toggles [open] and aria-expanded at once,
+     so Enter, Space, focus and screen readers behave as before. The content is content-visibility: hidden once closed,
+     so it is out of the Tab order and the accessibility tree; during the 200ms close it is still there. Browsers without
+     ::details-content open and close at once. --motion-panel is 0ms for the device's reduced-motion setting and for
+     Reduce motion On in Starboard (:root.pref-motion), so the one token turns this off too. */
+  @supports selector(::details-content) {
+    :is(.disclosure, .side-nav__group, .side-tree details) {
+      interpolate-size: allow-keywords;
+    }
+    :is(.disclosure, .side-nav__group, .side-tree details)::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size var(--motion-panel, 0ms), opacity var(--motion-panel, 0ms), content-visibility var(--motion-panel, 0ms) allow-discrete;
+    }
+    :is(.disclosure, .side-nav__group, .side-tree details)[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
   .disclosure__meta {
     color: var(--color-text-muted);
     font-size: var(--text-sm);

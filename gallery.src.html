@@ -1450,6 +1450,25 @@ Used with permission.</p></div>
   </div>
 </section>
 
+<section class="g-section" id="wanted-states" aria-labelledby="wanted-states-h">
+  <header><h2 id="wanted-states-h">Wanted and waiting items</h2><p class="muted">An item that is not in the library yet shows as wanted: its cover is faded, flat and dashed (<code>.cover.is-wanted</code>), and a chip says why, so there is nothing to add. Starboard uses it in the library and in Search. One pattern for both (DASH-1030, DASH-1031, DASH-1055).</p></header>
+  <div class="g-demo stack-4">
+    <ul class="rows">
+      <li class="row row--opens lib-row"><div class="cover cover--result is-wanted" aria-hidden="true"><span class="lib-cover-title">Salt Roads</span></div><div><h4 class="row__title"><a href="#wanted-states">Salt Roads (2024)</a></h4><div class="row__meta"><span class="tag tag--type">{{i:book-open}}Book</span>J. Okafor</div></div><div class="row__side"><span class="chip" data-tone="info">{{i:clock}}Waiting for Reelix</span></div></li>
+      <li class="row row--opens lib-row"><div class="cover cover--result is-wanted" aria-hidden="true"><span class="lib-cover-title">The Glass Harbour</span></div><div><h4 class="row__title"><a href="#wanted-states">The Glass Harbour (2023)</a></h4><div class="row__meta"><span class="tag tag--type">{{i:book-open}}Book</span>Mara Ellison · In your library as an audiobook</div></div><div class="row__side"><button type="button" class="btn">{{i:plus}}Add<span class="visually-hidden"> the ebook of the book The Glass Harbour</span></button></div></li>
+      <li class="row row--no-lead"><div><h4 class="row__title">Harbour Lights</h4><div class="row__meta"><span class="tag tag--type">{{i:film}}Film</span>2019</div></div><div class="row__side"><button type="button" class="btn">{{i:plus}}Add<span class="visually-hidden"> the film Harbour Lights to Films</span></button></div></li>
+    </ul>
+    <div class="wait"><span class="wait__mark" aria-hidden="true"></span><span role="status">Still searching for books and audiobooks.</span></div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>A wanted or waiting item has a chip and no Add button. The chip names the reason in words: Waiting for Reelix (Reelix has the item and the list has not caught up yet). Never a greyed Add button: a control that cannot be used is taken away, not dimmed.</li><li>A cover is greyed only when the item is wanted. An item that exists in another format (an audiobook for an ebook) keeps its Add button and says so in its meta line: In your library as an audiobook.</li><li>The Add button's hidden words name the item and where it goes, so two Add buttons in one list are never the same.</li></ul></div>
+    <div><h3>Slow lookups</h3><ul><li>Slow kinds never hold the page. Results that arrive show at once; a polite status line names the kinds still being asked: <em>Still searching for books and audiobooks.</em> The line changes only when a kind finishes, so a screen reader hears each change once.</li><li>While a line waits, the list keeps <code>aria-busy="true"</code> and its space (DASH-950), so nothing jumps when the rest arrive.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>The chip is text, shape and colour, so it does not rely on grey. Faded covers are decoration (<code>aria-hidden</code>): the row's link and chip carry the meaning.</li><li>High contrast and forced colours keep the dashed border at full strength; the image stays at full opacity there.</li><li>Rows reflow at 375 px and at 175% text; the chip keeps its words (on a phone, an icon-only chip keeps its words for screen readers).</li></ul></div>
+    <div><h3>Classes</h3><ul><li><code>.cover.is-wanted</code>, <code>.cover--result</code>, <code>.row</code>, <code>.chip[data-tone]</code>, <code>.wait</code>. No new part: Starboard's Library and Search use these only.</li></ul></div>
+  </div>
+</section>
+
+
 <section class="g-section" id="scroll-cue" aria-labelledby="scroll-cue-h">
   <header><h2 id="scroll-cue-h">Scroll cue</h2><p class="muted">A strip that scrolls sideways says so: a fade at the cut edge and Scroll left and Scroll right buttons on the side that has more. It is for the A to Z jump on narrow screens and for any row of chips or tabs that cannot wrap. If a strip can wrap, wrap it instead.</p></header>
   <div class="g-demo">
@@ -1743,6 +1762,24 @@ Used with permission.</p></div>
   <div class="g-notes"><div><h3>Rules</h3><ul><li>A saved setting shows the saved note beside its control, never a toast.</li><li>A unit sits beside its number, as part of the control.</li><li>A folder is never a bare text box: Browse, Set automatically, and and Enter a path under More options.</li><li>Things with several settings open a slide-out editor; Add sits at the foot of the list.</li></ul></div></div>
 </section>
 
+<section class="g-section" id="keep-setting" aria-labelledby="keep-setting-h">
+  <header><h2 id="keep-setting-h">A switch with a size limit</h2><p class="muted">A cost the person can cap: one switch to keep something on the server, and a list of sizes for the most space it may use (Keep pictures on this server, DASH-1028). Two setting rows in one section; no new part.</p></header>
+  <div class="g-demo">
+    <section class="settings-section" aria-labelledby="g-keep-h">
+      <div class="settings-section__head"><h3 id="g-keep-h">Keeping pictures</h3></div>
+      <ul class="settings-rows">
+        <li class="setting"><div class="setting__text"><span class="setting__label">Keep pictures on this server</span><span class="setting__hint">Posters, covers and logos are saved here the first time they are shown, so pages fill quickly and your browser keeps them for a month.</span></div><div class="setting__control"><label class="switch"><span class="visually-hidden">Keep pictures on this server</span><input type="checkbox" role="switch" checked></label><span class="saved-note">{{i:check}}Saved 10:02</span></div></li>
+        <li class="setting"><div class="setting__text"><label class="setting__label" for="g-keep-mb">Most space the pictures may use</label><span class="setting__hint">When the limit is reached, the oldest pictures are removed first.</span></div><div class="setting__control"><select class="select" id="g-keep-mb"><option>50 MB</option><option>100 MB</option><option selected>250 MB</option><option>500 MB</option><option>1 GB</option><option>2 GB</option></select></div></li>
+      </ul>
+    </section>
+  </div>
+  <div class="g-notes">
+    <div><h3>Rules</h3><ul><li>Say what happens when it is off and when the limit is reached, in the hint. Choose a short fixed list of sizes in the units people know (MB, GB), never a free number.</li><li>Each row saves at once and says Saved with the time; the switch and the list share one control height (<code>--control-h</code>).</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>The switch has <code>role="switch"</code> and a name; the list has a visible label. Saving is announced once through the saved note.</li></ul></div>
+  </div>
+</section>
+
+
 <section class="g-section" id="folder-picker" aria-labelledby="folder-picker-h">
   <header><h2 id="folder-picker-h">Folder picker</h2><p class="muted">Idea A (TheMightyTRexUK, 16 November 2026): places first, then one list of folders with a path bar and Back. Each folder has its size and what is in it, and Use this folder. It works the same on a phone (the slide-out is full width), with a keyboard and with a screen reader. In a terminal it is a numbered list with the path at the top.</p></header>
   <div class="g-demo g-demo--row" style="align-items:start">
@@ -1874,6 +1911,34 @@ Used with permission.</p></div>
     <div class="dialog__foot"><button class="btn btn--danger btn--primary" type="button" data-closes>Remove qBittorrent</button><button class="btn btn--quiet" type="button" data-closes>Keep it</button></div>
   </dialog>
 </section>
+
+<section class="g-section" id="search-all" aria-labelledby="search-all-h">
+  <header><h2 id="search-all-h">A long search with results</h2><p class="muted">One button starts a long job that sends many requests (Search all on All wanted, DASH-1050). A dialog warns first, then a slide-out shows the waiting mark, a bar and a count, with Stop. Built from the dialog, the slide-out, the waiting mark and the progress bar: no new part.</p></header>
+  <div class="g-demo stack-4">
+    <div class="card stack-2" role="group" aria-label="The warning, as a dialog">
+      <h3>Search all 840 wanted items?</h3>
+      <div class="notice" data-tone="warning">{{i:triangle-alert}}<div class="notice__body"><span class="notice__title">This may reach a request limit</span><p>Searching everything sends many requests to Reelix and the sites it asks. An app or site may say it is too busy. Starboard then waits as long as it asks, and stops if it keeps asking.</p></div></div>
+      <ul><li>Starboard asks for 10 at a time, with one minute between groups. This takes about 84 minutes.</li><li>If you close the window or leave this page, the search stops and the results are not kept.</li></ul>
+      <div class="actions"><button class="btn" type="button">Cancel</button><button class="btn btn--primary" type="button">Search all 840</button></div>
+    </div>
+    <div class="card stack-2" role="group" aria-label="The results slide-out while it runs">
+      <h3>Search all</h3>
+      <p role="status" aria-live="polite" aria-atomic="true">Searching 120 of 840</p>
+      <div class="progress" role="img" aria-label="Searched 120 of 840"><span style="width:14%"></span></div>
+      <div class="wait"><span class="wait__mark" aria-hidden="true"></span><span>Searching. This can take a while.</span></div>
+      <p class="small muted">Sent to search 112 · Already searching 8</p>
+      <p class="small muted">Closing this window stops the search. The results are not kept.</p>
+      <div class="actions"><button class="btn" type="button">{{i:pause}}Stop</button></div>
+    </div>
+  </div>
+  <div class="g-notes">
+    <div><h3>Behaviour</h3><ul><li>The button asks first (dialog, focus on Cancel). Yes opens the slide-out and focus goes to its Close button; the button that opened it gets focus back on close.</li><li>While it runs, closing asks again (<code>openLayer(id, opener, onClose, canClose)</code>: a <code>canClose()</code> that returns false keeps the layer open, and a dialog opened from inside it must run after the current key press ends, or the same Escape closes it at once). Stop ends the search after the group it is on, and focus moves to the summary.</li><li>At the end the bar and waiting mark go, the results are listed by outcome (Found, Nothing found yet, Already searching, Failed, Not searched), and one notice says what happened.</li><li>Leaving the page stops the search too. Nothing is saved.</li></ul></div>
+    <div><h3>Live region</h3><ul><li>One polite status line says the count and changes about once a minute, not for every item. The bar has a text label and is not announced. A busy app adds "Waiting, because an app said it was too busy".</li><li>At the end the live region says the result once, is then hidden, and the visible notice is not a second live region (no <code>role</code>).</li></ul></div>
+    <div><h3>Words</h3><ul><li>Name the cost before the button. The confirm button repeats the number: Search all 840. Errors say what happened, that nothing else changed, and what to do next.</li></ul></div>
+    <div><h3>Accessibility</h3><ul><li>Keyboard: Enter on the button, Tab inside the dialog, Escape asks again, Enter on Stop. Reduced motion keeps the waiting mark still. Light, Dark and High contrast use tokens only. At 375 px the slide-out is full width; at 175% text the count wraps.</li></ul></div>
+  </div>
+</section>
+
 
 
 <section class="g-section" id="picture-viewer" aria-labelledby="picture-viewer-h">
