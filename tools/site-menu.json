@@ -98,6 +98,18 @@
    "Settings form"
   ]
  ],
+ "history": [
+  [
+   "history/shell.html",
+   "archive",
+   "Shell (old)"
+  ],
+  [
+   "history/menus-and-tabs.html",
+   "archive",
+   "Menus and tabs (old)"
+  ]
+ ],
  "patterns": [
   [
    "patterns/choosing.html",

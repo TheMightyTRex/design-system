@@ -7,7 +7,7 @@ you add a component, add it here and in `LIBRARY.md`.
 | Area | Components |
 |---|---|
 | Foundations | Colour roles and status tones, accent palettes, type, space and size, icons, utilities (`.visually-hidden`, `.stack-*`, `.numeric`) |
-| Shell | Side menu (rail), header and its level 2 menu (page tabs, `.tabs--links`), phone menu, page and page head, footer, Display button, page banner, popover, alerts centre, command palette |
+| Shell | Side menu (`.side-nav`, with its groups, dots, version and Update dot) and header, the level 2 menu (page tabs, `.tabs--links`), the phone header (menu button), page and page head, footer, Display button, page banner, popover, alerts centre, command palette |
 | Actions | Button, icon button, split button, menu button and menu, copy button, action row, action list |
 | Inputs | Field, text box, select and text area, search field, input with unit, checkbox and radio, switch and segmented control. Then option cards, filter chips and applied filters, sortable list and form layout. Also file picker, folder picker, combobox, tag input, secret field, schedule picker, error summary and field errors, range |
 | Content | Status chip, title with status, status icon, tooltip, count and update dot, tag, avatar and app icon, cover, facts and stat. Then sparkline and gauge, progress and meter, waiting mark and busy button, rows, table and tables that line up. Then pagination, uptime strip and storage bar, and bar list and task list. Then data page extras, printable card, status page, notice and callout, empty state, skeleton and loading line, toast, saved note and help. Last are disclosure, releases, steps, command, line chart, log viewer, load more as you scroll, prose, time ago |

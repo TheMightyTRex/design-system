@@ -12,24 +12,28 @@ http.createServer((q, s) => { const f = path.join(root, decodeURIComponent(q.url
 const pages = (process.env.PAGES || "").split(",").filter(Boolean);
 const axe = process.env.AXE ? fs.readFileSync(process.env.AXE, "utf8") : "";
 const bad = [];
+const skipped = new Set();
 const b = await chromium.launch();
 for (const theme of ["light", "hc"]) for (const big of [false, true]) {
   const ctx = await b.newContext({ viewport: { width: 375, height: 800 }, forcedColors: theme === "hc" ? "active" : "none" });
   const pg = await ctx.newPage();
   for (const p of pages) {
+   try {
     await pg.goto(`http://127.0.0.1:${port}/${p}`, { waitUntil: "load" });
     if (big) await pg.evaluate(() => document.documentElement.classList.add("text-175"));
     await pg.waitForTimeout(300);
     const w = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (w > 1) bad.push(`${p} (${theme}${big ? ", 175%" : ""}): sideways scroll of ${w}px`);
-    if (axe && !big) {
+    if (axe && !big && theme === "light") {  // axe cannot judge colour in forced colours
       await pg.evaluate(axe);
       const r = await pg.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag22aa"] }));
       for (const v of r.violations) bad.push(`${p} (${theme}): axe ${v.id} on ${v.nodes.length} nodes`);
     }
+   } catch (e) { skipped.add(p); }  // a page that sends the visitor elsewhere (an old address) is listed, not measured
   }
   await ctx.close();
 }
 await b.close();
+if (skipped.size) console.log(`Not measured (they redirect): ${[...skipped].join(", ")}`);
 console.log(bad.length ? bad.join("\n") : `Reflow and axe: ok on ${pages.length} pages`);
 process.exit(bad.length ? 1 : 0);

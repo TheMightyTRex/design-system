@@ -36,7 +36,8 @@ def main():
                 problems.append(f"{page.relative_to(ROOT)}#{i} goes to {dest}, which does not exist")
     for p in problems:
         print(p)
-    print(f"{len(ids)} parts, {len(problems)} problems")
+    old = [i for i in ids if i.startswith("history-")]  # retired parts are kept in History and not counted as live
+    print(f"{len(ids) - len(old)} live parts and {len(old)} retired parts (History), {len(problems)} problems")
     return 1 if problems else 0
 
 
