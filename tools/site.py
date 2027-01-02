@@ -35,7 +35,7 @@ PARTS = [
     ("colour", "foundations", "colour", "Colour", "sparkles", "Role names for every colour, and how a theme changes the values."),
     ("palettes", "foundations", "accent-colours", "Accent colours", "sliders-horizontal", "The accent colours and the rules they keep in every theme."),
     ("type", "foundations", "type-space-icons", "Type, space and icons", "layout-grid", "One typeface, the size and space scales and the icon sizes."),
-    ("header", "components", "shell", "Shell", "app-window", "The header and menus, the phone menu, page head, footer, Display, banners, alerts and the command palette."),
+    ("side-nav", "components", "shell", "Shell", "app-window", "The side menu and header, the phone menu, page head, footer, Display, banners, alerts and the command palette."),
     ("menu-rows", "components", "menus-and-tabs", "Menus and tabs", "list", "How a 2nd level menu row condenses to icons with the current tab in full, with live examples and its accessibility."),
     ("buttons", "components", "actions", "Actions", "play", "Buttons and menu buttons."),
     ("fields", "components", "inputs", "Inputs", "pencil", "Fields, choices, filters, combobox, tag input, secret field, schedule and the error summary."),
@@ -56,10 +56,13 @@ PARTS = [
     ("help-article", "patterns", "help", "Help", "circle-help", "The help article, the help centre and what is new."),
     ("retiring", "patterns", "dates", "Dates", "calendar", "Retiring something, dated changes and time ago."),
     ("set-form", "patterns", "settings", "Settings", "settings", "The rules every settings page keeps: saving by group, where a value comes from, secrets, errors, tests and previews, with the sources."),
+    ("history-header", "history", "shell", "Shell (old)", "archive", "Retired: the icon rail with a two-row header, and the phone menu drawer. Replaced by the side menu and header."),
+    ("history-menu-tabs", "history", "menus-and-tabs", "Menus and tabs (old)", "archive", "Retired: the icons-only level 2 menu. Replaced by the one tabs part with More."),
 ]
 AREAS = {
     "foundations": ("Foundations", "Colour, accent colours, type, space and icons: the values every component uses."),
     "components": ("Components", "Every component of the shared library, live, with its markup and rules."),
+    "history": ("History", "Retired components, kept for history only, with the same pages as where they were and a link to what replaced each."),
     "patterns": ("Patterns", "How components work together: choosing, the wizard, the terminal, help, dates and settings."),
 }
 
@@ -231,6 +234,12 @@ def main():
     print(len(pages), "pages")
 
 
+RETIRED = ('<div class="page-banner" data-tone="warning" role="note">{{i:archive}}<p class="page-banner__text"><strong>Retired.</strong> '
+           'This is kept for history only, as the design system retired it. Do not use it in new work.</p>'
+           '<div class="page-banner__actions"><a class="btn" href="%s">%s</a></div></div>')
+REPLACED_BY = {"shell": ("Go to Shell", "components/shell.html"), "menus-and-tabs": ("Go to Menus and tabs", "components/menus-and-tabs.html")}
+
+
 def heading_of(h):
     return html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h2[^>]*>(.*?)</h2>", h, re.S).group(1))).strip()
 
@@ -279,7 +288,8 @@ def render(entry, before, after, page_of, panel_html, script_chunks):
     if entry["kind"] == "group":
         cards = "".join(f'<li class="card"><h2 class="card__title"><a href="{slug}/{e["rel"].rsplit("/", 1)[1]}">{esc(e["name"])}</a></h2>'
                         f'<p>{esc(e["summary"])}</p></li>' for e in entry["kids"])
-        main_html = (f'<div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>{esc(name)}</h1>'
+        banner = RETIRED % (root + REPLACED_BY[slug][1], REPLACED_BY[slug][0]) if area == "history" else ""
+        main_html = (f'<div class="s-landing">{banner}<div class="page-head"><div class="page-head__text"><h1>{esc(name)}</h1>'
                      f'<p class="page-head__summary">{esc(summary)} Each part has its own page.</p></div></div>'
                      f'<ul class="s-cards cards">{cards}</ul></div>')
         # The old addresses: inputs.html#fields opens the Fields page.
@@ -480,11 +490,18 @@ def landings(by_start):
             f'<p class="small muted">{len(by_start[p[0]])} section{"s" if len(by_start[p[0]]) != 1 else ""}</p></li>' for p in group)
         cards += "".join(f'<li class="card"><h2 class="card__title"><a href="{h}">{esc(t)}</a></h2><p>{esc(s)}</p></li>' for t, h, s in extra)
         rel = f"{area}/index.html"
+        banner = (RETIRED % ("../components/index.html", "Go to Components")).replace("This is kept for history only, as the design system retired it.", "Everything here is kept for history only, as the design system retired it.") if area == "history" else ""
         body = (crumbs([("Home", "../index.html"), (name, None)]) +
-                f'<div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>{name}</h1><p class="page-head__summary">{esc(about)}</p></div></div>'
+                f'<div class="s-landing">{banner}<div class="page-head"><div class="page-head__text"><h1>{name}</h1><p class="page-head__summary">{esc(about)}</p></div></div>'
                 f'<ul class="s-cards cards">{cards}</ul></div>' + pager(None, (group[0][3], f"{group[0][2]}.html")))
         write(rel, sitepage.page(root="../", main=area, current=rel, title=name, body=body, css=SITE_CSS, note="Made by tools/site.py"))
         pages.append({"title": name, "area": name, "url": rel, "summary": about, "text": " ".join(p[3] + " " + p[5] for p in group)})
+    # Addresses that moved: the old Header and menus page is in History now, so an old link still lands somewhere useful.
+    moved = ('<div class="s-landing"><div class="page-head"><div class="page-head__text"><h1>Header and menus moved</h1>'
+             '<p class="page-head__summary">The icon rail and two-row header are retired. They are kept in History, and the side menu and header replace them.</p></div></div>'
+             '<p><a class="btn btn--primary" href="side-nav.html">Open Side menu and header</a> <a class="btn" href="../../history/shell/history-header.html">Open Header and menus (old)</a></p></div>')
+    write("components/shell/header.html", sitepage.page(root="../../", main="components", current="components/shell.html", title="Header and menus moved",
+                                                       body=crumbs([("Home", "../../index.html"), ("Components", "../index.html"), ("Moved", None)]) + moved, css=SITE_CSS, note="Made by tools/site.py"))
     # Home.
     tiles = [("Foundations", "foundations/index.html", "Colour, accent colours, type, space and icons."),
              ("Components", "components/index.html", "Every component, live, with its markup and rules."),
@@ -519,6 +536,7 @@ SEARCH_SCRIPT = """<script src="search-index.js"></script>
       if (!words.every((w) => title.includes(w) || text.includes(w))) continue;
       hits.push([words.reduce((s, w) => s + (title.includes(w) ? 10 : 0) + (text.includes(w) ? 1 : 0), 0), p]);
     }
+    for (const h of hits) if (h[1].area === "History") h[0] = -1 / (1 + h[0]);  // retired pages come last
     hits.sort((a, b) => b[0] - a[0]);
     for (const [, p] of hits) {
       const li = document.createElement("li");
@@ -526,7 +544,7 @@ SEARCH_SCRIPT = """<script src="search-index.js"></script>
       const at = (p.summary + " " + p.text).toLowerCase().indexOf(words[0]);
       const snippet = at > 0 ? "..." + (p.summary + " " + p.text).slice(Math.max(0, at - 40), at + 100) + "..." : p.summary;
       li.innerHTML = '<div><span class="row__title"><a></a></span><div class="row__meta"></div></div>';
-      li.querySelector("a").textContent = p.title + " (" + p.area + ")";
+      li.querySelector("a").textContent = p.title + " (" + p.area + (p.area === "History" ? ", retired" : "") + ")";
       li.querySelector("a").href = p.url;
       li.querySelector(".row__meta").textContent = snippet;
       out.append(li);

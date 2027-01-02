@@ -69,6 +69,7 @@ MAIN = [
     ("guides", "guides/index.html", "book-open", "Guides"),
     ("boards", "areas/index.html", "monitor", "Boards"),
     ("resources", "resources/index.html", "wrench", "Resources"),
+    ("history", "history/index.html", "archive", "History"),
 ]
 
 # Each main menu item's own pages (header row 2), when it has more than one. site.py adds the foundations,
@@ -231,7 +232,7 @@ def side_menu(root, main, current, extra=()):
         groups.append(
             f'<details class="side-nav__group" name="site-nav"{" data-current open" if here else ""}><summary>'
             f'<span class="side-nav__count" aria-hidden="true"></span><span class="side-nav__icon">{{{{i-lg:{icon}}}}}</span>'
-            f'<span class="side-nav__label">{html.escape(name)}<span class="visually-hidden">, {len(items)} pages</span></span>'
+            f'<span class="side-nav__label">{html.escape(name)}<span class="visually-hidden">, {len(items)} {"page" if len(items) == 1 else "pages"}</span></span>'
             f'<span class="side-nav__chev">{{{{i:chevron-down}}}}</span></summary><ul class="side-nav__list">{links}</ul></details>')
     brand = LOGO.replace('<svg class="g-logo"', '<svg class="g-logo" width="28" height="28"', 1)
     return f"""<nav class="side-nav" id="site-nav" aria-label="Site menu" data-side-nav data-fold-key="design-system-side-nav-folded">

@@ -129,10 +129,12 @@ Line height 1.5 for body, 1.25 for headings. Weights 400 and 600 only. Low-visio
 └────────────┴─────────────────────────────────────────────────┴────────────────────────┘
 ```
 
-- **Main menu (5):** Home, Library, Discover, Activity, Settings. Icon rail on desktop, ☰ menu drawer on phones
-  (each section's sub-menu inside it).
-- **Header (one row, 2 November 2026):** the section's sub-menu is on the left, and search and Display (always last) are on the
-  right. Nothing else goes in the header. For now, page actions (the connection warning, the Lists menu on Discover)
+- **Side menu (2 January 2027, as in Starboard 1.1):** every page, in groups by task (Home, Your media, Find more, Downloads,
+  Your server, Settings) as an accordion: one group open, the group of the current page first. It folds to icons on a desktop and
+  is a drawer opened by the menu button on phones. The icon rail of earlier versions is retired (History, Shell (old)).
+- **Header (2 January 2027):** the server's name is on the left; Help, Plug-in store, Feedback, Display and the person's own
+  settings are on the right. A page's own pages are the level 2 menu in a second row (the tabs part, with More). Search is
+  the first item of the side menu. Until 1.0 the sub-menu was on the left of row 1 (retired). Nothing else goes in the header. For now, page actions (the connection warning, the Lists menu on Discover)
   sit in a `.page-actions` row. It is at the top right of the page body, until the section toolbar takes them.
 
     Under 1100px the sub-menu drops to a full-width row under search. On phones it lives in the ☰ drawer. Tabs show
@@ -147,11 +149,10 @@ Line height 1.5 for body, 1.25 for headings. Weights 400 and 600 only. Low-visio
 - **Menu names, renamed (TheMightyTRexUK, 4 November 2026):** use *side menu*, *level 1 menu* and *level 2 menu*. They
   replace main menu, 1st level and 2nd level.
 - **Menu names (TheMightyTRexUK, 2 November 2026):**
-    - *main menu* is the left rail.
-    - *1st level* is header row 1, a section's pages: My library, Following...
-    - *2nd level* is header row 2, a page's own tabs: In my libraries, Authors...
+    - *side menu* is the left menu of groups (it was the left rail, the main menu and the 1st level).
+    - *level 2 menu* is header row 2, a page's own tabs: In my libraries, Authors...
 
-    The main menu, 1st level and 2nd level all have icons. In the ☰ menu only the main menu and 1st level have icons.
+    The side menu has an icon for each group and each page; the level 2 menu is names only.
     All icons live in `apps/web/src/navigation.ts`.
 
 - **Section navigation:** level 2, in the header row, in every section. Never page tabs underneath as well.
